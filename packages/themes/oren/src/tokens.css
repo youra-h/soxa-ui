@@ -109,6 +109,7 @@
 	 * «таблетка» Tabs. Литерал, а не ступень: в светлой схеме контрол
 	 * приподнят над страницей ровно тем, что он белее её. */
 	--so-component-surface: #fff;
+	--so-sidebar-caption-color: var(--so-neutral-500);
 	/* The page surface defaults to step 50. A scheme boundary may also be an
 	 * overlay panel: Frame carries data-so-theme across its teleport. Prefer
 	 * that panel's surface so the scheme does not replace the local surface

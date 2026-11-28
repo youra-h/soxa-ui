@@ -8,6 +8,7 @@ import '@soxa-ui/theme-burg'
 import { FRAMEWORKS, loadHost } from '../src/hosts'
 import SidebarDemo from '../src/components/SidebarDemo.vue'
 import '../src/styles.css'
+import { contrast } from './colors'
 import { render } from './render'
 
 function element(root: ParentNode, selector: string): HTMLElement {
@@ -127,6 +128,21 @@ it('collapses and reopens the grouped panel from the workspace', async () => {
 	await expect.element(search).toHaveValue('Черновики')
 	await expect.element(demo.getByText('Команда выпуска')).toBeVisible()
 	await expect.element(demo.getByText('Редактор')).toBeVisible()
+})
+
+it.each(['oren', 'oren-dark'])('keeps expanded Sidebar captions readable in %s', async (scheme) => {
+	const host = await loadHost('vue')
+	const root = render({
+		render: () => h('div', { 'data-so-theme': scheme }, h(SidebarDemo, { host })),
+	})
+	const panel = element(root, '.so-sidebar__content')
+	const background = [getComputedStyle(panel).backgroundColor]
+	const labels = panel.querySelectorAll('.so-sidebar-group__label, .pg-sidebar-identity small')
+
+	expect(labels).toHaveLength(4)
+	for (const label of labels) {
+		expect(contrast(getComputedStyle(label).color, background)).toBeGreaterThanOrEqual(4.5)
+	}
 })
 
 it.each(['burg', 'burg-dark'])('styles Sidebar like a collection in %s', async (scheme) => {
