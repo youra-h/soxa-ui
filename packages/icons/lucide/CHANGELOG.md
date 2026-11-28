@@ -1,5 +1,20 @@
 # @soxa-ui/icons-lucide
 
+## 0.3.4
+
+### Patch Changes
+
+- c04f811: Add an upload icon for the FileUpload chooser.
+- 8c64ba9: Add a composable Stepper with linear and free navigation, independent completion and error states, and replaceable indicators, connectors, and step metadata. Include a step icon in both icon packs for the active step, with a right-arrow fallback for older and custom icon packs.
+- Updated dependencies [537fc10]
+- Updated dependencies [a9c18ad]
+- Updated dependencies [9c070f3]
+- Updated dependencies [d160512]
+- Updated dependencies [235d3eb]
+- Updated dependencies [89943b7]
+- Updated dependencies [8c64ba9]
+  - @soxa-ui/setup@1.0.0
+
 ## 0.3.3
 
 ### Patch Changes

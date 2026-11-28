@@ -1,5 +1,28 @@
 # @soxa-ui/core
 
+## 1.0.0
+
+### Major Changes
+
+- 67ef77c: Release Soxa UI 1.0.0 with Sidebar, Tree, Guide, Stepper, Splitter, and FileUpload across all six adapters. See the [upgrade guide](../docs/upgrade/1.0.0.md) for installation and theme compatibility.
+
+### Patch Changes
+
+- 30075a3: Add FileUpload with native form integration, drag-and-drop, file restrictions, image previews, and customizable file cards.
+- 537fc10: Align internal Tree item structure across adapters and document how the collection handles hierarchy, lazy loading, focus, and Virtual.
+- a9c18ad: Add Guide for product tours and feature walkthroughs. Guide supports DOM and viewport anchors, keyboard-accessible navigation, a configurable backdrop, and automatic progression through DOM or application events.
+- 9c070f3: Add Sidebar with compact icon and off-canvas collapse modes, custom content, and native links or buttons for its items. Mark content as expanded-only to hide it while collapsed and preserve its state.
+- d160512: Add Tree for nested collections across all six adapters. Tree supports independent selection, an optional selection mark, keyboard navigation, deferred children, node and disclosure icon slots, optional branch guides, and Virtual.
+- 235d3eb: Add Splitter with resizable and collapsible panels, pointer and keyboard interaction, and customizable handles for horizontal and vertical layouts.
+
+  Share the orientation type across components that support horizontal and vertical layouts.
+
+  Configure handle spacing, exact thickness and grip visibility. The handle exposes a named `icon` slot for an optional decorative icon.
+
+  Delay the Splitter hover highlight until the pointer rests on the divider for 100 ms. Themes can configure the delay with `--so-splitter-hover-delay`.
+- 89943b7: Use the standard Vue collection binding for Tree items and read item state through the shared Tree descriptor across adapters. Dim a disabled Tree with the same theme token as ListBox.
+- 8c64ba9: Add a composable Stepper with linear and free navigation, independent completion and error states, and replaceable indicators, connectors, and step metadata. Include a step icon in both icon packs for the active step, with a right-arrow fallback for older and custom icon packs.
+
 ## 0.6.0
 
 ### Minor Changes
