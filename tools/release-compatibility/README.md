@@ -7,9 +7,8 @@ npm run compatibility:report
 npm run check:compatibility
 ```
 
-The report compares previously published packages with an **exact published baseline**:
-component packages and themes 0.6.0, icon packs 0.3.3 and MCP 0.0.1.
-[baseline.json](./baseline.json) records each version, npm tarball URL and sha512
+The report compares the built packages with an **exact published baseline**.
+[baseline.json](./baseline.json) records each pinned version, npm tarball URL and SHA-512
 integrity. The checker verifies archives on every read and never substitutes latest,
 a sibling source checkout or an unbuilt package. Network or parse failures fail the check.
 
