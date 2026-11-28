@@ -88,7 +88,23 @@ try {
 				assert.equal(record.api.component, component)
 				assert.equal(record.framework, framework)
 			}
-	const releaseAppearance = version === '0.6.0'
+	const releaseComponents = version === '1.0.0'
+	if (releaseComponents)
+		for (const framework of ['vue', 'react', 'angular', 'solid', 'svelte', 'webc'])
+			for (const component of [
+				'sidebar',
+				'tree',
+				'guide',
+				'stepper',
+				'splitter',
+				'file-upload',
+			]) {
+				const record = await read('get_component', { framework, component })
+				assert.equal(record.version, version)
+				assert.equal(record.api.component, component)
+				assert.equal(record.framework, framework)
+			}
+	const releaseAppearance = version === '0.6.0' || releaseComponents
 	if (releaseAppearance)
 		for (const framework of ['vue', 'react', 'angular', 'solid', 'svelte', 'webc'])
 			for (const [component, prop] of [
@@ -126,6 +142,9 @@ try {
 			['vue-appearance', 'release-appearance', 'ReleaseAppearance.vue'],
 			['vue-appearance', 'toast-actions', 'ToastActions.vue'],
 		)
+
+	if (releaseComponents)
+		exampleFiles.push(['vue-file-upload', 'file-upload', 'FileUploadExample.vue'])
 
 	const sources = []
 	for (const [id, exampleId, target] of exampleFiles) {

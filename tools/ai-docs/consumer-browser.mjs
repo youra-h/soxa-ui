@@ -195,6 +195,29 @@ export async function checkReleaseAppearance(page) {
 	}
 }
 
+export async function checkFileUpload(page) {
+	const input = page.locator('input[type="file"][name="attachments"]')
+	await input.setInputFiles({
+		name: 'notes.txt',
+		mimeType: 'text/plain',
+		buffer: Buffer.from('Travel notes'),
+	})
+	const count = page.getByTestId('attachment-count')
+	await count.filter({ hasText: /^1$/ }).waitFor()
+	await page.getByRole('button', { name: 'Check attachments' }).click()
+	await page
+		.getByTestId('submitted-attachments')
+		.filter({ hasText: /^notes\.txt$/ })
+		.waitFor()
+
+	const remove = page.getByRole('button', { name: 'Remove notes.txt', exact: true })
+	await remove.focus()
+	await page.keyboard.press('Enter')
+	await count.filter({ hasText: /^0$/ }).waitFor()
+	assert.equal(await input.evaluate((element) => element.files.length), 0)
+	assert.equal(await input.evaluate((element) => element.validity.valueMissing), true)
+}
+
 export async function missingReferences(page) {
 	return page.evaluate(() =>
 		Array.from(

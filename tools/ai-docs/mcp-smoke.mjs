@@ -6,11 +6,13 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
-import { serve, checkPage, checkReleaseAppearance } from './consumer-browser.mjs'
+import { serve, checkPage, checkReleaseAppearance, checkFileUpload } from './consumer-browser.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const release = documentationRelease(root)
 const { version } = release
+const releaseComponents = version === '1.0.0'
+const releaseAppearance = version === '0.6.0' || releaseComponents
 const directory = mkdtempSync(join(tmpdir(), 'soxa-mcp-consumer-'))
 const npmCli = process.env.npm_execpath
 if (!npmCli) throw new Error('Run with npm run check:ai-docs:mcp')
@@ -74,7 +76,10 @@ try {
 	])
 	try {
 		await checkPage(browser, production.url, false, {
-			afterInteractions: version === '0.6.0' ? checkReleaseAppearance : undefined,
+			afterInteractions: async (page) => {
+				if (releaseAppearance) await checkReleaseAppearance(page)
+				if (releaseComponents) await checkFileUpload(page)
+			},
 		})
 	} finally {
 		production.server.kill()
@@ -96,7 +101,8 @@ evidence.validation = {
 		'Submit',
 		'Unique ids',
 		'No console/page/request errors',
-		...(version === '0.6.0' ? ['Dialog backdrop and Oren notification views'] : []),
+		...(releaseAppearance ? ['Dialog backdrop and Oren notification views'] : []),
+		...(releaseComponents ? ['FileUpload native FormData and keyboard removal'] : []),
 	],
 }
 writeFileSync(join(directory, 'mcp-evidence.json'), JSON.stringify(evidence, null, 2) + '\n')
