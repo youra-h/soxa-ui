@@ -5,7 +5,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
-import { checkPage, checkReleaseAppearance, serve } from '../ai-docs/consumer-browser.mjs'
+import {
+	checkFileUpload,
+	checkPage,
+	checkReleaseAppearance,
+	serve,
+} from '../ai-docs/consumer-browser.mjs'
 import { registryVersion } from '../release-notes/release-notes.mjs'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
@@ -53,7 +58,7 @@ if (!registry) {
 	const allowed =
 		/^(?:package.json|README.md|LICENSE|CHANGELOG.md|dist\/(?:cli.mjs|mcp.mjs|mcp-catalog.mjs|mcp-tools.mjs|corpus.mjs|catalog.json|corpora\/[^/]+\/(?:index.json|documents\/[^/]+.json)))$/
 	for (const file of packed.files) assert.match(file.path, allowed)
-	assert.ok(packed.size < 4 * 1024 * 1024, 'Unexpected archive growth')
+	assert.ok(packed.size < 5 * 1024 * 1024, 'Unexpected archive growth')
 	spec = join(directory, packed.filename)
 }
 put('package.json', {
@@ -79,7 +84,7 @@ if (registry) {
 assert.equal(Object.keys(installedManifest.dependencies ?? {}).length, 0)
 const catalog = JSON.parse(readFileSync(join(installed, 'dist/catalog.json')))
 assert.equal(catalog.packageVersion, manifest.version)
-const libraryVersions = ['0.3.0', '0.4.1', '0.4.2', '0.6.0']
+const libraryVersions = ['0.3.0', '0.4.1', '0.4.2', '0.6.0', '1.0.0']
 assert.deepEqual(
 	catalog.versions.map((v) => v.libraryVersion),
 	libraryVersions,
@@ -192,7 +197,10 @@ try {
 	])
 	try {
 		await checkPage(browser, production.url, false, {
-			afterInteractions: checkReleaseAppearance,
+			afterInteractions: async (page) => {
+				await checkReleaseAppearance(page)
+				await checkFileUpload(page)
+			},
 		})
 	} finally {
 		production.server.kill()
@@ -224,9 +232,9 @@ const evidence = {
 		offlineRuntime: 'passed',
 		unknownVersions: 'passed',
 		sdk: 'passed',
-		vue060Types: 'passed',
-		vue060Production: 'passed',
-		vue060Chromium: 'passed',
+		vue100Types: 'passed',
+		vue100Production: 'passed',
+		vue100Chromium: 'passed',
 	},
 	editor: 'not-tested',
 	directory,
