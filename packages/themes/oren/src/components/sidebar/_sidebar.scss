@@ -32,7 +32,7 @@
 }
 
 .so-sidebar-group__label {
-	@include group.label;
+	@include group.label(var(--so-sidebar-caption-color));
 }
 
 .so-sidebar-item {

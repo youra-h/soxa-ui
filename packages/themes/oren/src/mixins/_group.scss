@@ -10,8 +10,9 @@
 //
 // Цвет — нейтраль 500, как у подсказки Field. Ступень 400 пробовали: в тёмной
 // схеме на панели Select и Menu подпись почти пропадала (1,7:1 к панели).
-@mixin label {
-	@apply uppercase text-so-neutral-500;
+@mixin label($color: var(--so-neutral-500)) {
+	@apply uppercase;
+	color: $color;
 }
 
 // Толщина линии разделителя — одна у списков и меню. Общий слой тем считает

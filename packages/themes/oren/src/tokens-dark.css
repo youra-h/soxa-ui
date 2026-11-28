@@ -150,6 +150,9 @@
 	 * работает высота в тёмном интерфейсе. */
 	--so-component-surface: var(--so-neutral-200);
 
+	/* Sidebar captions need step 600 to read on the raised panel. */
+	--so-sidebar-caption-color: var(--so-neutral-600);
+
 	/* Ручка Switch и Slider. Отдельно от поверхности, потому что роль другая:
 	 * ручка обязана контрастировать и с серой дорожкой (вуаль нейтрали,
 	 * по величине — ступень 200 от своей поверхности), и с включённой

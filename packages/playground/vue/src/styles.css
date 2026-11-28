@@ -949,7 +949,7 @@ a:not([class^='so-'], [class*=' so-']) {
 }
 
 .pg-sidebar-identity small {
-	color: var(--so-neutral-500);
+	color: var(--so-sidebar-caption-color, var(--so-neutral-500));
 	font-size: var(--so-caption-note-font-size-normal);
 }
 
