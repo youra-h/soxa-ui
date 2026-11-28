@@ -7,6 +7,7 @@ compatibility ranges in their manifests.
 
 | Upgrade                                    | Status                                      | Guide                                      |
 | ------------------------------------------ | ------------------------------------------- | ------------------------------------------ |
+| Components 0.6.0 to 1.0.0                  | Stable 1.0 release                          | [Upgrade instructions](./1.0.0.md)         |
 | Components and themes 0.5.0 to 0.6.0       | Release line                                | [Upgrade instructions](./0.6.0.md)         |
 | Components 0.4.2 and themes 0.4.1 to 0.5.0 | Release line; install after npm publication | [Upgrade instructions](./0.5.0.md)         |
 | MCP 0.0.1 to 0.0.2                         | Adds Soxa UI 0.6.0 documentation            | [MCP upgrade instructions](./mcp-0.0.2.md) |

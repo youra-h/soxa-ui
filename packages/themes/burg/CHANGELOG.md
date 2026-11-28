@@ -1,0 +1,47 @@
+# @soxa-ui/theme-burg
+
+## 0.1.0
+
+### Minor Changes
+
+- 354fb2c: Use neutral, negative, and positive variants for buttons, form controls, Avatar, Badge, ProgressLinear, ProgressSpinner, Skeleton, Stepper, and Tags in Burg. Alert retains all five variants, and Toasts retain their message types. Remove other Burg variant overrides. When upgrading, omit unsupported variants for Burg's default appearance, or style the component in your own stylesheet to retain a custom color.
+
+### Patch Changes
+
+- a2887df: Style ListBox, Select, Menu, Input, Textarea, ProgressLinear, and ProgressSpinner in both Burg schemes. Use a neutral focus ring for fields.
+- f91be61: Set up the Burg theme with its stylesheet, shared layout plugins, and initial button styles for light and dark schemes.
+
+  Add an optional Button press effect for moving the face down, narrowing it, or keeping it in place. Burg supports this setting under the library's motion policy.
+- f71b53e: Style Calendar, DateInput, and DatePicker in Burg.
+- a9c18ad: Add Guide for product tours and feature walkthroughs. Guide supports DOM and viewport anchors, keyboard-accessible navigation, a configurable backdrop, and automatic progression through DOM or application events.
+- b548723: Style Label, Field, and RadioGroup in the Burg theme.
+- 6911a6e: Tabs: refine the line and contained views in Burg
+- 54dfae2: Style Alert, Badge, Toasts, and Skeleton in Burg.
+- b0c57f4: Add Burg styles for Tree rows, selection, branch guides, loading, and keyboard focus.
+- beb7afa: Style Tabs, Accordion, Breadcrumbs, and Pagination in Burg.
+- 9c070f3: Add Sidebar with compact icon and off-canvas collapse modes, custom content, and native links or buttons for its items. Mark content as expanded-only to hide it while collapsed and preserve its state.
+- 710e354: Style Table, Scroller, Splitter, and DragAndDrop in the light and dark Burg schemes.
+- f7e962e: Style Tooltip, Popover, Dialog, AlertDialog, and Drawer in the Burg theme.
+  Match the Button and field focus rings.
+- 1150f36: Refine Stepper sizing, focus, and step states in the light and dark Burg schemes.
+- 3d87e6c: Style ToggleButton, ToggleGroup, NumberInput, Slider, and Rating in Burg.
+- 8c64ba9: Add a composable Stepper with linear and free navigation, independent completion and error states, and replaceable indicators, connectors, and step metadata. Include a step icon in both icon packs for the active step, with a right-arrow fallback for older and custom icon packs.
+- ce2509b: Refine the Guide panel, navigation buttons, and spotlight in both Burg schemes.
+- 3dbf00d: Style CheckBox and Switch in the Burg palette, compact the form controls, and complete Input field states.
+- 6681bd6: Style CodeBlock, FileUpload, Tags, Avatar, AvatarGroup, and Separator in Burg.
+- Updated dependencies [30075a3]
+- Updated dependencies [f91be61]
+- Updated dependencies [537fc10]
+- Updated dependencies [3423f04]
+- Updated dependencies [a9c18ad]
+- Updated dependencies [9c070f3]
+- Updated dependencies [d160512]
+- Updated dependencies [67ef77c]
+- Updated dependencies [235d3eb]
+- Updated dependencies [89943b7]
+- Updated dependencies [56edfce]
+- Updated dependencies [8c64ba9]
+- Updated dependencies [a967901]
+  - @soxa-ui/core@1.0.0
+  - @soxa-ui/theme-base@0.6.1
+  - @soxa-ui/setup@1.0.0

@@ -13,8 +13,8 @@ render it in Vue, React, Angular, Svelte, Solid and Web Components.**
 [![npm](https://img.shields.io/npm/v/@soxa-ui/core?label=npm)](https://www.npmjs.com/org/soxa-ui)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-> **Status:** Stable `0.6.0` is the current release under npm `latest`.
-> Alert, AlertDialog, Avatar and Separator are included across all six adapters.
+> **Status** Soxa UI `1.0.0` is available on npm.
+> Sidebar, Tree, Guide, Stepper, Splitter and FileUpload are included across all six adapters.
 > Every released component in [the component table](#components) is available in all six adapters:
 > Vue, React, Angular, Svelte, Solid and Web Components. The public API has been frozen since the first beta;
 > breaking changes require an explicit owner decision and migration guidance.
@@ -83,6 +83,7 @@ The theme and the icon pack are the same for every adapter.
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
 | `@soxa-ui/theme-base` | The shared layer of every theme: a reset of the library's own nodes, the structure and layout of the components, the layout plugins. No look of its own. Install it directly only to write a theme. | comes with a theme                |
 | `@soxa-ui/theme-oren` | Styles the components on top of the shared layer: colors, light and dark schemes, borders, focus ring, states, motion.                                                                              | `npm install @soxa-ui/theme-oren` |
+| `@soxa-ui/theme-burg` | A compact theme with light and dark schemes.                                                                                                                                                        | `npm install @soxa-ui/theme-burg` |
 
 **Icons** — one pack is enough; each draws the same icon roles.
 
@@ -96,9 +97,8 @@ dependency on that same version. A theme and an icon pack have versions of their
 the range of library versions they work with, which npm checks on install. Then plug in the theme
 and the icons at the application entry point, as shown below.
 
-Components and both supplied themes are available at `0.6.0`. Both icon packs are at `0.3.3` for
-compatibility with this component release. Read the [0.6.0 upgrade instructions](docs/upgrade/0.6.0.md)
-for the shared modal backdrop and Toasts views.
+Use the component packages at `1.0.0`, Theme Base and Oren at `0.6.1`, and Burg at
+`0.1.0`. Use `0.3.4` for either icon pack. See the [1.0.0 upgrade guide](docs/upgrade/1.0.0.md).
 
 ## Compatibility and support
 
@@ -107,11 +107,11 @@ for the shared modal backdrop and Toasts views.
 
 ### Versions and the public contract
 
-Compatible fixes and additions use a **patch** release (`0.3.0` to `0.3.1`). An incompatible
-change uses a **minor** release (`0.3.x` to `0.4.0`) and requires a separate maintainer decision
-for that change. Its changelog must explain what breaks and how to update. Raising a minimum
-supported framework version or dropping a supported browser is also an incompatible change.
-These rules apply to releases starting at `0.3.0`.
+Compatible fixes and additions use a **patch** release. Incompatible changes in the component
+library use a **major** release starting at `1.0.0` and require a separate maintainer decision.
+The changelog explains how to update. Raising a minimum supported framework version or dropping
+a supported browser is also an incompatible change. Before `1.0.0`, incompatible changes used
+a minor release.
 
 The public contract includes:
 
@@ -142,7 +142,7 @@ Deprecation by itself does not remove an API.
 
 There is no automatic compatibility alias or mandatory number of transitional releases. The
 maintainer decides whether a transition is needed, and its duration, with each breaking change.
-Removal follows the minor-release rule above and includes migration instructions. No calendar-based
+Removal follows the breaking-change policy above and includes migration instructions. No calendar-based
 LTS or maintenance period for older release lines is promised.
 
 ### Supported environments
@@ -324,10 +324,12 @@ release that includes the component in at least one adapter. `0.3.0` is the firs
 | Separator       | [Horizontal and vertical semantic or decorative boundary](docs/api/separator.md)                              | *          | 0.4.0   |
 | ToggleButton    | Button with a persistent pressed state                                                                        | *          | 0.3.0   |
 | ToggleGroup     | Toggle buttons with single or multiple selection                                                              | *          | 0.3.0   |
-| Tree            | Hierarchy with expandable branches, selection and keyboard navigation by level                                | -          | future  |
-| Stepper         | Steps of a multi-step form: done, current, with an error; linear or free order                                | -          | future  |
-| FileUpload      | File picker and drop zone with type, size and count limits                                                    | -          | future  |
-| Splitter        | Panels with a draggable border: size limits, keyboard, collapsing                                             | -          | future  |
+| Tree            | Hierarchy with expandable branches, selection and keyboard navigation by level                                | *          | 1.0.0   |
+| Stepper         | Steps of a multi-step form: done, current, with an error; linear or free order                                | *          | 1.0.0   |
+| FileUpload      | File picker and drop zone with type, size and count limits                                                    | *          | 1.0.0   |
+| Splitter        | Panels with a draggable border: size limits, keyboard, collapsing                                             | *          | 1.0.0   |
+| Guide           | Product tours with anchored or centered steps and accessible navigation                                       | *          | 1.0.0   |
+| Sidebar         | Navigation panel with icon and off-canvas collapse, links and groups                                          | *          | 1.0.0   |
 
 A new component comes to Vue first and moves to the other adapters after that.
 
