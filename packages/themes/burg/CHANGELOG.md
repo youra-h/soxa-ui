@@ -1,5 +1,11 @@
 # @soxa-ui/theme-burg
 
+## 0.2.2
+
+### Patch Changes
+
+- b5d321b: Animate Sidebar collapse and expansion when Burg is applied to the document root.
+
 ## 0.2.1
 
 ### Patch Changes
