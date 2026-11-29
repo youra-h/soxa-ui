@@ -13,6 +13,8 @@ fixed set of roles (`step`, `check`, `checkIndeterminate`, `close`, `arrowDown`,
 of the `<svg>`. The root element is built by the adapter, so it can set the size, the classes and
 `aria-hidden`; there is no bundler-specific import and no runtime template compiler.
 
+The pack also exports optional `mail` and `thumbsUp` icons for app content.
+
 ## Install
 
 ```bash
