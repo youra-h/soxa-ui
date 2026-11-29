@@ -34,17 +34,25 @@ $line: ':where(.so-tabs:not(.so-tabs--view-contained, .so-tabs--view-outline))';
 	// Горизонтальный ряд: линия под ним и полоса — `::after` по `--so-tabs-active-*`
 	&.so-tabs--orientation-horizontal {
 		> .so-tabs__bar {
-			@apply border-b;
+			// The scroll viewport clips at the padding edge. Reserve the divider's
+			// pixel inside it so the active indicator can cover the divider.
+			@apply pb-px;
 
 			&::after {
 				content: '';
 				@apply absolute left-0 h-0.5;
-				@apply -bottom-px;
+				@apply bottom-0;
 				@apply rounded-full;
 				width: var(--so-tabs-active-size, 0px);
 				transform: translateX(var(--so-tabs-active-pos, 0px));
 
 				@include mixines.active-tab-move(width);
+			}
+		}
+
+		@media (forced-colors: active) {
+			> .so-tabs__bar {
+				@apply border-b pb-0;
 			}
 		}
 	}

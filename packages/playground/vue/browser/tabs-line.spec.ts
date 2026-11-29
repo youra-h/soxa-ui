@@ -236,6 +236,19 @@ describe('переезд к новому табу', () => {
 })
 
 describe('без переезда — место сразу', () => {
+	it('paints the full horizontal indicator inside the scroll viewport', async () => {
+		render(harness())
+
+		await measured()
+
+		const viewport = bar()
+		const strip = pseudoBox(viewport, '::after')
+		const viewportBottom = viewport.getBoundingClientRect().top + viewport.clientHeight
+
+		expect(strip.height).toBe(2)
+		expect(strip.bottom).toBeCloseTo(viewportBottom, 0)
+	})
+
 	it('первая отрисовка: полоса под активным табом без перехода', async () => {
 		render(harness())
 

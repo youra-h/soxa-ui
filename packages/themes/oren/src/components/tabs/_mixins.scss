@@ -82,6 +82,14 @@ $move-easing: ease;
 // подмены (`forced-color-adjust: none`), как заливка дорожки Slider. Линию
 // под рядом — рамку — браузер красит системным текстом сам.
 @mixin tabs-line-variant($color, $text: 800, $border: 300, $indicator: 500) {
+	&.so-tabs--orientation-horizontal > .so-tabs__bar {
+		background-image: linear-gradient(
+			to top,
+			var(--so-#{$color}-#{$border}) 1px,
+			transparent 1px
+		);
+	}
+
 	// Цвет разделительной линии и индикатора
 	> .so-tabs__bar {
 		// Обычное объявление, не `@apply border-s-…` — почему, см. input/_mixins.scss
