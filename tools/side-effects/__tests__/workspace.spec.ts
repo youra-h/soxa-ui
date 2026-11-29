@@ -103,6 +103,7 @@ const SOURCES: Readonly<Record<string, string>> = {
 	'@soxa-ui/theme-burg/setup': 'packages/themes/burg/setup/index.ts',
 	'@soxa-ui/theme-oren/setup': 'packages/themes/oren/setup/index.ts',
 	'@soxa-ui/vue': 'packages/ui/vue/src/index.ts',
+	'@soxa-ui/vue/authoring': 'packages/ui/vue/src/authoring.ts',
 	'@soxa-ui/react': 'packages/ui/react/src/index.ts',
 	'@soxa-ui/solid': 'packages/ui/solid/src/index.ts',
 	'@soxa-ui/svelte': 'packages/ui/svelte/src/index.ts',
