@@ -79,6 +79,11 @@ export const info: TIconSource = {
 	body: '<g fill="none" stroke="var(--so-icon-color, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></g>',
 }
 
+export const mail: TIconSource = {
+	viewBox: '0 0 24 24',
+	body: '<g fill="none" stroke="var(--so-icon-color, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></g>',
+}
+
 export const minus: TIconSource = {
 	viewBox: '0 0 24 24',
 	body: '<g fill="none" stroke="var(--so-icon-color, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></g>',
@@ -107,6 +112,11 @@ export const step: TIconSource = {
 export const success: TIconSource = {
 	viewBox: '0 0 24 24',
 	body: '<g fill="none" stroke="var(--so-icon-color, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></g>',
+}
+
+export const thumbsUp: TIconSource = {
+	viewBox: '0 0 24 24',
+	body: '<g fill="none" stroke="var(--so-icon-color, currentColor)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/><path d="M7 10v12"/></g>',
 }
 
 export const upload: TIconSource = {

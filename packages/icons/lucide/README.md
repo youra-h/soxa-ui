@@ -13,7 +13,9 @@ fixed set of roles (`step`, `check`, `checkIndeterminate`, `close`, `arrowDown`,
 of the `<svg>`. The root element is built by the adapter, so it can set the size, the classes and
 `aria-hidden`; there is no bundler-specific import and no runtime template compiler.
 
-The pack ships only these roles, not the whole Lucide set. Lucide draws with a stroke, and so
+The pack also exports optional `mail` and `thumbsUp` icons for app content.
+
+Lucide draws with a stroke, and so
 does the pack — 1.5 units wide instead of 2; only the star is filled. A theme does not need to know
 that: it colors a Lucide icon the same way it colors any other pack (see [Color](#color) below).
 
