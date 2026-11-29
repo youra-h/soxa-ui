@@ -116,6 +116,16 @@
 			transition-timing-function: ease;
 		}
 
+		@media (prefers-reduced-motion: no-preference) {
+			&:where(:root:not([data-so-motion='reduce']) *) > :where(.so-tabs__bar)::before {
+				transition-duration: calc(var(--so-tabs-active-moving, 0) * 200ms);
+			}
+		}
+
+		&:where(:root[data-so-motion='full'] *) > :where(.so-tabs__bar)::before {
+			transition-duration: calc(var(--so-tabs-active-moving, 0) * 200ms);
+		}
+
 		&
 			> :where(
 				.so-tabs__bar:has(> .so-tabs__list > .so-tabs-item[data-selected='true'])
@@ -270,22 +280,4 @@
 			}
 		}
 	}
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	:where(:root:not([data-so-motion='reduce']))
-		:where([data-so-theme='burg'], [data-so-theme='burg-dark'])
-		:where(
-			.so-tabs[data-ready-animation='true']:not(.so-code-block__tabs, .so-tabs--view-outline)
-		)
-		> :where(.so-tabs__bar)::before {
-		transition-duration: calc(var(--so-tabs-active-moving, 0) * 200ms);
-	}
-}
-
-:where(:root[data-so-motion='full'])
-	:where([data-so-theme='burg'], [data-so-theme='burg-dark'])
-	:where(.so-tabs[data-ready-animation='true']:not(.so-code-block__tabs, .so-tabs--view-outline))
-	> :where(.so-tabs__bar)::before {
-	transition-duration: calc(var(--so-tabs-active-moving, 0) * 200ms);
 }
