@@ -14,7 +14,10 @@ const labels = ['Account', 'Password and security', 'Settings']
 
 const views = ['line', 'contained', 'outline'] as const
 
-const mountTabs = (view: (typeof views)[number], { theme = 'burg', width = 480 } = {}) =>
+const mountTabs = (
+	view: (typeof views)[number],
+	{ theme = 'burg', width = 480 }: { theme?: string | null; width?: number } = {},
+) =>
 	render({
 		render: () =>
 			h('div', { 'data-so-theme': theme, style: { width: width + 'px' } }, [
@@ -74,6 +77,39 @@ it('slides the underline when a line tab is clicked', async () => {
 	expect(runs).toEqual(expect.arrayContaining(['transform', 'width']))
 	await expectMarkerOn(bar, second)
 })
+
+it.each([
+	{ view: 'line', mode: 'system' },
+	{ view: 'line', mode: 'full' },
+	{ view: 'contained', mode: 'system' },
+	{ view: 'contained', mode: 'full' },
+] as const)(
+	'moves the $view marker with $mode motion on the document theme',
+	async ({ view, mode }) => {
+		const documentRoot = document.documentElement
+		documentRoot.dataset.soTheme = 'burg'
+		documentRoot.dataset.soMotion = mode
+
+		try {
+			// Full motion also overrides the system preference when the theme is on html.
+			await reducedMotion(mode === 'full' ? 'reduce' : 'no-preference')
+			const scene = mountTabs(view, { theme: null })
+			const bar = find('.so-tabs__bar', scene)
+			const [first, second] = scene.querySelectorAll('.so-tabs-item')
+
+			await expectMarkerOn(bar, first)
+			const runs = pseudoTransitionRuns(bar, '::before')
+			await page.getByRole('tab', { name: labels[1] }).click()
+			await transitionEvents()
+
+			expect(runs).toEqual(expect.arrayContaining(['transform', 'width']))
+			await expectMarkerOn(bar, second)
+		} finally {
+			delete documentRoot.dataset.soTheme
+			delete documentRoot.dataset.soMotion
+		}
+	},
+)
 
 it.each(['burg', 'burg-dark'])(
 	'fits the contained track and slides the card on keyboard selection in %s',
