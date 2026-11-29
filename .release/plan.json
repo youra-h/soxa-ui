@@ -1,13 +1,37 @@
 {
   "schemaVersion": 1,
-  "scope": "mcp",
+  "scope": "all",
   "packages": [
     {
-      "name": "@soxa-ui/mcp",
-      "version": "0.0.3",
-      "previousVersion": "0.0.2",
-      "scope": "mcp"
+      "name": "@soxa-ui/icons-material",
+      "version": "0.3.5",
+      "previousVersion": "0.3.4",
+      "scope": "icons"
+    },
+    {
+      "name": "@soxa-ui/icons-lucide",
+      "version": "0.3.5",
+      "previousVersion": "0.3.4",
+      "scope": "icons"
+    },
+    {
+      "name": "@soxa-ui/theme-base",
+      "version": "0.7.0",
+      "previousVersion": "0.6.1",
+      "scope": "themes"
+    },
+    {
+      "name": "@soxa-ui/theme-burg",
+      "version": "0.2.0",
+      "previousVersion": "0.1.0",
+      "scope": "themes"
+    },
+    {
+      "name": "@soxa-ui/theme-oren",
+      "version": "0.7.0",
+      "previousVersion": "0.6.1",
+      "scope": "themes"
     }
   ],
-  "upgradeGuide": "docs/upgrade/mcp-0.0.3.md"
+  "upgradeGuide": "docs/upgrade/icons-material-0.3.5.md"
 }
