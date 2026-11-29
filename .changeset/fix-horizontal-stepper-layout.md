@@ -1,6 +1,7 @@
 ---
-'@soxa-ui/theme-base': patch
-'@soxa-ui/theme-burg': patch
+'@soxa-ui/theme-base': minor
+'@soxa-ui/theme-burg': minor
+'@soxa-ui/theme-oren': minor
 ---
 
 Align horizontal Stepper indicators and connectors with the first label line. Wrap
