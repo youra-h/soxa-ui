@@ -176,6 +176,33 @@ it.each(['burg', 'burg-dark'])('styles Sidebar like a collection in %s', async (
 	expect(active.backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
 })
 
+it.each(['burg', 'burg-dark'])('animates Sidebar when %s is on the document root', (theme) => {
+	const html = document.documentElement
+	const previousTheme = html.getAttribute('data-so-theme')
+	const previousMotion = html.getAttribute('data-so-motion')
+	html.dataset.soTheme = theme
+	html.dataset.soMotion = 'full'
+
+	try {
+		const root = render({ render: () => h(Sidebar) })
+		const panel = element(root, '.so-sidebar')
+		const content = element(panel, '.so-sidebar__content')
+
+		expect(getComputedStyle(panel).transitionProperty).toBe('width')
+		expect(getComputedStyle(content).transitionProperty).toBe('width, translate')
+		expect(parseFloat(getComputedStyle(panel).transitionDuration)).toBeGreaterThan(0)
+
+		html.dataset.soMotion = 'reduce'
+		expect(getComputedStyle(panel).transitionDuration).toBe('0s')
+		expect(getComputedStyle(content).transitionDuration).toBe('0s')
+	} finally {
+		if (previousTheme === null) html.removeAttribute('data-so-theme')
+		else html.setAttribute('data-so-theme', previousTheme)
+		if (previousMotion === null) html.removeAttribute('data-so-motion')
+		else html.setAttribute('data-so-motion', previousMotion)
+	}
+})
+
 it('keeps a Web Components sidebar link native', async () => {
 	await loadHost('webc')
 	const link = document.createElement('a', { is: 'so-sidebar-link' })
