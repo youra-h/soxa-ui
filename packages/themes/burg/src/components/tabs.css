@@ -28,10 +28,8 @@
 					--so-burg-button-ink: var(--so-burg-tabs-marker);
 				}
 
-				@media (hover: hover) {
-					& > :where(.so-button:hover:not(:active, .so-tabs-item__close)) {
-						--so-burg-button-background: var(--so-burg-button-fill);
-					}
+				& > :where(.so-button:not(.so-tabs-item__close)) {
+					--so-burg-button-background: var(--so-burg-button-fill);
 				}
 			}
 

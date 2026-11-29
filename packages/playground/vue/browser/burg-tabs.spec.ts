@@ -1,5 +1,5 @@
 import { afterEach, expect, it } from 'vitest'
-import { page, userEvent } from 'vitest/browser'
+import { commands, page, userEvent } from 'vitest/browser'
 import { h } from 'vue'
 import { Tabs, TabsItem } from '@soxa-ui/vue'
 import { find, style, systemColor } from './colors'
@@ -10,7 +10,9 @@ import '@soxa-ui/theme-burg'
 
 const labels = ['Account', 'Password', 'Settings']
 
-const mountTabs = (view: 'line' | 'contained', { theme = 'burg', width = 480 } = {}) =>
+const views = ['line', 'contained', 'outline'] as const
+
+const mountTabs = (view: (typeof views)[number], { theme = 'burg', width = 480 } = {}) =>
 	render({
 		render: () =>
 			h('div', { 'data-so-theme': theme, style: { width: width + 'px' } }, [
@@ -24,6 +26,22 @@ const mountTabs = (view: 'line' | 'contained', { theme = 'burg', width = 480 } =
 
 afterEach(async () => {
 	if (matchMedia('(forced-colors: active)').matches) await forcedColors('none')
+})
+
+it.each(views)('keeps the selected %s tab transparent while pressed', async (view) => {
+	const scene = mountTabs(view)
+	const selected = find('[role="tab"][aria-selected="true"]', scene)
+	const background = style(selected, '::after').backgroundColor
+
+	await userEvent.hover(selected)
+	await commands.mouseDown()
+
+	try {
+		expect(selected.matches(':active')).toBe(true)
+		expect(style(selected, '::after').backgroundColor).toBe(background)
+	} finally {
+		await commands.mouseUp()
+	}
 })
 
 it('draws a marker only under the selected line tab', async () => {
