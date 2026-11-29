@@ -113,17 +113,6 @@
 			position: absolute;
 			pointer-events: none;
 			visibility: hidden;
-			transition-timing-function: ease;
-		}
-
-		@media (prefers-reduced-motion: no-preference) {
-			&:where(:root:not([data-so-motion='reduce']) *) > :where(.so-tabs__bar)::before {
-				transition-duration: calc(var(--so-tabs-active-moving, 0) * 200ms);
-			}
-		}
-
-		&:where(:root[data-so-motion='full'] *) > :where(.so-tabs__bar)::before {
-			transition-duration: calc(var(--so-tabs-active-moving, 0) * 200ms);
 		}
 
 		&
@@ -138,14 +127,14 @@
 			left: 0;
 			width: var(--so-tabs-active-size, 0px);
 			transform: translateX(var(--so-tabs-active-pos, 0px));
-			transition-property: transform, width;
+			--so-burg-tabs-marker-size-property: width;
 		}
 
 		&:where(.so-tabs--orientation-vertical) > :where(.so-tabs__bar)::before {
 			top: 0;
 			height: var(--so-tabs-active-size, 0px);
 			transform: translateY(var(--so-tabs-active-pos, 0px));
-			transition-property: transform, height;
+			--so-burg-tabs-marker-size-property: height;
 		}
 
 		&:where(:not(.so-tabs--view-contained)) {
@@ -280,4 +269,31 @@
 			}
 		}
 	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	:where(:root:not([data-so-motion='reduce']))
+		:where(
+			:is([data-so-theme='burg'], [data-so-theme='burg-dark'])
+				.so-tabs[data-ready-animation='true']:not(
+					.so-code-block__tabs,
+					.so-tabs--view-outline
+				)
+		)
+		> :where(.so-tabs__bar)::before {
+		transition-property: transform, var(--so-burg-tabs-marker-size-property);
+		transition-duration: calc(var(--so-tabs-active-moving, 0) * 200ms);
+		transition-timing-function: ease;
+	}
+}
+
+:where(:root[data-so-motion='full'])
+	:where(
+		:is([data-so-theme='burg'], [data-so-theme='burg-dark'])
+			.so-tabs[data-ready-animation='true']:not(.so-code-block__tabs, .so-tabs--view-outline)
+	)
+	> :where(.so-tabs__bar)::before {
+	transition-property: transform, var(--so-burg-tabs-marker-size-property);
+	transition-duration: calc(var(--so-tabs-active-moving, 0) * 200ms);
+	transition-timing-function: ease;
 }

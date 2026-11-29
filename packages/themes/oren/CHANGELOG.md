@@ -1,5 +1,11 @@
 # @soxa-ui/theme-oren
 
+## 0.7.1
+
+### Patch Changes
+
+- 04fba38: Keep the full active indicator visible over the divider in horizontal Tabs.
+
 ## 0.7.0
 
 ### Minor Changes
