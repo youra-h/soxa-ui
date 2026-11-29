@@ -42,27 +42,26 @@
 
 @media (prefers-reduced-motion: no-preference) {
 	:where(:root:not([data-so-motion='reduce']))
-		:where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
-		:where(.so-sidebar) {
-			transition: width 180ms ease;
-		}
-
-		:where(.so-sidebar__content) {
-			transition:
-				width 180ms ease,
-				translate 180ms ease;
-		}
-	}
-}
-
-:where(:root[data-so-motion='full']) :where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
-	:where(.so-sidebar) {
+		:where(:is([data-so-theme='burg'], [data-so-theme='burg-dark']) .so-sidebar) {
 		transition: width 180ms ease;
 	}
 
-	:where(.so-sidebar__content) {
+	:where(:root:not([data-so-motion='reduce']))
+		:where(:is([data-so-theme='burg'], [data-so-theme='burg-dark']) .so-sidebar__content) {
 		transition:
 			width 180ms ease,
 			translate 180ms ease;
 	}
+}
+
+:where(:root[data-so-motion='full'])
+	:where(:is([data-so-theme='burg'], [data-so-theme='burg-dark']) .so-sidebar) {
+	transition: width 180ms ease;
+}
+
+:where(:root[data-so-motion='full'])
+	:where(:is([data-so-theme='burg'], [data-so-theme='burg-dark']) .so-sidebar__content) {
+	transition:
+		width 180ms ease,
+		translate 180ms ease;
 }
