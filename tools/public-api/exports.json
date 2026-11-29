@@ -179,7 +179,13 @@
       "TreeProps",
       "ValueControlProps",
       "VirtualProps"
-    ]
+    ],
+    "subpaths": {
+      "./authoring": {
+        "values": ["createVueAdapterContext", "useAdapter", "useEmits", "useExpose", "useProps"],
+        "types": ["TBinding", "TClosedComponent"]
+      }
+    }
   },
   "react": {
     "values": [
