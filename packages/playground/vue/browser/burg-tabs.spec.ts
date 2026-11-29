@@ -3,12 +3,14 @@ import { commands, page, userEvent } from 'vitest/browser'
 import { h } from 'vue'
 import { Tabs, TabsItem } from '@soxa-ui/vue'
 import { find, style, systemColor } from './colors'
-import { forcedColors } from './media'
+import { forcedColors, reducedMotion } from './media'
+import { pseudoBox } from './pseudo-box'
+import { pseudoTransitionRuns, transitionEvents } from './transitions'
 import { render } from './render'
 
 import '@soxa-ui/theme-burg'
 
-const labels = ['Account', 'Password', 'Settings']
+const labels = ['Account', 'Password and security', 'Settings']
 
 const views = ['line', 'contained', 'outline'] as const
 
@@ -26,6 +28,7 @@ const mountTabs = (view: (typeof views)[number], { theme = 'burg', width = 480 }
 
 afterEach(async () => {
 	if (matchMedia('(forced-colors: active)').matches) await forcedColors('none')
+	if (matchMedia('(prefers-reduced-motion: reduce)').matches) await reducedMotion('no-preference')
 })
 
 it.each(views)('keeps the selected %s tab transparent while pressed', async (view) => {
@@ -44,41 +47,76 @@ it.each(views)('keeps the selected %s tab transparent while pressed', async (vie
 	}
 })
 
-it('draws a marker only under the selected line tab', async () => {
+const expectMarkerOn = async (bar: HTMLElement, item: Element) => {
+	await expect
+		.poll(() => {
+			const marker = pseudoBox(bar, '::before')
+			const tab = item.getBoundingClientRect()
+			return Math.abs(marker.left - tab.left) < 1 && Math.abs(marker.width - tab.width) < 1
+		})
+		.toBe(true)
+}
+
+it('slides the underline when a line tab is clicked', async () => {
 	const scene = mountTabs('line')
 	const bar = find('.so-tabs__bar', scene)
 	const [first, second] = scene.querySelectorAll('.so-tabs-item')
 
+	await expectMarkerOn(bar, first)
 	expect(style(bar).borderBlockEndWidth).toBe('0px')
-	expect(style(first, '::after').blockSize).toBe('2px')
-	expect(style(second, '::after').content).toBe('none')
-
-	await page.getByRole('tab', { name: 'Password' }).click()
-
+	expect(style(bar, '::before').blockSize).toBe('2px')
 	expect(style(first, '::after').content).toBe('none')
-	expect(style(second, '::after').blockSize).toBe('2px')
+
+	const runs = pseudoTransitionRuns(bar, '::before')
+	await page.getByRole('tab', { name: labels[1] }).click()
+	await transitionEvents()
+
+	expect(runs).toEqual(expect.arrayContaining(['transform', 'width']))
+	await expectMarkerOn(bar, second)
 })
 
 it.each(['burg', 'burg-dark'])(
-	'fits the contained track and moves selection in %s',
+	'fits the contained track and slides the card on keyboard selection in %s',
 	async (theme) => {
 		const scene = mountTabs('contained', { theme })
 		const root = find('.so-tabs', scene)
 		const bar = find('.so-tabs__bar', scene)
 		const [first, second] = scene.querySelectorAll('.so-tabs-item')
 
+		await expectMarkerOn(bar, first)
 		expect(bar.clientWidth).toBeLessThan(root.clientWidth)
-		expect(style(first).backgroundColor).not.toBe(style(bar).backgroundColor)
-		expect(style(first).boxShadow).not.toBe('none')
-		expect(style(second).boxShadow).toBe('none')
+		expect(style(bar, '::before').backgroundColor).not.toBe(style(bar).backgroundColor)
+		expect(style(bar, '::before').boxShadow).not.toBe('none')
+		expect(style(first).boxShadow).toBe('none')
 
-		await page.getByRole('tab', { name: 'Account' }).click()
+		const runs = pseudoTransitionRuns(bar, '::before')
+		await page.getByRole('tab', { name: labels[0] }).click()
 		await userEvent.keyboard('{ArrowRight}')
-		const password = page.getByRole('tab', { name: 'Password' })
+		const password = page.getByRole('tab', { name: labels[1] })
 		await expect.element(password).toHaveFocus()
 		await expect.element(password).toHaveAttribute('aria-selected', 'true')
-		expect(style(first).boxShadow).toBe('none')
-		expect(style(second).boxShadow).not.toBe('none')
+		await transitionEvents()
+
+		expect(runs).toEqual(expect.arrayContaining(['transform', 'width']))
+		await expectMarkerOn(bar, second)
+	},
+)
+
+it.each(['line', 'contained'] as const)(
+	'places the %s marker immediately with reduced motion',
+	async (view) => {
+		await reducedMotion('reduce')
+		const scene = mountTabs(view)
+		const bar = find('.so-tabs__bar', scene)
+		const [first, second] = scene.querySelectorAll('.so-tabs-item')
+
+		await expectMarkerOn(bar, first)
+		const runs = pseudoTransitionRuns(bar, '::before')
+		await page.getByRole('tab', { name: labels[1] }).click()
+		await expectMarkerOn(bar, second)
+		await transitionEvents()
+
+		expect(runs).toEqual([])
 	},
 )
 
@@ -97,8 +135,8 @@ it('keeps an overflowing contained track scrollable', async () => {
 it('outlines the selected contained tab in forced colors', async () => {
 	await forcedColors('active')
 	const scene = mountTabs('contained')
-	const selected = find('.so-tabs-item[data-selected="true"]', scene)
-
-	expect(style(selected).outlineStyle).toBe('solid')
-	expect(style(selected).outlineColor).toBe(systemColor('Highlight'))
+	const bar = find('.so-tabs__bar', scene)
+	await expectMarkerOn(bar, find('.so-tabs-item[data-selected="true"]', scene))
+	expect(style(bar, '::before').outlineStyle).toBe('solid')
+	expect(style(bar, '::before').outlineColor).toBe(systemColor('Highlight'))
 })

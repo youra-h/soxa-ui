@@ -62,7 +62,11 @@
 		}
 	}
 
-	:where(.so-tabs:not(.so-code-block__tabs, .so-tabs--view-contained, .so-tabs--view-outline)) {
+	:where(
+		.so-tabs:not(.so-code-block__tabs, .so-tabs--view-contained, .so-tabs--view-outline):not(
+				[data-ready-animation='true']
+			)
+	) {
 		&
 			> :where(.so-tabs__bar)
 			> :where(.so-tabs__list)
@@ -99,6 +103,74 @@
 		}
 	}
 
+	/* Keep one marker mounted during selection changes. Item styles cover the
+	   first paint and uses of Tabs without the layout plugin. */
+	:where(
+		.so-tabs[data-ready-animation='true']:not(.so-code-block__tabs, .so-tabs--view-outline)
+	) {
+		& > :where(.so-tabs__bar)::before {
+			content: '';
+			position: absolute;
+			pointer-events: none;
+			visibility: hidden;
+			transition-timing-function: ease;
+		}
+
+		&
+			> :where(
+				.so-tabs__bar:has(> .so-tabs__list > .so-tabs-item[data-selected='true'])
+			)::before {
+			visibility: visible;
+		}
+
+		/* The plugin measures physical offsets from the bar, also in RTL. */
+		&:where(.so-tabs--orientation-horizontal) > :where(.so-tabs__bar)::before {
+			left: 0;
+			width: var(--so-tabs-active-size, 0px);
+			transform: translateX(var(--so-tabs-active-pos, 0px));
+			transition-property: transform, width;
+		}
+
+		&:where(.so-tabs--orientation-vertical) > :where(.so-tabs__bar)::before {
+			top: 0;
+			height: var(--so-tabs-active-size, 0px);
+			transform: translateY(var(--so-tabs-active-pos, 0px));
+			transition-property: transform, height;
+		}
+
+		&:where(:not(.so-tabs--view-contained)) {
+			& > :where(.so-tabs__bar)::before {
+				z-index: 1;
+				background-color: var(--so-burg-tabs-marker);
+			}
+
+			&:where(.so-tabs--orientation-horizontal) > :where(.so-tabs__bar)::before {
+				inset-block-end: 0;
+				block-size: 2px;
+			}
+
+			&:where(.so-tabs--orientation-vertical) > :where(.so-tabs__bar)::before {
+				inset-inline-end: 0;
+				inline-size: 2px;
+			}
+
+			&:where(.so-tabs--orientation-vertical.so-tabs--position-end)
+				> :where(.so-tabs__bar)::before {
+				inset-inline: 0 auto;
+			}
+		}
+
+		&:where(.so-tabs--view-contained) {
+			&:where(.so-tabs--orientation-horizontal) > :where(.so-tabs__bar)::before {
+				inset-block: var(--so-burg-tabs-inset);
+			}
+
+			&:where(.so-tabs--orientation-vertical) > :where(.so-tabs__bar)::before {
+				inset-inline: var(--so-burg-tabs-inset);
+			}
+		}
+	}
+
 	:where(.so-tabs--view-contained:not(.so-code-block__tabs)) > :where(.so-tabs__bar) {
 		--so-burg-tabs-inset: calc(var(--so-burg-tabs-space) * 0.75);
 
@@ -116,12 +188,24 @@
 			& > :where(.so-tabs-item__close) {
 				margin-block: var(--so-tabs-row-padding, 0px);
 			}
+		}
+	}
 
-			&:where([data-selected='true']) {
-				background-color: var(--so-burg-surface);
-				box-shadow:
-					0 1px 2px light-dark(rgb(0 0 0 / 10%), rgb(0 0 0 / 32%)),
-					0 2px 4px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 28%));
+	:where(.so-tabs--view-contained:not(.so-code-block__tabs)) {
+		&:where([data-ready-animation='true']) > :where(.so-tabs__bar)::before,
+		&:where(:not([data-ready-animation='true']))
+			> :where(.so-tabs__bar)
+			> :where(.so-tabs__list)
+			> :where(.so-tabs-item[data-selected='true']) {
+			border-radius: var(--so-burg-tabs-radius);
+			background-color: var(--so-burg-surface);
+			box-shadow:
+				0 1px 2px light-dark(rgb(0 0 0 / 10%), rgb(0 0 0 / 32%)),
+				0 2px 4px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 28%));
+
+			@media (forced-colors: active) {
+				outline: 1px solid Highlight;
+				outline-offset: -1px;
 			}
 		}
 	}
@@ -170,20 +254,38 @@
 
 			& > :where(.so-tabs__list) > :where(.so-tabs-item[data-selected='true']) {
 				border-color: Highlight;
-
-				&::after {
-					forced-color-adjust: none;
-					background-color: Highlight;
-				}
 			}
 		}
 
-		:where(.so-tabs--view-contained:not(.so-code-block__tabs))
-			> :where(.so-tabs__bar)
-			> :where(.so-tabs__list)
-			> :where(.so-tabs-item[data-selected='true']) {
-			outline: 1px solid Highlight;
-			outline-offset: -1px;
+		:where(
+			.so-tabs:not(.so-code-block__tabs, .so-tabs--view-contained, .so-tabs--view-outline)
+		) {
+			&:where([data-ready-animation='true']) > :where(.so-tabs__bar)::before,
+			&:where(:not([data-ready-animation='true']))
+				> :where(.so-tabs__bar)
+				> :where(.so-tabs__list)
+				> :where(.so-tabs-item[data-selected='true'])::after {
+				forced-color-adjust: none;
+				background-color: Highlight;
+			}
 		}
 	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	:where(:root:not([data-so-motion='reduce']))
+		:where([data-so-theme='burg'], [data-so-theme='burg-dark'])
+		:where(
+			.so-tabs[data-ready-animation='true']:not(.so-code-block__tabs, .so-tabs--view-outline)
+		)
+		> :where(.so-tabs__bar)::before {
+		transition-duration: calc(var(--so-tabs-active-moving, 0) * 200ms);
+	}
+}
+
+:where(:root[data-so-motion='full'])
+	:where([data-so-theme='burg'], [data-so-theme='burg-dark'])
+	:where(.so-tabs[data-ready-animation='true']:not(.so-code-block__tabs, .so-tabs--view-outline))
+	> :where(.so-tabs__bar)::before {
+	transition-duration: calc(var(--so-tabs-active-moving, 0) * 200ms);
 }
