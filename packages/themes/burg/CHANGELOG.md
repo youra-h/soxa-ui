@@ -1,5 +1,18 @@
 # @soxa-ui/theme-burg
 
+## 0.2.0
+
+### Minor Changes
+
+- e4b83d8: Align horizontal Stepper indicators and connectors with the first label line. Wrap
+  step labels at word boundaries and use an ellipsis for words that exceed the
+  available width.
+
+### Patch Changes
+
+- Updated dependencies [e4b83d8]
+  - @soxa-ui/theme-base@0.7.0
+
 ## 0.1.0
 
 ### Minor Changes

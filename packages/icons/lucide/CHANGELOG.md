@@ -1,5 +1,11 @@
 # @soxa-ui/icons-lucide
 
+## 0.3.5
+
+### Patch Changes
+
+- e219014: Add the optional `mail` and `thumbsUp` icons to both packs.
+
 ## 0.3.4
 
 ### Patch Changes
