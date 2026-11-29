@@ -183,6 +183,93 @@ describe('Stepper indicators', () => {
 	})
 })
 
+describe.each(['ltr', 'rtl'])('horizontal Stepper in %s', (dir) => {
+	it.each(['oren', 'burg'])('aligns markers and separators in %s', async (scheme) => {
+		applyScheme(scheme)
+		const root = render({
+			render: () =>
+				h('div', { dir, style: 'inline-size: 302px; font: 14px/1.85 monospace' }, [
+					h(Stepper, { value: 'first', orientation: 'horizontal' }, () => [
+						h(Stepper.Item, { value: 'first', text: 'Projects' }),
+						h(Stepper.Item, {
+							value: 'second',
+							text: 'Workspace configuration and access',
+							description: 'Set up your workspace.',
+						}),
+						h(Stepper.Item, { value: 'third', text: 'Activity' }),
+					]),
+				]),
+		})
+		await nextTick()
+
+		const fixture = root.firstElementChild as HTMLElement
+		const minSeparatorWidth = scheme === 'oren' ? 16 : 8
+		const center = (part: Element) => {
+			const { top, height } = part.getBoundingClientRect()
+			return top + height / 2
+		}
+		const markers = Array.from(root.querySelectorAll('.so-stepper-item__indicator'))
+		const separators = Array.from(root.querySelectorAll('.so-stepper-item__separator'))
+		expect(markers).toHaveLength(3)
+		expect(separators).toHaveLength(2)
+
+		for (const width of [554, 450, 302]) {
+			fixture.style.inlineSize = width + 'px'
+			const axis = center(markers[0])
+			for (const part of [...markers, ...separators]) {
+				expect(Math.abs(center(part) - axis), width + 'px').toBeLessThan(1)
+			}
+			for (const separator of separators) {
+				expect(separator.getBoundingClientRect().width).toBeGreaterThanOrEqual(
+					minSeparatorWidth,
+				)
+			}
+		}
+	})
+
+	it('wraps between words and keeps clipped labels in accessible names', async () => {
+		const title = 'ActivityMonitoringAndReporting'
+		const root = render({
+			render: () =>
+				h('div', { dir, style: 'inline-size: 450px; font: 14px/1.85 monospace' }, [
+					h(Stepper, {
+						value: 'first',
+						items: [
+							{ value: 'first', text: 'Browse all projects' },
+							{
+								value: 'second',
+								text: 'Settings',
+								description: 'Set up your workspace.',
+							},
+							{ value: 'third', text: title },
+						],
+					}),
+				]),
+		})
+		await nextTick()
+
+		const firstLabel = find('.so-stepper-item:first-child .so-stepper-item__label', root)
+		const lastLabel = find('.so-stepper-item:last-child .so-stepper-item__label', root)
+		const text = document.createRange()
+		const lines = () => new Set(Array.from(text.getClientRects(), ({ top }) => top)).size
+		text.selectNodeContents(firstLabel)
+		expect(lines()).toBeGreaterThan(1)
+
+		const firstText = Array.from(firstLabel.childNodes).find((node) => node.textContent?.trim())
+		if (!firstText) throw new Error('Missing step label text')
+		text.setStart(firstText, 0)
+		text.setEnd(firstText, 'Browse'.length)
+		expect(lines()).toBe(1)
+		expect(text.getBoundingClientRect().width).toBeLessThanOrEqual(firstLabel.clientWidth)
+
+		text.selectNodeContents(lastLabel)
+		expect(lines()).toBe(1)
+		expect(lastLabel.scrollWidth).toBeGreaterThan(lastLabel.clientWidth)
+		expect(getComputedStyle(lastLabel).textOverflow).toBe('ellipsis')
+		await expect.element(page.getByRole('button', { name: title, exact: true })).toBeVisible()
+	})
+})
+
 describe.each(FRAMEWORKS)('Stepper navigation ? $id', ({ id }) => {
 	it('shares linear navigation, native activation and passive headers', async () => {
 		const host = await loadHost(id)

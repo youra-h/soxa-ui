@@ -8,6 +8,7 @@
 
 .so-stepper-item {
 	--so-stepper-indicator-size: calc(var(--so-button-height-normal) * 0.75);
+	--so-stepper-trigger-block-padding: 0px;
 	display: grid;
 	grid-template-columns: minmax(0, max-content) minmax(1rem, 1fr);
 	gap: 0.5rem;
@@ -46,7 +47,8 @@
 	align-items: center;
 	gap: 0.5rem;
 	min-inline-size: 0;
-	padding: 0;
+	padding-block: var(--so-stepper-trigger-block-padding);
+	padding-inline: 0;
 	border: 0;
 	background: none;
 	color: inherit;
@@ -89,6 +91,41 @@ button.so-stepper-item__trigger:enabled {
 	display: flex;
 	align-self: center;
 	pointer-events: none;
+}
+
+.so-stepper[data-orientation='horizontal'] > .so-stepper__list > .so-stepper-item {
+	&:not(:has(> .so-stepper-item__separator:not([hidden]))) {
+		grid-template-columns: minmax(0, max-content);
+	}
+
+	& > .so-stepper-item__trigger {
+		align-items: start;
+	}
+
+	/* Center the indicator and connector on the first label line even when the
+	 * label wraps or the description adds rows. */
+	& > .so-stepper-item__trigger > .so-stepper-item__indicator {
+		margin-block-start: max(0px, (1lh - var(--so-stepper-indicator-size)) / 2);
+	}
+
+	& > .so-stepper-item__trigger > .so-stepper-item__body {
+		min-inline-size: 0;
+		margin-block-start: max(0px, (var(--so-stepper-indicator-size) - 1lh) / 2);
+	}
+
+	& > .so-stepper-item__trigger > .so-stepper-item__body > .so-stepper-item__label {
+		overflow: hidden;
+		overflow-wrap: normal;
+		text-overflow: ellipsis;
+	}
+
+	& > .so-stepper-item__separator:empty {
+		align-self: start;
+		margin-block-start: calc(
+			var(--so-stepper-trigger-block-padding) + max(1lh, var(--so-stepper-indicator-size)) / 2
+		);
+		translate: 0 -50%;
+	}
 }
 
 .so-stepper[data-orientation='vertical'] > .so-stepper__list {

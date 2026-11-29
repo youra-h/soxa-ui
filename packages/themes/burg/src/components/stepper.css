@@ -3,6 +3,7 @@
 		--so-burg-stepper-tone: var(--so-burg-progress-accent);
 		--so-burg-stepper-height: var(--so-button-height-normal);
 		--so-stepper-indicator-size: calc(var(--so-burg-stepper-height) - 0.5rem);
+		--so-stepper-trigger-block-padding: 3px;
 	}
 
 	:where(.so-stepper-item--size-normal) {
@@ -48,21 +49,23 @@
 
 		& > :where(.so-stepper-item) {
 			flex-shrink: 0;
-			grid-template-columns: minmax(0, max-content) minmax(calc(var(--so-spacing) * 2), 1fr);
 		}
 
-		& > :where(.so-stepper-item:not(:has(> .so-stepper-item__separator))) {
-			grid-template-columns: minmax(0, max-content);
+		& > :where(.so-stepper-item:has(> .so-stepper-item__separator:not([hidden]))) {
+			grid-template-columns: minmax(0, max-content) minmax(calc(var(--so-spacing) * 2), 1fr);
 		}
 
 		& > :where(.so-stepper-item) > :where(.so-stepper-item__trigger) {
 			max-inline-size: 18rem;
 		}
+
+		& > :where(.so-stepper-item) > :where(.so-stepper-item__separator:empty) {
+			line-height: 1.3;
+		}
 	}
 
 	:where(.so-stepper-item__trigger) {
 		min-block-size: calc(var(--so-burg-stepper-height) - 2px);
-		padding-block: 3px;
 		padding-inline-end: var(--so-spacing);
 		border-radius: calc(var(--so-radius) * 0.75);
 		color: var(--so-burg-text);
