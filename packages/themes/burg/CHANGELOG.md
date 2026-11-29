@@ -1,5 +1,13 @@
 # @soxa-ui/theme-burg
 
+## 0.2.1
+
+### Patch Changes
+
+- ea5ee70: Animate Tabs when Burg is applied to the document root.
+- 4e828ee: Keep selected Tabs from gaining a background tint while pressed in any view.
+- 9420a55: Animate the active line and contained Tabs indicators in Burg when motion is allowed.
+
 ## 0.2.0
 
 ### Minor Changes
