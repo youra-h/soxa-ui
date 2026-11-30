@@ -20,6 +20,51 @@ afterEach(() => {
 	stylesheet.remove()
 })
 
+it.each([
+	['oren', 'ltr'],
+	['oren', 'rtl'],
+	['burg', 'ltr'],
+	['burg', 'rtl'],
+])('aligns the %s guide and expands from the toggle corner in %s', async (scheme, dir) => {
+	if (scheme === 'burg') stylesheet.textContent = burgStyles
+	const items = [
+		{
+			value: 'projects',
+			text: 'Projects',
+			children: [{ value: 'settings', text: 'Settings' }],
+		},
+	]
+	const scene = render({
+		render: () =>
+			h('div', { dir, 'data-so-theme': scheme, style: 'width: 320px; font-size: 14px' }, [
+				h(Tree, { items, guides: true, mode: 'single', 'aria-label': 'Projects' }),
+			]),
+	})
+	const toggle = find('.so-tree-item__toggle', scene)
+	const branch = page.getByRole('treeitem', { name: 'Projects', exact: true })
+	const box = toggle.getBoundingClientRect()
+
+	expect(box.width).toBeCloseTo(box.height)
+	await userEvent.click(toggle, { position: { x: 2, y: 2 } })
+	await expect.element(branch).toHaveAttribute('aria-expanded', 'true')
+	expect(branch.element().getAttribute('aria-selected')).toBe('false')
+
+	const group = find('.so-tree-item__group', scene)
+	const branchBox = branch.element().getBoundingClientRect()
+	const guide = style(group, '::before')
+	const offset = Number.parseFloat(guide.insetInlineStart) + 0.5
+	const guideCenter = dir === 'rtl' ? branchBox.right - offset : branchBox.left + offset
+
+	expect(guideCenter).toBeCloseTo(box.left + box.width / 2, 1)
+	expect(Number.parseFloat(guide.insetBlockStart)).toBeCloseTo(
+		group.getBoundingClientRect().top - branchBox.top,
+		1,
+	)
+	expect(Number.parseFloat(guide.height)).toBeCloseTo(group.getBoundingClientRect().height, 1)
+	await userEvent.click(toggle, { position: { x: box.width - 2, y: box.height - 2 } })
+	await expect.element(branch).toHaveAttribute('aria-expanded', 'false')
+})
+
 it.each(['ltr', 'rtl'])(
 	'keeps row width and label alignment after expansion in %s',
 	async (dir) => {
@@ -139,7 +184,7 @@ it.each(['burg', 'burg-dark'])(
 		expect(style(activeRow).height).toBe('30px')
 		expect(style(activeRow).fontSize).toBe('13px')
 		expect(style(group).rowGap).toBe('4px')
-		expect(style(group).borderInlineStartWidth).toBe('1px')
+		expect(style(group, '::before').borderInlineStartWidth).toBe('1px')
 		expect(style(activeRow, '::after').backgroundColor).toBe(fill)
 		expect(style(idleRow, '::after').backgroundColor).toBe('rgba(0, 0, 0, 0)')
 		expect(
