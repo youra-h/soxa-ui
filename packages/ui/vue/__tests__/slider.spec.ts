@@ -183,6 +183,19 @@ describe('разметка', () => {
 		expect(field().step).toBe('any')
 	})
 
+	it('keeps the off-grid maximum in the model and native range input', async () => {
+		const mounted = await render({ value: 90.09, step: 10.01 })
+
+		await press(field(), 'ArrowRight')
+
+		expect(mounted.props('value')).toBe(100)
+		expect([field().max, field().step, field().value]).toEqual(['100', 'any', '100'])
+
+		await press(field(), 'ArrowLeft')
+		expect(mounted.props('value')).toBe(90.09)
+		expect(field().value).toBe('90.09')
+	})
+
 	it('позиции — CSS-переменными: ручка, заливка, метки', async () => {
 		await render({ value: [20, 70], marks: [{ value: 50 }] })
 

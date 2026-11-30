@@ -39744,7 +39744,7 @@
           "type": "number | undefined",
           "declaredType": "number",
           "required": false,
-          "description": "Конец хода. Вне сетки шага недостижим, как у нативного поля",
+          "description": "Upper bound. A numeric step always includes this value.",
           "hasDefault": true,
           "default": "100"
         },

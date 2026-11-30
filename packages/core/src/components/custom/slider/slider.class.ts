@@ -1,6 +1,6 @@
 import { TValueControl } from '../../base/value-control'
 import type { TDefaultValues } from '../../base/component'
-import { createScale } from '../../../common'
+import { createScale, TStepScale } from '../../../common'
 import { sameValue } from '../../../common/utility/same-value'
 import { percent } from '../../../common/utility/percent'
 import type { IScale, TAriaAttributes, TOrientation } from '../../../common'
@@ -563,7 +563,11 @@ export default class TSlider
 	get thumbs(): TSliderThumb[] {
 		const values = this.values
 		const dragged = this._dragging ? this._activeThumb : undefined
-		const step = this._scale.interval ?? 'any'
+		// Native range inputs round away values outside their step grid.
+		const step =
+			this._scale instanceof TStepScale && this._scale.hasFinalStep
+				? 'any'
+				: (this._scale.interval ?? 'any')
 		const field = this._fieldAria()
 
 		return values.map((value, index) => {
@@ -619,7 +623,7 @@ export default class TSlider
 	/* ------------------------------------------------------------------ */
 
 	protected _createScale(): IScale {
-		return createScale({ min: this._min, max: this._max, step: this._step })
+		return createScale({ min: this._min, max: this._max, step: this._step, includeMax: true })
 	}
 
 	/**

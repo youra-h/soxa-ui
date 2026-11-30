@@ -81,7 +81,7 @@ export type TSliderThumb = {
 	min: number
 	/** Верхняя граница хода — `max` поля; не меньше значения */
 	max: number
-	/** `step` поля: шаг сетки или `any` у списка — неравного шага поле не знает */
+	/** Native field step. Irregular spacing uses `any`. */
 	step: number | 'any'
 	/** `--so-slider-position` — где центр ручки */
 	style: TSliderStyle
@@ -169,7 +169,7 @@ export type TSliderEvents = TValueControlEvents<TSliderValue> & {
 export interface ISliderProps extends IValueControlProps<TSliderValue> {
 	/** Начало хода */
 	min?: number
-	/** Конец хода. Вне сетки шага недостижим, как у нативного поля */
+	/** Upper bound. A numeric step always includes this value. */
 	max?: number
 	/** Шаг числом или список допустимых значений */
 	step?: TSliderStep

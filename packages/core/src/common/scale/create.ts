@@ -13,11 +13,11 @@ import type { IScale, TScaleOptions } from './types'
  * значениями на каждом кадре перетаскивания, и один `NaN` в границе отравил бы
  * их все.
  */
-export function createScale({ min, max, step }: TScaleOptions): IScale {
+export function createScale({ min, max, step, includeMax }: TScaleOptions): IScale {
 	const low = min === -Infinity || Number.isFinite(min) ? min : 0
 	const high = max === Infinity || Number.isFinite(max) ? max : low
 
 	return typeof step === 'number'
-		? new TStepScale(low, high, step)
+		? new TStepScale(low, high, step, includeMax)
 		: new TListScale(low, high, step)
 }
