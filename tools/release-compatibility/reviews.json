@@ -1,15 +1,1 @@
-[
-  {
-    "id": "slider-maximum-1.0.1",
-    "baseline": "990b1e93075c8e284d1e7bc9622120ed2ce9afa0bd2dfa69461215020d979d1a",
-    "impact": "compatible",
-    "reason": "The scale option and fourth constructor argument are optional and retain prior behavior by default. hasFinalStep adds a read-only getter, while interval stays numeric on TStepScale. Slider max keeps its type and default. The description now reflects that numeric Slider steps reach max. Explicit step lists still define their own points.",
-    "guide": "docs/upgrade/1.0.1.md",
-    "changes": [
-      "4953dafeb55a645d50d07fbf8f0cad9d4fe6f82d5d308f4bd54ec3a5c43b65cc",
-      "b6fef640f77051e7313cea528b045171a95ed174d7b28abe61ad61f85df65a51",
-      "daa67f106bb4586d3d383d0dba9ac000862512dc739850e4691c77e64503ffb7",
-      "40045e088abf0f970474e9736334da4e4f5695fc240b9e455442b2f9896fd2b5"
-    ]
-  }
-]
+[]
