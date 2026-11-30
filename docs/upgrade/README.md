@@ -7,6 +7,7 @@ compatibility ranges in their manifests.
 
 | Upgrade                                    | Status                                               | Guide                                      |
 | ------------------------------------------ | ---------------------------------------------------- | ------------------------------------------ |
+| Base 0.7.1, Oren 0.7.2, and Burg 0.2.3     | Tree disclosure and guide alignment                  | [Upgrade guide](./theme-base-0.7.1.md)     |
 | Burg 0.2.2                                 | Sidebar collapse animation                           | [Upgrade guide](./theme-burg-0.2.2.md)     |
 | Burg 0.2.1 and Oren 0.7.1                  | Tabs animation and indicator fixes                   | [Upgrade guide](./theme-burg-0.2.1.md)     |
 | Themes and icon packs                      | Stepper layout and two new icons                     | [Upgrade guide](./icons-material-0.3.5.md) |

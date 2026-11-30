@@ -1,5 +1,11 @@
 # @soxa-ui/theme-base
 
+## 0.7.1
+
+### Patch Changes
+
+- 4b687b5: Tree: make the disclosure target square and align guides with the disclosure icon in both text directions.
+
 ## 0.7.0
 
 ### Minor Changes
