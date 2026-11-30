@@ -118,7 +118,9 @@ describe('итог значения — шкала', () => {
 		expect(values).toEqual([40])
 
 		instance.step = 15
-		expect(values).toEqual([40, 30])
+		expect(values).toEqual([40])
+		instance.max = 200
+		expect(values).toEqual([40, 45])
 	})
 
 	it('тот же массив — не смена: ни записи, ни события', () => {
@@ -384,12 +386,40 @@ describe('клавиши: шаг и край хода', () => {
 		expect(instance.value).toEqual([0, 80, 100])
 	})
 
-	it('край хода — последний узел сетки, а не max вне сетки', () => {
-		const instance = slider({ value: 0, max: 10, step: 3 })
+	it('reaches an off-grid maximum with End and arrow steps in both directions', () => {
+		const instance = slider({ value: 90.09, step: 10.01 })
 
+		instance.shift(0, 1)
+		expect(instance.value).toBe(100)
+		instance.shift(0, -1)
+		expect(instance.value).toBe(90.09)
 		instance.moveToEdge(0, 'end')
+		expect(instance.value).toBe(100)
+	})
 
-		expect(instance.value).toBe(9)
+	it('counts the shorter final step when limiting neighboring thumbs', () => {
+		const instance = slider({
+			value: [80.08, 100],
+			step: 10.01,
+			minStepsBetweenThumbs: 1,
+		})
+
+		expect(instance.thumbs[0].max).toBe(90.09)
+		instance.shift(0, 2)
+		expect(instance.value).toEqual([90.09, 100])
+		instance.shift(1, -1)
+		expect(instance.value).toEqual([90.09, 100])
+	})
+
+	it('reaches the maximum by dragging and includes it in the automatic marks', () => {
+		const instance = slider({ value: 80.08, step: 10.01, marks: true })
+
+		instance.grab(0, 0.8008)
+		instance.drag(1)
+		instance.release()
+
+		expect(instance.value).toBe(100)
+		expect(instance.snapPoints.at(-1)).toBe(1)
 	})
 })
 

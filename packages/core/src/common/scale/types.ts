@@ -20,16 +20,14 @@ export interface IScale {
 	/** Конец хода — значение у доли 1; не меньше `min`; у открытого конца — `Infinity` */
 	readonly max: number
 	/**
-	 * Ровный шаг сетки. У шкалы-списка ровного шага нет — `undefined`: соседние
-	 * допустимые значения отстоят друг от друга по-разному.
+	 * Spacing of the numeric grid, or `undefined` for a list of explicit values.
 	 */
 	readonly interval: number | undefined
 	/** Первое достижимое значение; у сетки с открытым началом — `-Infinity` */
 	readonly first: number
 	/**
-	 * Последнее достижимое значение. У сетки это её последний узел не дальше
-	 * `max`: `max` вне сетки недостижим, как у нативного `input[type=range]`. У
-	 * сетки с открытым концом — `Infinity`.
+	 * Last reachable value: the last grid point at or below `max`, or `max`
+	 * itself when `includeMax` is enabled. An open end returns `Infinity`.
 	 */
 	readonly last: number
 	/**
@@ -64,4 +62,6 @@ export type TScaleOptions = {
 	max: number
 	/** Шаг числом или список допустимых значений */
 	step: number | readonly number[]
+	/** Include a finite maximum as a final point on a numeric scale. */
+	includeMax?: boolean
 }

@@ -146,6 +146,28 @@ describe('шаг числом', () => {
 		expect(scale.points).toEqual([0, 3, 6, 9])
 	})
 
+	it('can include a maximum as a final shorter step', () => {
+		const scale = createScale({ min: 3, max: 10, step: 5, includeMax: true })
+
+		expect(scale.points).toEqual([3, 8, 10])
+		expect(scale.last).toBe(10)
+		expect(scale.interval).toBe(5)
+		expect(scale.snap(8.9)).toBe(8)
+		expect(scale.snap(9)).toBe(10)
+		expect(scale.valueAt(1)).toBe(10)
+		expect(scale.shift(8.9, 1)).toBe(10)
+		expect(scale.shift(9.1, -1)).toBe(8)
+		expect(scale.shift(10, -2)).toBe(3)
+	})
+
+	it('includes the maximum when the range is shorter than one step', () => {
+		const scale = createScale({ min: -2, max: -1, step: 5, includeMax: true })
+
+		expect(scale.points).toEqual([-2, -1])
+		expect(scale.shift(-2, 1)).toBe(-1)
+		expect(scale.shift(-1, -1)).toBe(-2)
+	})
+
 	it('неверный шаг — как у нативного поля, 1', () => {
 		for (const step of [0, -5, Number.NaN, Number.POSITIVE_INFINITY]) {
 			expect(createScale({ min: 0, max: 3, step }).points).toEqual([0, 1, 2, 3])

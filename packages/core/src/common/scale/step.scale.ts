@@ -21,18 +21,12 @@ function decimals(value: number): number {
 }
 
 /**
- * Шкала с ровным шагом: `min`, `min + step`, `min + 2·step`… не дальше `max`.
+ * Numeric scale with grid points spaced by `step`. The grid starts at `min`,
+ * or at zero for an open start. It uses scaled integers so a step of 0.1
+ * produces exactly 0.3 at the third increment.
  *
- * Сетка считается в целых: границы и шаг умножены на 10 в степени самой
- * длинной дробной части среди них. Так третий узел сетки с шагом 0.1 — ровно
- * 0.3, а не 0.30000000000000004, и значение ручки сравнивается с меткой
- * обычным равенством. Последний узел — целочисленным делением: `max` вне
- * сетки недостижим, как у нативного поля.
- *
- * **Открытая сторона** (`min` — `-Infinity`, `max` — `Infinity`) — сетка без
- * края: узлы идут с неё без конца, первый или последний узел — бесконечность.
- * Начало сетки — `min`, а без него — ноль, как у нативного поля без `min`.
- * Узлов открытой шкалы не перечислить, и меток (`points`) у неё нет.
+ * With `includeMax`, an off-grid finite maximum is one additional point.
+ * An open side has an infinite endpoint and cannot be enumerated in `points`.
  */
 export class TStepScale extends TScale {
 	readonly interval: number
@@ -44,10 +38,12 @@ export class TStepScale extends TScale {
 	private readonly _span: number
 	/** Номер первого узла сетки; у открытого начала — `-Infinity` */
 	private readonly _low: number
-	/** Номер последнего узла сетки; у открытого конца — `Infinity` */
+	/** Index of the last reachable point, including an optional final step. */
 	private readonly _high: number
+	private readonly _lastGridIndex: number
+	private readonly _finalMidpoint: number | undefined
 
-	constructor(min: number, max: number, step: number) {
+	constructor(min: number, max: number, step: number, includeMax = false) {
 		super(min, max)
 
 		this.interval = step > 0 && Number.isFinite(step) ? step : DEFAULT_STEP
@@ -55,9 +51,20 @@ export class TStepScale extends TScale {
 		this._origin = Number.isFinite(this.min) ? Math.round(this.min * this._unit) : 0
 		this._span = Math.round(this.interval * this._unit)
 		this._low = Number.isFinite(this.min) ? 0 : -Infinity
-		this._high = Number.isFinite(this.max)
-			? Math.floor((Math.round(this.max * this._unit) - this._origin) / this._span)
+
+		const end = Number.isFinite(this.max)
+			? Math.round(this.max * this._unit) - this._origin
 			: Infinity
+
+		this._lastGridIndex = Math.floor(end / this._span)
+		const remainder = end % this._span
+		this._finalMidpoint = includeMax && remainder > 0 ? end - remainder / 2 : undefined
+		this._high = this._lastGridIndex + Number(this._finalMidpoint !== undefined)
+	}
+
+	/** Whether the maximum adds a shorter step after the last grid point. */
+	get hasFinalStep(): boolean {
+		return this._finalMidpoint !== undefined
 	}
 
 	get first(): number {
@@ -101,14 +108,16 @@ export class TStepScale extends TScale {
 
 	/** Номер ближайшего узла; поровну от двух — большего, как у нативного поля. */
 	private _index(value: number): number {
-		return clamp(
-			Math.round((value * this._unit - this._origin) / this._span),
-			this._low,
-			this._high,
-		)
+		const offset = value * this._unit - this._origin
+
+		if (this._finalMidpoint !== undefined && offset >= this._finalMidpoint) return this._high
+
+		return clamp(Math.round(offset / this._span), this._low, this._lastGridIndex)
 	}
 
 	private _at(index: number): number {
+		if (index === this._high && this._finalMidpoint !== undefined) return this.max
+
 		return (this._origin + index * this._span) / this._unit
 	}
 }
