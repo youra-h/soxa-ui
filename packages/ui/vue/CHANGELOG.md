@@ -1,5 +1,15 @@
 # @soxa-ui/vue
 
+## 1.0.1
+
+### Patch Changes
+
+- 4c39075: Slider now reaches its maximum even when the numeric step does not divide the range evenly.
+- Updated dependencies [4c39075]
+  - @soxa-ui/core@1.0.1
+  - @soxa-ui/plugins@1.0.1
+  - @soxa-ui/setup@1.0.1
+
 ## 1.0.0
 
 ### Patch Changes

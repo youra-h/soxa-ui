@@ -13,7 +13,7 @@ render it in Vue, React, Angular, Svelte, Solid and Web Components.**
 [![npm](https://img.shields.io/npm/v/@soxa-ui/core?label=npm)](https://www.npmjs.com/org/soxa-ui)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-> **Status** Soxa UI `1.0.0` is available on npm.
+> **Status** Soxa UI `1.0.1` fixes Slider reaching its maximum with a shorter final step.
 > Sidebar, Tree, Guide, Stepper, Splitter and FileUpload are included across all six adapters.
 > Every released component in [the component table](#components) is available in all six adapters:
 > Vue, React, Angular, Svelte, Solid and Web Components. The public API has been frozen since the first beta;
@@ -97,8 +97,8 @@ dependency on that same version. A theme and an icon pack have versions of their
 the range of library versions they work with, which npm checks on install. Then plug in the theme
 and the icons at the application entry point, as shown below.
 
-Use the component packages at `1.0.0`, Theme Base and Oren at `0.6.1`, and Burg at
-`0.1.0`. Use `0.3.4` for either icon pack. See the [1.0.0 upgrade guide](docs/upgrade/1.0.0.md).
+Use the component packages at `1.0.1`, Theme Base and Oren at `0.6.1`, and Burg at
+`0.1.0`. Use `0.3.4` for either icon pack. See the [1.0.1 upgrade guide](docs/upgrade/1.0.1.md).
 
 ## Compatibility and support
 

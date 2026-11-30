@@ -1,5 +1,11 @@
 # @soxa-ui/core
 
+## 1.0.1
+
+### Patch Changes
+
+- 4c39075: Slider now reaches its maximum even when the numeric step does not divide the range evenly.
+
 ## 1.0.0
 
 ### Major Changes

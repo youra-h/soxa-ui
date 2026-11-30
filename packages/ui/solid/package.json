@@ -1,6 +1,6 @@
 {
   "name": "@soxa-ui/solid",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Адаптер Solid: компоненты на headless-моделях ядра",
   "keywords": [
     "soxa",
@@ -42,9 +42,9 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@soxa-ui/core": "1.0.0",
-    "@soxa-ui/plugins": "1.0.0",
-    "@soxa-ui/setup": "1.0.0"
+    "@soxa-ui/core": "1.0.1",
+    "@soxa-ui/plugins": "1.0.1",
+    "@soxa-ui/setup": "1.0.1"
   },
   "peerDependencies": {
     "solid-js": "^1.9.13"
