@@ -73,12 +73,47 @@
 	padding-inline-start: calc(var(--so-tree-indent, 1.25rem) / 2 - 1px);
 }
 
+@supports (anchor-scope: --so-tree-toggle) and (inset-inline-start: anchor(center)) {
+	.so-tree[data-guides='true'] .so-tree-item {
+		position: relative;
+		anchor-scope: --so-tree-toggle, --so-tree-group;
+	}
+
+	.so-tree[data-guides='true'] .so-tree-item__toggle {
+		anchor-name: --so-tree-toggle;
+	}
+
+	.so-tree[data-guides='true'] .so-tree-item__group {
+		anchor-name: --so-tree-group;
+		border-inline-start-width: 0;
+		padding-inline-start: calc(var(--so-tree-indent, 1.25rem) / 2);
+	}
+
+	/* Each guide follows its own toggle, including rows with custom padding or font sizes. */
+	.so-tree[data-guides='true'] .so-tree-item__group::before {
+		content: '';
+		position: absolute;
+		inset-block: anchor(--so-tree-group start) anchor(--so-tree-group end);
+		inset-inline-start: calc(
+			anchor(--so-tree-toggle center, calc(var(--so-tree-indent, 1.25rem) / 2 + 0.5px)) -
+				0.5px
+		);
+		inline-size: 1px;
+		border-inline-start: 1px solid var(--so-tree-guide-color, currentColor);
+		pointer-events: none;
+	}
+}
+
 .so-tree-item__toggle,
 .so-tree-item__spacer {
 	display: inline-grid;
 	place-items: center;
 	inline-size: 1.25em;
 	flex: 0 0 auto;
+}
+
+.so-tree-item__toggle {
+	block-size: 1.25em;
 }
 
 .so-tree-item__selection-indicator {
