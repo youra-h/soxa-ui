@@ -78,6 +78,12 @@ Keep it on the same version as `@soxa-ui/webc`.
 
 A theme and an icon pack are separate packages — pick the ones you want.
 
+## Authoring external components
+
+Use `@soxa-ui/webc/authoring` to build a custom element from an external descriptor. `ElementBase`
+and `defineElement` own registration and lifecycle, while `createWebcAdapterContext`, `useAdapter`,
+`bind` and `ITemplate` connect state to the element's template.
+
 ## Usage
 
 Importing the package defines every element:

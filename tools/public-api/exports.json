@@ -179,7 +179,13 @@
       "TreeProps",
       "ValueControlProps",
       "VirtualProps"
-    ]
+    ],
+    "subpaths": {
+      "./authoring": {
+        "values": ["createVueAdapterContext", "useAdapter", "useEmits", "useExpose", "useProps"],
+        "types": ["TBinding", "TClosedComponent"]
+      }
+    }
   },
   "react": {
     "values": [
@@ -467,7 +473,13 @@
       "ValueControlProps",
       "VirtualEventProps",
       "VirtualProps"
-    ]
+    ],
+    "subpaths": {
+      "./authoring": {
+        "values": ["renderSlot", "toRootProps", "useComponent"],
+        "types": ["TSlotContent"]
+      }
+    }
   },
   "solid": {
     "values": [
@@ -755,7 +767,19 @@
       "ValueControlProps",
       "VirtualEventProps",
       "VirtualProps"
-    ]
+    ],
+    "subpaths": {
+      "./authoring": {
+        "values": [
+          "Root",
+          "createRootProps",
+          "createSolidAdapterContext",
+          "renderSlot",
+          "useAdapter"
+        ],
+        "types": ["TSlotContent"]
+      }
+    }
   },
   "svelte": {
     "values": [
@@ -1042,7 +1066,13 @@
       "ValueControlProps",
       "VirtualEventProps",
       "VirtualProps"
-    ]
+    ],
+    "subpaths": {
+      "./authoring": {
+        "values": ["Dynamic", "createSvelteAdapterContext", "toRootProps", "useAdapter"],
+        "types": []
+      }
+    }
   },
   "webc": {
     "values": [
@@ -1476,6 +1506,16 @@
       "./tree": {
         "values": ["TTreeElement"],
         "types": ["TTreeElementProps"]
+      },
+      "./authoring": {
+        "values": [
+          "ElementBase",
+          "bind",
+          "createWebcAdapterContext",
+          "defineElement",
+          "useAdapter"
+        ],
+        "types": ["ITemplate", "TElementClassOf", "TElementType", "TUpdateListener"]
       }
     }
   },
@@ -1575,6 +1615,37 @@
       "ɵSubtreeDirective",
       "ɵValueAccessorDirective"
     ],
-    "types": ["ICollectionInitialPanel", "ICollectionInitialSource", "TToastRender"]
+    "types": [
+      "ICollectionInitialPanel",
+      "ICollectionInitialSource",
+      "TToastRender"
+    ],
+    "subpaths": {
+      "./authoring": {
+        "values": [
+          "TButtonSurface",
+          "TComponentBase",
+          "createAngularAdapterContext",
+          "joinBindings",
+          "useAdapter",
+          "useCollectionAdapter",
+          "ɵSubtreeDirective"
+        ],
+        "types": [
+          "TBinding",
+          "TBindingState",
+          "TCollectionBinding",
+          "TInputValue",
+          "TModelEmitter",
+          "TOutputEmitter",
+          "TOutputOf",
+          "TRootSet",
+          "TRootSpec",
+          "TRootTeleport",
+          "TSetup",
+          "TTemplateRef"
+        ]
+      }
+    }
   }
 }

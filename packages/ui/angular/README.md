@@ -76,6 +76,13 @@ It lets the bindings and listeners you write on a component reach the node insid
 Tabs, Table and Toasts throw an error telling you to add it. Put it in the application config, not in the providers
 of a route or a component — there it cannot replace the renderer of the application.
 
+## Authoring external components
+
+Use `@soxa-ui/angular/authoring` for externally defined components. The entry exposes
+`createAngularAdapterContext`, `useAdapter`, binding types, `TComponentBase` and the generated
+`TButtonSurface`. The external Angular component supplies inputs, outputs and template; domain
+behavior remains in the model, descriptor and plugins.
+
 ## Usage
 
 ```ts

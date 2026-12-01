@@ -75,6 +75,13 @@ Solid `^1.9.13` is a peer dependency. The package ships its components as source
 `solid` export condition, so your app's bundler compiles them with its Solid plugin (for Vite,
 `vite-plugin-solid`). A theme and an icon pack are separate packages — pick the ones you want.
 
+## Authoring external components
+
+Use `@soxa-ui/solid/authoring` for externally defined descriptors.
+`createSolidAdapterContext` and `useAdapter` create the binding, while `Root`, `createRootProps`
+and `renderSlot` map the binding into Solid markup. Keep component behavior in the model,
+descriptor and plugins rather than Solid effects.
+
 ## Usage
 
 ```tsx

@@ -13,6 +13,7 @@ export default libConfig({
 	name: '@soxa-ui/vue',
 	root: import.meta.dirname,
 	entry: 'src/index.ts',
+	subpaths: true,
 	external: ['vue'],
 	plugins: [vue()],
 })

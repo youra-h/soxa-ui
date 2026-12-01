@@ -18,6 +18,7 @@ export default libConfig({
 	name: '@soxa-ui/react',
 	root: import.meta.dirname,
 	entry: 'src/index.ts',
+	subpaths: true,
 	external: ['react', 'react-dom'],
 	plugins: [react(), clientDirective()],
 })
