@@ -9,7 +9,8 @@
       "@soxa-ui/icons-material": ["../../icons/material/src"],
       "@soxa-ui/plugins": ["../../plugins/src"],
       "@soxa-ui/setup": ["../../setup/index.ts"],
-      "@soxa-ui/vue": ["./src/index.ts"]
+      "@soxa-ui/vue": ["./src/index.ts"],
+      "@soxa-ui/vue/authoring": ["./src/authoring.ts"]
     }
   },
   "include": ["src/**/*", "__tests__/**/*", "env.d.ts"]

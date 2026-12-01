@@ -81,6 +81,14 @@ pages use, import their stylesheets instead — `@soxa-ui/theme-oren/button.css`
 `@soxa-ui/theme-oren/select.css`, one per component, each with the shared part of the theme
 (the theme's README, [Only the components you use](https://github.com/youra-h/soxa-ui/tree/main/packages/themes/oren#only-the-components-you-use)).
 
+## Authoring external components
+
+Use `@soxa-ui/vue/authoring` to render a component with a descriptor defined in
+`@soxa-ui/setup`. Declare Vue props and events with `useProps` and `useEmits`, then create the
+context with `createVueAdapterContext` and connect it with `useAdapter` inside Vue setup. The
+composing component owns its Vue template. `useExpose` and `TClosedComponent` provide the same
+closed instance surface as built-in components.
+
 ## Two-way binding
 
 Use named `v-model` bindings with the property you want to control: `v-model:value` for a field's

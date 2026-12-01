@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { execSync } from 'node:child_process'
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, posix, relative, resolve } from 'node:path'
 import { build } from 'esbuild'
 import type { Metafile, Plugin } from 'esbuild'
@@ -103,10 +103,15 @@ const SOURCES: Readonly<Record<string, string>> = {
 	'@soxa-ui/theme-burg/setup': 'packages/themes/burg/setup/index.ts',
 	'@soxa-ui/theme-oren/setup': 'packages/themes/oren/setup/index.ts',
 	'@soxa-ui/vue': 'packages/ui/vue/src/index.ts',
+	'@soxa-ui/vue/authoring': 'packages/ui/vue/src/authoring.ts',
 	'@soxa-ui/react': 'packages/ui/react/src/index.ts',
+	'@soxa-ui/react/authoring': 'packages/ui/react/src/authoring.ts',
 	'@soxa-ui/solid': 'packages/ui/solid/src/index.ts',
+	'@soxa-ui/solid/authoring': 'packages/ui/solid/src/authoring.ts',
 	'@soxa-ui/svelte': 'packages/ui/svelte/src/index.ts',
+	'@soxa-ui/svelte/authoring': 'packages/ui/svelte/src/authoring.ts',
 	'@soxa-ui/angular': 'packages/ui/angular/src/index.ts',
+	'@soxa-ui/angular/authoring': 'packages/ui/angular/src/authoring.ts',
 	'@soxa-ui/webc': `${WEBC}/src/index.ts`,
 	...Object.fromEntries(
 		Object.entries(
@@ -147,11 +152,18 @@ function targetsOf(value: unknown): string[] {
 }
 
 /** Entry points of a package: import path → its targets. Without `exports` — `main` and `style`. */
-function entryPoints({ name, manifest }: TLibraryPackage): Map<string, string[]> {
+function entryPoints({ name, dir, manifest }: TLibraryPackage): Map<string, string[]> {
 	const { exports, main, style } = manifest
 
 	if (!isObject(exports)) {
-		return new Map([[name, [main, style].filter((target) => typeof target === 'string')]])
+		const entries = new Map([[name, [main, style].filter((target) => typeof target === 'string')]])
+
+		// ng-packagr discovers secondary entries from folders, not the root manifest.
+		if (existsSync(join(ROOT, dir, 'authoring/ng-package.json'))) {
+			entries.set(`${name}/authoring`, ['authoring.mjs'])
+		}
+
+		return entries
 	}
 
 	return new Map(
@@ -347,7 +359,9 @@ const POLYFILL = '@ungap/custom-elements'
 
 /** Entry points of Web Components: the root and the entries of the elements. */
 const WEBC_ENTRIES = Object.keys(SOURCES).filter(
-	(path) => path === '@soxa-ui/webc' || path.startsWith('@soxa-ui/webc/'),
+	(path) =>
+		(path === '@soxa-ui/webc' || path.startsWith('@soxa-ui/webc/')) &&
+		path !== '@soxa-ui/webc/authoring',
 )
 
 /** Components of Web Components whose module of an element defines elements on import. */

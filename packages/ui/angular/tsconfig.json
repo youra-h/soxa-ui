@@ -20,7 +20,8 @@
       "@soxa-ui/icons-material": ["../../icons/material/src"],
       "@soxa-ui/plugins": ["../../plugins/src"],
       "@soxa-ui/setup": ["../../setup/index.ts"],
-      "@soxa-ui/angular": ["./src"]
+      "@soxa-ui/angular": ["./src"],
+      "@soxa-ui/angular/authoring": ["./src/authoring.ts"]
     }
   },
   "angularCompilerOptions": {

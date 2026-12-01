@@ -28,6 +28,11 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
+    "./authoring": {
+      "types": "./dist/authoring.d.ts",
+      "solid": "./dist/source/authoring.js",
+      "default": "./dist/authoring.js"
+    },
     ".": {
       "types": "./dist/index.d.ts",
       "solid": "./dist/source/index.js",

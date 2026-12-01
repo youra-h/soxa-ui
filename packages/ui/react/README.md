@@ -59,6 +59,13 @@ Keep it on the same version as `@soxa-ui/react`.
 React and React DOM `^19.3` are peer dependencies. A theme and an icon pack are separate packages —
 pick the ones you want.
 
+## Authoring external components
+
+Use `@soxa-ui/react/authoring` for components whose descriptor is defined outside Soxa UI.
+`useComponent` creates and maintains the adapter context; `toRootProps` and `renderSlot` apply the
+resulting state and slots to the React markup. The external component owns its JSX; domain behavior
+stays in its model, descriptor and plugins.
+
 ## Usage
 
 ```tsx

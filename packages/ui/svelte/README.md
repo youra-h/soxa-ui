@@ -70,6 +70,12 @@ Svelte `^5.55.10` is a peer dependency. The package ships its `.svelte` componen
 your app's bundler compiles them with its Svelte plugin (for Vite, `@sveltejs/vite-plugin-svelte`).
 A theme and an icon pack are separate packages — pick the ones you want.
 
+## Authoring external components
+
+Use `@soxa-ui/svelte/authoring` to connect a descriptor defined outside Soxa UI.
+`createSvelteAdapterContext` and `useAdapter` create the binding; `Dynamic` and `toRootProps` render
+its state. The `.svelte` component owns markup and forwarding, not domain behavior.
+
 ## Usage
 
 ```svelte

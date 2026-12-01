@@ -18,6 +18,7 @@ export default libConfig({
 	name: '@soxa-ui/solid',
 	root: import.meta.dirname,
 	entry: 'src/index.ts',
+	subpaths: true,
 	external: ['solid-js'],
 	plugins: [solid()],
 })
