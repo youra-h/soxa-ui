@@ -1615,11 +1615,7 @@
       "ɵSubtreeDirective",
       "ɵValueAccessorDirective"
     ],
-    "types": [
-      "ICollectionInitialPanel",
-      "ICollectionInitialSource",
-      "TToastRender"
-    ],
+    "types": ["ICollectionInitialPanel", "ICollectionInitialSource", "TToastRender"],
     "subpaths": {
       "./authoring": {
         "values": [

@@ -14,6 +14,7 @@
       "@soxa-ui/plugins": ["../../plugins/src"],
       "@soxa-ui/plugins/*": ["../../plugins/src/*"],
       "@soxa-ui/react": ["./src/index.ts"],
+      "@soxa-ui/react/authoring": ["./src/authoring.ts"],
       "@soxa-ui/setup": ["../../setup/index.ts"],
       "@soxa-ui/setup/*": ["../../setup/*"]
     }

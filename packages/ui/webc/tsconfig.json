@@ -8,6 +8,7 @@
       "@soxa-ui/plugins": ["../../plugins/src"],
       "@soxa-ui/setup": ["../../setup/index.ts"],
       "@soxa-ui/webc": ["./src/index.ts"],
+      "@soxa-ui/webc/authoring": ["./src/authoring.ts"],
       "@soxa-ui/webc/accordion": ["./src/components/accordion/index.ts"],
       "@soxa-ui/webc/breadcrumbs": ["./src/components/breadcrumbs/index.ts"],
       "@soxa-ui/webc/button": ["./src/components/button/index.ts"],

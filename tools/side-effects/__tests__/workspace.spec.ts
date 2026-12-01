@@ -156,7 +156,9 @@ function entryPoints({ name, dir, manifest }: TLibraryPackage): Map<string, stri
 	const { exports, main, style } = manifest
 
 	if (!isObject(exports)) {
-		const entries = new Map([[name, [main, style].filter((target) => typeof target === 'string')]])
+		const entries = new Map([
+			[name, [main, style].filter((target) => typeof target === 'string')],
+		])
 
 		// ng-packagr discovers secondary entries from folders, not the root manifest.
 		if (existsSync(join(ROOT, dir, 'authoring/ng-package.json'))) {
