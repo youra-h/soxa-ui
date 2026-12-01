@@ -8,7 +8,8 @@
       "@soxa-ui/icons-material": ["../../icons/material/src"],
       "@soxa-ui/plugins": ["../../plugins/src"],
       "@soxa-ui/setup": ["../../setup/index.ts"],
-      "@soxa-ui/solid": ["./src/index.ts"]
+      "@soxa-ui/solid": ["./src/index.ts"],
+      "@soxa-ui/solid/authoring": ["./src/authoring.ts"]
     }
   },
   "include": ["env.d.ts", "src/**/*", "__tests__/**/*"]
