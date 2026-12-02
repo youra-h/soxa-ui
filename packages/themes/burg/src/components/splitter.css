@@ -37,7 +37,7 @@
 
 	:where(.so-splitter__grip) {
 		min-inline-size: 6px;
-		min-block-size: 20px;
+		min-block-size: 24px;
 		border: 1px solid var(--so-burg-splitter-line);
 		border-radius: 9999px;
 		background-color: var(--so-place-surface);
@@ -50,13 +50,22 @@
 	:where(.so-splitter[data-orientation='vertical'])
 		> :where(.so-splitter__thumb)
 		> :where(.so-splitter__grip) {
-		min-inline-size: 20px;
+		min-inline-size: 24px;
 		min-block-size: 6px;
 	}
 
 	@media (hover: hover) {
-		:where(.so-splitter__thumb:not([data-disabled]):hover) {
+		:where(.so-splitter__thumb:hover:not([data-disabled], [data-dragging], :focus-visible)) {
 			--so-burg-splitter-line: var(--so-burg-focus-edge);
+
+			/* Delay hover entry. Leaving, focusing or dragging cancels the pending highlight. */
+			&::before {
+				transition: background-color 0s var(--so-splitter-hover-delay, 100ms);
+			}
+
+			> :where(.so-splitter__grip) {
+				transition: border-color 0s var(--so-splitter-hover-delay, 100ms);
+			}
 		}
 	}
 

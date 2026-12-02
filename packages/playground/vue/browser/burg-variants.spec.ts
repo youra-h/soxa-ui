@@ -1,6 +1,7 @@
 import { expect, it, onTestFinished } from 'vitest'
+import { commands, userEvent } from 'vitest/browser'
 import { h, nextTick, ref } from 'vue'
-import { createEngineToasts } from '@soxa-ui/core'
+import { createEngineToasts, TSplitter } from '@soxa-ui/core'
 import {
 	Alert,
 	Button,
@@ -15,13 +16,14 @@ import {
 	Rating,
 	Select,
 	Slider,
+	Splitter,
 	Switch,
 	Textarea,
 	Toasts,
 	ToggleButton,
 	ToggleGroup,
 } from '@soxa-ui/vue'
-import { find, style } from './colors'
+import { find, pixel, style } from './colors'
 import { render } from './render'
 
 import '@soxa-ui/theme-burg'
@@ -37,6 +39,55 @@ function themeColor(root: HTMLElement, token: string): string {
 	probe.remove()
 	return color
 }
+
+it.each(themes)(
+	'waits for Splitter hover and highlights a drag immediately in %s',
+	async (theme) => {
+		const ctrl = new TSplitter({ panels: [{ id: 'files' }, { id: 'editor' }] })
+		const scene = render({
+			render: () =>
+				h(Splitter, { ctrl, 'data-so-theme': theme, style: { width: '400px' } }, () => [
+					h(Splitter.Panel, { panel: 'files' }, () => 'Files'),
+					h(Splitter.Handle, { panel: 'files', aria_label: 'Files' }),
+					h(Splitter.Panel, { panel: 'editor' }, () => 'Editor'),
+				]),
+		})
+		const root = find('.so-splitter', scene)
+		const panel = find('.so-splitter__panel', root)
+		const handle = find('[role="separator"]', root)
+		const grip = find('.so-splitter__grip', handle)
+		const colors = () =>
+			[style(handle, '::before').backgroundColor, style(grip).borderTopColor].map((color) =>
+				pixel([color]),
+			)
+		const idle = pixel([themeColor(root, 'border')])
+		const hover = pixel([themeColor(root, 'focus-edge')])
+		const active = pixel([themeColor(root, 'text')])
+
+		await userEvent.hover(panel)
+		await userEvent.hover(handle)
+		expect(style(handle, '::before').transitionDelay).toBe('0.1s')
+
+		await userEvent.hover(panel)
+		root.style.setProperty('--so-splitter-hover-delay', '600ms')
+		await userEvent.hover(handle)
+		expect(colors()).toEqual([idle, idle])
+		await userEvent.hover(panel)
+		expect(colors()).toEqual([idle, idle])
+
+		await userEvent.hover(handle)
+		await expect.poll(colors).toEqual([hover, hover])
+		await userEvent.hover(panel)
+		await userEvent.hover(handle)
+		await commands.mouseDown()
+		try {
+			expect(handle.hasAttribute('data-dragging')).toBe(true)
+			expect(colors()).toEqual([active, active])
+		} finally {
+			await commands.mouseUp()
+		}
+	},
+)
 
 it.each(themes)('colors all Button views in %s', (theme) => {
 	const scene = render({
