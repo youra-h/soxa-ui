@@ -145,7 +145,7 @@ test('component defaults, event metadata, slots and theme variables are compared
 	})
 })
 
-function reviewFixture(run) {
+function reviewFixture(run, previousVersion = '0.4.2') {
 	return fixture((root, put) => {
 		put(
 			'docs/upgrade/example.md',
@@ -153,7 +153,7 @@ function reviewFixture(run) {
 		)
 		const baseline = {
 			schemaVersion: 1,
-			packages: [{ name: '@soxa-ui/test', version: '0.4.2' }],
+			packages: [{ name: '@soxa-ui/test', version: previousVersion }],
 		}
 		const change = { id: 'exact-delta', package: '@soxa-ui/test', key: 'Props' }
 		const review = {
@@ -165,7 +165,7 @@ function reviewFixture(run) {
 			changeset: 'migration',
 			changes: [change.id],
 		}
-		const packages = [{ name: change.package, version: '0.4.2' }]
+		const packages = [{ name: change.package, version: previousVersion }]
 		const changesets = [
 			{
 				id: 'migration',
@@ -187,6 +187,28 @@ test('breaking changes require the exact review, upgrade document and linked min
 		put('docs/upgrade/example.md', 'No migration instructions')
 		assert.ok(check().some((error) => error.includes('Missing ## Before')))
 	})
+})
+
+test('an approved minor still requires the exact next version and migration notes after 1.0', () => {
+	reviewFixture(({ check, review, packages, changesets, put }) => {
+		assert.ok(check().some((error) => error.includes('needs major')))
+		review.approvedMinorVersion = '1.2.0'
+		assert.ok(check().some((error) => error.includes('must target the next minor version')))
+		review.approvedMinorVersion = '1.1.0'
+		assert.deepEqual(check(), [])
+
+		changesets.length = 0
+		packages[0].dir = '.'
+		packages[0].version = '1.1.0'
+		assert.ok(check().some((error) => error.includes('needs minor')))
+		const notes = '### Minor Changes\n\n- abcdef1: Upgrade: docs/upgrade/example.md\n'
+		put('CHANGELOG.md', '## 1.1.0\n\n' + notes)
+		assert.deepEqual(check(), [])
+
+		packages[0].version = '1.2.0'
+		put('CHANGELOG.md', '## 1.2.0\n\n' + notes)
+		assert.ok(check().some((error) => error.includes('needs minor')))
+	}, '1.0.1')
 })
 
 test('reviews cannot cover future changes or remain valid after the baseline advances', () => {

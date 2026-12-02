@@ -43,7 +43,10 @@ consumer API break.
    required Who is affected / Before / After / Verification sections.
 4. For a breaking delta, reference a minor changeset before 1.0 (major afterwards)
    for the affected package, linking the same guide. Fixed-group releases still move
-   together. This classification does not grant owner approval for a breaking change.
+   together. For a specific breaking change the owner has approved for the next minor,
+   record that exact version in `approvedMinorVersion` on its review. The checker
+   still requires a linked migration guide in the changeset or release changelog.
+   A review record alone does not grant owner approval for a breaking change.
 5. Rerun the check. A new, changed, duplicated or stale delta cannot reuse an old waiver.
    A compatible addition must explain why old consumer usage still works.
 

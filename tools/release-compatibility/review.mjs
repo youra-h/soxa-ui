@@ -53,10 +53,21 @@ export function validateReviews(changes, reviews, packages, changesets, root, ba
 			errors.push('Missing package version for ' + change.package)
 			continue
 		}
-		const bump = semver.major(previous.version) === 0 ? 'minor' : 'major'
+		const approvedMinor = review.approvedMinorVersion
+		if (
+			approvedMinor !== undefined &&
+			approvedMinor !== semver.inc(previous.version, 'minor')
+		) {
+			errors.push('Approved minor must target the next minor version: ' + review.id)
+			continue
+		}
+
+		const bump = semver.major(previous.version) === 0 || approvedMinor ? 'minor' : 'major'
 		const alreadyBumped =
-			semver.major(pkg.version) > semver.major(previous.version) ||
-			(bump === 'minor' && semver.minor(pkg.version) > semver.minor(previous.version))
+			approvedMinor === undefined
+				? semver.major(pkg.version) > semver.major(previous.version) ||
+					(bump === 'minor' && semver.minor(pkg.version) > semver.minor(previous.version))
+				: pkg.version === approvedMinor
 		const pending = changesets.some(
 			(cs) =>
 				cs.id === review.changeset &&

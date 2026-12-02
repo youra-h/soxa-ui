@@ -1,5 +1,16 @@
 # @soxa-ui/theme-oren
 
+## 0.7.3
+
+### Patch Changes
+
+- 5ac410d: Add five crossbars (`ribs`) and two parallel rails (`rails`) as Splitter grip views that follow the divider width. Use `line` to explicitly select the new default, a mark one neutral palette step above the divider.
+- Updated dependencies [22ec275]
+- Updated dependencies [22ec275]
+  - @soxa-ui/core@1.1.0
+  - @soxa-ui/setup@1.1.0
+  - @soxa-ui/theme-base@0.7.2
+
 ## 0.7.2
 
 ### Patch Changes
