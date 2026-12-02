@@ -4,7 +4,7 @@
 
 ### Major Changes
 
-- 22ec275: Replace Splitter's `thumb` option with `view`. Use `view="none"` or `splitter.view = 'none'` to hide the grip, omit the option to restore the theme default, and use `change:view` for updates. See the [2.0.0 upgrade guide](docs/upgrade/2.0.0.md).
+- 22ec275: Replace Splitter's `thumb` option with `view`. Use `view="none"` or `splitter.view = 'none'` to hide the grip, omit the option to restore the theme default, and use `change:view` for updates. See the [2.0.0 upgrade guide](https://github.com/youra-h/soxa-ui/blob/d60c052d1d293e4b466a0f72b88482b3d50bfecf/docs/upgrade/2.0.0.md).
 
 ## 1.0.1
 
