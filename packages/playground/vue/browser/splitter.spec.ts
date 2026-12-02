@@ -258,6 +258,8 @@ it('waits for hover intent and highlights a drag immediately', async () => {
 
 	await userEvent.hover(panel)
 	const idle = colors()
+	const neutral400 = getComputedStyle(handle).getPropertyValue('--so-neutral-400')
+	expect(idle[1]).toBe(pixel([neutral400]).join())
 
 	await userEvent.hover(handle)
 	expect(getComputedStyle(handle, '::before').transitionDelay).toBe('0.1s')
@@ -266,12 +268,12 @@ it('waits for hover intent and highlights a drag immediately', async () => {
 	await userEvent.hover(panel)
 	root.style.setProperty('--so-splitter-hover-delay', '600ms')
 	await userEvent.hover(handle)
-	expect(getComputedStyle(grip).transitionDelay).toBe('0.6s')
+	expect(getComputedStyle(grip, '::before').transitionDelay).toBe('0.6s')
 	expect(colors()).toEqual(idle)
 
 	await userEvent.hover(panel)
 	expect(colors()).toEqual(idle)
-	expect(grip.getAnimations()).toHaveLength(0)
+	expect(grip.getAnimations({ subtree: true })).toHaveLength(0)
 
 	await userEvent.hover(handle)
 	await expect.poll(() => colors().every((color, index) => color !== idle[index])).toBe(true)
@@ -285,6 +287,7 @@ it('waits for hover intent and highlights a drag immediately', async () => {
 	try {
 		expect(handle.hasAttribute('data-dragging')).toBe(true)
 		expect(colors()).toEqual(active)
+		expect(getComputedStyle(grip, '::before').transitionProperty).toBe('none')
 		expect(getComputedStyle(handle, '::before').transitionProperty).toBe('none')
 	} finally {
 		await commands.mouseUp()

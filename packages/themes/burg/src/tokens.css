@@ -3,6 +3,7 @@
 	--so-radius: 0.5rem;
 	--so-spacing: 0.25rem;
 	--so-place-surface: var(--so-panel-surface, var(--so-burg-surface));
+	--so-burg-border: var(--so-burg-neutral-300);
 	--so-burg-focus-edge: oklch(0.66 0 0);
 	--so-burg-focus-ring: 3px solid var(--so-burg-focus);
 	--so-burg-subtle-surface: color-mix(in oklab, var(--so-burg-surface), var(--so-burg-text) 5%);
@@ -103,7 +104,8 @@
 	color-scheme: light;
 	--so-burg-surface: #fff;
 	--so-burg-text: #232529;
-	--so-burg-border: #c8cbd0;
+	--so-burg-neutral-300: #c8cbd0;
+	--so-burg-neutral-400: #a4a8b0;
 	--so-burg-muted: #626872;
 	--so-burg-row-highlight: oklch(0.96 0 0);
 	--so-burg-focus: oklch(0.84 0 0);
@@ -117,7 +119,8 @@
 	color-scheme: dark;
 	--so-burg-surface: #202226;
 	--so-burg-text: #eff0f3;
-	--so-burg-border: #62666f;
+	--so-burg-neutral-300: #62666f;
+	--so-burg-neutral-400: #818590;
 	--so-burg-muted: #aeb3bd;
 	--so-burg-row-highlight: oklch(0.3 0 0);
 	--so-burg-focus: oklch(0.48 0 0);

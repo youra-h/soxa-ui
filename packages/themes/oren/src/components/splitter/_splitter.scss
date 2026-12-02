@@ -7,7 +7,7 @@ $hover-delay: var(--so-splitter-hover-delay);
 .so-splitter__thumb {
 	--so-splitter-rule-color: var(--so-neutral-300);
 	--so-splitter-rule-width: 2px;
-	--so-splitter-grip-color: color-mix(in srgb, var(--so-splitter-rule-color), black 18%);
+	--so-splitter-grip-color: var(--so-neutral-400);
 
 	color: var(--so-neutral-600);
 	outline-offset: -2px;
@@ -27,6 +27,7 @@ $hover-delay: var(--so-splitter-hover-delay);
 
 	&[data-dragging] {
 		--so-splitter-rule-color: var(--so-accent-500);
+		--so-splitter-grip-color: var(--so-accent-600);
 
 		color: var(--so-accent-700);
 	}
@@ -35,6 +36,7 @@ $hover-delay: var(--so-splitter-hover-delay);
 		// Only entry waits. Leaving or beginning a drag cancels the pending transition.
 		&:hover:not([data-disabled], [data-dragging]) {
 			--so-splitter-rule-color: var(--so-accent-500);
+			--so-splitter-grip-color: var(--so-accent-600);
 
 			color: var(--so-accent-700);
 			transition: color 0s $hover-delay;
@@ -43,8 +45,10 @@ $hover-delay: var(--so-splitter-hover-delay);
 				transition: background-color 0s $hover-delay;
 			}
 
-			> .so-splitter__grip {
-				transition: color 0s $hover-delay;
+			> .so-splitter__grip:empty::before {
+				transition-property: background-color, border-color, box-shadow;
+				transition-duration: 0s;
+				transition-delay: $hover-delay;
 			}
 		}
 	}
@@ -78,19 +82,17 @@ $hover-delay: var(--so-splitter-hover-delay);
 }
 
 .so-splitter__grip:empty {
-	color: var(--so-splitter-grip-color);
-	transition-property: none;
-
 	&::before {
 		content: '';
 		inline-size: var(--so-splitter-width, var(--so-splitter-rule-width));
 		block-size: 24px;
-		background-color: currentColor;
+		background-color: var(--so-splitter-grip-color);
+		transition-property: none;
 	}
 
 	@media (forced-colors: active) {
 		forced-color-adjust: none;
-		color: Highlight;
+		--so-splitter-grip-color: Highlight;
 	}
 }
 
@@ -101,7 +103,7 @@ $hover-delay: var(--so-splitter-hover-delay);
 .so-splitter:where(.so-splitter--view-ribs, .so-splitter--view-rails)
 	> .so-splitter__thumb
 	> .so-splitter__grip:empty {
-	color: var(--so-splitter-rule-color);
+	--so-splitter-grip-color: var(--so-splitter-rule-color);
 
 	&::before {
 		/* Both grip patterns extend 2px beyond each edge of the divider. */
@@ -109,7 +111,7 @@ $hover-delay: var(--so-splitter-hover-delay);
 	}
 
 	@media (forced-colors: active) {
-		color: CanvasText;
+		--so-splitter-grip-color: CanvasText;
 	}
 }
 
@@ -117,14 +119,14 @@ $hover-delay: var(--so-splitter-hover-delay);
 	block-size: 1px;
 	border-radius: 1px;
 	box-shadow:
-		0 -4px currentColor,
-		0 -2px currentColor,
-		0 2px currentColor,
-		0 4px currentColor;
+		0 -4px var(--so-splitter-grip-color),
+		0 -2px var(--so-splitter-grip-color),
+		0 2px var(--so-splitter-grip-color),
+		0 4px var(--so-splitter-grip-color);
 }
 
 .so-splitter--view-rails > .so-splitter__thumb > .so-splitter__grip:empty::before {
 	block-size: 20px;
-	border-inline: 1px solid currentColor;
+	border-inline: 1px solid var(--so-splitter-grip-color);
 	background-color: transparent;
 }

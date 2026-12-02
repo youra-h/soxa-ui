@@ -61,15 +61,16 @@ it.each(themes)(
 				style(handle, '::before').backgroundColor,
 				style(grip, '::before').backgroundColor,
 			].map((color) => pixel([color]))
-		const themeColors = (token: string) => {
-			const divider = themeColor(root, token)
-			return [pixel([divider]), pixel([`color-mix(in srgb, ${divider}, black 18%)`])]
-		}
-		const idle = themeColors('border')
-		const hover = themeColors('focus-edge')
-		const active = themeColors('text')
+		const themeColors = (divider: string, mark: string) =>
+			[divider, mark].map((token) => pixel([themeColor(root, token)]))
+		const idle = themeColors('neutral-300', 'neutral-400')
+		const hover = themeColors('focus-edge', 'muted')
+		const active = themeColors('text', 'muted')
 
 		await userEvent.hover(panel)
+		grip.style.color = 'red'
+		expect(colors()).toEqual(idle)
+		grip.style.removeProperty('color')
 		await userEvent.hover(handle)
 		expect(style(handle, '::before').transitionDelay).toBe('0.1s')
 
@@ -153,9 +154,6 @@ it.each(themes)('draws and rotates the Splitter grip views in %s', async (theme)
 	expect(shape().height).toBe('24px')
 	expect(shape().boxShadow).toBe('none')
 	expect(style(grip).rotate).toBe('90deg')
-	expect(pixel([shape().backgroundColor])[0]).toBeLessThan(
-		pixel([style(handle, '::before').backgroundColor])[0],
-	)
 })
 
 it.each(themes)('colors all Button views in %s', (theme) => {
