@@ -26,11 +26,11 @@
     "baseline": "f2ebdfc2f5f1011eed180c6dc0dc70fbeaa3632f4f5e8c29e6e015f61927ea25",
     "impact": "compatible",
     "guide": "docs/upgrade/splitter-view.md",
-    "reason": "The base theme contract records an additional use of the existing view modifier. Oren and Burg augment the new Splitter registry and keep a capsule when no view is set. Existing theme type names and class selectors still work.",
+    "reason": "The base theme contract records an additional use of the existing view modifier. Oren and Burg augment the new Splitter registry and draw a darker mark on the divider by default. Existing theme type names and class selectors still work.",
     "changes": [
       "119e6966a95bb9a9a6be424b0fc706c3309442d98df3fccd7d28e58f555b4b55",
-      "43b6c0c0472729f0ea83651921ab5dd0b7e6a5983dc06be28ae92954328454e0",
-      "d20c1af33ee3312c90f9afec232419dfd3ade1be5fb926f8680b9ffad81f0c89"
+      "bc55475ad3c2dfeccab4fb39166e8b584475fcb1d4ff2e54b94f05c8ea983755",
+      "eadd7576c0caf89f4318fbc01c07d7d7b66b921d26f1acd9a1ebd3e299547e22"
     ]
   }
 ]

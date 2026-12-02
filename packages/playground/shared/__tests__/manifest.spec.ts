@@ -206,8 +206,8 @@ it.each(['oren', 'burg'])('starts Splitter with the grip styles available in %s'
 
 	const rows = propControls(entry, theme).componentControls
 	const view = rows.find(({ name }) => name === 'view')
-	expect(view?.options).toEqual(['capsule', 'ribs', 'rails', 'none'])
-	expect(view?.initial).toBe('ribs')
+	expect(view?.options).toEqual(['line', 'ribs', 'rails', 'none'])
+	expect(view?.initial).toBe('line')
 })
 
 it('shows the supported variants for the selected theme', () => {

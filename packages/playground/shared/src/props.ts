@@ -688,7 +688,7 @@ export const PREVIEW_PROPS: Readonly<Record<string, Readonly<Record<string, unkn
 	badge: { value: 8 },
 	avatar: { initials: 'AL', aria_label: 'Ada Lovelace' },
 	'avatar-group': { overflow: 3 },
-	splitter: { panels: SPLITTER_PANELS, view: 'ribs' },
+	splitter: { panels: SPLITTER_PANELS, view: 'line' },
 	'file-upload': { multiple: true, maxFiles: 4, maxFileSize: 10_000_000 },
 	'code-block': {
 		language: 'typescript',

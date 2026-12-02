@@ -35,7 +35,7 @@ Remove `thumb=true` to keep the default grip. For a boolean expression, pass
 event in place of the old `change:thumb` event. The event reports the old and new view
 values. Compare those values with `'none'` when you need to detect a visibility change.
 
-In Oren or Burg, set `view="capsule"`, `view="ribs"`, or `view="rails"` to choose a grip.
+In Oren or Burg, set `view="line"`, `view="ribs"`, or `view="rails"` to choose a grip.
 Omitting the prop uses the theme's default. With `view="none"`, the divider remains
 available for resizing and the decorative grip and its icon are absent.
 

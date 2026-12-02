@@ -45,7 +45,7 @@ declare module '@soxa-ui/core' {
 	}
 
 	interface ISplitterViews {
-		capsule: true
+		line: true
 		ribs: true
 		rails: true
 	}

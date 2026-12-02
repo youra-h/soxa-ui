@@ -57,12 +57,17 @@ it.each(themes)(
 		const handle = find('[role="separator"]', root)
 		const grip = find('.so-splitter__grip', handle)
 		const colors = () =>
-			[style(handle, '::before').backgroundColor, style(grip).borderTopColor].map((color) =>
-				pixel([color]),
-			)
-		const idle = pixel([themeColor(root, 'border')])
-		const hover = pixel([themeColor(root, 'focus-edge')])
-		const active = pixel([themeColor(root, 'text')])
+			[
+				style(handle, '::before').backgroundColor,
+				style(grip, '::before').backgroundColor,
+			].map((color) => pixel([color]))
+		const themeColors = (token: string) => {
+			const divider = themeColor(root, token)
+			return [pixel([divider]), pixel([`color-mix(in srgb, ${divider}, black 18%)`])]
+		}
+		const idle = themeColors('border')
+		const hover = themeColors('focus-edge')
+		const active = themeColors('text')
 
 		await userEvent.hover(panel)
 		await userEvent.hover(handle)
@@ -71,18 +76,18 @@ it.each(themes)(
 		await userEvent.hover(panel)
 		root.style.setProperty('--so-splitter-hover-delay', '600ms')
 		await userEvent.hover(handle)
-		expect(colors()).toEqual([idle, idle])
+		expect(colors()).toEqual(idle)
 		await userEvent.hover(panel)
-		expect(colors()).toEqual([idle, idle])
+		expect(colors()).toEqual(idle)
 
 		await userEvent.hover(handle)
-		await expect.poll(colors).toEqual([hover, hover])
+		await expect.poll(colors).toEqual(hover)
 		await userEvent.hover(panel)
 		await userEvent.hover(handle)
 		await commands.mouseDown()
 		try {
 			expect(handle.hasAttribute('data-dragging')).toBe(true)
-			expect(colors()).toEqual([active, active])
+			expect(colors()).toEqual(active)
 		} finally {
 			await commands.mouseUp()
 		}
@@ -142,11 +147,15 @@ it.each(themes)('draws and rotates the Splitter grip views in %s', async (theme)
 		}
 	}
 
-	ctrl.view = 'capsule'
+	ctrl.view = 'line'
 	await nextTick()
-	expect(shape().content).toBe('none')
-	expect(style(grip).borderRadius).toBe('9999px')
-	expect(style(grip).rotate).toBe('none')
+	expect(shape().width).toBe('12px')
+	expect(shape().height).toBe('24px')
+	expect(shape().boxShadow).toBe('none')
+	expect(style(grip).rotate).toBe('90deg')
+	expect(pixel([shape().backgroundColor])[0]).toBeLessThan(
+		pixel([style(handle, '::before').backgroundColor])[0],
+	)
 })
 
 it.each(themes)('colors all Button views in %s', (theme) => {

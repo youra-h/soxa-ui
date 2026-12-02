@@ -109,9 +109,9 @@ declare module '@soxa-ui/core' {
 		ring: true
 	}
 
-	/** The grip on a Splitter divider. Without a view: a capsule. */
+	/** The grip on a Splitter divider. Without a view: a single mark on the divider. */
 	interface ISplitterViews {
-		capsule: true
+		line: true
 		ribs: true
 		rails: true
 	}

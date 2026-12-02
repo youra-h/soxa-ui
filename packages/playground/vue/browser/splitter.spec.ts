@@ -74,8 +74,8 @@ describe.each(FRAMEWORKS)('Splitter · $id', ({ id }) => {
 		expect(panel.id).not.toBe(part(vertical, '.so-splitter__panel').id)
 		expect(handle.getAttribute('aria-orientation')).toBe('vertical')
 		expect(verticalHandle.getAttribute('aria-orientation')).toBe('horizontal')
-		expect([horizontalGrip.width, horizontalGrip.height]).toEqual([8, 24])
-		expect([verticalGrip.width, verticalGrip.height]).toEqual([24, 8])
+		expect([horizontalGrip.width, horizontalGrip.height]).toEqual([1, 24])
+		expect([verticalGrip.width, verticalGrip.height]).toEqual([24, 1])
 		expect(handle.getBoundingClientRect().width).toBe(4)
 		expect(secondHandle.getBoundingClientRect().width).toBe(16)
 		expect(secondHandle.querySelector('.so-splitter__grip')?.textContent?.trim()).toBe('')
@@ -252,7 +252,7 @@ it('waits for hover intent and highlights a drag immediately', async () => {
 	const colors = () =>
 		[
 			getComputedStyle(handle, '::before').backgroundColor,
-			getComputedStyle(grip).borderTopColor,
+			getComputedStyle(grip, '::before').backgroundColor,
 			getComputedStyle(handle).color,
 		].map((color) => pixel([color]).join())
 

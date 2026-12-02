@@ -29,8 +29,9 @@ accessible name for each handle. Drag it or focus it and use the arrow keys alon
 axis. Enter collapses or restores a panel marked `collapsible`. Use
 `orientation="vertical"` to stack panels.
 
-Omit `view` to use the theme's default grip. Oren and Burg provide `view="capsule"`,
-`view="ribs"` (five strokes across the divider), and `view="rails"` (two parallel strokes, each 1 px from the divider).
+In Oren and Burg, `view="line"` draws a darker 24 px mark on the divider and is the
+default. Use `view="ribs"` for five strokes across the divider or `view="rails"` for
+two parallel strokes, each 1 px from the divider.
 Use `view="none"` in any theme to hide the grip and its optional `icon` slot.
 The divider can still be resized with a pointer or the keyboard.
 

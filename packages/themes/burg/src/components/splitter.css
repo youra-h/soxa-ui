@@ -39,48 +39,37 @@
 		block-size: var(--so-splitter-width, var(--so-burg-splitter-rule));
 	}
 
-	:where(.so-splitter__grip) {
-		min-inline-size: 6px;
-		min-block-size: 24px;
-		border: 1px solid var(--so-burg-splitter-line);
-		border-radius: 9999px;
-		background-color: var(--so-place-surface);
-	}
+	:where(.so-splitter__grip:empty) {
+		color: color-mix(in srgb, var(--so-burg-splitter-line), black 18%);
+		transition-property: none;
 
-	:where(.so-splitter__grip:not(:empty)) {
-		padding: 2px 3px;
+		&::before {
+			content: '';
+			inline-size: var(--so-splitter-width, var(--so-burg-splitter-rule));
+			block-size: 24px;
+			background-color: currentColor;
+		}
+
+		@media (forced-colors: active) {
+			forced-color-adjust: none;
+			color: Highlight;
+		}
 	}
 
 	&:where([data-orientation='vertical'])
 		> :where(.so-splitter__thumb)
-		> :where(.so-splitter__grip) {
-		min-inline-size: 24px;
-		min-block-size: 6px;
+		> :where(.so-splitter__grip:empty) {
+		rotate: 90deg;
 	}
 
-	&:where(.so-splitter--view-ribs, .so-splitter--view-rails) {
-		> :where(.so-splitter__thumb) > :where(.so-splitter__grip:empty) {
-			min-inline-size: 0;
-			min-block-size: 0;
-			border: 0;
-			background-color: transparent;
-			color: var(--so-burg-splitter-line);
+	&:where(.so-splitter--view-ribs, .so-splitter--view-rails)
+		> :where(.so-splitter__thumb)
+		> :where(.so-splitter__grip:empty) {
+		color: var(--so-burg-splitter-line);
 
-			&::before {
-				content: '';
-				/* Both grip patterns extend 2px beyond each edge of the divider. */
-				inline-size: calc(var(--so-splitter-width, var(--so-burg-splitter-rule)) + 4px);
-			}
-
-			@media (forced-colors: active) {
-				forced-color-adjust: none;
-			}
-		}
-
-		&:where([data-orientation='vertical'])
-			> :where(.so-splitter__thumb)
-			> :where(.so-splitter__grip:empty) {
-			rotate: 90deg;
+		&::before {
+			/* Both grip patterns extend 2px beyond each edge of the divider. */
+			inline-size: calc(var(--so-splitter-width, var(--so-burg-splitter-rule)) + 4px);
 		}
 	}
 
@@ -89,7 +78,6 @@
 		> :where(.so-splitter__grip:empty)::before {
 		block-size: 1px;
 		border-radius: 1px;
-		background-color: currentColor;
 		box-shadow:
 			0 -4px currentColor,
 			0 -2px currentColor,
@@ -102,6 +90,7 @@
 		> :where(.so-splitter__grip:empty)::before {
 		block-size: 20px;
 		border-inline: 1px solid currentColor;
+		background-color: transparent;
 	}
 
 	@media (hover: hover) {
@@ -114,9 +103,7 @@
 			}
 
 			> :where(.so-splitter__grip) {
-				transition-property: border-color, color;
-				transition-duration: 0s;
-				transition-delay: var(--so-splitter-hover-delay, 100ms);
+				transition: color 0s var(--so-splitter-hover-delay, 100ms);
 			}
 		}
 	}
@@ -143,10 +130,6 @@
 		:where(.so-splitter__thumb:not([data-disabled]):is([data-dragging], :focus-visible)) {
 			--so-burg-splitter-line: Highlight;
 			outline-color: Highlight;
-		}
-
-		:where(.so-splitter__grip) {
-			border-color: CanvasText;
 		}
 	}
 }
