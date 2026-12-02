@@ -38,6 +38,7 @@ import {
 	SKELETON_SHAPES,
 	SLIDE_SNAPS,
 	SLIDER_TOOLTIPS,
+	SPLITTER_VIEWS,
 	TABLE_COLUMN_FITS,
 	TABLE_REORDER_PREVIEWS,
 	TABLE_RESIZE_PREVIEWS,
@@ -290,7 +291,7 @@ const OWN: Record<string, Record<string, string>> = {
 		orientation: 'Направление панелей: horizontal — в ряд, vertical — друг под другом',
 		offset: 'Расстояние от центра разделителя до края каждой панели, px. При 0 панели соприкасаются',
 		width: 'Толщина разделителя, px. Пусто — размер ручки по теме',
-		thumb: 'Показывает центральный захват. Разделитель можно двигать и без него',
+		view: 'Оформление ручки. Значение none скрывает ручку, а разделитель остаётся доступен',
 		panels: 'Панели по порядку. Начальный, минимальный и максимальный размеры задаются в процентах доступного места',
 	},
 	'file-upload': {
@@ -619,6 +620,7 @@ const OPTIONS: Record<string, Record<string, readonly string[]>> = {
 	menu: { placement: MENU_PLACEMENTS, openOn: MENU_OPEN_ONS },
 	tooltip: { placement: TOOLTIP_PLACEMENTS, type: TOOLTIP_TYPES },
 	slider: { snap: SLIDE_SNAPS, tooltip: SLIDER_TOOLTIPS },
+	splitter: { view: SPLITTER_VIEWS },
 	calendar: { mode: CALENDAR_MODES },
 	'date-input': { kind: DATE_INPUT_KINDS, timePrecision: TIME_PRECISIONS },
 	'date-picker': { mode: DATE_PICKER_MODES, swipe: SWIPES },
@@ -686,7 +688,7 @@ export const PREVIEW_PROPS: Readonly<Record<string, Readonly<Record<string, unkn
 	badge: { value: 8 },
 	avatar: { initials: 'AL', aria_label: 'Ada Lovelace' },
 	'avatar-group': { overflow: 3 },
-	splitter: { panels: SPLITTER_PANELS },
+	splitter: { panels: SPLITTER_PANELS, view: 'line' },
 	'file-upload': { multiple: true, maxFiles: 4, maxFileSize: 10_000_000 },
 	'code-block': {
 		language: 'typescript',

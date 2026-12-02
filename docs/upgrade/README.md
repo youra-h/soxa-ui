@@ -18,6 +18,7 @@ compatibility ranges in their manifests.
 | MCP 0.0.2 to 0.0.3                         | Adds Soxa UI 1.0.0 documentation                     | [MCP upgrade instructions](./mcp-0.0.3.md) |
 | MCP 0.0.1 to 0.0.2                         | Adds Soxa UI 0.6.0 documentation                     | [MCP upgrade instructions](./mcp-0.0.2.md) |
 | FileUpload                                 | Optional after publication                           | [FileUpload adoption](./file-upload.md)    |
+| Splitter grip appearance                   | Required when migrating from the `thumb` prop        | [Splitter view](./splitter-view.md)        |
 | Splitter and shared orientation            | Optional after publication                           | [Splitter adoption](./splitter.md)         |
 | Stepper                                    | Optional after publication                           | [Stepper adoption](./stepper.md)           |
 | Tree                                       | Optional after publication                           | [Tree adoption](./tree.md)                 |

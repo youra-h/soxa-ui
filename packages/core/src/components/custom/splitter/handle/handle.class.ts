@@ -46,7 +46,7 @@ export class TSplitterHandle
 
 	sync(owner: ISplitter | null): void {
 		const oldValue = this._thumbShown
-		const newValue = owner?.thumb ?? true
+		const newValue = owner?.view !== 'none'
 
 		if (oldValue !== newValue) {
 			this._thumbShown = newValue

@@ -1,7 +1,12 @@
-:where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
+:where(.so-splitter):where(
+	[data-so-theme='burg'],
+	[data-so-theme='burg-dark'],
+	:is([data-so-theme='burg'], [data-so-theme='burg-dark']) *
+) {
 	:where(.so-splitter__thumb) {
 		--so-burg-splitter-line: var(--so-burg-border);
 		--so-burg-splitter-rule: 1px;
+		--so-splitter-grip-color: var(--so-burg-neutral-400);
 		color: var(--so-burg-muted);
 
 		&::before {
@@ -30,39 +35,85 @@
 		}
 	}
 
-	:where(.so-splitter[data-orientation='vertical']) > :where(.so-splitter__thumb)::before {
+	&:where([data-orientation='vertical']) > :where(.so-splitter__thumb)::before {
 		inline-size: 100%;
 		block-size: var(--so-splitter-width, var(--so-burg-splitter-rule));
 	}
 
-	:where(.so-splitter__grip) {
-		min-inline-size: 6px;
-		min-block-size: 20px;
-		border: 1px solid var(--so-burg-splitter-line);
-		border-radius: 9999px;
-		background-color: var(--so-place-surface);
+	:where(.so-splitter__grip:empty) {
+		&::before {
+			content: '';
+			inline-size: var(--so-splitter-width, var(--so-burg-splitter-rule));
+			block-size: 24px;
+			background-color: var(--so-splitter-grip-color);
+			transition-property: none;
+		}
+
+		@media (forced-colors: active) {
+			forced-color-adjust: none;
+			--so-splitter-grip-color: Highlight;
+		}
 	}
 
-	:where(.so-splitter__grip:not(:empty)) {
-		padding: 2px 3px;
-	}
-
-	:where(.so-splitter[data-orientation='vertical'])
+	&:where([data-orientation='vertical'])
 		> :where(.so-splitter__thumb)
-		> :where(.so-splitter__grip) {
-		min-inline-size: 20px;
-		min-block-size: 6px;
+		> :where(.so-splitter__grip:empty) {
+		rotate: 90deg;
+	}
+
+	&:where(.so-splitter--view-ribs, .so-splitter--view-rails)
+		> :where(.so-splitter__thumb)
+		> :where(.so-splitter__grip:empty) {
+		--so-splitter-grip-color: var(--so-burg-splitter-line);
+
+		&::before {
+			/* Both grip patterns extend 2px beyond each edge of the divider. */
+			inline-size: calc(var(--so-splitter-width, var(--so-burg-splitter-rule)) + 4px);
+		}
+	}
+
+	&:where(.so-splitter--view-ribs)
+		> :where(.so-splitter__thumb)
+		> :where(.so-splitter__grip:empty)::before {
+		block-size: 1px;
+		border-radius: 1px;
+		box-shadow:
+			0 -4px var(--so-splitter-grip-color),
+			0 -2px var(--so-splitter-grip-color),
+			0 2px var(--so-splitter-grip-color),
+			0 4px var(--so-splitter-grip-color);
+	}
+
+	&:where(.so-splitter--view-rails)
+		> :where(.so-splitter__thumb)
+		> :where(.so-splitter__grip:empty)::before {
+		block-size: 20px;
+		border-inline: 1px solid var(--so-splitter-grip-color);
+		background-color: transparent;
 	}
 
 	@media (hover: hover) {
-		:where(.so-splitter__thumb:not([data-disabled]):hover) {
+		:where(.so-splitter__thumb:hover:not([data-disabled], [data-dragging], :focus-visible)) {
 			--so-burg-splitter-line: var(--so-burg-focus-edge);
+			--so-splitter-grip-color: var(--so-burg-muted);
+
+			/* Delay hover entry. Leaving, focusing or dragging cancels the pending highlight. */
+			&::before {
+				transition: background-color 0s var(--so-splitter-hover-delay, 100ms);
+			}
+
+			> :where(.so-splitter__grip:empty)::before {
+				transition-property: background-color, border-color, box-shadow;
+				transition-duration: 0s;
+				transition-delay: var(--so-splitter-hover-delay, 100ms);
+			}
 		}
 	}
 
 	:where(.so-splitter__thumb:not([data-disabled]):is([data-dragging], :focus-visible)) {
 		--so-burg-splitter-line: var(--so-burg-text);
 		--so-burg-splitter-rule: 2px;
+		--so-splitter-grip-color: var(--so-burg-muted);
 	}
 
 	:where(.so-splitter__thumb:focus-visible) {
@@ -82,10 +133,6 @@
 		:where(.so-splitter__thumb:not([data-disabled]):is([data-dragging], :focus-visible)) {
 			--so-burg-splitter-line: Highlight;
 			outline-color: Highlight;
-		}
-
-		:where(.so-splitter__grip) {
-			border-color: CanvasText;
 		}
 	}
 }

@@ -4,7 +4,7 @@ import type { TOrientation } from '../../../common'
 import type { TSlideEdge } from '../slide'
 import { clamp, EPSILON, fitSizes, normalizePanels, type TPanel } from './layout'
 import type { ISplitterPanelConfig } from './panel/types'
-import type { ISplitter, ISplitterProps, TSplitterEvents } from './types'
+import type { ISplitter, ISplitterProps, TSplitterEvents, TSplitterView } from './types'
 
 export class TSplitter
 	extends TComponentView<ISplitterProps, TSplitterEvents>
@@ -15,15 +15,15 @@ export class TSplitter
 	static defaultValues: typeof TComponentView.defaultValues &
 		TDefaultValues<
 			ISplitterProps,
-			'panels' | 'orientation' | 'offset' | 'thumb' | 'disabled',
-			'width'
+			'panels' | 'orientation' | 'offset' | 'disabled',
+			'width' | 'view'
 		> = {
 		...TComponentView.defaultValues,
 		panels: [],
 		orientation: 'horizontal',
 		offset: 0,
 		width: undefined,
-		thumb: true,
+		view: undefined,
 		disabled: false,
 	}
 
@@ -34,7 +34,7 @@ export class TSplitter
 	private _orientation: TOrientation
 	private _offset: number
 	private _width: number | undefined
-	private _thumb: boolean
+	private _view: TSplitterView | undefined
 	private _disabled: boolean
 	private _drag: { index: number; offset: number; sizes: readonly number[] } | undefined
 	private readonly _restore = new Map<string, number>()
@@ -52,8 +52,9 @@ export class TSplitter
 		this._orientation = props.orientation ?? defaults.orientation
 		this._offset = TSplitter._normalizeOffset(props.offset ?? defaults.offset)
 		this._width = TSplitter._normalizeWidth(props.width ?? defaults.width)
-		this._thumb = props.thumb ?? defaults.thumb
+		this._view = props.view ?? defaults.view
 		this._disabled = props.disabled ?? defaults.disabled
+		this._classes.swap({ prefix: '--view-', newValue: this._view })
 		this._dataset.add('orientation', this._orientation)
 		this._dataset.add('offset', this._offset > 0 ? '' : null)
 	}
@@ -146,17 +147,18 @@ export class TSplitter
 		this.events.emit('change:width', { newValue, oldValue })
 	}
 
-	get thumb(): boolean {
-		return this._thumb
+	get view(): TSplitterView | undefined {
+		return this._view
 	}
 
-	set thumb(newValue: boolean) {
-		const oldValue = this._thumb
+	set view(newValue: TSplitterView | undefined) {
+		const oldValue = this._view
 
 		if (oldValue === newValue) return
 
-		this._thumb = newValue
-		this.events.emit('change:thumb', { newValue, oldValue })
+		this._view = newValue
+		this._classes.swap({ prefix: '--view-', oldValue, newValue })
+		this.events.emit('change:view', { newValue, oldValue })
 	}
 
 	get splitterStyle(): Record<string, string> {
@@ -391,7 +393,7 @@ export class TSplitter
 			orientation: this.orientation,
 			offset: this.offset,
 			width: this.width,
-			thumb: this.thumb,
+			view: this.view,
 			disabled: this.disabled,
 		}
 	}

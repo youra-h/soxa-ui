@@ -22,7 +22,7 @@ export const SplitterDescriptor = defineDescriptor(() =>
 				orientation: { type: String, triggers: ['change:orientation'] },
 				offset: { type: Number, triggers: ['change:offset'] },
 				width: { type: Number, triggers: ['change:width'] },
-				thumb: { type: Boolean, triggers: ['change:thumb'] },
+				view: { type: String, triggers: ['change:view'] },
 				splitterStyle: {
 					type: Object,
 					protected: true,
@@ -35,7 +35,7 @@ export const SplitterDescriptor = defineDescriptor(() =>
 				'change:orientation',
 				'change:offset',
 				'change:width',
-				'change:thumb',
+				'change:view',
 				'change:disabled',
 				'change:sizes',
 				'commit',

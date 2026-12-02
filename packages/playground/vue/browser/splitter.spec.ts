@@ -74,8 +74,8 @@ describe.each(FRAMEWORKS)('Splitter · $id', ({ id }) => {
 		expect(panel.id).not.toBe(part(vertical, '.so-splitter__panel').id)
 		expect(handle.getAttribute('aria-orientation')).toBe('vertical')
 		expect(verticalHandle.getAttribute('aria-orientation')).toBe('horizontal')
-		expect([horizontalGrip.width, horizontalGrip.height]).toEqual([8, 24])
-		expect([verticalGrip.width, verticalGrip.height]).toEqual([24, 8])
+		expect([horizontalGrip.width, horizontalGrip.height]).toEqual([1, 24])
+		expect([verticalGrip.width, verticalGrip.height]).toEqual([24, 1])
 		expect(handle.getBoundingClientRect().width).toBe(4)
 		expect(secondHandle.getBoundingClientRect().width).toBe(16)
 		expect(secondHandle.querySelector('.so-splitter__grip')?.textContent?.trim()).toBe('')
@@ -158,8 +158,9 @@ describe.each(FRAMEWORKS)('Splitter geometry · $id', ({ id }) => {
 		preview.update({ ...props, offset: 0 })
 		await expect.poll(() => inspect('horizontal')).toEqual([0, 6, 0])
 
-		preview.update({ ...props, thumb: false, orientation: 'vertical' })
+		preview.update({ ...props, view: 'none', orientation: 'vertical' })
 		await expect.poll(() => inspect('vertical')).toEqual([12, 6, 12])
+		expect(part(root, '.so-splitter').classList.contains('so-splitter--view-none')).toBe(true)
 		expect(root.querySelectorAll('.so-splitter__grip')).toHaveLength(0)
 
 		await expect.poll(() => ready).toBe(true)
@@ -191,6 +192,7 @@ describe.each(FRAMEWORKS)('Splitter geometry · $id', ({ id }) => {
 		preview.update({ panels, orientation: 'vertical' })
 		await expect.poll(() => inspect('vertical')).toEqual([0, 4, 0])
 		await expect.poll(() => root.querySelectorAll('.so-splitter__grip').length).toBe(2)
+		expect(part(root, '.so-splitter').classList.contains('so-splitter--view-none')).toBe(false)
 	})
 })
 
@@ -216,10 +218,10 @@ it('renders a named icon only while the grip is shown', async () => {
 	await expect
 		.poll(() => root.querySelector('.so-splitter__grip')?.textContent)
 		.toBe('Custom icon')
-	ctrl.thumb = false
+	ctrl.view = 'none'
 	await expect.poll(() => root.querySelector('.so-splitter__grip')).toBeNull()
 	expect(root.querySelectorAll('[role="separator"]')).toHaveLength(2)
-	ctrl.thumb = true
+	ctrl.view = undefined
 	await expect
 		.poll(() => root.querySelector('.so-splitter__grip')?.textContent)
 		.toBe('Custom icon')
@@ -250,12 +252,14 @@ it('waits for hover intent and highlights a drag immediately', async () => {
 	const colors = () =>
 		[
 			getComputedStyle(handle, '::before').backgroundColor,
-			getComputedStyle(grip).borderTopColor,
+			getComputedStyle(grip, '::before').backgroundColor,
 			getComputedStyle(handle).color,
 		].map((color) => pixel([color]).join())
 
 	await userEvent.hover(panel)
 	const idle = colors()
+	const neutral400 = getComputedStyle(handle).getPropertyValue('--so-neutral-400')
+	expect(idle[1]).toBe(pixel([neutral400]).join())
 
 	await userEvent.hover(handle)
 	expect(getComputedStyle(handle, '::before').transitionDelay).toBe('0.1s')
@@ -264,12 +268,12 @@ it('waits for hover intent and highlights a drag immediately', async () => {
 	await userEvent.hover(panel)
 	root.style.setProperty('--so-splitter-hover-delay', '600ms')
 	await userEvent.hover(handle)
-	expect(getComputedStyle(grip).transitionDelay).toBe('0.6s')
+	expect(getComputedStyle(grip, '::before').transitionDelay).toBe('0.6s')
 	expect(colors()).toEqual(idle)
 
 	await userEvent.hover(panel)
 	expect(colors()).toEqual(idle)
-	expect(grip.getAnimations()).toHaveLength(0)
+	expect(grip.getAnimations({ subtree: true })).toHaveLength(0)
 
 	await userEvent.hover(handle)
 	await expect.poll(() => colors().every((color, index) => color !== idle[index])).toBe(true)
@@ -283,6 +287,7 @@ it('waits for hover intent and highlights a drag immediately', async () => {
 	try {
 		expect(handle.hasAttribute('data-dragging')).toBe(true)
 		expect(colors()).toEqual(active)
+		expect(getComputedStyle(grip, '::before').transitionProperty).toBe('none')
 		expect(getComputedStyle(handle, '::before').transitionProperty).toBe('none')
 	} finally {
 		await commands.mouseUp()

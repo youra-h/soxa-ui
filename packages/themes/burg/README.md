@@ -118,7 +118,10 @@ a range preview from a committed range.
 Table uses thin horizontal rules, tabular figures, and a compact 36px body
 row with 13px text at normal size. Scroller adds a 12px fade at edges with
 more content. Splitter draws a 1px divider and preserves a wider handle for
-resizing. DragAndDrop marks the item being moved with an outline and shadow.
+resizing. The grip defaults to a 24 px mark one neutral step above the divider (`view="line"`).
+Set `view="ribs"` for five strokes across the divider, `view="rails"` for two
+strokes alongside it, or `view="none"` to hide the grip. DragAndDrop marks the
+item being moved with an outline and shadow.
 
 Set `data-so-theme="burg"` or `data-so-theme="burg-dark"` on the document root
 or the container of the themed components. Load the stylesheet and register

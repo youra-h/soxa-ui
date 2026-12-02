@@ -19,6 +19,7 @@ import type {
 	TSkeletonAnimation,
 	TOrientation,
 	TSlideSnap,
+	TSplitterView,
 	TSliderTooltip,
 	TTabsAlignment,
 	TTabsPosition,
@@ -269,6 +270,8 @@ export const TOASTS_PLACEMENTS = enumOf<TToastsPlacement>()([
 
 /** Как тосты стоят в регионе: столбцом или стопкой. */
 export const TOASTS_LAYOUTS = enumOf<TToastsLayout>()(['list', 'cascade'])
+
+export const SPLITTER_VIEWS = enumOf<TSplitterView>()(['line', 'ribs', 'rails', 'none'])
 
 export const TOASTS_VIEWS = enumOf<TToastsItemView>()(['outlined', 'filled', 'soft'])
 

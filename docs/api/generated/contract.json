@@ -41167,14 +41167,15 @@
           "default": "undefined"
         },
         {
-          "name": "thumb",
-          "canonicalName": "thumb",
-          "type": "boolean | undefined",
-          "declaredType": "boolean",
+          "name": "view",
+          "canonicalName": "view",
+          "type": "\"none\" | undefined",
+          "declaredType": "TSplitterView",
+          "values": ["none"],
           "required": false,
-          "description": "Shows the grip in the middle of each handle.",
+          "description": "Grip appearance. Omit for the theme default or use 'none' to hide the grip.",
           "hasDefault": true,
-          "default": "true"
+          "default": "undefined"
         },
         {
           "name": "disabled",
@@ -41251,8 +41252,8 @@
           "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<number | undefined>) => void"
         },
         {
-          "name": "change:thumb",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<boolean>) => void"
+          "name": "change:view",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TSplitterView | undefined>) => void"
         },
         {
           "name": "change:disabled",
@@ -41283,7 +41284,7 @@
             "orientation": ":orientation",
             "offset": ":offset",
             "width": ":width",
-            "thumb": ":thumb",
+            "view": ":view",
             "disabled": ":disabled"
           },
           "events": {
@@ -41302,7 +41303,7 @@
             "change:orientation": "@change:orientation",
             "change:offset": "@change:offset",
             "change:width": "@change:width",
-            "change:thumb": "@change:thumb",
+            "change:view": "@change:view",
             "change:disabled": "@change:disabled",
             "change:sizes": "@change:sizes",
             "commit": "@commit",
@@ -41318,7 +41319,7 @@
             "orientation": "@update:orientation",
             "offset": "@update:offset",
             "width": "@update:width",
-            "thumb": "@update:thumb",
+            "view": "@update:view",
             "disabled": "@update:disabled"
           },
           "slots": { "default": { "name": "default", "syntax": "<template #default>" } }
@@ -41336,7 +41337,7 @@
             "orientation": "orientation",
             "offset": "offset",
             "width": "width",
-            "thumb": "thumb",
+            "view": "view",
             "disabled": "disabled"
           },
           "events": {
@@ -41355,7 +41356,7 @@
             "change:orientation": "onChangeOrientation",
             "change:offset": "onChangeOffset",
             "change:width": "onChangeWidth",
-            "change:thumb": "onChangeThumb",
+            "change:view": "onChangeView",
             "change:disabled": "onChangeDisabled",
             "change:sizes": "onChangeSizes",
             "commit": "onCommit",
@@ -41377,7 +41378,7 @@
             "orientation": "[orientation]",
             "offset": "[offset]",
             "width": "[width]",
-            "thumb": "[thumb]",
+            "view": "[view]",
             "disabled": "[disabled]"
           },
           "events": {
@@ -41396,7 +41397,7 @@
             "change:orientation": "(soChangeOrientation)",
             "change:offset": "(soChangeOffset)",
             "change:width": "(soChangeWidth)",
-            "change:thumb": "(soChangeThumb)",
+            "change:view": "(soChangeView)",
             "change:disabled": "(soChangeDisabled)",
             "change:sizes": "(soChangeSizes)",
             "commit": "(soCommit)",
@@ -41412,7 +41413,7 @@
             "orientation": "(orientationChange)",
             "offset": "(offsetChange)",
             "width": "(widthChange)",
-            "thumb": "(thumbChange)",
+            "view": "(viewChange)",
             "disabled": "(disabledChange)"
           },
           "slots": { "default": { "name": "default", "syntax": "<ng-content>" } }
@@ -41430,7 +41431,7 @@
             "orientation": "orientation",
             "offset": "offset",
             "width": "width",
-            "thumb": "thumb",
+            "view": "view",
             "disabled": "disabled"
           },
           "events": {
@@ -41449,7 +41450,7 @@
             "change:orientation": "onChangeOrientation",
             "change:offset": "onChangeOffset",
             "change:width": "onChangeWidth",
-            "change:thumb": "onChangeThumb",
+            "change:view": "onChangeView",
             "change:disabled": "onChangeDisabled",
             "change:sizes": "onChangeSizes",
             "commit": "onCommit",
@@ -41472,7 +41473,7 @@
             "orientation": "orientation",
             "offset": "offset",
             "width": "width",
-            "thumb": "thumb",
+            "view": "view",
             "disabled": "disabled"
           },
           "events": {
@@ -41491,7 +41492,7 @@
             "change:orientation": "onChangeOrientation",
             "change:offset": "onChangeOffset",
             "change:width": "onChangeWidth",
-            "change:thumb": "onChangeThumb",
+            "change:view": "onChangeView",
             "change:disabled": "onChangeDisabled",
             "change:sizes": "onChangeSizes",
             "commit": "onCommit",
@@ -41514,7 +41515,7 @@
             "orientation": "orientation",
             "offset": "offset",
             "width": "width",
-            "thumb": "thumb",
+            "view": "view",
             "disabled": "disabled"
           },
           "events": {
@@ -41533,7 +41534,7 @@
             "change:orientation": "addEventListener('so:change:orientation', handler)",
             "change:offset": "addEventListener('so:change:offset', handler)",
             "change:width": "addEventListener('so:change:width', handler)",
-            "change:thumb": "addEventListener('so:change:thumb', handler)",
+            "change:view": "addEventListener('so:change:view', handler)",
             "change:disabled": "addEventListener('so:change:disabled', handler)",
             "change:sizes": "addEventListener('so:change:sizes', handler)",
             "commit": "addEventListener('so:commit', handler)",

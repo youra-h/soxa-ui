@@ -1,6 +1,7 @@
 import { expect, it, onTestFinished } from 'vitest'
+import { commands, userEvent } from 'vitest/browser'
 import { h, nextTick, ref } from 'vue'
-import { createEngineToasts } from '@soxa-ui/core'
+import { createEngineToasts, TSplitter } from '@soxa-ui/core'
 import {
 	Alert,
 	Button,
@@ -15,13 +16,14 @@ import {
 	Rating,
 	Select,
 	Slider,
+	Splitter,
 	Switch,
 	Textarea,
 	Toasts,
 	ToggleButton,
 	ToggleGroup,
 } from '@soxa-ui/vue'
-import { find, style } from './colors'
+import { find, pixel, style } from './colors'
 import { render } from './render'
 
 import '@soxa-ui/theme-burg'
@@ -37,6 +39,122 @@ function themeColor(root: HTMLElement, token: string): string {
 	probe.remove()
 	return color
 }
+
+it.each(themes)(
+	'waits for Splitter hover and highlights a drag immediately in %s',
+	async (theme) => {
+		const ctrl = new TSplitter({ panels: [{ id: 'files' }, { id: 'editor' }] })
+		const scene = render({
+			render: () =>
+				h(Splitter, { ctrl, 'data-so-theme': theme, style: { width: '400px' } }, () => [
+					h(Splitter.Panel, { panel: 'files' }, () => 'Files'),
+					h(Splitter.Handle, { panel: 'files', aria_label: 'Files' }),
+					h(Splitter.Panel, { panel: 'editor' }, () => 'Editor'),
+				]),
+		})
+		const root = find('.so-splitter', scene)
+		const panel = find('.so-splitter__panel', root)
+		const handle = find('[role="separator"]', root)
+		const grip = find('.so-splitter__grip', handle)
+		const colors = () =>
+			[
+				style(handle, '::before').backgroundColor,
+				style(grip, '::before').backgroundColor,
+			].map((color) => pixel([color]))
+		const themeColors = (divider: string, mark: string) =>
+			[divider, mark].map((token) => pixel([themeColor(root, token)]))
+		const idle = themeColors('neutral-300', 'neutral-400')
+		const hover = themeColors('focus-edge', 'muted')
+		const active = themeColors('text', 'muted')
+
+		await userEvent.hover(panel)
+		grip.style.color = 'red'
+		expect(colors()).toEqual(idle)
+		grip.style.removeProperty('color')
+		await userEvent.hover(handle)
+		expect(style(handle, '::before').transitionDelay).toBe('0.1s')
+
+		await userEvent.hover(panel)
+		root.style.setProperty('--so-splitter-hover-delay', '600ms')
+		await userEvent.hover(handle)
+		expect(colors()).toEqual(idle)
+		await userEvent.hover(panel)
+		expect(colors()).toEqual(idle)
+
+		await userEvent.hover(handle)
+		await expect.poll(colors).toEqual(hover)
+		await userEvent.hover(panel)
+		await userEvent.hover(handle)
+		await commands.mouseDown()
+		try {
+			expect(handle.hasAttribute('data-dragging')).toBe(true)
+			expect(colors()).toEqual(active)
+		} finally {
+			await commands.mouseUp()
+		}
+	},
+)
+
+it.each(themes)('draws and rotates the Splitter grip views in %s', async (theme) => {
+	const ctrl = new TSplitter({ view: 'ribs', panels: [{ id: 'files' }, { id: 'editor' }] })
+	const scene = render({
+		render: () =>
+			h(Splitter, { ctrl, style: { width: '400px' }, 'data-so-theme': theme }, () => [
+				h(Splitter.Panel, { panel: 'files' }, () => 'Files'),
+				h(Splitter.Handle, { panel: 'files', aria_label: 'Files' }),
+				h(Splitter.Panel, { panel: 'editor' }, () => 'Editor'),
+			]),
+	})
+	const root = find('.so-splitter', scene)
+	const grip = find('.so-splitter__grip', root)
+	const shape = () => style(grip, '::before')
+
+	expect(style(grip).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+	expect(style(grip).boxShadow).toBe('none')
+	expect(shape().height).toBe('1px')
+	expect(shape().boxShadow.match(/-?[24]px/g)).toEqual(['-4px', '-2px', '2px', '4px'])
+	expect(style(grip).rotate).toBe('none')
+
+	ctrl.orientation = 'vertical'
+	await nextTick()
+	expect(style(grip).rotate).toBe('90deg')
+
+	ctrl.view = 'rails'
+	await nextTick()
+	expect(style(grip).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+	expect(style(grip).boxShadow).toBe('none')
+	expect(shape().height).toBe('20px')
+	expect(shape().borderInlineStartWidth).toBe('1px')
+	expect(shape().borderInlineEndWidth).toBe('1px')
+	expect(style(grip).rotate).toBe('90deg')
+
+	const handle = find('[role="separator"]', root)
+	for (const orientation of ['horizontal', 'vertical'] as const) {
+		ctrl.orientation = orientation
+		const dividerDimension = orientation === 'horizontal' ? 'width' : 'height'
+		for (const width of [undefined, 1, 4, 12]) {
+			ctrl.width = width
+			ctrl.view = 'rails'
+			await nextTick()
+			const dividerWidth = parseFloat(style(handle, '::before')[dividerDimension])
+			const railsWidth = parseFloat(shape().width)
+			expect(
+				(railsWidth - dividerWidth) / 2 - parseFloat(shape().borderInlineStartWidth),
+			).toBe(1)
+
+			ctrl.view = 'ribs'
+			await nextTick()
+			expect((parseFloat(shape().width) - dividerWidth) / 2).toBe(2)
+		}
+	}
+
+	ctrl.view = 'line'
+	await nextTick()
+	expect(shape().width).toBe('12px')
+	expect(shape().height).toBe('24px')
+	expect(shape().boxShadow).toBe('none')
+	expect(style(grip).rotate).toBe('90deg')
+})
 
 it.each(themes)('colors all Button views in %s', (theme) => {
 	const scene = render({

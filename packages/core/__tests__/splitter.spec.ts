@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { TSplitter } from '@soxa-ui/core'
+import { TSplitter, TSplitterHandle } from '@soxa-ui/core'
 
 const panels = [
 	{ id: 'files', defaultSize: 25, minSize: 15, maxSize: 45, collapsible: true },
@@ -8,6 +8,33 @@ const panels = [
 ]
 
 describe('Splitter', () => {
+	it('switches the grip view without changing the layout', () => {
+		const splitter = new TSplitter({ panels, view: 'none' })
+		const handle = new TSplitterHandle({ panel: 'files' })
+		const changeView = vi.fn()
+		splitter.events.on('change:view', changeView)
+		handle.sync(splitter)
+
+		expect(splitter.classes.toArray()).toContain('so-splitter--view-none')
+		expect(splitter.getProps().view).toBe('none')
+		expect(handle.thumbShown).toBe(false)
+
+		splitter.view = 'grooved'
+		splitter.view = 'grooved'
+		handle.sync(splitter)
+		expect(changeView).toHaveBeenCalledExactlyOnceWith({
+			oldValue: 'none',
+			newValue: 'grooved',
+		})
+		expect(splitter.classes.toArray()).not.toContain('so-splitter--view-none')
+		expect(splitter.classes.toArray()).toContain('so-splitter--view-grooved')
+		expect(handle.thumbShown).toBe(true)
+
+		splitter.view = undefined
+		expect(splitter.classes.toArray()).not.toContain('so-splitter--view-grooved')
+		expect(splitter.sizes).toEqual([25, 50, 25])
+	})
+
 	it('clamps the affected pair and commits once after dragging', () => {
 		const splitter = new TSplitter({ panels })
 		const commit = vi.fn()

@@ -109,6 +109,13 @@ declare module '@soxa-ui/core' {
 		ring: true
 	}
 
+	/** The grip on a Splitter divider. Without a view: a single mark on the divider. */
+	interface ISplitterViews {
+		line: true
+		ribs: true
+		rails: true
+	}
+
 	/** The shape of a skeleton. Without a shape — `rounded`. */
 	interface ISkeletonShapes {
 		rect: true
