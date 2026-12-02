@@ -40,6 +40,7 @@ const REGISTRIES: Record<string, { modifier: string; blocks: readonly string[] |
 	},
 	IBackdropViews: { modifier: 'view', blocks: ['so-backdrop'] },
 	ITabsViews: { modifier: 'view', blocks: ['so-tabs'] },
+	ISplitterViews: { modifier: 'view', blocks: ['so-splitter'] },
 	ICheckBoxViews: { modifier: 'view', blocks: ['so-check-box'] },
 	IRadioGroupViews: { modifier: 'view', blocks: ['so-radio-group-item'] },
 	IAvatarShapes: { modifier: 'shape', blocks: ['so-avatar'] },

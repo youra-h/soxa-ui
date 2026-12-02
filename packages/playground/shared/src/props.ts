@@ -4,7 +4,6 @@ import { underscorePropNaming } from '@soxa-ui/setup'
 import {
 	COMPONENT_SIZES,
 	BUTTON_VIEWS,
-	BURG_SPLITTER_VIEWS,
 	BADGE_VIEWS,
 	ALERT_VIEWS,
 	BACKDROP_VIEWS,
@@ -39,6 +38,7 @@ import {
 	SKELETON_SHAPES,
 	SLIDE_SNAPS,
 	SLIDER_TOOLTIPS,
+	SPLITTER_VIEWS,
 	TABLE_COLUMN_FITS,
 	TABLE_REORDER_PREVIEWS,
 	TABLE_RESIZE_PREVIEWS,
@@ -620,7 +620,7 @@ const OPTIONS: Record<string, Record<string, readonly string[]>> = {
 	menu: { placement: MENU_PLACEMENTS, openOn: MENU_OPEN_ONS },
 	tooltip: { placement: TOOLTIP_PLACEMENTS, type: TOOLTIP_TYPES },
 	slider: { snap: SLIDE_SNAPS, tooltip: SLIDER_TOOLTIPS },
-	splitter: { view: ['none'] },
+	splitter: { view: SPLITTER_VIEWS },
 	calendar: { mode: CALENDAR_MODES },
 	'date-input': { kind: DATE_INPUT_KINDS, timePrecision: TIME_PRECISIONS },
 	'date-picker': { mode: DATE_PICKER_MODES, swipe: SWIPES },
@@ -688,7 +688,7 @@ export const PREVIEW_PROPS: Readonly<Record<string, Readonly<Record<string, unkn
 	badge: { value: 8 },
 	avatar: { initials: 'AL', aria_label: 'Ada Lovelace' },
 	'avatar-group': { overflow: 3 },
-	splitter: { panels: SPLITTER_PANELS },
+	splitter: { panels: SPLITTER_PANELS, view: 'ribs' },
 	'file-upload': { multiple: true, maxFiles: 4, maxFileSize: 10_000_000 },
 	'code-block': {
 		language: 'typescript',
@@ -1315,12 +1315,6 @@ const BURG_STANDARD_VARIANTS = [
 
 function burgControls(componentId: string, controls: TPropControl[]): TPropControl[] {
 	if (componentId === 'alert') return controls
-
-	if (componentId === 'splitter') {
-		return controls.map((control) =>
-			control.name === 'view' ? { ...control, options: BURG_SPLITTER_VIEWS } : control,
-		)
-	}
 
 	if (!BURG_VARIANT_COMPONENTS.has(componentId)) {
 		return controls.filter(({ name }) => name !== 'variant')
