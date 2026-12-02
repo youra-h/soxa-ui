@@ -60,19 +60,20 @@
 
 	&:where(.so-splitter--view-ribs, .so-splitter--view-rails) {
 		> :where(.so-splitter__thumb) > :where(.so-splitter__grip:empty) {
-			min-inline-size: 10px;
-			min-block-size: 24px;
+			min-inline-size: 0;
+			min-block-size: 0;
 			border: 0;
-			border-radius: 0;
+			background-color: transparent;
 			color: var(--so-burg-splitter-line);
 
 			&::before {
 				content: '';
+				/* Both grip patterns extend 2px beyond each edge of the divider. */
+				inline-size: calc(var(--so-splitter-width, var(--so-burg-splitter-rule)) + 4px);
 			}
 
 			@media (forced-colors: active) {
 				forced-color-adjust: none;
-				background-color: Canvas;
 			}
 		}
 
@@ -85,24 +86,20 @@
 
 	&:where(.so-splitter--view-ribs)
 		> :where(.so-splitter__thumb)
-		> :where(.so-splitter__grip:empty) {
-		min-inline-size: 9px;
-
-		&::before {
-			inline-size: 7px;
-			block-size: 1px;
-			border-radius: 1px;
-			background-color: currentColor;
-			box-shadow:
-				0 -5px currentColor,
-				0 5px currentColor;
-		}
+		> :where(.so-splitter__grip:empty)::before {
+		block-size: 1px;
+		border-radius: 1px;
+		background-color: currentColor;
+		box-shadow:
+			0 -4px currentColor,
+			0 -2px currentColor,
+			0 2px currentColor,
+			0 4px currentColor;
 	}
 
 	&:where(.so-splitter--view-rails)
 		> :where(.so-splitter__thumb)
 		> :where(.so-splitter__grip:empty)::before {
-		inline-size: 5px;
 		block-size: 20px;
 		border-inline: 1px solid currentColor;
 	}

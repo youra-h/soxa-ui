@@ -103,9 +103,10 @@ it.each(themes)('draws and rotates the Splitter grip views in %s', async (theme)
 	const grip = find('.so-splitter__grip', root)
 	const shape = () => style(grip, '::before')
 
-	expect(shape().width).toBe('7px')
+	expect(style(grip).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+	expect(style(grip).boxShadow).toBe('none')
 	expect(shape().height).toBe('1px')
-	expect(shape().boxShadow).not.toBe('none')
+	expect(shape().boxShadow.match(/-?[24]px/g)).toEqual(['-4px', '-2px', '2px', '4px'])
 	expect(style(grip).rotate).toBe('none')
 
 	ctrl.orientation = 'vertical'
@@ -114,10 +115,32 @@ it.each(themes)('draws and rotates the Splitter grip views in %s', async (theme)
 
 	ctrl.view = 'rails'
 	await nextTick()
+	expect(style(grip).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+	expect(style(grip).boxShadow).toBe('none')
 	expect(shape().height).toBe('20px')
 	expect(shape().borderInlineStartWidth).toBe('1px')
 	expect(shape().borderInlineEndWidth).toBe('1px')
 	expect(style(grip).rotate).toBe('90deg')
+
+	const handle = find('[role="separator"]', root)
+	for (const orientation of ['horizontal', 'vertical'] as const) {
+		ctrl.orientation = orientation
+		const dividerDimension = orientation === 'horizontal' ? 'width' : 'height'
+		for (const width of [undefined, 1, 4, 12]) {
+			ctrl.width = width
+			ctrl.view = 'rails'
+			await nextTick()
+			const dividerWidth = parseFloat(style(handle, '::before')[dividerDimension])
+			const railsWidth = parseFloat(shape().width)
+			expect(
+				(railsWidth - dividerWidth) / 2 - parseFloat(shape().borderInlineStartWidth),
+			).toBe(1)
+
+			ctrl.view = 'ribs'
+			await nextTick()
+			expect((parseFloat(shape().width) - dividerWidth) / 2).toBe(2)
+		}
+	}
 
 	ctrl.view = 'capsule'
 	await nextTick()
