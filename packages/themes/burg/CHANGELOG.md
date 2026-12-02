@@ -1,5 +1,16 @@
 # @soxa-ui/theme-burg
 
+## 0.2.4
+
+### Patch Changes
+
+- 559d4a6: Draw the default Splitter grip as a 24 px mark one neutral palette step above the divider, add five crossbars (`ribs`) and two parallel rails (`rails`) that follow the divider width, and highlight the divider only after the pointer rests on its handle.
+- Updated dependencies [22ec275]
+- Updated dependencies [22ec275]
+  - @soxa-ui/core@2.0.0
+  - @soxa-ui/setup@2.0.0
+  - @soxa-ui/theme-base@0.7.2
+
 ## 0.2.3
 
 ### Patch Changes

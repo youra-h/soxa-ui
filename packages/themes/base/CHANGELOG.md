@@ -1,5 +1,14 @@
 # @soxa-ui/theme-base
 
+## 0.7.2
+
+### Patch Changes
+
+- 22ec275: Document Splitter's root view modifier and the built-in `none` setting in the theme contract.
+- Updated dependencies [22ec275]
+  - @soxa-ui/core@2.0.0
+  - @soxa-ui/plugins@2.0.0
+
 ## 0.7.1
 
 ### Patch Changes

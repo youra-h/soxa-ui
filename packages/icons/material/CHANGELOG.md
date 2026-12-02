@@ -1,5 +1,12 @@
 # @soxa-ui/icons-material
 
+## 0.3.6
+
+### Patch Changes
+
+- Updated dependencies [22ec275]
+  - @soxa-ui/setup@2.0.0
+
 ## 0.3.5
 
 ### Patch Changes

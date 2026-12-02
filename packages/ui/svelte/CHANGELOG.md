@@ -1,5 +1,19 @@
 # @soxa-ui/svelte
 
+## 2.0.0
+
+### Major Changes
+
+- 22ec275: Replace Splitter's `thumb` option with `view`. Use `view="none"` or `splitter.view = 'none'` to hide the grip, omit the option to restore the theme default, and use `change:view` for updates. See the [2.0.0 upgrade guide](docs/upgrade/2.0.0.md).
+
+### Patch Changes
+
+- 60c566e: Expose adapter building blocks for components authored outside Soxa UI.
+- Updated dependencies [22ec275]
+  - @soxa-ui/core@2.0.0
+  - @soxa-ui/setup@2.0.0
+  - @soxa-ui/plugins@2.0.0
+
 ## 1.0.1
 
 ### Patch Changes
