@@ -3,7 +3,7 @@
     "id": "splitter-view-replaces-thumb",
     "baseline": "f2ebdfc2f5f1011eed180c6dc0dc70fbeaa3632f4f5e8c29e6e015f61927ea25",
     "impact": "breaking",
-    "guide": "docs/upgrade/splitter-view.md",
+    "guide": "docs/upgrade/2.0.0.md",
     "changeset": "replace-splitter-thumb",
     "reason": "Splitter replaces its boolean thumb input, controller property and change event with an optional view and change:view. Use none to hide the grip or omit view to restore the default. Adapter bindings derive the corresponding new prop and event names.",
     "changes": [
@@ -25,7 +25,7 @@
     "id": "splitter-view-theme-appearance",
     "baseline": "f2ebdfc2f5f1011eed180c6dc0dc70fbeaa3632f4f5e8c29e6e015f61927ea25",
     "impact": "compatible",
-    "guide": "docs/upgrade/splitter-view.md",
+    "guide": "docs/upgrade/2.0.0.md",
     "reason": "The base theme contract records an additional use of the existing view modifier. Oren and Burg augment the new Splitter registry and draw a divider mark at the next neutral palette step by default. Existing theme type names and class selectors still work.",
     "changes": [
       "119e6966a95bb9a9a6be424b0fc706c3309442d98df3fccd7d28e58f555b4b55",
