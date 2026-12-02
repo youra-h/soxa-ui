@@ -89,6 +89,43 @@ it.each(themes)(
 	},
 )
 
+it.each(themes)('draws and rotates the Splitter grip views in %s', async (theme) => {
+	const ctrl = new TSplitter({ view: 'ribs', panels: [{ id: 'files' }, { id: 'editor' }] })
+	const scene = render({
+		render: () =>
+			h(Splitter, { ctrl, style: { width: '400px' }, 'data-so-theme': theme }, () => [
+				h(Splitter.Panel, { panel: 'files' }, () => 'Files'),
+				h(Splitter.Handle, { panel: 'files', aria_label: 'Files' }),
+				h(Splitter.Panel, { panel: 'editor' }, () => 'Editor'),
+			]),
+	})
+	const root = find('.so-splitter', scene)
+	const grip = find('.so-splitter__grip', root)
+	const shape = () => style(grip, '::before')
+
+	expect(shape().width).toBe('7px')
+	expect(shape().height).toBe('1px')
+	expect(shape().boxShadow).not.toBe('none')
+	expect(style(grip).rotate).toBe('none')
+
+	ctrl.orientation = 'vertical'
+	await nextTick()
+	expect(style(grip).rotate).toBe('90deg')
+
+	ctrl.view = 'rails'
+	await nextTick()
+	expect(shape().height).toBe('20px')
+	expect(shape().borderInlineStartWidth).toBe('1px')
+	expect(shape().borderInlineEndWidth).toBe('1px')
+	expect(style(grip).rotate).toBe('90deg')
+
+	ctrl.view = 'capsule'
+	await nextTick()
+	expect(shape().content).toBe('none')
+	expect(style(grip).borderRadius).toBe('9999px')
+	expect(style(grip).rotate).toBe('none')
+})
+
 it.each(themes)('colors all Button views in %s', (theme) => {
 	const scene = render({
 		render: () =>

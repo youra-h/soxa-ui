@@ -41,6 +41,10 @@ declare module '@soxa-ui/core' {
 		frosted: true
 	}
 
+	interface ISplitterViews {
+		grooved: true
+	}
+
 	interface ITabsViews {
 		pills: true
 		cards: true

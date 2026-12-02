@@ -1623,7 +1623,7 @@ export class SidebarPreview implements TFixture {
 				[orientation]="orientation()"
 				[offset]="offset()"
 				[width]="width()"
-				[thumb]="thumb()"
+				[view]="view()"
 				[disabled]="disabled()"
 				[panels]="panels()"
 			>
@@ -1659,7 +1659,7 @@ export class SplitterPreview implements TFixture {
 	readonly orientation = input<TSplitterComponent['orientation']>()
 	readonly offset = input<TSplitterComponent['offset']>()
 	readonly width = input<TSplitterComponent['width']>()
-	readonly thumb = input<TSplitterComponent['thumb']>()
+	readonly view = input<TSplitterComponent['view']>()
 	readonly disabled = input<TSplitterComponent['disabled']>()
 	readonly panels = input<TSplitterComponent['panels']>()
 	readonly copy = viewChild.required(CopyDirective)

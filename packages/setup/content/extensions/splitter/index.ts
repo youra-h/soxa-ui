@@ -62,7 +62,7 @@ export class TSplitterPartExtension {
 			owner.events.on('change:orientation', sync)
 			owner.events.on('change:disabled', sync)
 			owner.events.on('change:activeThumb', sync)
-			if (isHandle) owner.events.on('change:thumb', sync)
+			if (isHandle) owner.events.on('change:view', sync)
 			sync()
 		})
 
@@ -73,7 +73,7 @@ export class TSplitterPartExtension {
 			owner.events.off('change:orientation', sync)
 			owner.events.off('change:disabled', sync)
 			owner.events.off('change:activeThumb', sync)
-			if (isHandle) owner.events.off('change:thumb', sync)
+			if (isHandle) owner.events.off('change:view', sync)
 			part.sync(null)
 			if (isHandle) part.aria.remove('aria-controls')
 			else part.attrs.remove('id')

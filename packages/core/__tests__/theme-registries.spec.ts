@@ -13,6 +13,7 @@ import type {
 	TRadioGroupView,
 	TSkeletonAnimation,
 	TSkeletonShape,
+	TSplitterView,
 	TTabsView,
 	TTagsView,
 } from '@soxa-ui/core'
@@ -41,6 +42,7 @@ describe('реестры значений оформления', () => {
 			checkBoxView: true satisfies TExact<TCheckBoxView, 'bare' | 'boxed'>,
 			radioGroupView: true satisfies TExact<TRadioGroupView, 'pip' | 'halo'>,
 			skeletonShape: true satisfies TExact<TSkeletonShape, 'square' | 'pill'>,
+			splitterView: true satisfies TExact<TSplitterView, 'none' | 'grooved'>,
 			skeletonAnimation: true satisfies TExact<TSkeletonAnimation, 'shimmer' | 'blink'>,
 		}
 

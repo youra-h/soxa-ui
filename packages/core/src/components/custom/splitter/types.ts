@@ -1,4 +1,4 @@
-import type { TOrientation, TValuePayload } from '../../../common'
+import type { TOrientation, TThemeRegistry, TValuePayload } from '../../../common'
 import type {
 	IComponentView,
 	IComponentViewProps,
@@ -6,6 +6,11 @@ import type {
 } from '../../base/component-view'
 import type { TSlideEdge } from '../slide'
 import type { ISplitterPanelConfig } from './panel/types'
+
+export interface ISplitterViews extends TThemeRegistry {}
+
+/** Theme-defined grip treatment. The built-in `none` hides the grip. */
+export type TSplitterView = 'none' | Extract<keyof ISplitterViews, string>
 
 export interface ISplitterProps extends IComponentViewProps {
 	/** Panel configuration in the same order as the rendered panels. Sizes are percentages. */
@@ -16,8 +21,8 @@ export interface ISplitterProps extends IComponentViewProps {
 	offset?: number
 	/** Width of the divider and its hit area in pixels. Defaults to the theme's size scale. */
 	width?: number
-	/** Shows the grip in the middle of each handle. */
-	thumb?: boolean
+	/** Grip appearance. Omit for the theme default or use 'none' to hide the grip. */
+	view?: TSplitterView
 	disabled?: boolean
 }
 
@@ -26,7 +31,7 @@ export type TSplitterEvents = TComponentViewEvents & {
 	'change:orientation': (payload: TValuePayload<TOrientation>) => void
 	'change:offset': (payload: TValuePayload<number>) => void
 	'change:width': (payload: TValuePayload<number | undefined>) => void
-	'change:thumb': (payload: TValuePayload<boolean>) => void
+	'change:view': (payload: TValuePayload<TSplitterView | undefined>) => void
 	'change:disabled': (payload: TValuePayload<boolean>) => void
 	'change:sizes': (payload: TValuePayload<readonly number[]>) => void
 	'change:activeThumb': (payload: TValuePayload<number | undefined>) => void
@@ -38,7 +43,7 @@ export interface ISplitter extends IComponentView<ISplitterProps, TSplitterEvent
 	orientation: TOrientation
 	offset: number
 	width: number | undefined
-	thumb: boolean
+	view: TSplitterView | undefined
 	readonly splitterStyle: Record<string, string>
 	disabled: boolean
 	readonly sizes: readonly number[]

@@ -158,8 +158,9 @@ describe.each(FRAMEWORKS)('Splitter geometry · $id', ({ id }) => {
 		preview.update({ ...props, offset: 0 })
 		await expect.poll(() => inspect('horizontal')).toEqual([0, 6, 0])
 
-		preview.update({ ...props, thumb: false, orientation: 'vertical' })
+		preview.update({ ...props, view: 'none', orientation: 'vertical' })
 		await expect.poll(() => inspect('vertical')).toEqual([12, 6, 12])
+		expect(part(root, '.so-splitter').classList.contains('so-splitter--view-none')).toBe(true)
 		expect(root.querySelectorAll('.so-splitter__grip')).toHaveLength(0)
 
 		await expect.poll(() => ready).toBe(true)
@@ -191,6 +192,7 @@ describe.each(FRAMEWORKS)('Splitter geometry · $id', ({ id }) => {
 		preview.update({ panels, orientation: 'vertical' })
 		await expect.poll(() => inspect('vertical')).toEqual([0, 4, 0])
 		await expect.poll(() => root.querySelectorAll('.so-splitter__grip').length).toBe(2)
+		expect(part(root, '.so-splitter').classList.contains('so-splitter--view-none')).toBe(false)
 	})
 })
 
@@ -216,10 +218,10 @@ it('renders a named icon only while the grip is shown', async () => {
 	await expect
 		.poll(() => root.querySelector('.so-splitter__grip')?.textContent)
 		.toBe('Custom icon')
-	ctrl.thumb = false
+	ctrl.view = 'none'
 	await expect.poll(() => root.querySelector('.so-splitter__grip')).toBeNull()
 	expect(root.querySelectorAll('[role="separator"]')).toHaveLength(2)
-	ctrl.thumb = true
+	ctrl.view = undefined
 	await expect
 		.poll(() => root.querySelector('.so-splitter__grip')?.textContent)
 		.toBe('Custom icon')

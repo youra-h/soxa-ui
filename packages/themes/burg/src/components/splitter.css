@@ -1,4 +1,8 @@
-:where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
+:where(.so-splitter):where(
+	[data-so-theme='burg'],
+	[data-so-theme='burg-dark'],
+	:is([data-so-theme='burg'], [data-so-theme='burg-dark']) *
+) {
 	:where(.so-splitter__thumb) {
 		--so-burg-splitter-line: var(--so-burg-border);
 		--so-burg-splitter-rule: 1px;
@@ -30,7 +34,7 @@
 		}
 	}
 
-	:where(.so-splitter[data-orientation='vertical']) > :where(.so-splitter__thumb)::before {
+	&:where([data-orientation='vertical']) > :where(.so-splitter__thumb)::before {
 		inline-size: 100%;
 		block-size: var(--so-splitter-width, var(--so-burg-splitter-rule));
 	}
@@ -47,11 +51,60 @@
 		padding: 2px 3px;
 	}
 
-	:where(.so-splitter[data-orientation='vertical'])
+	&:where([data-orientation='vertical'])
 		> :where(.so-splitter__thumb)
 		> :where(.so-splitter__grip) {
 		min-inline-size: 24px;
 		min-block-size: 6px;
+	}
+
+	&:where(.so-splitter--view-ribs, .so-splitter--view-rails) {
+		> :where(.so-splitter__thumb) > :where(.so-splitter__grip:empty) {
+			min-inline-size: 10px;
+			min-block-size: 24px;
+			border: 0;
+			border-radius: 0;
+			color: var(--so-burg-splitter-line);
+
+			&::before {
+				content: '';
+			}
+
+			@media (forced-colors: active) {
+				forced-color-adjust: none;
+				background-color: Canvas;
+			}
+		}
+
+		&:where([data-orientation='vertical'])
+			> :where(.so-splitter__thumb)
+			> :where(.so-splitter__grip:empty) {
+			rotate: 90deg;
+		}
+	}
+
+	&:where(.so-splitter--view-ribs)
+		> :where(.so-splitter__thumb)
+		> :where(.so-splitter__grip:empty) {
+		min-inline-size: 9px;
+
+		&::before {
+			inline-size: 7px;
+			block-size: 1px;
+			border-radius: 1px;
+			background-color: currentColor;
+			box-shadow:
+				0 -5px currentColor,
+				0 5px currentColor;
+		}
+	}
+
+	&:where(.so-splitter--view-rails)
+		> :where(.so-splitter__thumb)
+		> :where(.so-splitter__grip:empty)::before {
+		inline-size: 5px;
+		block-size: 20px;
+		border-inline: 1px solid currentColor;
 	}
 
 	@media (hover: hover) {
@@ -64,7 +117,9 @@
 			}
 
 			> :where(.so-splitter__grip) {
-				transition: border-color 0s var(--so-splitter-hover-delay, 100ms);
+				transition-property: border-color, color;
+				transition-duration: 0s;
+				transition-delay: var(--so-splitter-hover-delay, 100ms);
 			}
 		}
 	}

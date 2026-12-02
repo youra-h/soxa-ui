@@ -23,7 +23,7 @@ export const SplitterInputNames = [
 	'orientation',
 	'offset',
 	'width',
-	'thumb',
+	'view',
 	'disabled',
 ] as const
 export const SplitterOutputNames = [
@@ -31,7 +31,7 @@ export const SplitterOutputNames = [
 	'soChangeOrientation',
 	'soChangeOffset',
 	'soChangeWidth',
-	'soChangeThumb',
+	'soChangeView',
 	'soChangeDisabled',
 	'soChangeSizes',
 	'soCommit',
@@ -43,7 +43,7 @@ export const SplitterOutputNames = [
 	'orientationChange',
 	'offsetChange',
 	'widthChange',
-	'thumbChange',
+	'viewChange',
 	'disabledChange',
 ] as const
 
@@ -58,7 +58,7 @@ export const SplitterOutputNames = [
 		'orientation',
 		'offset',
 		'width',
-		{ name: 'thumb', transform: booleanInput },
+		'view',
 		{ name: 'disabled', transform: booleanInput },
 	],
 	outputs: [...SplitterOutputNames],
@@ -87,7 +87,7 @@ export abstract class TSplitterSurface<TInstance extends IEntity> extends TViewS
 	declare orientation: TInputValue<typeof descriptor, 'orientation'>
 	declare offset: TInputValue<typeof descriptor, 'offset'>
 	declare width: TInputValue<typeof descriptor, 'width'>
-	declare thumb: TInputValue<typeof descriptor, 'thumb'>
+	declare view: TInputValue<typeof descriptor, 'view'>
 	declare disabled: TInputValue<typeof descriptor, 'disabled'>
 	declare readonly soBundleCreate: TOutputEmitter<typeof descriptor, 'bundle:create'>
 	declare readonly soPluginEvent: TOutputEmitter<typeof descriptor, 'plugin:event'>
@@ -104,7 +104,7 @@ export abstract class TSplitterSurface<TInstance extends IEntity> extends TViewS
 	declare readonly soChangeOrientation: TOutputEmitter<typeof descriptor, 'change:orientation'>
 	declare readonly soChangeOffset: TOutputEmitter<typeof descriptor, 'change:offset'>
 	declare readonly soChangeWidth: TOutputEmitter<typeof descriptor, 'change:width'>
-	declare readonly soChangeThumb: TOutputEmitter<typeof descriptor, 'change:thumb'>
+	declare readonly soChangeView: TOutputEmitter<typeof descriptor, 'change:view'>
 	declare readonly soChangeDisabled: TOutputEmitter<typeof descriptor, 'change:disabled'>
 	declare readonly soChangeSizes: TOutputEmitter<typeof descriptor, 'change:sizes'>
 	declare readonly soCommit: TOutputEmitter<typeof descriptor, 'commit'>
@@ -118,6 +118,6 @@ export abstract class TSplitterSurface<TInstance extends IEntity> extends TViewS
 	declare readonly orientationChange: TModelEmitter<typeof descriptor, 'orientation'>
 	declare readonly offsetChange: TModelEmitter<typeof descriptor, 'offset'>
 	declare readonly widthChange: TModelEmitter<typeof descriptor, 'width'>
-	declare readonly thumbChange: TModelEmitter<typeof descriptor, 'thumb'>
+	declare readonly viewChange: TModelEmitter<typeof descriptor, 'view'>
 	declare readonly disabledChange: TModelEmitter<typeof descriptor, 'disabled'>
 }

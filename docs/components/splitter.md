@@ -29,5 +29,10 @@ accessible name for each handle. Drag it or focus it and use the arrow keys alon
 axis. Enter collapses or restores a panel marked `collapsible`. Use
 `orientation="vertical"` to stack panels.
 
+Omit `view` to use the theme's default grip. Burg also provides `view="capsule"`,
+`view="ribs"` (three thin strokes), and `view="rails"` (two parallel strokes).
+Use `view="none"` in any theme to hide the grip and its optional `icon` slot.
+The divider can still be resized with a pointer or the keyboard.
+
 See the [generated API contract](../api/generated/contract.json) for the owner, panel and
-handle and the [upgrade guide](../upgrade/splitter.md) for shared orientation types.
+handle and the [upgrade guide](../upgrade/splitter.md) for shared orientation types and the [grip migration](../upgrade/splitter-view.md).
