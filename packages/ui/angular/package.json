@@ -52,8 +52,8 @@
   },
   "devDependencies": {
     "@angular/animations": "^22.2.0",
-    "@angular/build": "^22.2.1",
-    "@angular/cli": "^22.2.1",
+    "@angular/build": "^22.2.8",
+    "@angular/cli": "^22.2.8",
     "@angular/common": "^22.2.0",
     "@angular/compiler": "^22.2.0",
     "@angular/compiler-cli": "^22.2.0",
