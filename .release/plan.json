@@ -3,11 +3,17 @@
   "scope": "themes",
   "packages": [
     {
+      "name": "@soxa-ui/theme-oren",
+      "version": "0.7.5",
+      "previousVersion": "0.7.4",
+      "scope": "themes"
+    },
+    {
       "name": "@soxa-ui/theme-burg",
-      "version": "0.2.6",
-      "previousVersion": "0.2.5",
+      "version": "0.2.7",
+      "previousVersion": "0.2.6",
       "scope": "themes"
     }
   ],
-  "upgradeGuide": "docs/upgrade/theme-burg-0.2.6.md"
+  "upgradeGuide": "docs/upgrade/theme-oren-0.7.5.md"
 }

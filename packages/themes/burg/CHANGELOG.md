@@ -1,5 +1,11 @@
 # @soxa-ui/theme-burg
 
+## 0.2.7
+
+### Patch Changes
+
+- 40b3c70: Splitter: wait 200 ms before highlighting the handle on hover.
+
 ## 0.2.6
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
   "name": "@soxa-ui/theme-oren",
-  "version": "0.7.4",
+  "version": "0.7.5",
   "description": "Тема oren: CSS под BEM-классы и data-* компонентов Soxa UI, светлая и тёмная схемы",
   "keywords": [
     "soxa",

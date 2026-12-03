@@ -1,5 +1,11 @@
 # @soxa-ui/theme-oren
 
+## 0.7.5
+
+### Patch Changes
+
+- 40b3c70: Splitter: wait 200 ms before highlighting the handle on hover.
+
 ## 0.7.4
 
 ### Patch Changes

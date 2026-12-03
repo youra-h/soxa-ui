@@ -16,6 +16,6 @@
     "@soxa-ui/setup": "1.1.0"
   },
   "devDependencies": {
-    "@soxa-ui/theme-oren": "0.7.4"
+    "@soxa-ui/theme-oren": "0.7.5"
   }
 }
