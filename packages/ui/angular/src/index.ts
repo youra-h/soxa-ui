@@ -113,3 +113,26 @@ export {
 	TStepperContentComponent,
 } from './components/stepper'
 export { TTreeComponent } from './components/tree'
+
+// Secondary entry points reuse this runtime instead of bundling another copy.
+export {
+	createAngularAdapterContext as ɵcreateAngularAdapterContext,
+	joinBindings as ɵjoinBindings,
+	TComponentBase as ɵTComponentBase,
+	useAdapter as ɵuseAdapter,
+	useCollectionAdapter as ɵuseCollectionAdapter,
+	type TBinding as ɵTBinding,
+	type TBindingState as ɵTBindingState,
+	type TCollectionBinding as ɵTCollectionBinding,
+	type TInputValue as ɵTInputValue,
+	type TModelEmitter as ɵTModelEmitter,
+	type TOutputEmitter as ɵTOutputEmitter,
+	type TOutputOf as ɵTOutputOf,
+	type TRootSet as ɵTRootSet,
+	type TRootSpec as ɵTRootSpec,
+	type TRootTeleport as ɵTRootTeleport,
+	type TSetup as ɵTSetup,
+	type TTemplateRef as ɵTTemplateRef,
+} from './adapter'
+
+export { TButtonSurface as ɵTButtonSurface } from './generated/button.metadata'

@@ -449,13 +449,13 @@ npm run build --workspace=@soxa-ui/angular      # ng-packagr: частичная
   потребителя. Соседи лежат в `dependencies`, а `ng-packagr` пропускает там
   только `tslib`, поэтому в `ng-package.json` —
   `allowedNonPeerDependencies: ["^@soxa-ui/"]`.
-- **У манифеста Angular нет `exports`.** `ng-packagr` строит свой манифест
-  выхода из нашего и `exports["."]` пишет сам: наши условия `types` и
-  `default` для него — конфликт, строку он перетирает. Точки входа — `main` и
-  `types`, ровно те файлы, что его манифест называет в `exports["."]`.
-  Выкладывается пакет, как все, из своего каталога: второй манифест
-  (`dist/package.json`) и копии README и LICENSE, которые `ng-packagr` кладёт в
-  `dist` для выкладки оттуда, `files` исключает.
+- **Angular publishes from the workspace root.** Its source manifest declares
+  the primary and `/authoring` exports with `./dist/` paths. Checking only
+  `dist/package.json` misses broken subpaths in the actual npm tarball.
+  ng-packagr also generates a manifest for publishing directly from `dist`;
+  it replaces those mappings with paths relative to `dist` and reports the
+  overrides. That generated manifest, README and LICENSE copies remain excluded
+  from the root tarball. The public API guard reads the root manifest.
 - **Решения сборки проверяются по конфигу пакета, а не по фабрике.** Своя копия
   конфига рядом с пакетом расходится с фабрикой молча: у адаптера Vue такая
   копия держала формат `cjs` и складывала выход в `lib` мимо `dist`,

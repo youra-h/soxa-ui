@@ -38,12 +38,9 @@ for (const [adapter, contract] of Object.entries(expected)) {
 		const config = ts.readConfigFile(resolve(directory, 'tsconfig.json'), ts.sys.readFile)
 		const options = ts.parseJsonConfigFileContent(config.config, ts.sys, directory).options
 		const manifest = JSON.parse(readFileSync(resolve(directory, 'package.json'), 'utf8'))
-		// Angular's source manifest uses main/types; ng-packagr owns every published entry.
-		const publishedRoot = adapter === 'angular' ? resolve(directory, 'dist') : directory
-		const publishedManifest =
-			adapter === 'angular'
-				? JSON.parse(readFileSync(resolve(publishedRoot, 'package.json'), 'utf8'))
-				: manifest
+		// npm packs the workspace root, including Angular. Validate the shipped manifest.
+		const publishedRoot = directory
+		const publishedManifest = manifest
 		const allPublishedEntries = publishedManifest.exports ?? {
 			'.': { types: manifest.types, default: manifest.main },
 		}

@@ -68,5 +68,16 @@
     "rxjs": "^7.8.2",
     "tsx": "^4.20.0",
     "zone.js": "^0.16.3"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/soxa-ui-angular.d.ts",
+      "default": "./dist/fesm2022/soxa-ui-angular.mjs"
+    },
+    "./authoring": {
+      "types": "./dist/types/soxa-ui-angular-authoring.d.ts",
+      "default": "./dist/fesm2022/soxa-ui-angular-authoring.mjs"
+    },
+    "./package.json": "./package.json"
   }
 }
