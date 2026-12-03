@@ -1,42 +1,7 @@
 [
   {
-    "id": "splitter-view-replaces-thumb",
-    "baseline": "f2ebdfc2f5f1011eed180c6dc0dc70fbeaa3632f4f5e8c29e6e015f61927ea25",
-    "impact": "breaking",
-    "approvedMinorVersion": "1.1.0",
-    "guide": "docs/upgrade/1.1.0.md",
-    "changeset": "replace-splitter-thumb",
-    "reason": "Splitter replaces its boolean thumb input, controller property and change event with an optional view and change:view. Use none to hide the grip or omit view to restore the default. Adapter bindings derive the corresponding new prop and event names.",
-    "changes": [
-      "eb452d67942c51f2e19dd20a2fc42ef02c0f63427ec3c88d2a0c8a51c0263f43",
-      "2b70dceb33c8b954742006ed6676c6d38de7e712f45f7451febcecb6d0ddecac",
-      "c1a1d32f5e0279c69fdd7206c8b09e55d5ae79b30b941ec1bf0a5892d75751a6",
-      "c8339e5a45a4a39b1e2f0bfc74b40c3a883cf82389f89ddb745e172effd08838",
-      "9d151922d1581cb38c0f3d4c28977f05096472fd73799e68355b04279667c9e1",
-      "d808e841a4204e29a8e9aac12cee0674a50f11b3a374b2bf8ff89a5b7115bf87",
-      "fd8c6df2f81f5596d9f9f810e69bd67d53f78b772821e4c9d6a9db06aa7c3d89",
-      "d36b4492cd51015267ac067f5324e3647c6d752b3ba0d310ec532175ca8b1821",
-      "7067632fad01dff34dada63514b9ad3895fd0ffd19ee9b809657c30d7e6e67ca",
-      "5db25c1f9bd33712a4d2aa496b1831fd562010fb6ed92775746540facc609472",
-      "3e5df3d4760530b59fd1edabaa97d9278730a37f34faf29714d5cc5d4b149e92",
-      "f0936d4444a62bd7c766ef67811d951084b0487392a7fe1c6d846cb06f9a589b"
-    ]
-  },
-  {
-    "id": "splitter-view-theme-appearance",
-    "baseline": "f2ebdfc2f5f1011eed180c6dc0dc70fbeaa3632f4f5e8c29e6e015f61927ea25",
-    "impact": "compatible",
-    "guide": "docs/upgrade/1.1.0.md",
-    "reason": "The base theme contract records an additional use of the existing view modifier. Oren and Burg augment the new Splitter registry and draw a divider mark at the next neutral palette step by default. Existing theme type names and class selectors still work.",
-    "changes": [
-      "119e6966a95bb9a9a6be424b0fc706c3309442d98df3fccd7d28e58f555b4b55",
-      "bc55475ad3c2dfeccab4fb39166e8b584475fcb1d4ff2e54b94f05c8ea983755",
-      "eadd7576c0caf89f4318fbc01c07d7d7b66b921d26f1acd9a1ebd3e299547e22"
-    ]
-  },
-  {
     "id": "angular-authoring-shared-binding-alias",
-    "baseline": "f2ebdfc2f5f1011eed180c6dc0dc70fbeaa3632f4f5e8c29e6e015f61927ea25",
+    "baseline": "8189a25cb1afe86523cddcebdd766234be968be698bbdd068065e281e607ff2b",
     "impact": "compatible",
     "guide": "docs/upgrade/1.1.1.md",
     "reason": "ng-packagr now spells setupStepperContent return type as import(\"@soxa-ui/angular\").ɵTBinding instead of the local TBinding name. The primary entry re-exports the same TBinding declaration under this alias; its generic arguments and structure are unchanged. Existing callers and assignability are preserved while primary and authoring entries share one runtime.",
