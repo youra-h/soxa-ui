@@ -1,16 +1,6 @@
 :where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
-	:where(.so-accordion) {
-		gap: var(--so-accordion-gap, 0px);
-	}
-
 	:where(.so-accordion-item) {
 		border-block-end: 1px solid var(--so-burg-border);
-	}
-
-	:where(.so-accordion-item__header) {
-		--so-burg-button-background: var(--so-burg-button-fill);
-
-		border-radius: var(--so-button-radius, 0px);
 	}
 
 	:where(.so-accordion-item__header:not(.so-button--view-filled)) {
@@ -18,12 +8,9 @@
 		--so-burg-button-ink: var(--so-burg-button-tone);
 	}
 
-	:where(.so-accordion-item__header:focus-visible) {
-		outline-offset: -3px;
-
-		&::after {
-			border-color: var(--so-burg-button-border);
-		}
+	:where(.so-accordion-item[data-selected='true'])
+		> :where(.so-accordion-item__header:not(.so-button--view-filled)) {
+		--so-burg-button-background: var(--so-burg-row-highlight);
 	}
 
 	:where(.so-accordion-item__content) {
