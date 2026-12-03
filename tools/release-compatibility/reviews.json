@@ -1,10 +1,1 @@
-[
-  {
-    "id": "angular-authoring-shared-binding-alias",
-    "baseline": "8189a25cb1afe86523cddcebdd766234be968be698bbdd068065e281e607ff2b",
-    "impact": "compatible",
-    "guide": "docs/upgrade/1.1.1.md",
-    "reason": "ng-packagr now spells setupStepperContent return type as import(\"@soxa-ui/angular\").ɵTBinding instead of the local TBinding name. The primary entry re-exports the same TBinding declaration under this alias; its generic arguments and structure are unchanged. Existing callers and assignability are preserved while primary and authoring entries share one runtime.",
-    "changes": ["d9aa8ad4b353f511554b7e9825aee8a9da89a53226eda77dc2cd308abd673626"]
-  }
-]
+[]
