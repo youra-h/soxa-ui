@@ -3,6 +3,7 @@ import { commands, userEvent } from 'vitest/browser'
 import { h, nextTick, ref } from 'vue'
 import { createEngineToasts, TSplitter } from '@soxa-ui/core'
 import {
+	Accordion,
 	Alert,
 	Button,
 	Calendar,
@@ -185,6 +186,57 @@ it.each(themes)('colors all Button views in %s', (theme) => {
 			index === 0 ? themeColor(root, 'border') : tones[index],
 		)
 		expect(style(plain).color).toBe(tones[index])
+	}
+})
+
+it.each(themes)('respects Accordion views and their focus in %s', async (theme) => {
+	const views = [undefined, 'none', 'filled', 'outlined', 'plain'] as const
+	const scene = render({
+		render: () =>
+			h(
+				'div',
+				{ 'data-so-theme': theme },
+				views.map((view) =>
+					h(Accordion, { view, 'data-case': view ?? 'default' }, () => [
+						h(Accordion.Item, { value: 'first', text: 'First' }, () => 'Content'),
+						h(Accordion.Item, { value: 'second', text: 'Second' }, () => 'More'),
+					]),
+				),
+			),
+	})
+	for (const view of views) {
+		const root = find('[data-case="' + (view ?? 'default') + '"]', scene)
+		const item = find('.so-accordion-item', root)
+		const isNoneView = view === undefined || view === 'none'
+
+		expect(style(item).borderBlockEndWidth).toBe(isNoneView ? '1px' : '0px')
+		if (!isNoneView) continue
+
+		const header = find('.so-accordion-item__header', item)
+		const fill = () => style(header, '::after').backgroundColor
+		const transparent = 'rgba(0, 0, 0, 0)'
+		expect(fill()).toBe(transparent)
+
+		await userEvent.hover(header)
+		expect(fill()).toBe(transparent)
+		await commands.mouseDown()
+		try {
+			expect(fill()).toBe(transparent)
+		} finally {
+			await commands.mouseUp()
+		}
+
+		await expect.poll(() => header.getAttribute('aria-expanded')).toBe('true')
+		expect(fill()).toBe(transparent)
+		header.focus()
+		await userEvent.keyboard('{Tab}')
+		const next = find(
+			'.so-accordion-item + .so-accordion-item .so-accordion-item__header',
+			root,
+		)
+		expect(next.matches(':focus-visible')).toBe(true)
+		expect(style(next).outlineStyle).toBe('solid')
+		expect(style(next, '::after').borderTopColor).toBe(transparent)
 	}
 })
 
