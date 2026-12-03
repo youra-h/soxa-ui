@@ -7,6 +7,7 @@ compatibility ranges in their manifests.
 
 | Upgrade                                    | Status                                               | Guide                                      |
 | ------------------------------------------ | ---------------------------------------------------- | ------------------------------------------ |
+| Oren 0.7.4 and Burg 0.2.5                  | ListBox focus and Burg Accordion styling             | [Upgrade guide](./theme-oren-0.7.4.md)     |
 | Components 1.0.1 to 1.1.0                  | Splitter grip views and updated themes               | [Upgrade guide](./1.1.0.md)                |
 | Base 0.7.1, Oren 0.7.2, and Burg 0.2.3     | Tree disclosure and guide alignment                  | [Upgrade guide](./theme-base-0.7.1.md)     |
 | Burg 0.2.2                                 | Sidebar collapse animation                           | [Upgrade guide](./theme-burg-0.2.2.md)     |
