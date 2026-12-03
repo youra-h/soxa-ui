@@ -1,5 +1,11 @@
 # @soxa-ui/theme-oren
 
+## 0.7.4
+
+### Patch Changes
+
+- f3c0023: Draw a single rounded keyboard focus ring around ListBox.
+
 ## 0.7.3
 
 ### Patch Changes
