@@ -1613,9 +1613,31 @@
       "provideAttrs",
       "useToasts",
       "ɵSubtreeDirective",
-      "ɵValueAccessorDirective"
+      "ɵTButtonSurface",
+      "ɵTComponentBase",
+      "ɵValueAccessorDirective",
+      "ɵcreateAngularAdapterContext",
+      "ɵjoinBindings",
+      "ɵuseAdapter",
+      "ɵuseCollectionAdapter"
     ],
-    "types": ["ICollectionInitialPanel", "ICollectionInitialSource", "TToastRender"],
+    "types": [
+      "ICollectionInitialPanel",
+      "ICollectionInitialSource",
+      "TToastRender",
+      "ɵTBinding",
+      "ɵTBindingState",
+      "ɵTCollectionBinding",
+      "ɵTInputValue",
+      "ɵTModelEmitter",
+      "ɵTOutputEmitter",
+      "ɵTOutputOf",
+      "ɵTRootSet",
+      "ɵTRootSpec",
+      "ɵTRootTeleport",
+      "ɵTSetup",
+      "ɵTTemplateRef"
+    ],
     "subpaths": {
       "./authoring": {
         "values": [

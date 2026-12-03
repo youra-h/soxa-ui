@@ -1689,3 +1689,12 @@ default. The private AOT export is `ɵValueAccessorDirective`.
 The integration is checked by `__tests__/forms.spec.ts`: reactive and template-driven forms
 on value controls, formControlName, reset, disabled, touched, updateOn, and automatic coverage
 of all exported components with `valueChange`.
+
+## Authoring entry identity
+
+The `/authoring` secondary entry re-exports the primary package through its
+private `ɵ` aliases. It must not import adapter sources by relative path:
+ng-packagr would flatten another copy of directives, injection tokens and
+lifecycle registries into the secondary FESM. Application components and
+authored components must share the same runtime. Keep public authoring names
+and types unchanged; verify the built entries as well as source-based tests.
