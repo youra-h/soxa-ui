@@ -1,6 +1,6 @@
 {
   "name": "@soxa-ui/react",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Адаптер React: компоненты на headless-моделях ядра",
   "keywords": [
     "soxa",
@@ -45,9 +45,9 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@soxa-ui/core": "1.1.0",
-    "@soxa-ui/plugins": "1.1.0",
-    "@soxa-ui/setup": "1.1.0"
+    "@soxa-ui/core": "1.1.1",
+    "@soxa-ui/plugins": "1.1.1",
+    "@soxa-ui/setup": "1.1.1"
   },
   "peerDependencies": {
     "react": "^19.3.0",

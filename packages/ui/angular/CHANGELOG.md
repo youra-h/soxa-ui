@@ -1,5 +1,15 @@
 # @soxa-ui/angular
 
+## 1.1.1
+
+### Patch Changes
+
+- d8947ac: Share the Angular runtime between the primary and authoring entries so authored components recognize public slot directives and context providers.
+- Updated dependencies [5315b75]
+  - @soxa-ui/plugins@1.1.1
+  - @soxa-ui/setup@1.1.1
+  - @soxa-ui/core@1.1.1
+
 ## 1.1.0
 
 ### Minor Changes

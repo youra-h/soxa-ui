@@ -1,5 +1,12 @@
 # @soxa-ui/plugins
 
+## 1.1.1
+
+### Patch Changes
+
+- 5315b75: Splitter: keep the resize cursor during dragging and preserve the handle highlight when releasing the pointer over it.
+- @soxa-ui/core@1.1.1
+
 ## 1.1.0
 
 ### Patch Changes
