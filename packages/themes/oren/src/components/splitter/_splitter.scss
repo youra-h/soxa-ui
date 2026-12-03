@@ -1,7 +1,7 @@
 $hover-delay: var(--so-splitter-hover-delay);
 
 :where(:root) {
-	--so-splitter-hover-delay: 100ms;
+	--so-splitter-hover-delay: 200ms;
 }
 
 .so-splitter__thumb {

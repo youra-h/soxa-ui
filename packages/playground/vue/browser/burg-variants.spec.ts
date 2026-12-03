@@ -73,7 +73,7 @@ it.each(themes)(
 		expect(colors()).toEqual(idle)
 		grip.style.removeProperty('color')
 		await userEvent.hover(handle)
-		expect(style(handle, '::before').transitionDelay).toBe('0.1s')
+		expect(style(handle, '::before').transitionDelay).toBe('0.2s')
 
 		await userEvent.hover(panel)
 		root.style.setProperty('--so-splitter-hover-delay', '600ms')

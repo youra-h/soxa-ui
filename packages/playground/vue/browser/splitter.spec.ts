@@ -273,7 +273,7 @@ it('waits for hover intent and highlights a drag immediately', async () => {
 	expect(idle[1]).toBe(pixel([neutral400]).join())
 
 	await userEvent.hover(handle)
-	expect(getComputedStyle(handle, '::before').transitionDelay).toBe('0.1s')
+	expect(getComputedStyle(handle, '::before').transitionDelay).toBe('0.2s')
 
 	// Leave enough time for pointer travel over the browser RPC even under load.
 	await userEvent.hover(panel)
