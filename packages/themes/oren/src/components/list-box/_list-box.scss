@@ -46,12 +46,15 @@
 	@include group.label;
 }
 
-// Кольцо фокуса — у узла списка: остановка Tab — он. Корень — только рамка, и
-// фокус в поле шапки кольцом всего списка не читается. Кольцо стоит в поле
-// корня вокруг узла, и корень его не режет: прокручивается сам узел, а не
-// корень.
+// The list is the Tab stop. Draw its focus ring on the frame so both use
+// the same corners. Focus in a header or footer control keeps its own ring.
+.so-list-box:not([data-disabled='true']):has(> .so-list-box__list:focus-visible) {
+	@apply outline-2 -outline-offset-2 outline-so-component;
+	border-color: transparent;
+}
+
 .so-list-box:not([data-disabled='true']) > .so-list-box__list:focus-visible {
-	@apply outline-2 outline-offset-2 outline-so-component;
+	outline: none;
 }
 
 // Строка списка без `view` — вид `plain`. Умолчания у списка нет, и строке вид

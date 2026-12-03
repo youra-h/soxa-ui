@@ -27,10 +27,15 @@
 		border-radius: var(--so-list-box-radius, var(--so-radius));
 	}
 
-	:where(.so-list-box__list:focus-visible) {
+	&:where(.so-list-box:has(> .so-list-box__list:focus-visible)),
+	:where(.so-list-box:has(> .so-list-box__list:focus-visible)) {
+		border-color: transparent;
 		outline: 2px solid var(--so-burg-focus-edge);
 		outline-offset: -2px;
-		border-radius: calc(var(--so-radius) * 0.75);
+	}
+
+	:where(.so-list-box__list:focus-visible) {
+		outline: none;
 	}
 
 	:where(.so-list-box-item, .so-select-item, .so-menu-item, .so-tree-item) > :where(.so-button),
