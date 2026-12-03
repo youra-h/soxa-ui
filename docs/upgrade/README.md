@@ -7,6 +7,7 @@ compatibility ranges in their manifests.
 
 | Upgrade                                    | Status                                               | Guide                                      |
 | ------------------------------------------ | ---------------------------------------------------- | ------------------------------------------ |
+| Oren 0.7.5 and Burg 0.2.7                  | Splitter hover delay                                 | [Upgrade guide](./theme-oren-0.7.5.md)     |
 | Burg 0.2.6                                 | Accordion views, focus and motion                    | [Upgrade guide](./theme-burg-0.2.6.md)     |
 | Oren 0.7.4 and Burg 0.2.5                  | ListBox focus and Burg Accordion styling             | [Upgrade guide](./theme-oren-0.7.4.md)     |
 | Components 1.0.1 to 1.1.0                  | Splitter grip views and updated themes               | [Upgrade guide](./1.1.0.md)                |
