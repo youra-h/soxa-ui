@@ -26,7 +26,7 @@
     "@soxa-ui/setup": "1.1.0",
     "@soxa-ui/solid": "1.1.0",
     "@soxa-ui/svelte": "1.1.0",
-    "@soxa-ui/theme-burg": "0.2.5",
+    "@soxa-ui/theme-burg": "0.2.6",
     "@soxa-ui/theme-oren": "0.7.4",
     "@soxa-ui/vue": "1.1.0",
     "@soxa-ui/webc": "1.1.0",
