@@ -5,30 +5,31 @@ changelog for the complete fixes and additions. Core, setup, plugins and adapter
 must share a version. Themes and icon packs have independent versions; use the
 compatibility ranges in their manifests.
 
-| Upgrade                                    | Status                                               | Guide                                      |
-| ------------------------------------------ | ---------------------------------------------------- | ------------------------------------------ |
-| Oren 0.7.5 and Burg 0.2.7                  | Splitter hover delay                                 | [Upgrade guide](./theme-oren-0.7.5.md)     |
-| Burg 0.2.6                                 | Accordion views, focus and motion                    | [Upgrade guide](./theme-burg-0.2.6.md)     |
-| Oren 0.7.4 and Burg 0.2.5                  | ListBox focus and Burg Accordion styling             | [Upgrade guide](./theme-oren-0.7.4.md)     |
-| Components 1.0.1 to 1.1.0                  | Splitter grip views and updated themes               | [Upgrade guide](./1.1.0.md)                |
-| Base 0.7.1, Oren 0.7.2, and Burg 0.2.3     | Tree disclosure and guide alignment                  | [Upgrade guide](./theme-base-0.7.1.md)     |
-| Burg 0.2.2                                 | Sidebar collapse animation                           | [Upgrade guide](./theme-burg-0.2.2.md)     |
-| Burg 0.2.1 and Oren 0.7.1                  | Tabs animation and indicator fixes                   | [Upgrade guide](./theme-burg-0.2.1.md)     |
-| Themes and icon packs                      | Stepper layout and two new icons                     | [Upgrade guide](./icons-material-0.3.5.md) |
-| Components 1.0.0 to 1.0.1                  | Slider reaches its maximum with a shorter final step | [Upgrade guide](./1.0.1.md)                |
-| Components 0.6.0 to 1.0.0                  | Stable 1.0 release                                   | [Upgrade instructions](./1.0.0.md)         |
-| Components and themes 0.5.0 to 0.6.0       | Release line                                         | [Upgrade instructions](./0.6.0.md)         |
-| Components 0.4.2 and themes 0.4.1 to 0.5.0 | Release line; install after npm publication          | [Upgrade instructions](./0.5.0.md)         |
-| MCP 0.0.2 to 0.0.3                         | Adds Soxa UI 1.0.0 documentation                     | [MCP upgrade instructions](./mcp-0.0.3.md) |
-| MCP 0.0.1 to 0.0.2                         | Adds Soxa UI 0.6.0 documentation                     | [MCP upgrade instructions](./mcp-0.0.2.md) |
-| FileUpload                                 | Optional after publication                           | [FileUpload adoption](./file-upload.md)    |
-| Splitter grip appearance                   | Required when migrating from the `thumb` prop        | [Splitter view](./splitter-view.md)        |
-| Splitter and shared orientation            | Optional after publication                           | [Splitter adoption](./splitter.md)         |
-| Stepper                                    | Optional after publication                           | [Stepper adoption](./stepper.md)           |
-| Tree                                       | Optional after publication                           | [Tree adoption](./tree.md)                 |
-| Guide                                      | Optional after publication                           | [Guide adoption](./guide.md)               |
-| Toasts soft view                           | Optional since 0.6.0                                 | [Toast appearance](./toasts-soft-view.md)  |
-| Previous npm scope to Soxa UI              | Historical package rename                            | [Scope migration](../migration-to-soxa.md) |
+| Upgrade                                    | Status                                                  | Guide                                      |
+| ------------------------------------------ | ------------------------------------------------------- | ------------------------------------------ |
+| Components 1.1.0 to 1.1.1                  | Angular authoring runtime and Splitter pointer feedback | [Upgrade guide](./1.1.1.md)                |
+| Oren 0.7.5 and Burg 0.2.7                  | Splitter hover delay                                    | [Upgrade guide](./theme-oren-0.7.5.md)     |
+| Burg 0.2.6                                 | Accordion views, focus and motion                       | [Upgrade guide](./theme-burg-0.2.6.md)     |
+| Oren 0.7.4 and Burg 0.2.5                  | ListBox focus and Burg Accordion styling                | [Upgrade guide](./theme-oren-0.7.4.md)     |
+| Components 1.0.1 to 1.1.0                  | Splitter grip views and updated themes                  | [Upgrade guide](./1.1.0.md)                |
+| Base 0.7.1, Oren 0.7.2, and Burg 0.2.3     | Tree disclosure and guide alignment                     | [Upgrade guide](./theme-base-0.7.1.md)     |
+| Burg 0.2.2                                 | Sidebar collapse animation                              | [Upgrade guide](./theme-burg-0.2.2.md)     |
+| Burg 0.2.1 and Oren 0.7.1                  | Tabs animation and indicator fixes                      | [Upgrade guide](./theme-burg-0.2.1.md)     |
+| Themes and icon packs                      | Stepper layout and two new icons                        | [Upgrade guide](./icons-material-0.3.5.md) |
+| Components 1.0.0 to 1.0.1                  | Slider reaches its maximum with a shorter final step    | [Upgrade guide](./1.0.1.md)                |
+| Components 0.6.0 to 1.0.0                  | Stable 1.0 release                                      | [Upgrade instructions](./1.0.0.md)         |
+| Components and themes 0.5.0 to 0.6.0       | Release line                                            | [Upgrade instructions](./0.6.0.md)         |
+| Components 0.4.2 and themes 0.4.1 to 0.5.0 | Release line; install after npm publication             | [Upgrade instructions](./0.5.0.md)         |
+| MCP 0.0.2 to 0.0.3                         | Adds Soxa UI 1.0.0 documentation                        | [MCP upgrade instructions](./mcp-0.0.3.md) |
+| MCP 0.0.1 to 0.0.2                         | Adds Soxa UI 0.6.0 documentation                        | [MCP upgrade instructions](./mcp-0.0.2.md) |
+| FileUpload                                 | Optional after publication                              | [FileUpload adoption](./file-upload.md)    |
+| Splitter grip appearance                   | Required when migrating from the `thumb` prop           | [Splitter view](./splitter-view.md)        |
+| Splitter and shared orientation            | Optional after publication                              | [Splitter adoption](./splitter.md)         |
+| Stepper                                    | Optional after publication                              | [Stepper adoption](./stepper.md)           |
+| Tree                                       | Optional after publication                              | [Tree adoption](./tree.md)                 |
+| Guide                                      | Optional after publication                              | [Guide adoption](./guide.md)               |
+| Toasts soft view                           | Optional since 0.6.0                                    | [Toast appearance](./toasts-soft-view.md)  |
+| Previous npm scope to Soxa UI              | Historical package rename                               | [Scope migration](../migration-to-soxa.md) |
 
 A guide describes consumer action, not permission to publish. An approved release
 still goes through the normal release PR, CI and owner merge.
