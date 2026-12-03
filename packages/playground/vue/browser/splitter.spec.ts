@@ -314,5 +314,5 @@ it('waits for hover intent and highlights a drag immediately', async () => {
 		await commands.mouseUp()
 	}
 	await expect.poll(() => handle.hasAttribute('data-dragging')).toBe(false)
-	expect(colors()).toEqual(idle)
+	await expect.poll(colors).toEqual(idle)
 })
