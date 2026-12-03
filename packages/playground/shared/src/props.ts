@@ -797,6 +797,7 @@ const GROUPED = { items: GROUPED_ITEMS, groups: PRODUCE_GROUPS }
  * `closeOnSelect` в одиночном выборе и во множественном выглядит по-разному.
  */
 export const PRESETS: Record<string, Record<string, Record<string, unknown>>> = {
+	'date-picker': { mode: { clearable: true } },
 	'code-block': {
 		snippets: { code: '' },
 		variant: { code: '', snippets: INSTALL_SNIPPETS },
