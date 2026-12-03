@@ -2,4 +2,4 @@
 '@soxa-ui/theme-burg': patch
 ---
 
-Restore the previous Accordion styling and interaction states for all views.
+Restore Burg Accordion view styling. Keep dividers and remove header highlighting in the default `none` view, and remove dividers in `filled`, `outlined`, and `plain`. Animate opening and closing and remove the extra border on keyboard focus.
