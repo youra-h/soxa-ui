@@ -1,15 +1,9 @@
 /**
- * Меню страницы свойств в настоящем браузере: без рамки, и кольцо фокуса
- * списка видно целиком.
+ * The standalone ListBox has a border. The Playground menu drops that border
+ * and leaves its keyboard focus ring visible within the sidebar column.
  *
- * Рамка нужна ListBox как самостоятельному виджету, а в колонке оболочки она
- * лишняя: её снимает правило `.pg__menu` оболочки поверх темы, тема рамку
- * сохраняет. Кольцо фокуса — контур узла списка, а не рамка корня: без рамки
- * оно остаётся и не срезается краем прокручиваемой колонки меню.
- *
- * Состав меню — один список с группами реестра — сторожит
- * `__tests__/navigation.spec.ts`, раскладку подписи и разделителя групп
- * ListBox — `list-groups.spec.ts`.
+ * The navigation suite checks menu groups, and list-groups.spec.ts checks the
+ * positioning of group labels and separators.
  */
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
@@ -73,9 +67,11 @@ describe('меню страницы свойств', () => {
 		expect(borderOf(find('.pg__menu'))).toEqual(['0px', '0px', '0px', '0px'])
 	})
 
-	it('кольцо фокуса с клавиатуры — у узла списка, целиком в колонке меню', async () => {
+	it('кольцо клавиатурного фокуса целиком видно в колонке меню', async () => {
 		// Перед списком в колонке одна остановка Tab — ссылка «Витрина»
+		const menu = find('.pg__menu')
 		find('.pg__sidebar a').focus()
+		expect(getComputedStyle(menu).outlineStyle).toBe('none')
 		await userEvent.keyboard('{Tab}')
 
 		const list = find('.pg__menu .so-list-box__list')
@@ -83,6 +79,7 @@ describe('меню страницы свойств', () => {
 		expect(document.activeElement).toBe(list)
 		expect(list.matches(':focus-visible')).toBe(true)
 
-		expectRingInsideHorizontally(list, find('.pg__sidebar'), 'список меню')
+		expect(getComputedStyle(list).outlineStyle).toBe('none')
+		expectRingInsideHorizontally(menu, find('.pg__sidebar'), 'список меню')
 	})
 })

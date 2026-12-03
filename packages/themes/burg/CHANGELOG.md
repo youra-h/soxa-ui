@@ -1,5 +1,11 @@
 # @soxa-ui/theme-burg
 
+## 0.2.5
+
+### Patch Changes
+
+- f3c0023: Remove Accordion header highlighting on hover and press, keep square headers and dividers without gaps between sections, and draw a single rounded ListBox focus ring.
+
 ## 0.2.4
 
 ### Patch Changes
