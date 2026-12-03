@@ -86,12 +86,23 @@ describe.each(FRAMEWORKS)('Splitter · $id', ({ id }) => {
 		expect(panel.getBoundingClientRect().width).toBeCloseTo(quarter)
 		expect(untouched.getBoundingClientRect().width).toBeCloseTo(quarter)
 
+		const capturedCursor = new Promise((resolve) => {
+			layout.addEventListener(
+				'gotpointercapture',
+				(event) => resolve(getComputedStyle(event.target as Element).cursor),
+				{ once: true },
+			)
+		})
+		expect(getComputedStyle(verticalHandle).cursor).toBe('row-resize')
+
 		// Resizing uses pointer capture. Check the grab and the move before releasing.
 		await userEvent.hover(handle)
+		expect(getComputedStyle(handle).cursor).toBe('col-resize')
 		await commands.mouseDown()
 		try {
 			await expect.poll(() => handle.hasAttribute('data-dragging')).toBe(true)
 			await userEvent.hover(secondHandle, { force: true })
+			await expect(capturedCursor).resolves.toBe('col-resize')
 			await expect.poll(() => handle.getAttribute('aria-valuenow')).toBe('45')
 		} finally {
 			await commands.mouseUp()
@@ -292,4 +303,16 @@ it('waits for hover intent and highlights a drag immediately', async () => {
 	} finally {
 		await commands.mouseUp()
 	}
+	await expect.poll(() => handle.hasAttribute('data-dragging')).toBe(false)
+	expect(colors()).toEqual(active)
+	expect(getComputedStyle(handle).cursor).toBe('col-resize')
+	await commands.mouseDown()
+	try {
+		await userEvent.hover(panel, { force: true })
+		expect(colors()).toEqual(active)
+	} finally {
+		await commands.mouseUp()
+	}
+	await expect.poll(() => handle.hasAttribute('data-dragging')).toBe(false)
+	expect(colors()).toEqual(idle)
 })

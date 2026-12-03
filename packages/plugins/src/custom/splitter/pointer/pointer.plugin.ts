@@ -99,7 +99,8 @@ export class TSplitterPointerPlugin extends TBasePlugin<ISplitter> {
 		if (!owner.grab(handle.index, fraction) || owner.activeThumb !== handle.index) return
 
 		this._drag = { direction, box, length }
-		this._pointer.start(root, event)
+		// Keep hover on the thumb when the pointer is released over it.
+		this._pointer.start(handle.element, event)
 		handle.element.focus({ preventScroll: true, focusVisible: false })
 	}
 
