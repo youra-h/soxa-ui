@@ -99,13 +99,13 @@
 
 			/* Delay hover entry. Leaving, focusing or dragging cancels the pending highlight. */
 			&::before {
-				transition: background-color 0s var(--so-splitter-hover-delay, 100ms);
+				transition: background-color 0s var(--so-splitter-hover-delay, 200ms);
 			}
 
 			> :where(.so-splitter__grip:empty)::before {
 				transition-property: background-color, border-color, box-shadow;
 				transition-duration: 0s;
-				transition-delay: var(--so-splitter-hover-delay, 100ms);
+				transition-delay: var(--so-splitter-hover-delay, 200ms);
 			}
 		}
 	}

@@ -73,7 +73,7 @@ it.each(themes)(
 		expect(colors()).toEqual(idle)
 		grip.style.removeProperty('color')
 		await userEvent.hover(handle)
-		expect(style(handle, '::before').transitionDelay).toBe('0.1s')
+		expect(style(handle, '::before').transitionDelay).toBe('0.2s')
 
 		await userEvent.hover(panel)
 		root.style.setProperty('--so-splitter-hover-delay', '600ms')
@@ -86,6 +86,14 @@ it.each(themes)(
 		await expect.poll(colors).toEqual(hover)
 		await userEvent.hover(panel)
 		await userEvent.hover(handle)
+		expect(style(handle).cursor).toBe('col-resize')
+		const capturedCursor = new Promise((resolve) => {
+			root.addEventListener(
+				'gotpointercapture',
+				(event) => resolve(style(event.target as HTMLElement).cursor),
+				{ once: true },
+			)
+		})
 		await commands.mouseDown()
 		try {
 			expect(handle.hasAttribute('data-dragging')).toBe(true)
@@ -93,6 +101,8 @@ it.each(themes)(
 		} finally {
 			await commands.mouseUp()
 		}
+		await expect(capturedCursor).resolves.toBe('col-resize')
+		expect(style(handle).cursor).toBe('col-resize')
 	},
 )
 

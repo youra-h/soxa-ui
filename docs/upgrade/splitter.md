@@ -30,7 +30,7 @@ const orientation: TOrientation = 'horizontal'
 
 The `panels` prop on `Splitter` takes panel IDs and size limits as percentages of the available panel space.
 The panel and handle parts reference those IDs in the same layout order.
-Oren uses a 100 ms hover delay unless a theme supplies `--so-splitter-hover-delay`.
+Oren and Burg use a 200 ms hover delay by default. Override `--so-splitter-hover-delay` to customize it.
 
 ## Verification
 
