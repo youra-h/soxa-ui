@@ -10,6 +10,7 @@ import {
 } from '../../adapter'
 import { TButtonComponent } from '../button'
 import { TIconComponent } from '../icon'
+import { TInputComponent } from '../input'
 import { TPopoverComponent } from '../popover'
 import { TPaginationItemComponent } from './item'
 import { TPaginationSurface } from '../../generated/pagination.metadata'
@@ -28,6 +29,7 @@ import { setupPagination } from './setup.component'
 		SlotDirective,
 		TButtonComponent,
 		TIconComponent,
+		TInputComponent,
 		TPopoverComponent,
 		TPaginationItemComponent,
 	],

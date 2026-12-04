@@ -33,6 +33,7 @@ export const zhCN = freezeLocale({
 			previousGroup: '上一组页码',
 			nextGroup: '下一组页码',
 			jump: '跳转到页码',
+			jumpLabel: '跳转：',
 		},
 		field: { clear: '清除{name}' },
 		numberInput: { increment: '增加{name}', decrement: '减少{name}' },

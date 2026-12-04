@@ -50,12 +50,12 @@
 		scale: var(--so-dir-sign) 1;
 	}
 
-	:where(.so-pagination__picker-jump, .so-pagination__picker-jump input) {
-		border-color: var(--so-burg-border);
+	:where(.so-pagination__picker-heading) {
+		color: var(--so-burg-muted);
 	}
 
-	:where(.so-pagination__picker-jump input) {
-		border-radius: var(--so-radius);
+	:where(.so-pagination__picker-jump) {
+		border-color: var(--so-burg-border);
 	}
 
 	@media (forced-colors: active) {

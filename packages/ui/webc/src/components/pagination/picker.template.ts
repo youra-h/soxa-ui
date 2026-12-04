@@ -4,6 +4,7 @@ import { DEFAULT_SLOT } from '@soxa-ui/setup'
 import { createDetail, lend, ownerAttributes, patch, TKeyedLoop } from '../../adapter'
 import { TButtonElement, type TButtonElementProps } from '../button'
 import { iconButton, type TIconButton, type TIconButtonSpec } from '../common/icon-button'
+import { TInputElement, type TInputElementProps } from '../input'
 import { registerPopoverTag, type TPopoverElementProps } from '../popover'
 
 const TPopoverDivElement = registerPopoverTag('div')
@@ -40,7 +41,7 @@ type TPickerParts = {
 	readonly prev: TIconButton
 	readonly next: TIconButton
 	readonly label: HTMLElement
-	readonly input: HTMLInputElement
+	readonly input: TInputElementProps
 	readonly go: TIconButton
 }
 
@@ -60,9 +61,11 @@ function createPicker(cell: HTMLElement, view: TPaginationPickerView): TPickerPa
 	const pages = document.createElement('div')
 	const arrows = document.createElement('div')
 	const form = document.createElement('form')
-	const label = document.createElement('label')
-	const labelText = document.createElement('span')
-	const input = document.createElement('input')
+	const label = document.createElement('span')
+	const input = createDetail(document, TInputElement, {
+		embedded: 'pagination.picker-input',
+		attributes: { type: 'number', inputmode: 'numeric' },
+	})
 	const prev = iconButton(document, PREV, false)
 	const next = iconButton(document, NEXT, false)
 	const go = iconButton(document, GO, false)
@@ -77,17 +80,16 @@ function createPicker(cell: HTMLElement, view: TPaginationPickerView): TPickerPa
 	pages.className = 'so-pagination__picker-pages'
 	arrows.className = 'so-pagination__picker-arrows'
 	form.className = 'so-pagination__picker-jump'
+	label.className = 'so-pagination__picker-jump-label'
+	label.setAttribute('aria-hidden', 'true')
+	input.className = 'so-pagination__picker-field'
 	input.name = 'page'
-	input.type = 'number'
-	input.inputMode = 'numeric'
-	input.min = '1'
-	input.required = true
+	input.size = 'sm'
 	go.button.setAttribute('type', 'submit')
 
 	heading.append(title, range)
 	arrows.append(prev.button, next.button)
-	label.append(labelText, input)
-	form.append(label, go.button)
+	form.append(label, input, go.button)
 	card.append(heading, pages, arrows, form)
 	lend(popover, 'trigger', trigger)
 	lend(popover, DEFAULT_SLOT, card)
@@ -102,7 +104,7 @@ function createPicker(cell: HTMLElement, view: TPaginationPickerView): TPickerPa
 		arrows,
 		prev,
 		next,
-		label: labelText,
+		label,
 		input,
 		go,
 	}
@@ -155,8 +157,8 @@ export function syncPaginationPicker(
 	patch(parts.trigger, { size, variant, disabled, aria_label: view.name })
 	patch(parts.title, { textContent: view.labels.hiddenPages })
 	patch(parts.range, { textContent: view.range })
-	patch(parts.label, { textContent: view.labels.jump })
-	patch(parts.input, { max: String(view.count) })
+	patch(parts.label, { textContent: view.labels.jumpLabel })
+	patch(parts.input, { aria_label: view.labels.jump })
 	patch(parts.arrows, { hidden: !view.paged })
 	ownerAttributes(parts.prev.button, {
 		'aria-label': view.labels.previousGroup,

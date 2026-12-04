@@ -41,6 +41,7 @@ export const arEG = freezeLocale({
 			previousGroup: 'مجموعة الصفحات السابقة',
 			nextGroup: 'مجموعة الصفحات التالية',
 			jump: 'الانتقال إلى صفحة',
+			jumpLabel: 'انتقال:',
 		},
 		field: { clear: 'مسح {name}' },
 		numberInput: { increment: 'زيادة {name}', decrement: 'تقليل {name}' },

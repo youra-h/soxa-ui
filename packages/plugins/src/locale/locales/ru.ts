@@ -38,6 +38,7 @@ export const ruRU = freezeLocale({
 			previousGroup: 'Предыдущая группа страниц',
 			nextGroup: 'Следующая группа страниц',
 			jump: 'Перейти на страницу',
+			jumpLabel: 'Перейти:',
 		},
 		field: { clear: 'Очистить {name}' },
 		numberInput: { increment: 'Увеличить {name}', decrement: 'Уменьшить {name}' },

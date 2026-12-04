@@ -518,6 +518,14 @@ describe('hidden pages', () => {
 		await expect.poll(group).toEqual(['506', '507', '508', '509'])
 		expect(document.activeElement).toBe(next)
 
+		expect(input.closest('.so-input')).not.toBeNull()
+		expect(input.type).toBe('number')
+		expect(input.required).toBe(false)
+		input.focus()
+		await userEvent.keyboard('{Enter}')
+		expect(current().textContent?.trim()).toBe('500')
+		expect(document.activeElement).toBe(input)
+
 		await userEvent.fill(input, '934')
 		input.focus()
 		await userEvent.keyboard('{Enter}')

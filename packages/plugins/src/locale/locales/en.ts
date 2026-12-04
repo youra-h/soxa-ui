@@ -34,6 +34,7 @@ export const enUS = freezeLocale({
 			previousGroup: 'Previous group of pages',
 			nextGroup: 'Next group of pages',
 			jump: 'Go to page',
+			jumpLabel: 'Go to:',
 		},
 		field: { clear: 'Clear {name}' },
 		numberInput: { increment: 'Increase {name}', decrement: 'Decrease {name}' },

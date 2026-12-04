@@ -337,7 +337,7 @@ const OWN: Record<string, Record<string, string>> = {
 		total: 'Сколько всего элементов листают. Страниц — total / pageSize с округлением вверх, но не меньше одной',
 		pageSize: 'Сколько элементов на странице',
 		pickerPageSize:
-			'Максимум страниц в одной порции окна скрытых страниц. Остальные доступны по стрелкам',
+			'Максимум страниц в одной группе. Нажмите на многоточие в превью, чтобы открыть окно и проверить листание',
 		middleCount:
 			'Сколько страниц стоит в середине, вокруг текущей. Ещё видны первая и последняя, а между ними и серединой — многоточие или одна страница на его месте: ряд при листании не меняет длины. Прижимается к 0…страниц − 2',
 	},
@@ -731,7 +731,7 @@ export const PREVIEW_PROPS: Readonly<Record<string, Readonly<Record<string, unkn
 	tree: { mode: 'none', expanded: TREE_PREVIEW_EXPANDED },
 	// Сотня элементов по десять на странице, текущая — пятая: пропуски по обе
 	// стороны видны с первой отрисовки. Имени у ряда без приложения нет
-	pagination: { total: 10870, value: 500, aria_label: 'Страницы' },
+	pagination: { total: 100, value: 5, aria_label: 'Страницы' },
 	// Имени без видимой подписи нет ни у таблицы, ни у полосы, ни у кольца
 	// Ручка ширины и перестановка — пропами таблицы: у колонок стенда своих
 	// нет, и строка таблицы включает и выключает их у всех колонок разом
@@ -807,6 +807,7 @@ const GROUPED = { items: GROUPED_ITEMS, groups: PRODUCE_GROUPS }
  */
 export const PRESETS: Record<string, Record<string, Record<string, unknown>>> = {
 	'date-picker': { mode: { clearable: true } },
+	pagination: { pickerPageSize: { total: 1087, pageSize: 1, value: 5, middleCount: 1 } },
 	'code-block': {
 		snippets: { code: '' },
 		variant: { code: '', snippets: INSTALL_SNIPPETS },

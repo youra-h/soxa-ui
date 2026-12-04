@@ -3,12 +3,13 @@ import { submitPaginationPage } from '@soxa-ui/plugins'
 import { Popover } from '../popover'
 import { Button } from '../button'
 import { Icon } from '../icon'
+import { Input } from '../input'
 import { PaginationItem } from './item'
 import SetupPagination from './setup.component'
 
 export default {
 	...SetupPagination,
-	components: { Button, Icon, PaginationItem, Popover },
+	components: { Button, Icon, Input, PaginationItem, Popover },
 	methods: { submitPaginationPage },
 }
 </script>
@@ -162,17 +163,18 @@ export default {
 								class="so-pagination__picker-jump"
 								@submit="submitPaginationPage($event, cell.picker)"
 							>
-								<label>
-									<span>{{ cell.picker.labels.jump }}</span>
-									<input
-										name="page"
-										type="number"
-										inputmode="numeric"
-										min="1"
-										:max="cell.picker.count"
-										required
-									/>
-								</label>
+								<span class="so-pagination__picker-jump-label" aria-hidden="true">{{
+									cell.picker.labels.jumpLabel
+								}}</span>
+								<Input
+									embedded="pagination.picker-input"
+									class="so-pagination__picker-field"
+									name="page"
+									size="sm"
+									inputmode="numeric"
+									type="number"
+									:aria_label="cell.picker.labels.jump"
+								/>
 								<Button
 									embedded="pagination.picker-go"
 									type="submit"

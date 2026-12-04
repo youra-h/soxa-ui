@@ -220,8 +220,9 @@
 .so-pagination__picker {
 	display: grid;
 	gap: 0.5rem;
-	inline-size: min(15rem, 100%);
-	padding: 0.625rem;
+	box-sizing: border-box;
+	inline-size: min(13rem, calc(100vw - 2rem));
+	padding: 0.25rem;
 	font-variant-numeric: tabular-nums;
 }
 
@@ -244,7 +245,7 @@
 
 .so-pagination__picker-pages {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(3.125rem, 100%), 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(2.75rem, 100%), 1fr));
 	gap: 0.125rem;
 }
 
@@ -276,26 +277,13 @@
 	border-block-start: 1px solid;
 }
 
-.so-pagination__picker-jump label {
-	display: flex;
-	flex: 1;
-	align-items: center;
-	gap: 0.375rem;
-	min-inline-size: 0;
+.so-pagination__picker-jump-label {
 	font-size: 0.8125rem;
 }
 
-.so-pagination__picker-jump input {
-	box-sizing: border-box;
+.so-pagination__picker-field {
 	flex: 1;
-	inline-size: 100%;
 	min-inline-size: 0;
-	min-block-size: var(--so-button-height-normal);
-	padding-inline: 0.375rem;
-	border: 1px solid;
-	background: transparent;
-	color: inherit;
-	font: inherit;
 }
 
 .so-pagination__picker-prev .so-icon {

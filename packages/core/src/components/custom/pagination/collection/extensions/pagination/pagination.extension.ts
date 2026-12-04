@@ -444,13 +444,13 @@ function samePicker(a?: TPaginationPickerView, b?: TPaginationPickerView): boole
 		a.popover === b.popover &&
 		a.name === b.name &&
 		a.range === b.range &&
-		a.count === b.count &&
 		a.paged === b.paged &&
 		a.prevDisabled === b.prevDisabled &&
 		a.nextDisabled === b.nextDisabled &&
 		a.labels.previousGroup === b.labels.previousGroup &&
 		a.labels.nextGroup === b.labels.nextGroup &&
 		a.labels.jump === b.labels.jump &&
+		a.labels.jumpLabel === b.labels.jumpLabel &&
 		a.pages.length === b.pages.length &&
 		a.pages.every((page, index) => {
 			const other = b.pages[index]

@@ -43,6 +43,7 @@ export const frFR = freezeLocale({
 			previousGroup: 'Groupe de pages précédent',
 			nextGroup: 'Groupe de pages suivant',
 			jump: 'Aller à la page',
+			jumpLabel: 'Aller à :',
 		},
 		field: { clear: 'Effacer {name}' },
 		numberInput: { increment: 'Augmenter {name}', decrement: 'Diminuer {name}' },

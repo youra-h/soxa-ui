@@ -1,6 +1,6 @@
 import type { TPaginationPickerView } from '@soxa-ui/core'
 
-/** Read the page number after the native form has validated it. */
+/** Submit the text from the page picker form through Pagination's validated selection. */
 export function submitPaginationPage(
 	event: Pick<Event, 'preventDefault' | 'currentTarget'>,
 	picker: TPaginationPickerView,
@@ -10,6 +10,6 @@ export function submitPaginationPage(
 	const form = event.currentTarget
 	if (!(form instanceof HTMLFormElement)) return
 
-	const input = form.elements.namedItem('page')
-	if (input instanceof HTMLInputElement) picker.choose(input.valueAsNumber)
+	const page = new FormData(form).get('page')
+	if (typeof page === 'string' && page !== '') picker.choose(Number(page))
 }

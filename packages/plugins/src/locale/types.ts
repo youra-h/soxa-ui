@@ -96,6 +96,7 @@ export type TTranslations = {
 		readonly previousGroup?: string
 		readonly nextGroup?: string
 		readonly jump?: string
+		readonly jumpLabel?: string
 	}
 	/** Поле ввода — текстовое, даты и числа */
 	readonly field: {

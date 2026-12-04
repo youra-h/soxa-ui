@@ -4,6 +4,7 @@
 	import { clickAction, Dynamic, roleIcon, toRootProps } from '../../adapter'
 	import { Button } from '../button'
 	import { Icon } from '../icon'
+	import { Input } from '../input'
 	import { Popover } from '../popover'
 	import { PaginationItem } from './item'
 	import { setupPagination } from './setup.component'
@@ -125,10 +126,16 @@
 										</div>
 									{/if}
 									<form class="so-pagination__picker-jump" onsubmit={(event) => submitPaginationPage(event, picker)}>
-										<label>
-											<span>{picker.labels.jump}</span>
-											<input name="page" type="number" inputmode="numeric" min="1" max={picker.count} required />
-										</label>
+										<span class="so-pagination__picker-jump-label" aria-hidden="true">{picker.labels.jumpLabel}</span>
+										<Input
+											embedded="pagination.picker-input"
+											class="so-pagination__picker-field"
+											name="page"
+											size="sm"
+											inputmode="numeric"
+											type="number"
+											aria_label={picker.labels.jump}
+										/>
 										<Button
 											embedded="pagination.picker-go"
 											type="submit"

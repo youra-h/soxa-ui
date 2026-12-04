@@ -12,6 +12,7 @@ import {
 } from '../../adapter'
 import { Button } from '../button'
 import { Icon } from '../icon'
+import { Input } from '../input'
 import { Popover } from '../popover'
 import { PaginationItem } from './item'
 import { useSetupPagination } from './setup.component'
@@ -182,17 +183,18 @@ function Picker({
 					className="so-pagination__picker-jump"
 					onSubmit={(event) => submitPaginationPage(event, picker)}
 				>
-					<label>
-						<span>{picker.labels.jump}</span>
-						<input
-							name="page"
-							type="number"
-							inputMode="numeric"
-							min={1}
-							max={picker.count}
-							required
-						/>
-					</label>
+					<span className="so-pagination__picker-jump-label" aria-hidden="true">
+						{picker.labels.jumpLabel}
+					</span>
+					<Input
+						embedded="pagination.picker-input"
+						className="so-pagination__picker-field"
+						name="page"
+						size="sm"
+						inputMode="numeric"
+						type="number"
+						aria_label={picker.labels.jump}
+					/>
 					<Button
 						embedded="pagination.picker-go"
 						type="submit"

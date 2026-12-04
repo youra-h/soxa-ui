@@ -44,6 +44,7 @@ export type TPaginationPickerLabels = Readonly<{
 	previousGroup: string
 	nextGroup: string
 	jump: string
+	jumpLabel: string
 }>
 
 export type TPaginationEvents = TValueControlVariantEvents<

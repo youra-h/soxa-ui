@@ -1,7 +1,7 @@
 import { TPopover } from '../popover'
 import type { IPopover } from '../popover'
 import type { IPagination, TPaginationPickerLabels, TPaginationValue } from './types'
-import { pageCount, pageKey, pageNumber, pagePosition } from './window'
+import { pageKey, pageNumber, pagePosition } from './window'
 
 export const DEFAULT_PICKER_PAGE_SIZE = 12
 
@@ -10,6 +10,7 @@ const LABELS: TPaginationPickerLabels = {
 	previousGroup: 'Previous group of pages',
 	nextGroup: 'Next group of pages',
 	jump: 'Go to page',
+	jumpLabel: 'Go to:',
 }
 
 type TPickerPage = {
@@ -27,7 +28,6 @@ export type TPaginationPickerView = {
 	readonly paged: boolean
 	readonly prevDisabled: boolean
 	readonly nextDisabled: boolean
-	readonly count: number
 	readonly prev: () => void
 	readonly next: () => void
 	readonly choose: (position: number) => void
@@ -78,6 +78,7 @@ export class TPaginationPicker {
 			previousGroup: owner.pickerLabels?.previousGroup ?? LABELS.previousGroup,
 			nextGroup: owner.pickerLabels?.nextGroup ?? LABELS.nextGroup,
 			jump: owner.pickerLabels?.jump ?? LABELS.jump,
+			jumpLabel: owner.pickerLabels?.jumpLabel ?? LABELS.jumpLabel,
 		}
 		const pages: TPickerPage[] = []
 
@@ -104,7 +105,6 @@ export class TPaginationPicker {
 			paged: this._to - this._from + 1 > size,
 			prevDisabled: this._offset === 0,
 			nextDisabled: to >= this._to,
-			count: pageCount(owner),
 			prev: this._prev,
 			next: this._next,
 			choose: this._choose,

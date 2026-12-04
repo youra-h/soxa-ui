@@ -110,6 +110,13 @@
 	line-height: var(--so-input-height);
 }
 
+/* Keep the native stepper inside the field's border and rounded corners. */
+.so-input > input[type='number'] {
+	block-size: 100%;
+	line-height: normal;
+	padding-inline-end: var(--so-input-space);
+}
+
 .so-input input:disabled {
 	cursor: default;
 }

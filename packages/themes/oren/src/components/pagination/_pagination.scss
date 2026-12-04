@@ -113,13 +113,12 @@
 	}
 }
 
-.so-pagination__picker-jump,
-.so-pagination__picker-jump input {
-	@apply border-so-neutral-300;
+.so-pagination__picker-heading {
+	@apply text-so-neutral-600;
 }
 
-.so-pagination__picker-jump input {
-	border-radius: var(--so-radius);
+.so-pagination__picker-jump {
+	@apply border-so-neutral-300;
 }
 
 // Стрелка смотрит в свою сторону. Роль в контракте иконок одна — `arrowRight`,
