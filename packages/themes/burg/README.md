@@ -35,9 +35,10 @@ For example, `variants.tabs` is `['normal']` after
 `import { variants } from '@soxa-ui/theme-burg/variants'`. This optional tooling entry
 is separate from `./setup` and does not increase ordinary application bundles.
 
-### Button press effect
+### Press effect
 
-Set `--so-button-press-effect` on a button, container, or theme boundary.
+Set `--so-press-effect` on a control, container, or theme boundary.
+It applies to buttons, ListBox item rows, and Accordion headers through Theme Base.
 
 | Value             | While pressed                 |
 | ----------------- | ----------------------------- |

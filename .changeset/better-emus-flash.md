@@ -1,6 +1,6 @@
 ---
-'@soxa-ui/theme-base': patch
-'@soxa-ui/theme-burg': patch
+'@soxa-ui/theme-base': minor
+'@soxa-ui/theme-burg': minor
 ---
 
-Share the opt-in Button press effect across themes through Theme Base.
+Share the opt-in press effect across themes and interactive surfaces, including Button, ListBox item rows, and Accordion headers. Replace `--so-button-press-effect` with `--so-press-effect` in custom styles.

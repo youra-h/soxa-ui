@@ -463,14 +463,15 @@ padding, 1rem inline padding and 0.125rem between title and description at norma
 The message scale multiplies these defaults. `--so-alert-padding` remains an exact CSS
 padding shorthand; `--so-alert-body-gap` overrides only the title-to-description gap.
 
-## Button press effect
+## Press effect
 
-Set `--so-button-press-effect` on a Button, a container, or a theme boundary.
+Set `--so-press-effect` on a control, a container, or a theme boundary.
+The same setting applies to Button, ListBox item rows, and Accordion headers.
 Use `translateY(1px)` to move the content down, `scaleX(0.97)` to narrow it
 toward the center, or `none` to cancel an inherited effect. Theme Base leaves
 the setting unset by default.
 
-Theme Base applies the transform to the direct children and `::after` while the
-Button is pressed and the Soxa motion policy allows it. A theme can draw the
-moving surface on `::after`, as Burg does. The Button root keeps its position
+Theme Base applies the transform to the direct children and `::after` of the
+pressed surface when the Soxa motion policy allows it. A theme can draw the
+moving surface on `::after`, as Burg does. The press target keeps its position
 so a press at the edge can still activate it on release.

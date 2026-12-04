@@ -54,7 +54,7 @@
 	:where(.so-table-column__sort) {
 		--so-burg-button-ink: var(--so-burg-muted);
 		--so-burg-button-fill: transparent;
-		--so-button-press-effect: none;
+		--so-press-effect: none;
 	}
 
 	:where(.so-table-column[data-sort]) :where(.so-table-column__sort) {
