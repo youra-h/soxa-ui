@@ -5,6 +5,7 @@ import {
 	packagesOfPlan,
 	assertPlannedUnpublished,
 	registryVersion,
+	selectPublishPlan,
 } from '../release-notes.mjs'
 
 const shared = new Set(['@soxa-ui/core'])
@@ -14,6 +15,36 @@ const packages = [
 	{ name: '@soxa-ui/icons-material', version: '0.3.0', dir: 'packages/icons/material' },
 ]
 describe('release publication scope', () => {
+	it('leaves the CLI seed unpublished during other releases', () => {
+		const cli = { name: '@soxa-ui/cli', dir: 'packages/cli', version: '0.0.0' }
+		expect(() => assertPlannedUnpublished(packages, [cli])).not.toThrow()
+		expect(() => assertPlannedUnpublished(packages, [{ ...cli, version: '0.1.0' }])).toThrow(
+			'outside',
+		)
+		expect(() =>
+			packagesOfPlan(
+				{ schemaVersion: 1, scope: 'all', packages: [{ ...cli, scope: 'cli' }] },
+				[...packages, cli],
+				shared,
+			),
+		).toThrow('scope')
+		expect(() =>
+			packagesOfPlan(
+				{ schemaVersion: 1, scope: 'cli', packages: [{ ...cli, scope: 'cli' }] },
+				[...packages, cli],
+				shared,
+			),
+		).toThrow('seed version')
+		expect(releaseGroups([...packages, cli], shared).at(-1)).toEqual([cli])
+	})
+	it('limits Changesets artifacts to approved versions and preserves the approved channel', () => {
+		const approved = { name: '@soxa-ui/core', version: '1.0.0-beta.0' }
+		const release = { ...approved, kind: 'publish', tag: 'latest' }
+		const cli = { name: '@soxa-ui/cli', version: '0.0.0', kind: 'publish', tag: 'latest' }
+		const old = { ...approved, version: '0.1.0', kind: 'tag-only' }
+		const plan = selectPublishPlan([approved], { version: 1, plan: [[old], [release, cli]] })
+		expect(plan).toEqual({ version: 1, plan: [[{ ...release, tag: 'beta' }]] })
+	})
 	it('gives MCP an independent approved plan and GitHub history', () => {
 		const mcp = { name: '@soxa-ui/mcp', version: '0.0.1', dir: 'packages/mcp' }
 		expect(releaseGroups([...packages, mcp], shared).at(-1)).toEqual([mcp])

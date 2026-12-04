@@ -4,6 +4,9 @@ Read ../workflow.md. Implement IN PROGRESS tasks in the leased pool worktree. Th
 
 Implement the full task across affected layers/adapters and usages. Resolve ordinary plan/code mismatches independently and report deviations. Do not invent compatibility aliases, casts or component-local framework workarounds. Protected-layer permission must cover this task; a plan alone does not grant it. Check conditional permission against the actual diff. Escalate a real architectural/product choice, not an ordinary implementation detail.
 
+For a new public component or part, regenerate the CLI catalog after the API
+contract following [soxa-cli-catalog](../../../.agents/skills/soxa-cli-catalog/SKILL.md).
+
 Verify changed behavior with meaningful tests and current package/type checks from AGENTS.md. CSS/layout changes require relevant browser checks under packages/playground/AGENTS.md. Do not silence warnings, weaken tests, swap browser engines or call an untested result complete. Formatting/docs-only changes need proportionate checks rather than the full suite. Run targeted lint and formatting; broader checks when justified.
 
 Create the plan's changeset, checking packages against the diff and using docs/agents/build.md if the plan omitted the decision. Changelog text is English. Never edit versions/CHANGELOG manually. Do not run a release.

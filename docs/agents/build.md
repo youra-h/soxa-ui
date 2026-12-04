@@ -768,3 +768,18 @@ org rights, granular-token package/scope restrictions and CI-compatible 2FA
 settings before approving publication; never send a token in chat. The release
 gate continues to block every unpublished package outside the approved plan.
 Merge and publication are separate from implementation and local tarball checks.
+
+## Independent component CLI
+
+`@soxa-ui/cli` ships native Node modules and template data. It shares no
+version group or runtime dependencies with the adapters. Run `npm run test:cli`
+and `npm run check:cli-package` for the standalone tests and tarball check.
+`npm run check:cli-consumers` builds projects with the generated templates
+and exact published adapters without a theme, with Oren, and with Burg. It
+also checks the React templates from a server-rendered Next.js page.
+
+Use the `cli` scope with `release:plan` and `release:prepare`.
+The `all` scope keeps CLI changesets pending. The initial `0.0.0` is a seed
+version for Changesets and stays out of npm. Release CI packs and publishes
+the exact approved versions. On a CLI-only release it runs the standalone
+checks and installs the published CLI tarball by exact version afterward.

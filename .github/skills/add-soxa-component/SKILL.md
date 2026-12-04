@@ -18,6 +18,8 @@ verify its baseline against the task checkout before copying an example.
 3. Follow [adapters](../../../docs/contributing/adapters.md) for Vue, React,
    Angular, Solid, Svelte and Web Components. Use each framework's runtime helpers.
 4. Complete [theme, metadata and inventories](../../../docs/contributing/themes.md).
+   Regenerate the CLI catalog after the API contract. Follow
+   [soxa-cli-catalog](../../../.agents/skills/soxa-cli-catalog/SKILL.md) for entry and template checks.
 5. Run applicable [quality gates](../../../docs/contributing/quality.md), add the
    appropriate changeset and review the complete diff for parity and readability.
 

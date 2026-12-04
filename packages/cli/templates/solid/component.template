@@ -1,0 +1,8 @@
+import type { ComponentProps } from 'solid-js'
+import { {exportName} as {import} } from '{module}'
+
+export { {import} as {name} }
+
+export function {name}Template(props: ComponentProps<typeof {import}>) {
+	return <{import} {...props} />
+}

@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from 'node:child_process'
-import { loadRelease, prepareRelease } from './plan.mjs'
+import { loadRelease, prepareRelease, SCOPES } from './plan.mjs'
 import { upgradeGuideFor, requireUpgradeGuide } from '../release-compatibility/upgrade.mjs'
 
 const [command, scope, ...extra] = process.argv.slice(2)
@@ -9,7 +9,7 @@ try {
 		(extra.length && (extra.length !== 1 || extra[0] !== '--beta'))
 	)
 		throw new Error(
-			'Usage: release:plan|release:prepare -- components|themes|icons|mcp|all [--beta]',
+			`Usage: release:plan|release:prepare -- ${[...SCOPES, 'all'].join('|')} [--beta]`,
 		)
 	const root = process.cwd()
 	if (
