@@ -2417,6 +2417,19 @@
       "scope": "so-pagination"
     },
     {
+      "name": "so-pagination__ellipsis-trigger",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Button opening the picker for the pages skipped by an ellipsis.",
+      "scope": "so-pagination"
+    },
+    {
       "name": "so-pagination__list",
       "sources": [
         "packages/ui/angular/src/components/pagination/pagination.component.html",
@@ -2440,6 +2453,149 @@
         "packages/ui/webc/src/components/pagination/pagination.template.ts"
       ],
       "description": "next part of pagination. Availability follows the rendered component structure.",
+      "scope": "so-pagination"
+    },
+    {
+      "name": "so-pagination__picker",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Content of the hidden-page Popover, rendered in the overlay layer.",
+      "scope": "so-pagination"
+    },
+    {
+      "name": "so-pagination__picker-arrows",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Row with the buttons for the previous and next hidden-page groups.",
+      "scope": "so-pagination"
+    },
+    {
+      "name": "so-pagination__picker-field",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Numeric Soxa Input for entering the destination page number.",
+      "scope": "so-pagination"
+    },
+    {
+      "name": "so-pagination__picker-go",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Button that submits the entered page number.",
+      "scope": "so-pagination"
+    },
+    {
+      "name": "so-pagination__picker-heading",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Heading of the hidden-page picker and its current page range.",
+      "scope": "so-pagination"
+    },
+    {
+      "name": "so-pagination__picker-jump",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Form for jumping directly to a page by its number.",
+      "scope": "so-pagination"
+    },
+    {
+      "name": "so-pagination__picker-jump-label",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Visible label for the direct page-number field.",
+      "scope": "so-pagination"
+    },
+    {
+      "name": "so-pagination__picker-next",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Button for the next group. It carries data-unavailable=\"true\" on the last group.",
+      "scope": "so-pagination"
+    },
+    {
+      "name": "so-pagination__picker-page",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Button for choosing a hidden page. The current page carries data-selected=\"true\".",
+      "scope": "so-pagination"
+    },
+    {
+      "name": "so-pagination__picker-pages",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Grid containing the current group of hidden-page buttons.",
+      "scope": "so-pagination"
+    },
+    {
+      "name": "so-pagination__picker-prev",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Button for the previous group. It carries data-unavailable=\"true\" on the first group.",
       "scope": "so-pagination"
     },
     {
@@ -4479,6 +4635,7 @@
         "packages/core/src/components/custom/calendar/collection/extensions/selection/selection.extension.ts",
         "packages/core/src/components/custom/date-picker/date-picker.class.ts",
         "packages/core/src/components/custom/menu/menu.class.ts",
+        "packages/core/src/components/custom/pagination/picker.ts",
         "packages/core/src/components/custom/popover/popover.class.ts",
         "packages/core/src/components/custom/toggle-button/toggle-button.class.ts"
       ],
@@ -4656,7 +4813,10 @@
     },
     {
       "name": "data-unavailable",
-      "sources": ["packages/core/src/components/custom/calendar/item/item.class.ts"],
+      "sources": [
+        "packages/core/src/components/custom/calendar/item/item.class.ts",
+        "packages/core/src/components/custom/pagination/picker.ts"
+      ],
       "description": "Date cannot be selected.",
       "scope": "Calendar day item",
       "values": "true | false",
