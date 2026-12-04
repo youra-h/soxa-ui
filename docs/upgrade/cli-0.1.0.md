@@ -2,8 +2,8 @@
 
 ## Who is affected
 
-Developers who want editable Soxa UI templates in a project that already
-declares a Soxa adapter.
+Developers who want editable Soxa UI templates in a project using a
+`^1.2.0` Soxa adapter.
 
 ## Before
 
@@ -13,9 +13,9 @@ Import the component from the adapter or create an application wrapper by hand.
 
 Run `npx @soxa-ui/cli@0.1.0 list` to see the catalog, then run
 `npx @soxa-ui/cli@0.1.0 add button` or select another component.
-Add a `soxa.json` to configure the
-destination and naming. The [package README](../../packages/cli/README.md)
-describes the configuration.
+Add a `soxa.json` to configure the destination and naming. The generated view
+uses the app theme's defaults for `variant` and `view`. The
+[package README](../../packages/cli/README.md) describes the configuration and exports.
 
 ## Verification
 

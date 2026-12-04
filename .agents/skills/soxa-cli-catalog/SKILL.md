@@ -15,12 +15,11 @@ for the model, adapters, exports and API contract.
 2. Run `npm run generate:cli`. Commit the generated catalog with the component
    and check that `soxa list --framework <framework>` reports the entry wherever
    the adapter exposes it.
-3. Use the default local module for a new entry. If the task calls for a dedicated
-   composition, follow an existing template in `packages/cli/templates`, register
-   it in `templates.mjs` and build an example using the generated source. Keep
-   the adapter's public behavior and test the requested customization.
+3. Generate an editable composition with the source adapter export available
+   under the app's name. Add a dedicated template if the component requires
+   explicit inputs or composition. Let the theme set `variant` and `view`.
 4. Run `npm run test:cli`, `npm run check:cli-catalog` and
-   `npm run check:cli-package`.
+   `npm run check:cli-package` and `npm run check:cli-consumers`.
 
 The CLI has a separate Changesets scope. Component delivery does not start
 a CLI release.

@@ -1,4 +1,6 @@
-import { readFile, writeFile } from 'node:fs/promises'
+import { readdir, readFile, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const root = new URL('../../', import.meta.url)
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, root), 'utf8'))
@@ -33,19 +35,45 @@ const webcPaths = new Map(
 	),
 )
 
+// Some owners register their parts together; autonomous elements use a separate helper.
+const webcSelectors = new Map()
+const webcSource = fileURLToPath(new URL('packages/ui/webc/src/components/', root))
+for (const path of await readdir(webcSource, { recursive: true })) {
+	if (!path.endsWith('.element.ts')) continue
+	const source = await readFile(join(webcSource, path), 'utf8')
+	for (const match of source.matchAll(
+		/\bdefine(?:Autonomous)?Element\(\s*'([^']+)',\s*(\w+)(?:,\s*'([^']+)')?\s*,?\s*\)/g,
+	)) {
+		const [, name, exportName, tag] = match
+		webcSelectors.set(exportName, tag ? `${tag}[is="${name}"]` : name)
+	}
+}
+
 const catalog = Object.fromEntries(
 	[...api.components, localeProvider]
 		.sort((a, b) => a.id.localeCompare(b.id, 'en'))
 		.map(({ id, name, frameworks }) => {
 			const webc = frameworks.webc
-			const subpath = webc && webcPaths.get(webc.exportName)
+			if (!webc) return [id, { name, frameworks }]
+			const subpath = webcPaths.get(webc.exportName)
+			const selector = webc.selector ?? webcSelectors.get(webc.exportName)
+			if (!selector)
+				throw new Error(`Missing Web Components registration for ${webc.exportName}`)
+			const { types } = subpath ? publicApi.webc.subpaths['.' + subpath] : publicApi.webc
+			const typeName = `${webc.exportName}Props`
 			return [
 				id,
 				{
 					name,
-					frameworks: subpath
-						? { ...frameworks, webc: { ...webc, subpath } }
-						: frameworks,
+					frameworks: {
+						...frameworks,
+						webc: {
+							...webc,
+							subpath,
+							selector,
+							...(types.includes(typeName) ? { typeName } : {}),
+						},
+					},
 				},
 			]
 		}),

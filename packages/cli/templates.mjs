@@ -4,27 +4,14 @@ import catalog from './catalog.json' with { type: 'json' }
 export { catalog }
 
 const filenames = {
-	vue: '{name}.ts',
-	react: '{name}.ts',
+	vue: '{name}.vue',
+	react: '{name}.tsx',
 	angular: '{file}.component.ts',
-	solid: '{name}.ts',
-	svelte: '{name}.ts',
+	solid: '{name}.tsx',
+	svelte: '{name}.svelte',
 	webc: '{file}.ts',
 }
-const adapterSuffixes = { angular: 'Component', webc: 'Element' }
 export const frameworks = Object.keys(filenames)
-
-const customTemplates = {
-	button: {
-		vue: '{name}.vue',
-		react: '{name}.tsx',
-		solid: '{name}.tsx',
-		svelte: '{name}.svelte',
-		angular: filenames.angular,
-		webc: filenames.webc,
-	},
-	'check-box': { vue: '{name}.vue' },
-}
 
 function kebabCase(name) {
 	return name
@@ -47,31 +34,56 @@ export async function renderComponent(id, framework, { componentPrefix, importPr
 	const names = {
 		name: componentName,
 		file: kebabCase(componentName),
-		selector: kebabCase((componentPrefix || 'App') + base),
+		selector: kebabCase((componentPrefix || 'App') + base + 'Template'),
 		import: importPrefix + base,
 		label: importPrefix + 'Label',
+		exportName: surface.exportName,
+		module: `@soxa-ui/${framework}${surface.subpath ?? ''}`,
 	}
 
-	const custom = Object.hasOwn(customTemplates, id) ? customTemplates[id][framework] : undefined
-	if (custom) {
-		const file = id === 'check-box' ? 'checkbox' : id
-		const url = new URL(`./templates/${framework}/${file}.template`, import.meta.url)
-		return {
-			filename: render(custom, names),
-			contents: render(await readFile(url, 'utf8'), names),
-		}
+	if (framework === 'angular') {
+		const selector = /^([\w-]+)?(\[[\w-]+\])?$/.exec(surface.selector.split(',')[0].trim())
+		if (!selector)
+			throw new Error(`Unsupported Angular selector for ${id}: ${surface.selector}`)
+		const locale = id === 'locale-provider'
+		const tag = selector[1] ?? (id === 'virtual' || locale ? 'ng-container' : 'div')
+		const attribute = selector[2] ? ' ' + selector[2].slice(1, -1) : ''
+		const binding = locale ? ' [locale]="locale()"' : ''
+		const type = tag === 'button' ? ' type="button"' : ''
+		names.suffix = surface.exportName.endsWith('Directive') ? 'Directive' : 'Component'
+		names.markup = /^(input|img|br|hr)$/.test(tag)
+			? `<${tag}${attribute}${type} />`
+			: `<${tag}${attribute}${type}${binding}><ng-content /></${tag}>`
+		names.inputsImport = locale ? ', input' : ''
+		names.inputs = locale
+			? `{\n\treadonly locale = input.required<InstanceType<typeof ${names.import}>['locale']>()\n}`
+			: '{}'
+	}
+	if (framework === 'webc') {
+		const selector = /^([\w-]+)(?:\[is="([\w-]+)"\])?$/.exec(surface.selector)
+		if (!selector)
+			throw new Error(`Unsupported Web Components selector for ${id}: ${surface.selector}`)
+		names.create = selector[2]
+			? `document.createElement('${selector[1]}', { is: '${selector[2]}' })`
+			: `document.createElement('${selector[1]}')`
+		names.elementTypeImport = surface.typeName ? `, type ${surface.typeName}` : ''
+		names.elementType = surface.typeName ?? `InstanceType<typeof ${names.import}>`
 	}
 
-	const suffix = surface.exportName.endsWith('Directive')
-		? 'Directive'
-		: (adapterSuffixes[framework] ?? '')
-	const filename = render(filenames[framework], names)
-	const contents = [
-		`import { ${surface.exportName} as ${names.import} } from '@soxa-ui/${framework}${surface.subpath ?? ''}'`,
-		'',
-		...(surface.selector ? [`// Adapter selector: ${surface.selector}`] : []),
-		`export { ${names.import} as ${componentName}${suffix} }`,
-		'',
-	].join('\n')
-	return { filename, contents }
+	const template =
+		framework === 'vue'
+			? ({ 'check-box': 'checkbox', 'locale-provider': 'locale-provider' }[id] ?? 'component')
+			: framework === 'svelte' && id === 'button'
+				? 'button'
+				: 'component'
+	const url = new URL(`./templates/${framework}/${template}.template`, import.meta.url)
+	const filename =
+		framework === 'angular' && names.suffix === 'Directive'
+			? '{file}.directive.ts'
+			: filenames[framework]
+
+	return {
+		filename: render(filename, names),
+		contents: render(await readFile(url, 'utf8'), names),
+	}
 }

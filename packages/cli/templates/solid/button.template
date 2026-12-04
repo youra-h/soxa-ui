@@ -1,6 +1,0 @@
-import { Button as {import} } from '@soxa-ui/solid'
-import type { ComponentProps } from 'solid-js'
-
-export function {name}(props: ComponentProps<typeof {import}>) {
-	return <{import} variant="accent" {...props} />
-}

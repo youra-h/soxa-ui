@@ -34,7 +34,10 @@ export async function readConfig(framework) {
 
 	const config = { ...defaults, ...input }
 	// Use the same portable relative path rules on Windows and POSIX.
-	const path = typeof config.componentsDir === 'string' ? config.componentsDir.split(/[\\/]/) : []
+	const path =
+		typeof config.componentsDir === 'string'
+			? config.componentsDir.replace(/[\\/]+$/, '').split(/[\\/]/)
+			: []
 	if (
 		!path.length ||
 		path.some(

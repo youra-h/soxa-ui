@@ -94,6 +94,7 @@ jobs:
           npm run test:cli
           npm run check:cli-catalog
           npm run check:cli-package
+          npm run check:cli-consumers
 
       # Changesets publishes only the artifacts selected from the approved plan.
       - if: steps.check.outputs.publish == 'true'

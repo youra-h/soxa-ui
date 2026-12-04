@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
-import { mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
@@ -26,11 +26,11 @@ async function fixture(t, ...frameworks) {
 }
 
 for (const [framework, filename, identifier] of [
-	['vue', 'AppButton.vue', '<BaseButton'],
-	['react', 'AppButton.tsx', 'function AppButton'],
-	['solid', 'AppButton.tsx', 'function AppButton'],
+	['vue', 'AppButton.vue', '<component :is="BaseButton"'],
+	['react', 'AppButton.tsx', 'function AppButtonTemplate'],
+	['solid', 'AppButton.tsx', 'function AppButtonTemplate'],
 	['svelte', 'AppButton.svelte', '<BaseButton'],
-	['angular', 'app-button.component.ts', "selector: 'app-button'"],
+	['angular', 'app-button.component.ts', '<button so-button type="button">'],
 	['webc', 'app-button.ts', 'function createAppButton'],
 ]) {
 	test(`generates a configured ${framework} button`, async (t) => {
@@ -44,7 +44,8 @@ for (const [framework, filename, identifier] of [
 		assert.match(source, / as BaseButton/)
 		assert.ok(source.includes(`@soxa-ui/${framework}`))
 		assert.doesNotMatch(source, /\{(?:name|file|selector|import)\}/)
-		if (framework === 'angular') assert.match(source, /export class AppButtonComponent/)
+		assert.doesNotMatch(source, /\b(?:variant|view)\s*[:=]\s*['"]/)
+		if (framework === 'angular') assert.match(source, /BaseButton as AppButtonComponent/)
 	})
 }
 
@@ -73,12 +74,8 @@ for (const framework of frameworks) {
 			targets.add(filename.toLowerCase())
 		}
 		assert.ok(
-			targets.has(
-				framework === 'angular'
-					? 'app-tabs.component.ts'
-					: framework === 'webc'
-						? 'app-tabs.ts'
-						: 'apptabs.ts',
+			[...targets].some(
+				(target) => target.startsWith('app-tabs.') || target.startsWith('apptabs.'),
 			),
 		)
 	})
@@ -100,9 +97,47 @@ test('creates a local export of a compound component', async (t) => {
 	await configure(config)
 	const result = run('add', 'tabs')
 	assert.equal(result.status, 0, result.stderr)
-	const source = await readFile(join(cwd, 'src/shared/ui/AppTabs.ts'), 'utf8')
+	const source = await readFile(join(cwd, 'src/shared/ui/AppTabs.vue'), 'utf8')
 	assert.match(source, /import \{ Tabs as BaseTabs \} from '@soxa-ui\/vue'/)
 	assert.match(source, /export \{ BaseTabs as AppTabs \}/)
+	assert.match(source, /<component :is="BaseTabs"/)
+})
+
+test('Angular keeps the native component available and names its separately installed parts', async (t) => {
+	const { cwd, run } = await fixture(t, 'angular')
+	const result = run('add', 'tabs')
+	assert.equal(result.status, 0, result.stderr)
+	assert.match(result.stdout, /Angular imports: tabs-content, tabs-item/)
+	const source = await readFile(join(cwd, 'src/app/components/ui/tabs.component.ts'), 'utf8')
+	assert.match(source, /SoxaTabs as TabsComponent/)
+	assert.match(source, /<div so-tabs><ng-content \/><\/div>/)
+})
+
+test('accepts a trailing directory separator and checks the installed adapter before writing', async (t) => {
+	const { cwd, run, configure } = await fixture(t, 'vue')
+	await configure({ componentsDir: 'src/ui/' })
+	const installed = join(cwd, 'node_modules/@soxa-ui/vue')
+	await mkdir(installed, { recursive: true })
+	const manifest = join(installed, 'package.json')
+	const install = (version) =>
+		writeFile(
+			manifest,
+			JSON.stringify({
+				name: '@soxa-ui/vue',
+				version,
+				exports: './index.js',
+			}),
+		)
+	await writeFile(join(installed, 'index.js'), '')
+	await install('0.4.0')
+	const rejected = run('add', 'stepper')
+	assert.equal(rejected.status, 1)
+	assert.match(rejected.stderr, /requires \^1\.2\.0/)
+	assert.equal(existsSync(join(cwd, 'src')), false)
+	await install('1.2.0')
+	const added = run('add', 'stepper')
+	assert.equal(added.status, 0, added.stderr)
+	assert.ok(existsSync(join(cwd, 'src/ui/Stepper.vue')))
 })
 
 test('uses the Web Components entry that exports the requested part', async (t) => {
@@ -113,8 +148,9 @@ test('uses the Web Components entry that exports the requested part', async (t) 
 	const source = await readFile(join(cwd, 'src/shared/ui/app-tabs-item.ts'), 'utf8')
 	assert.match(
 		source,
-		/import \{ TTabsItemElement as BaseTabsItem \} from '@soxa-ui\/webc\/tabs'/,
+		/import \{ TTabsItemElement as BaseTabsItem, type TTabsItemElementProps \} from '@soxa-ui\/webc\/tabs'/,
 	)
+	assert.match(source, /configure\?: \(element: TTabsItemElementProps\) => void/)
 	assert.match(source, /export \{ BaseTabsItem as AppTabsItemElement \}/)
 })
 

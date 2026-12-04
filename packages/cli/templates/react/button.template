@@ -1,7 +1,0 @@
-'use client'
-
-import { Button as {import}, type ButtonProps } from '@soxa-ui/react'
-
-export function {name}(props: ButtonProps) {
-	return <{import} variant="accent" {...props} />
-}

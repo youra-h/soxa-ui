@@ -21,7 +21,8 @@
       "webc": {
         "exportName": "TAccordionElement",
         "selector": "div[is=\"so-accordion\"]",
-        "subpath": "/accordion"
+        "subpath": "/accordion",
+        "typeName": "TAccordionElementProps"
       }
     }
   },
@@ -46,7 +47,9 @@
       },
       "webc": {
         "exportName": "TAccordionItemElement",
-        "subpath": "/accordion"
+        "subpath": "/accordion",
+        "selector": "div[is=\"so-accordion-item\"]",
+        "typeName": "TAccordionItemElementProps"
       }
     }
   },
@@ -72,7 +75,8 @@
       "webc": {
         "exportName": "TAlertElement",
         "selector": "div[is=\"so-alert\"]",
-        "subpath": "/alert"
+        "subpath": "/alert",
+        "typeName": "TAlertElementProps"
       }
     }
   },
@@ -98,7 +102,8 @@
       "webc": {
         "exportName": "TAlertDialogElement",
         "selector": "div[is=\"so-alert-dialog\"]",
-        "subpath": "/alert-dialog"
+        "subpath": "/alert-dialog",
+        "typeName": "TAlertDialogElementProps"
       }
     }
   },
@@ -124,7 +129,8 @@
       "webc": {
         "exportName": "TAvatarElement",
         "selector": "span[is=\"so-avatar\"]",
-        "subpath": "/avatar"
+        "subpath": "/avatar",
+        "typeName": "TAvatarElementProps"
       }
     }
   },
@@ -150,7 +156,8 @@
       "webc": {
         "exportName": "TAvatarGroupElement",
         "selector": "span[is=\"so-avatar-group\"]",
-        "subpath": "/avatar"
+        "subpath": "/avatar",
+        "typeName": "TAvatarGroupElementProps"
       }
     }
   },
@@ -176,7 +183,8 @@
       "webc": {
         "exportName": "TBadgeElement",
         "selector": "span[is=\"so-badge\"]",
-        "subpath": "/badge"
+        "subpath": "/badge",
+        "typeName": "TBadgeElementProps"
       }
     }
   },
@@ -202,7 +210,8 @@
       "webc": {
         "exportName": "TBreadcrumbsElement",
         "selector": "nav[is=\"so-breadcrumbs\"]",
-        "subpath": "/breadcrumbs"
+        "subpath": "/breadcrumbs",
+        "typeName": "TBreadcrumbsElementProps"
       }
     }
   },
@@ -227,7 +236,9 @@
       },
       "webc": {
         "exportName": "TBreadcrumbsItemElement",
-        "subpath": "/breadcrumbs"
+        "subpath": "/breadcrumbs",
+        "selector": "li[is=\"so-breadcrumbs-item\"]",
+        "typeName": "TBreadcrumbsItemElementProps"
       }
     }
   },
@@ -253,7 +264,8 @@
       "webc": {
         "exportName": "TButtonElement",
         "selector": "button[is=\"so-button\"]",
-        "subpath": "/button"
+        "subpath": "/button",
+        "typeName": "TButtonElementProps"
       }
     }
   },
@@ -279,7 +291,8 @@
       "webc": {
         "exportName": "TCalendarElement",
         "selector": "div[is=\"so-calendar\"]",
-        "subpath": "/calendar"
+        "subpath": "/calendar",
+        "typeName": "TCalendarElementProps"
       }
     }
   },
@@ -304,7 +317,9 @@
       },
       "webc": {
         "exportName": "TCalendarItemElement",
-        "subpath": "/calendar"
+        "subpath": "/calendar",
+        "selector": "td[is=\"so-calendar-item\"]",
+        "typeName": "TCalendarItemElementProps"
       }
     }
   },
@@ -330,7 +345,8 @@
       "webc": {
         "exportName": "TCheckBoxElement",
         "selector": "span[is=\"so-check-box\"]",
-        "subpath": "/check-box"
+        "subpath": "/check-box",
+        "typeName": "TCheckBoxElementProps"
       }
     }
   },
@@ -356,7 +372,8 @@
       "webc": {
         "exportName": "TCodeBlockElement",
         "selector": "div[is=\"so-code-block\"]",
-        "subpath": "/code-block"
+        "subpath": "/code-block",
+        "typeName": "TCodeBlockElementProps"
       }
     }
   },
@@ -391,7 +408,8 @@
       "webc": {
         "exportName": "TComponentViewElement",
         "selector": "div[is=\"so-component-view\"]",
-        "subpath": "/component-view"
+        "subpath": "/component-view",
+        "typeName": "TComponentViewElementProps"
       }
     }
   },
@@ -417,7 +435,8 @@
       "webc": {
         "exportName": "TDateInputElement",
         "selector": "div[is=\"so-date-input\"]",
-        "subpath": "/date-input"
+        "subpath": "/date-input",
+        "typeName": "TDateInputElementProps"
       }
     }
   },
@@ -443,7 +462,8 @@
       "webc": {
         "exportName": "TDatePickerElement",
         "selector": "div[is=\"so-date-picker\"]",
-        "subpath": "/date-picker"
+        "subpath": "/date-picker",
+        "typeName": "TDatePickerElementProps"
       }
     }
   },
@@ -469,7 +489,8 @@
       "webc": {
         "exportName": "TDialogElement",
         "selector": "div[is=\"so-dialog\"]",
-        "subpath": "/dialog"
+        "subpath": "/dialog",
+        "typeName": "TDialogElementProps"
       }
     }
   },
@@ -494,7 +515,9 @@
       },
       "webc": {
         "exportName": "TDragAndDropElement",
-        "subpath": "/drag-and-drop"
+        "subpath": "/drag-and-drop",
+        "selector": "so-drag-and-drop",
+        "typeName": "TDragAndDropElementProps"
       }
     }
   },
@@ -520,7 +543,8 @@
       "webc": {
         "exportName": "TDrawerElement",
         "selector": "div[is=\"so-drawer\"]",
-        "subpath": "/drawer"
+        "subpath": "/drawer",
+        "typeName": "TDrawerElementProps"
       }
     }
   },
@@ -546,7 +570,8 @@
       "webc": {
         "exportName": "TFieldElement",
         "selector": "div[is=\"so-field\"]",
-        "subpath": "/field"
+        "subpath": "/field",
+        "typeName": "TFieldElementProps"
       }
     }
   },
@@ -572,7 +597,8 @@
       "webc": {
         "exportName": "TFileUploadElement",
         "selector": "div[is=\"so-file-upload\"]",
-        "subpath": "/file-upload"
+        "subpath": "/file-upload",
+        "typeName": "TFileUploadElementProps"
       }
     }
   },
@@ -598,7 +624,8 @@
       "webc": {
         "exportName": "TFrameElement",
         "selector": "div[is=\"so-frame\"]",
-        "subpath": "/frame"
+        "subpath": "/frame",
+        "typeName": "TFrameElementProps"
       }
     }
   },
@@ -624,7 +651,8 @@
       "webc": {
         "exportName": "TGuideElement",
         "selector": "div[is=\"so-guide\"]",
-        "subpath": "/guide"
+        "subpath": "/guide",
+        "typeName": "TGuideElementProps"
       }
     }
   },
@@ -650,7 +678,8 @@
       "webc": {
         "exportName": "TIconElement",
         "selector": "span[is=\"so-icon\"]",
-        "subpath": "/icon"
+        "subpath": "/icon",
+        "typeName": "TIconElementProps"
       }
     }
   },
@@ -676,7 +705,8 @@
       "webc": {
         "exportName": "TInputElement",
         "selector": "div[is=\"so-input\"]",
-        "subpath": "/input"
+        "subpath": "/input",
+        "typeName": "TInputElementProps"
       }
     }
   },
@@ -711,7 +741,8 @@
       "webc": {
         "exportName": "TLabelElement",
         "selector": "label[is=\"so-label\"]",
-        "subpath": "/label"
+        "subpath": "/label",
+        "typeName": "TLabelElementProps"
       }
     }
   },
@@ -737,7 +768,8 @@
       "webc": {
         "exportName": "TListBoxElement",
         "selector": "div[is=\"so-list-box\"]",
-        "subpath": "/list-box"
+        "subpath": "/list-box",
+        "typeName": "TListBoxElementProps"
       }
     }
   },
@@ -762,7 +794,9 @@
       },
       "webc": {
         "exportName": "TListBoxGroupElement",
-        "subpath": "/list-box"
+        "subpath": "/list-box",
+        "selector": "div[is=\"so-list-box-group\"]",
+        "typeName": "TListBoxGroupElementProps"
       }
     }
   },
@@ -787,7 +821,9 @@
       },
       "webc": {
         "exportName": "TListBoxItemElement",
-        "subpath": "/list-box"
+        "subpath": "/list-box",
+        "selector": "div[is=\"so-list-box-item\"]",
+        "typeName": "TListBoxItemElementProps"
       }
     }
   },
@@ -812,7 +848,9 @@
       },
       "webc": {
         "exportName": "TListBoxSeparatorElement",
-        "subpath": "/list-box"
+        "subpath": "/list-box",
+        "selector": "div[is=\"so-list-box-separator\"]",
+        "typeName": "TListBoxSeparatorElementProps"
       }
     }
   },
@@ -864,7 +902,8 @@
       "webc": {
         "exportName": "TMenuElement",
         "selector": "span[is=\"so-menu\"]",
-        "subpath": "/menu"
+        "subpath": "/menu",
+        "typeName": "TMenuElementProps"
       }
     }
   },
@@ -889,7 +928,9 @@
       },
       "webc": {
         "exportName": "TMenuCheckboxItemElement",
-        "subpath": "/menu"
+        "subpath": "/menu",
+        "selector": "div[is=\"so-menu-checkbox-item\"]",
+        "typeName": "TMenuCheckboxItemElementProps"
       }
     }
   },
@@ -914,7 +955,9 @@
       },
       "webc": {
         "exportName": "TMenuGroupElement",
-        "subpath": "/menu"
+        "subpath": "/menu",
+        "selector": "div[is=\"so-menu-group\"]",
+        "typeName": "TMenuGroupElementProps"
       }
     }
   },
@@ -939,7 +982,9 @@
       },
       "webc": {
         "exportName": "TMenuItemElement",
-        "subpath": "/menu"
+        "subpath": "/menu",
+        "selector": "div[is=\"so-menu-item\"]",
+        "typeName": "TMenuItemElementProps"
       }
     }
   },
@@ -964,7 +1009,9 @@
       },
       "webc": {
         "exportName": "TMenuPopoverItemElement",
-        "subpath": "/menu"
+        "subpath": "/menu",
+        "selector": "div[is=\"so-menu-popover-item\"]",
+        "typeName": "TMenuPopoverItemElementProps"
       }
     }
   },
@@ -989,7 +1036,9 @@
       },
       "webc": {
         "exportName": "TMenuRadioGroupElement",
-        "subpath": "/menu"
+        "subpath": "/menu",
+        "selector": "div[is=\"so-menu-radio-group\"]",
+        "typeName": "TMenuRadioGroupElementProps"
       }
     }
   },
@@ -1014,7 +1063,9 @@
       },
       "webc": {
         "exportName": "TMenuRadioItemElement",
-        "subpath": "/menu"
+        "subpath": "/menu",
+        "selector": "div[is=\"so-menu-radio-item\"]",
+        "typeName": "TMenuRadioItemElementProps"
       }
     }
   },
@@ -1039,7 +1090,9 @@
       },
       "webc": {
         "exportName": "TMenuSeparatorElement",
-        "subpath": "/menu"
+        "subpath": "/menu",
+        "selector": "div[is=\"so-menu-separator\"]",
+        "typeName": "TMenuSeparatorElementProps"
       }
     }
   },
@@ -1064,7 +1117,9 @@
       },
       "webc": {
         "exportName": "TMenuSubmenuElement",
-        "subpath": "/menu"
+        "subpath": "/menu",
+        "selector": "div[is=\"so-menu-submenu\"]",
+        "typeName": "TMenuSubmenuElementProps"
       }
     }
   },
@@ -1090,7 +1145,8 @@
       "webc": {
         "exportName": "TNumberInputElement",
         "selector": "div[is=\"so-number-input\"]",
-        "subpath": "/number-input"
+        "subpath": "/number-input",
+        "typeName": "TNumberInputElementProps"
       }
     }
   },
@@ -1116,7 +1172,8 @@
       "webc": {
         "exportName": "TPaginationElement",
         "selector": "nav[is=\"so-pagination\"]",
-        "subpath": "/pagination"
+        "subpath": "/pagination",
+        "typeName": "TPaginationElementProps"
       }
     }
   },
@@ -1142,7 +1199,8 @@
       "webc": {
         "exportName": "TPopoverElement",
         "selector": "span[is=\"so-popover\"]",
-        "subpath": "/popover"
+        "subpath": "/popover",
+        "typeName": "TPopoverElementProps"
       }
     }
   },
@@ -1168,7 +1226,8 @@
       "webc": {
         "exportName": "TProgressLinearElement",
         "selector": "span[is=\"so-progress-linear\"]",
-        "subpath": "/progress-linear"
+        "subpath": "/progress-linear",
+        "typeName": "TProgressLinearElementProps"
       }
     }
   },
@@ -1194,7 +1253,8 @@
       "webc": {
         "exportName": "TProgressSpinnerElement",
         "selector": "span[is=\"so-progress-spinner\"]",
-        "subpath": "/progress-spinner"
+        "subpath": "/progress-spinner",
+        "typeName": "TProgressSpinnerElementProps"
       }
     }
   },
@@ -1220,7 +1280,8 @@
       "webc": {
         "exportName": "TRadioGroupElement",
         "selector": "div[is=\"so-radio-group\"]",
-        "subpath": "/radio-group"
+        "subpath": "/radio-group",
+        "typeName": "TRadioGroupElementProps"
       }
     }
   },
@@ -1245,7 +1306,9 @@
       },
       "webc": {
         "exportName": "TRadioGroupItemElement",
-        "subpath": "/radio-group"
+        "subpath": "/radio-group",
+        "selector": "label[is=\"so-radio-group-item\"]",
+        "typeName": "TRadioGroupItemElementProps"
       }
     }
   },
@@ -1271,7 +1334,8 @@
       "webc": {
         "exportName": "TRatingElement",
         "selector": "span[is=\"so-rating\"]",
-        "subpath": "/rating"
+        "subpath": "/rating",
+        "typeName": "TRatingElementProps"
       }
     }
   },
@@ -1297,7 +1361,8 @@
       "webc": {
         "exportName": "TScrollerElement",
         "selector": "div[is=\"so-scroller\"]",
-        "subpath": "/scroller"
+        "subpath": "/scroller",
+        "typeName": "TScrollerElementProps"
       }
     }
   },
@@ -1323,7 +1388,8 @@
       "webc": {
         "exportName": "TSelectElement",
         "selector": "div[is=\"so-select\"]",
-        "subpath": "/select"
+        "subpath": "/select",
+        "typeName": "TSelectElementProps"
       }
     }
   },
@@ -1348,7 +1414,9 @@
       },
       "webc": {
         "exportName": "TSelectGroupElement",
-        "subpath": "/select"
+        "subpath": "/select",
+        "selector": "div[is=\"so-select-group\"]",
+        "typeName": "TSelectGroupElementProps"
       }
     }
   },
@@ -1373,7 +1441,9 @@
       },
       "webc": {
         "exportName": "TSelectItemElement",
-        "subpath": "/select"
+        "subpath": "/select",
+        "selector": "div[is=\"so-select-item\"]",
+        "typeName": "TSelectItemElementProps"
       }
     }
   },
@@ -1398,7 +1468,9 @@
       },
       "webc": {
         "exportName": "TSelectSeparatorElement",
-        "subpath": "/select"
+        "subpath": "/select",
+        "selector": "div[is=\"so-select-separator\"]",
+        "typeName": "TSelectSeparatorElementProps"
       }
     }
   },
@@ -1424,7 +1496,8 @@
       "webc": {
         "exportName": "TSeparatorElement",
         "selector": "div[is=\"so-separator\"]",
-        "subpath": "/separator"
+        "subpath": "/separator",
+        "typeName": "TSeparatorElementProps"
       }
     }
   },
@@ -1450,7 +1523,8 @@
       "webc": {
         "exportName": "TSidebarElement",
         "selector": "aside[is=\"so-sidebar\"]",
-        "subpath": "/sidebar"
+        "subpath": "/sidebar",
+        "typeName": "TSidebarElementProps"
       }
     }
   },
@@ -1476,7 +1550,8 @@
       "webc": {
         "exportName": "TSidebarItemElement",
         "selector": "button[is=\"so-sidebar-item\"]",
-        "subpath": "/sidebar"
+        "subpath": "/sidebar",
+        "typeName": "TSidebarItemElementProps"
       }
     }
   },
@@ -1502,7 +1577,8 @@
       "webc": {
         "exportName": "TSkeletonElement",
         "selector": "div[is=\"so-skeleton\"]",
-        "subpath": "/skeleton"
+        "subpath": "/skeleton",
+        "typeName": "TSkeletonElementProps"
       }
     }
   },
@@ -1528,7 +1604,8 @@
       "webc": {
         "exportName": "TSliderElement",
         "selector": "span[is=\"so-slider\"]",
-        "subpath": "/slider"
+        "subpath": "/slider",
+        "typeName": "TSliderElementProps"
       }
     }
   },
@@ -1554,7 +1631,8 @@
       "webc": {
         "exportName": "TSplitterElement",
         "selector": "div[is=\"so-splitter\"]",
-        "subpath": "/splitter"
+        "subpath": "/splitter",
+        "typeName": "TSplitterElementProps"
       }
     }
   },
@@ -1579,7 +1657,9 @@
       },
       "webc": {
         "exportName": "TSplitterHandleElement",
-        "subpath": "/splitter"
+        "subpath": "/splitter",
+        "selector": "div[is=\"so-splitter-handle\"]",
+        "typeName": "TSplitterHandleElementProps"
       }
     }
   },
@@ -1604,7 +1684,9 @@
       },
       "webc": {
         "exportName": "TSplitterPanelElement",
-        "subpath": "/splitter"
+        "subpath": "/splitter",
+        "selector": "div[is=\"so-splitter-panel\"]",
+        "typeName": "TSplitterPanelElementProps"
       }
     }
   },
@@ -1630,7 +1712,8 @@
       "webc": {
         "exportName": "TStepperElement",
         "selector": "div[is=\"so-stepper\"]",
-        "subpath": "/stepper"
+        "subpath": "/stepper",
+        "typeName": "TStepperElementProps"
       }
     }
   },
@@ -1656,7 +1739,8 @@
       "webc": {
         "exportName": "TStepperContentElement",
         "selector": "div[is=\"so-stepper-content\"]",
-        "subpath": "/stepper"
+        "subpath": "/stepper",
+        "typeName": "TStepperContentElementProps"
       }
     }
   },
@@ -1682,7 +1766,8 @@
       "webc": {
         "exportName": "TStepperItemElement",
         "selector": "li[is=\"so-stepper-item\"]",
-        "subpath": "/stepper"
+        "subpath": "/stepper",
+        "typeName": "TStepperItemElementProps"
       }
     }
   },
@@ -1708,7 +1793,8 @@
       "webc": {
         "exportName": "TSwitchElement",
         "selector": "span[is=\"so-switch\"]",
-        "subpath": "/switch"
+        "subpath": "/switch",
+        "typeName": "TSwitchElementProps"
       }
     }
   },
@@ -1734,7 +1820,8 @@
       "webc": {
         "exportName": "TTableElement",
         "selector": "div[is=\"so-table\"]",
-        "subpath": "/table"
+        "subpath": "/table",
+        "typeName": "TTableElementProps"
       }
     }
   },
@@ -1759,7 +1846,9 @@
       },
       "webc": {
         "exportName": "TTableColumnElement",
-        "subpath": "/table"
+        "subpath": "/table",
+        "selector": "th[is=\"so-table-column\"]",
+        "typeName": "TTableColumnElementProps"
       }
     }
   },
@@ -1784,7 +1873,9 @@
       },
       "webc": {
         "exportName": "TTableRowElement",
-        "subpath": "/table"
+        "subpath": "/table",
+        "selector": "tr[is=\"so-table-row\"]",
+        "typeName": "TTableRowElementProps"
       }
     }
   },
@@ -1810,7 +1901,8 @@
       "webc": {
         "exportName": "TTabsElement",
         "selector": "div[is=\"so-tabs\"]",
-        "subpath": "/tabs"
+        "subpath": "/tabs",
+        "typeName": "TTabsElementProps"
       }
     }
   },
@@ -1835,7 +1927,9 @@
       },
       "webc": {
         "exportName": "TTabsContentElement",
-        "subpath": "/tabs"
+        "subpath": "/tabs",
+        "selector": "div[is=\"so-tabs-content\"]",
+        "typeName": "TTabsContentElementProps"
       }
     }
   },
@@ -1860,7 +1954,9 @@
       },
       "webc": {
         "exportName": "TTabsItemElement",
-        "subpath": "/tabs"
+        "subpath": "/tabs",
+        "selector": "div[is=\"so-tabs-item\"]",
+        "typeName": "TTabsItemElementProps"
       }
     }
   },
@@ -1886,7 +1982,8 @@
       "webc": {
         "exportName": "TTagsElement",
         "selector": "div[is=\"so-tags\"]",
-        "subpath": "/tags"
+        "subpath": "/tags",
+        "typeName": "TTagsElementProps"
       }
     }
   },
@@ -1911,7 +2008,9 @@
       },
       "webc": {
         "exportName": "TTagsItemElement",
-        "subpath": "/tags"
+        "subpath": "/tags",
+        "selector": "div[is=\"so-tags-item\"]",
+        "typeName": "TTagsItemElementProps"
       }
     }
   },
@@ -1937,7 +2036,8 @@
       "webc": {
         "exportName": "TTextareaElement",
         "selector": "div[is=\"so-textarea\"]",
-        "subpath": "/textarea"
+        "subpath": "/textarea",
+        "typeName": "TTextareaElementProps"
       }
     }
   },
@@ -1962,7 +2062,9 @@
       },
       "webc": {
         "exportName": "TToastsElement",
-        "subpath": "/toasts"
+        "subpath": "/toasts",
+        "selector": "so-toasts",
+        "typeName": "TToastsElementProps"
       }
     }
   },
@@ -1988,7 +2090,8 @@
       "webc": {
         "exportName": "TToggleButtonElement",
         "selector": "button[is=\"so-toggle-button\"]",
-        "subpath": "/toggle-button"
+        "subpath": "/toggle-button",
+        "typeName": "TToggleButtonElementProps"
       }
     }
   },
@@ -2014,7 +2117,8 @@
       "webc": {
         "exportName": "TToggleGroupElement",
         "selector": "div[is=\"so-toggle-group\"]",
-        "subpath": "/toggle-group"
+        "subpath": "/toggle-group",
+        "typeName": "TToggleGroupElementProps"
       }
     }
   },
@@ -2039,7 +2143,9 @@
       },
       "webc": {
         "exportName": "TToggleGroupItemElement",
-        "subpath": "/toggle-group"
+        "subpath": "/toggle-group",
+        "selector": "button[is=\"so-toggle-group-item\"]",
+        "typeName": "TToggleGroupItemElementProps"
       }
     }
   },
@@ -2065,7 +2171,8 @@
       "webc": {
         "exportName": "TTooltipElement",
         "selector": "span[is=\"so-tooltip\"]",
-        "subpath": "/tooltip"
+        "subpath": "/tooltip",
+        "typeName": "TTooltipElementProps"
       }
     }
   },
@@ -2091,7 +2198,8 @@
       "webc": {
         "exportName": "TTreeElement",
         "selector": "div[is=\"so-tree\"]",
-        "subpath": "/tree"
+        "subpath": "/tree",
+        "typeName": "TTreeElementProps"
       }
     }
   },
@@ -2116,7 +2224,9 @@
       },
       "webc": {
         "exportName": "TVirtualElement",
-        "subpath": "/virtual"
+        "subpath": "/virtual",
+        "selector": "so-virtual",
+        "typeName": "TVirtualElementProps"
       }
     }
   }

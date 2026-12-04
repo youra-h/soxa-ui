@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { readConfig, readJson } from './config.mjs'
 import { catalog, frameworks, renderComponent } from './templates.mjs'
+import { checkAdapterVersion } from './compatibility.mjs'
 
 const usage = [
 	'Usage: soxa add <component> [--framework <framework>]',
@@ -72,6 +73,7 @@ async function add(component, option) {
 		throw new Error(`"${component}" is available for ${Object.keys(adapters).join(', ')}.`)
 	}
 
+	await checkAdapterVersion(framework)
 	const config = await readConfig(framework)
 	const { filename, contents } = await renderComponent(id, framework, config)
 	const directory = await ensureDirectory(config.directoryParts)
@@ -84,6 +86,16 @@ async function add(component, option) {
 		throw new Error(`${target} already exists. Your file was kept.`)
 	}
 	console.log(`Added ${target} (${framework}).`)
+	if (framework === 'angular') {
+		const parts = Object.entries(catalog)
+			.filter(([part, entry]) => part.startsWith(`${id}-`) && entry.frameworks.angular)
+			.map(([part]) => part)
+		if (parts.length) {
+			console.log(
+				`For the parts you use, run soxa add with their IDs and include their components in Angular imports: ${parts.join(', ')}.`,
+			)
+		}
+	}
 }
 
 try {

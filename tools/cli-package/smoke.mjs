@@ -60,15 +60,15 @@ try {
 	assert.match(cli('add', 'button'), /AppButton\.vue/)
 	assert.match(cli('add', 'checkbox'), /AppCheckbox\.vue/)
 	assert.ok(cli('list', '--framework', 'vue').split(/\r?\n/).includes('tabs-item'))
-	assert.match(cli('add', 'tabs'), /AppTabs\.ts/)
-	assert.match(cli('add', 'tabs-item'), /AppTabsItem\.ts/)
+	assert.match(cli('add', 'tabs'), /AppTabs\.vue/)
+	assert.match(cli('add', 'tabs-item'), /AppTabsItem\.vue/)
 	assert.match(await readFile(join(cwd, 'components/ui/AppButton.vue'), 'utf8'), / as BaseButton/)
 	assert.match(
 		await readFile(join(cwd, 'components/ui/AppCheckbox.vue'), 'utf8'),
 		/ as BaseCheckbox/,
 	)
 	assert.match(
-		await readFile(join(cwd, 'components/ui/AppTabsItem.ts'), 'utf8'),
+		await readFile(join(cwd, 'components/ui/AppTabsItem.vue'), 'utf8'),
 		/ as AppTabsItem/,
 	)
 	console.log(

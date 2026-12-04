@@ -63,6 +63,7 @@
     "generate:cli": "node tools/cli-package/catalog.mjs",
     "check:cli-catalog": "npm run generate:cli -- --check",
     "check:cli-package": "node tools/cli-package/smoke.mjs",
+    "check:cli-consumers": "node tools/cli-package/consumers.mjs",
     "build:ai-docs": "node tools/ai-docs/cli.mjs",
     "test:ai-docs": "node --test tools/ai-docs/corpus.test.mjs tools/ai-docs/mcp.test.mjs tools/ai-docs/release.test.mjs",
     "check:ai-docs:mcp": "node tools/ai-docs/mcp-smoke.mjs",

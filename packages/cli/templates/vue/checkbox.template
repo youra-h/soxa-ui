@@ -1,6 +1,10 @@
-<script setup lang="ts">
-import { CheckBox as {import}, Label as {label} } from '@soxa-ui/vue'
+<script lang="ts">
+import { CheckBox as {import}, Label as {label} } from '{module}'
 
+export { {import} as {name} }
+</script>
+
+<script setup lang="ts">
 defineProps<{
 	label: string
 	disabled?: boolean

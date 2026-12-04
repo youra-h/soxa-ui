@@ -1,0 +1,15 @@
+<script lang="ts">
+import { {exportName} as {import}, type LocaleProviderProps } from '{module}'
+
+export { {import} as {name} }
+</script>
+
+<script setup lang="ts">
+defineProps<LocaleProviderProps>()
+</script>
+
+<template>
+	<{import} :locale="locale">
+		<slot />
+	</{import}>
+</template>

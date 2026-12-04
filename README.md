@@ -21,6 +21,9 @@ render it in Vue, React, Angular, Svelte, Solid and Web Components.**
 > breaking changes require an explicit owner decision and migration guidance.
 > Components, themes and icon packs have independent releases; compatible fixes use patch versions.
 
+The [Soxa UI CLI](packages/cli/README.md) has its own release for adding editable
+component templates to an existing project.
+
 ## What it is
 
 The behavior of a Soxa UI component lives in a headless core with no framework in it: component
