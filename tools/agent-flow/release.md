@@ -6,7 +6,7 @@ Use an existing clean pool worktree. Never switch the main folder or create a
 worktree. Check GitHub authentication, fetch origin and inspect unfinished
 release PRs. Start a release branch from origin/main in the assigned workspace.
 
-Choose the requested scope: components, themes, icons, mcp or all. Run
+Choose the requested scope: components, themes, icons, mcp, cli or all. Run
 `npm run release:plan -- <scope>` and inspect every bumped package. The component
 fixed group shares one version; themes and icon packs version independently.
 Dependency updates outside the selected scope block preparation. Preview all
@@ -56,3 +56,9 @@ Use the mcp scope for @soxa-ui/mcp, outside the component fixed group.
 The [build and publication rules](../../docs/agents/build.md#independent-documentation-mcp)
 cover the native Node build, first scoped publication and required npm rights.
 The same release authorization, exact-plan gate and owner merge rules apply.
+
+## Independent component CLI
+
+Use the `cli` scope for `@soxa-ui/cli`. The `all` scope leaves its
+changesets pending. Before handing over a CLI release PR, run
+`npm run test:cli` and `npm run check:cli-package`.

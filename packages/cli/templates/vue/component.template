@@ -1,0 +1,17 @@
+<script lang="ts">
+import { {exportName} as {import} } from '{module}'
+
+export { {import} as {name} }
+</script>
+
+<script setup lang="ts">
+defineOptions({ inheritAttrs: false })
+</script>
+
+<template>
+	<component :is="{import}" v-bind="$attrs">
+		<template v-for="(_, slotName) in $slots" #[slotName]="scope">
+			<slot :name="slotName" v-bind="scope ?? {}" />
+		</template>
+	</component>
+</template>

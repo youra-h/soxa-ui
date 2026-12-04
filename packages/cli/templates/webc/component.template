@@ -1,0 +1,18 @@
+import { {exportName} as {import}{elementTypeImport} } from '{module}'
+
+export { {import} as {name}Element }
+
+export function create{name}(
+	configure?: (element: {elementType}) => void,
+	...children: Node[]
+) {
+	const element = {create}
+	if (!(element instanceof {import})) {
+		throw new Error('The Soxa custom element is unavailable in this browser.')
+	}
+
+	configure?.(element)
+	element.append(...children)
+
+	return element
+}

@@ -1,0 +1,46 @@
+import { createRequire } from 'node:module'
+import { dirname, resolve } from 'node:path'
+import { readJson } from './config.mjs'
+
+export const adapterVersion = '1.2.0'
+const [major, minor, patch] = adapterVersion.split('.').map(Number)
+
+export async function checkAdapterVersion(framework) {
+	const name = `@soxa-ui/${framework}`
+	const require = createRequire(resolve('package.json'))
+	let entry
+	try {
+		entry = require.resolve(name)
+	} catch (error) {
+		if (!['MODULE_NOT_FOUND', 'ERR_PACKAGE_PATH_NOT_EXPORTED'].includes(error.code)) throw error
+		console.warn(
+			`Could not verify ${name}. Install it and check that it satisfies ^${adapterVersion}.`,
+		)
+		return
+	}
+
+	let directory = dirname(entry)
+	for (;;) {
+		const manifest = await readJson(resolve(directory, 'package.json'), null)
+		if (manifest?.name === name) {
+			const match = /^(\d+)\.(\d+)\.(\d+)(?:\+[\w.-]+)?$/.exec(manifest.version)
+			if (match) {
+				const [installedMajor, installedMinor, installedPatch] = match.slice(1).map(Number)
+				if (
+					installedMajor === major &&
+					(installedMinor > minor ||
+						(installedMinor === minor && installedPatch >= patch))
+				)
+					return
+			}
+			throw new Error(
+				`${name}@${manifest.version} is installed. This CLI requires ^${adapterVersion}.`,
+			)
+		}
+
+		const parent = dirname(directory)
+		if (directory === parent)
+			throw new Error(`Could not read the installed version of ${name}.`)
+		directory = parent
+	}
+}

@@ -1,0 +1,14 @@
+import { ChangeDetectionStrategy, Component{inputsImport} } from '@angular/core'
+import { {exportName} as {import} } from '{module}'
+
+export { {import} as {name}{suffix} }
+
+@Component({
+	selector: '{selector}',
+	imports: [{import}],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	template: `
+		{markup}
+	`,
+})
+export class {name}TemplateComponent {inputs}

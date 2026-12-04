@@ -1,0 +1,13 @@
+<script module lang="ts">
+	import { {exportName} as {import} } from '{module}'
+
+	export { {import} as {name} }
+</script>
+
+<script lang="ts">
+	import type { ComponentProps } from 'svelte'
+
+	let { ref = $bindable(), ...props }: ComponentProps<typeof {import}> = $props()
+</script>
+
+<{import} {...props} bind:ref />
