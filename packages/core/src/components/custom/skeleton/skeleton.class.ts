@@ -1,5 +1,5 @@
 import { TChangeEvent } from '../../../common'
-import type { TComponentVariant } from '../../../common'
+import type { TSkeletonVariant } from './types'
 import { TComponentView } from '../../base/component-view'
 import type { TDefaultValues } from '../../base/component'
 import type {
@@ -26,7 +26,7 @@ export default class TSkeleton
 		height: 'auto',
 	}
 
-	protected _variant: TComponentVariant | undefined
+	protected _variant: TSkeletonVariant | undefined
 	protected _shape: TSkeletonShape | undefined
 	protected _animation: TSkeletonAnimation | undefined
 	protected _width: number | string
@@ -65,11 +65,11 @@ export default class TSkeleton
 		this._aria.add('aria-busy', this.present ? 'true' : null)
 	}
 
-	get variant(): TComponentVariant | undefined {
+	get variant(): TSkeletonVariant | undefined {
 		return this._variant
 	}
 
-	set variant(value: TComponentVariant | undefined) {
+	set variant(value: TSkeletonVariant | undefined) {
 		if (value === this._variant) return
 
 		const e = new TChangeEvent(value, this._variant)

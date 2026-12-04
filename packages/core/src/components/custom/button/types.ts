@@ -1,6 +1,11 @@
 import type { TValuePayload } from '../../../common'
-import type { ITextable, ITextableProps, TTextableEvents } from '../../base/textable'
-import type { TComponentVariant, TThemeRegistry } from '../../../common'
+import type { ITextable, ITextableProps, TTextableVariantEvents } from '../../base/textable'
+import type { TThemeRegistry } from '../../../common'
+
+/** Color variants supplied by the theme for Button. */
+export interface IButtonVariants extends TThemeRegistry {}
+
+export type TButtonVariant = Extract<keyof IButtonVariants, string>
 
 /**
  * Реестр видов кнопки. Значения объявляет тема (см. `TThemeRegistry`).
@@ -14,12 +19,12 @@ export interface IButtonViews extends TThemeRegistry {}
 export type TButtonView = Extract<keyof IButtonViews, string>
 
 export interface IButtonProps extends ITextableProps {
-	variant?: TComponentVariant
+	variant?: TButtonVariant
 	/** Вид кнопки. Не задан — модификатора нет, и кнопка выглядит видом темы по умолчанию */
 	view?: TButtonView
 }
 
-export type TButtonEvents = TTextableEvents & {
+export type TButtonEvents = TTextableVariantEvents<TButtonVariant | undefined> & {
 	'change:view': (payload: TValuePayload<TButtonView | undefined>) => void
 }
 

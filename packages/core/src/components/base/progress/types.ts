@@ -1,5 +1,5 @@
-import type { TValuePayload } from '../../../common'
-import type { IStylable, IStylableProps, TStylableEvents } from '../stylable'
+import type { TComponentVariant, TValuePayload } from '../../../common'
+import type { IStylable, IStylableProps, TStylableVariantEvents } from '../stylable'
 
 export interface IProgressProps extends IStylableProps {
 	/** Сколько готово — число на шкале от `min` до `max` */
@@ -16,7 +16,11 @@ export interface IProgressProps extends IStylableProps {
 	indeterminate?: boolean
 }
 
-export type TProgressEvents = TStylableEvents & {
+export type TProgressEvents = TProgressVariantEvents
+
+export type TProgressVariantEvents<
+	TVariant extends TComponentVariant | undefined = TComponentVariant | undefined,
+> = TStylableVariantEvents<TVariant> & {
 	/** change:value */
 	'change:value': (payload: TValuePayload<number>) => void
 	/** change:min */

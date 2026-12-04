@@ -1,8 +1,9 @@
+import type { TMenuVariant } from '../types'
 import TMenuPopupItem from '../popup-item/popup-item.class'
 import { TMenu } from '../menu.class'
 import type { TDefaultValues } from '../../../base/component'
 import { TClasses } from '../../../../common'
-import type { TComponentSize, TComponentVariant } from '../../../../common'
+import type { TComponentSize } from '../../../../common'
 import type { IMenuItem } from '../item/types'
 import type { IMenuSubmenu, IMenuSubmenuProps, TMenuSubmenuEvents } from './types'
 
@@ -53,7 +54,7 @@ export default class TMenuSubmenu
 
 	protected _panelClasses: TClasses
 	protected _groupSeparators: boolean
-	protected _menuVariant: TComponentVariant | undefined = undefined
+	protected _menuVariant: TMenuVariant | undefined = undefined
 
 	constructor(props: Partial<IMenuSubmenuProps> = {}) {
 		super(props)
@@ -103,11 +104,11 @@ export default class TMenuSubmenu
 	 * как размер. Панель подменю красится им, пока у подменю нет своего
 	 * варианта.
 	 */
-	get menuVariant(): TComponentVariant | undefined {
+	get menuVariant(): TMenuVariant | undefined {
 		return this._menuVariant
 	}
 
-	set menuVariant(value: TComponentVariant | undefined) {
+	set menuVariant(value: TMenuVariant | undefined) {
 		if (value === this._menuVariant) return
 
 		const before = this.panelVariant
@@ -122,7 +123,7 @@ export default class TMenuSubmenu
 	 * меню, а свой вариант подменю сильнее. Его же коллекция подменю передаёт
 	 * подменю следующего уровня — так вариант меню доходит до всех уровней.
 	 */
-	get panelVariant(): TComponentVariant | undefined {
+	get panelVariant(): TMenuVariant | undefined {
 		return this.variant ?? this._menuVariant
 	}
 
@@ -168,7 +169,7 @@ export default class TMenuSubmenu
 	 *
 	 * @param before вариант панели до смены входа
 	 */
-	protected _syncPanelVariant(before: TComponentVariant | undefined): void {
+	protected _syncPanelVariant(before: TMenuVariant | undefined): void {
 		const after = this.panelVariant
 
 		if (after === before) return
@@ -179,8 +180,8 @@ export default class TMenuSubmenu
 
 	/** `swap` пропускает пустое значение: без варианта модификатора нет. */
 	protected _applyPanelVariant(
-		newValue: TComponentVariant | undefined,
-		oldValue?: TComponentVariant,
+		newValue: TMenuVariant | undefined,
+		oldValue?: TMenuVariant,
 	): void {
 		this._panelClasses.swap({ prefix: '--variant-', oldValue, newValue })
 	}

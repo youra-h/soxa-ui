@@ -2,7 +2,7 @@ import { TChangeEvent } from '../../../common'
 import type { TEventSink } from '../../../common'
 import { TControl } from '../control'
 import type { TDefaultValues } from '../component'
-import type { ITextableProps, TTextableEvents } from './types'
+import type { ITextableProps, TTextableEvents, TTextableVariantEvents } from './types'
 
 /**
  * Слой "textable": добавляет отображаемое текстовое значение `text`.
@@ -13,7 +13,7 @@ import type { ITextableProps, TTextableEvents } from './types'
  */
 export default class TTextable<
 	TProps extends ITextableProps = ITextableProps,
-	TEvents extends TTextableEvents = TTextableEvents,
+	TEvents extends TTextableVariantEvents<TProps['variant']> = TTextableEvents,
 > extends TControl<TProps, TEvents> {
 	static defaultValues: typeof TControl.defaultValues & TDefaultValues<ITextableProps, 'text'> = {
 		...TControl.defaultValues,
@@ -22,7 +22,7 @@ export default class TTextable<
 
 	protected _text: string
 
-	constructor(props: Partial<TProps> = {}) {
+	constructor(props: Partial<NoInfer<TProps>> = {}) {
 		super(props)
 
 		const ctor = new.target as typeof TTextable
@@ -34,7 +34,7 @@ export default class TTextable<
 	 * Эмит собственных событий класса — без приведения `this.events` к
 	 * конкретной карте (см. `TEventSink` в `common/event/types.ts`).
 	 */
-	protected get _sink(): TEventSink<TTextableEvents> {
+	protected get _sink(): TEventSink<TTextableVariantEvents<TProps['variant']>> {
 		return this.events
 	}
 

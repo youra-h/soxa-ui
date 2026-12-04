@@ -1,12 +1,16 @@
+import type { TSelectVariant } from '../types'
 import type {
 	IValueControl,
 	IValueControlProps,
-	TValueControlEvents,
+	TValueControlVariantEvents,
 } from '../../../base/value-control'
 import type { TChangeEvent, TValuePayload } from '../../../../common'
 import type { ISelectCollectionItemProps } from '../collection/types'
 
-export type TSelectItemEvents = TValueControlEvents<string | number> & {
+export type TSelectItemEvents = TValueControlVariantEvents<
+	string | number,
+	TSelectVariant | undefined
+> & {
 	/** change:text */
 	'change:text': (payload: TValuePayload<string>) => void
 	/** Запись своего `text` — подправить или отменить (`TChangeEvent`) */
@@ -15,6 +19,7 @@ export type TSelectItemEvents = TValueControlEvents<string | number> & {
 
 export interface ISelectItemProps
 	extends IValueControlProps<string | number>, ISelectCollectionItemProps {
+	variant?: TSelectVariant
 	/** Текст опции — то, что видно в списке и попадает в поле после выбора */
 	text?: string
 }

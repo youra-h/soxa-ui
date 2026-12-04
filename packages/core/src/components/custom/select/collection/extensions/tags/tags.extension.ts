@@ -1,3 +1,4 @@
+import type { TSelectVariant } from '../../../types'
 import { TBaseExtension, selectionOf } from '../../../../../base/collection'
 import type {
 	IExtension,
@@ -6,7 +7,7 @@ import type {
 } from '../../../../../base/collection'
 import { TTags, createEngineTags } from '../../../../tags'
 import type { ITags, TTagsCollection, ITagsItem, TTagsOverflow } from '../../../../tags'
-import type { TComponentSize, TComponentVariant, TValuePayload } from '../../../../../../common'
+import type { TComponentSize, TValuePayload } from '../../../../../../common'
 import type { ISelect } from '../../../types'
 import type { ISelectItem } from '../../../item/types'
 import type { ISelectTagsExtension, TSelectTagsExtensionEvents } from './types'
@@ -137,7 +138,7 @@ export class TSelectTagsExtension<
 			scope.on(
 				owner.events,
 				'change:variant',
-				(payload: TValuePayload<TComponentVariant | undefined>) => {
+				(payload: TValuePayload<TSelectVariant | undefined>) => {
 					if (this._tags) this._tags.variant = payload.newValue
 				},
 			)

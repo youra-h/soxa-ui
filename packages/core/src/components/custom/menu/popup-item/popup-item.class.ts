@@ -44,7 +44,7 @@ export default abstract class TMenuPopupItem<
 	protected _opened = false
 	protected _panelAria: TAria
 
-	constructor(props: Partial<TProps> = {}) {
+	constructor(props: Partial<NoInfer<TProps>> = {}) {
 		super(props)
 
 		const ctor = new.target as typeof TMenuPopupItem

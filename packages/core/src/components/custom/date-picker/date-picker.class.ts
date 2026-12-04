@@ -1,3 +1,4 @@
+import type { TDatePickerVariant } from './types'
 import { TClearable } from '../../base/clearable'
 import type { TDefaultValues } from '../../base/component'
 import type { TSwipe, TSwipeSide } from '../../base/layer'
@@ -7,7 +8,6 @@ import type {
 	TAriaAttributes,
 	TCalendarDate,
 	TComponentSize,
-	TComponentVariant,
 	TDatasetAttributes,
 	TValuePayload,
 	TWeekday,
@@ -951,7 +951,7 @@ export class TDatePicker
 		})
 		this.events.on(
 			'change:variant',
-			(payload: TValuePayload<TComponentVariant | undefined>) => {
+			(payload: TValuePayload<TDatePickerVariant | undefined>) => {
 				this._inputs.forEach((input) => (input.variant = payload.newValue))
 				this._calendar.variant = payload.newValue
 			},

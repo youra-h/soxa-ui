@@ -1,8 +1,8 @@
-import type { TValuePayload } from '../../../common'
+import type { TThemeRegistry, TValuePayload } from '../../../common'
 import type {
 	IInputControl,
 	IInputControlProps,
-	TInputControlEvents,
+	TInputControlVariantEvents,
 } from '../../base/input-control'
 import type { TCollectionStorageDriverEvents } from '../../base/collection'
 import type { ISwipeable, TSwipe, TSwipeableEvents } from '../../base/layer'
@@ -11,6 +11,11 @@ import type { IList, IListProps, TListEvents } from '../list'
 import type { IInput } from '../input'
 import type { ISelectCollectionProps } from './collection/types'
 import type { ISelectItem, ISelectItemProps } from './item/types'
+
+/** Color variants supplied by the theme for Select. */
+export interface ISelectVariants extends TThemeRegistry {}
+
+export type TSelectVariant = Extract<keyof ISelectVariants, string>
 
 /**
  * Значение Select.
@@ -57,7 +62,7 @@ export type TSelectPlacement = 'auto' | 'top' | 'bottom'
  */
 export type TSelectPanelPlacement = 'bottom-start' | 'top-start'
 
-export type TSelectEvents = TInputControlEvents<TSelectValue> &
+export type TSelectEvents = TInputControlVariantEvents<TSelectValue, TSelectVariant | undefined> &
 	TCollectionStorageDriverEvents<ISelectItem> &
 	TListEvents &
 	TSwipeableEvents & {
@@ -92,6 +97,7 @@ export type TSelectEvents = TInputControlEvents<TSelectValue> &
  * Общий там только контракт: предок у каждого свой.
  */
 export interface ISelectComponentProps extends IInputControlProps<TSelectValue>, IListProps {
+	variant?: TSelectVariant
 	/** Открыта ли панель со списком */
 	open?: boolean
 	/** Текст поля, пока ничего не выбрано */

@@ -1,16 +1,18 @@
-import type { ITextable, ITextableProps, TTextableEvents } from '../../../base/textable'
+import type { TBreadcrumbsVariant } from '../types'
+import type { ITextable, ITextableProps, TTextableVariantEvents } from '../../../base/textable'
 import type { TChangeEvent, TValuePayload } from '../../../../common'
 import type { IActivationCollectionItemProps } from '../../../base/collection'
 
 /** Location content, native link attributes and the standard item activation input. */
 export interface IBreadcrumbsItemProps extends ITextableProps, IActivationCollectionItemProps {
+	variant?: TBreadcrumbsVariant
 	/** Omit for a text-only location. Being active does not suppress an explicitly supplied link. */
 	href?: string
 	target?: string
 	rel?: string
 }
 
-export type TBreadcrumbsItemEvents = TTextableEvents & {
+export type TBreadcrumbsItemEvents = TTextableVariantEvents<TBreadcrumbsVariant | undefined> & {
 	'change:href': (payload: TValuePayload<string | undefined>) => void
 	'change:href:before': (event: TChangeEvent<string | undefined>) => void
 	'change:target': (payload: TValuePayload<string | undefined>) => void

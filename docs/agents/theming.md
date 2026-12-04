@@ -245,7 +245,14 @@ export interface IButtonViews extends TThemeRegistry {}
 export type TButtonView = Extract<keyof IButtonViews, string>
 ```
 
-Реестры: `IComponentVariants`, `IButtonViews`, `ITabsViews`, `ICheckBoxViews`,
+Реестры вариантов отдельные у компонентов: `IButtonVariants`, `ITabsVariants`,
+`IInputVariants` и т. д. `IComponentVariants` собирает их для общих базовых
+слоёв; его расширение само по себе не задаёт варианты конкретного компонента.
+Тема хранит наборы в отдельном экспорте `./variants` и выводит из них декларации
+и варианты на стенде. Поведение `./setup` не импортирует каталог: обычному
+приложению он не нужен в runtime.
+
+Реестры остальных свойств: `IButtonViews`, `ITabsViews`, `ICheckBoxViews`,
 `IRadioGroupViews`, `ISkeletonShapes`, `ISkeletonAnimations`. Тема дополняет
 модуль в своём `index.d.ts`:
 
@@ -338,8 +345,8 @@ tsc из деклараций выкидывает, директиву без `p
   проверка;
 - отдавать значения темы через `data-*`: модификатор — это класс, а `dataset` —
   состояние;
-- заводить рантайм-списки значений в пакете темы: тема отдаёт CSS и
-  `index.d.ts`, списки для стенда живут в стенде.
+- дублировать списки `variant` на стенде: он читает каталог темы, из которого
+  выводятся и её декларации. Значения остальных свойств пока объявляет `index.d.ts`.
 
 **Чем стережётся.**
 

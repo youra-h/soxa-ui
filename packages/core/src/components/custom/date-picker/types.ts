@@ -1,5 +1,5 @@
-import type { TValuePayload } from '../../../common'
-import type { IClearable, IClearableProps, TClearableEvents } from '../../base/clearable'
+import type { TThemeRegistry, TValuePayload } from '../../../common'
+import type { IClearable, IClearableProps, TClearableVariantEvents } from '../../base/clearable'
 import type { ISwipeable, TSwipe, TSwipeableEvents } from '../../base/layer'
 import type {
 	TAria,
@@ -15,6 +15,11 @@ import type {
 	TCalendarUnavailable,
 } from '../calendar'
 import type { IDateInput } from '../date-input'
+
+/** Color variants supplied by the theme for DatePicker. */
+export interface IDatePickerVariants extends TThemeRegistry {}
+
+export type TDatePickerVariant = Extract<keyof IDatePickerVariants, string>
 
 /**
  * Режим выбора: одна дата или диапазон «от и до». Несколько разных дат
@@ -38,7 +43,10 @@ export type TDatePickerValue = TCalendarDate | TCalendarRange | undefined
  */
 export type TDatePickerSide = 'calendar' | 'fields'
 
-export type TDatePickerEvents = TClearableEvents<TDatePickerValue> &
+export type TDatePickerEvents = TClearableVariantEvents<
+	TDatePickerValue,
+	TDatePickerVariant | undefined
+> &
 	TSwipeableEvents & {
 		/** change:mode */
 		'change:mode': (payload: TValuePayload<TDatePickerMode>) => void
@@ -86,6 +94,7 @@ export type TDatePickerEvents = TClearableEvents<TDatePickerValue> &
  * — поле, как Input и DateInput, и очищает он весь свой режим.
  */
 export interface IDatePickerProps extends IClearableProps<TDatePickerValue> {
+	variant?: TDatePickerVariant
 	/** Режим: одна дата или диапазон. По умолчанию `single` */
 	mode?: TDatePickerMode
 	/** Открыта ли панель с календарём */

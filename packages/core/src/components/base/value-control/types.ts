@@ -1,7 +1,13 @@
-import type { IControl, IControlProps, TControlEvents } from '../control'
+import type { TComponentVariant } from '../../../common'
+import type { IControl, IControlProps, TControlVariantEvents } from '../control'
 import type { TChangeEvent, TValuePayload } from '../../../common'
 
-export type TValueControlEvents<T> = TControlEvents & {
+export type TValueControlEvents<T> = TValueControlVariantEvents<T>
+
+export type TValueControlVariantEvents<
+	T,
+	TVariant extends TComponentVariant | undefined = TComponentVariant | undefined,
+> = TControlVariantEvents<TVariant> & {
 	/** change:value */
 	'change:value': (payload: TValuePayload<T>) => void
 	/** Запись своего `value` — подправить или отменить (`TChangeEvent`) */

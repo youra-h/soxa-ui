@@ -41,7 +41,7 @@ export default class TTableRow<
 
 	protected _headerAria: TAria
 
-	constructor(props: Partial<TProps> = {}) {
+	constructor(props: Partial<NoInfer<TProps>> = {}) {
 		super(props)
 
 		const ctor = new.target as typeof TTableRow

@@ -1,5 +1,5 @@
 import { TValueControl } from '../value-control'
-import type { IInputControlProps, TInputControlEvents } from './types'
+import type { IInputControlProps, TInputControlVariantEvents } from './types'
 import type { TDefaultValues } from '../component'
 import type { TEventSink } from '../../../common'
 
@@ -14,7 +14,8 @@ import type { TEventSink } from '../../../common'
 export default class TInputControl<
 	TValue = string,
 	TProps extends IInputControlProps<TValue> = IInputControlProps<TValue>,
-	TEvents extends TInputControlEvents<TValue> = TInputControlEvents<TValue>,
+	TEvents extends TInputControlVariantEvents<TValue, TProps['variant']> =
+		TInputControlVariantEvents<TValue, TProps['variant']>,
 > extends TValueControl<TValue, TProps, TEvents> {
 	static defaultValues: typeof TValueControl.defaultValues &
 		TDefaultValues<IInputControlProps<any>, 'readonly' | 'required'> = {
@@ -26,7 +27,7 @@ export default class TInputControl<
 	protected _readonly!: boolean
 	protected _required!: boolean
 
-	constructor(props: Partial<TProps> = {}) {
+	constructor(props: Partial<NoInfer<TProps>> = {}) {
 		super(props)
 
 		const ctor = new.target as typeof TInputControl
@@ -47,7 +48,7 @@ export default class TInputControl<
 	 * Эмит собственных событий класса — без приведения `this.events` к
 	 * конкретной карте (см. `TEventSink` в `common/event/types.ts`).
 	 */
-	protected get _sink(): TEventSink<TInputControlEvents<TValue>> {
+	protected get _sink(): TEventSink<TInputControlVariantEvents<TValue, TProps['variant']>> {
 		return this.events
 	}
 

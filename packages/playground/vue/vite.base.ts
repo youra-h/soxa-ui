@@ -99,6 +99,9 @@ export function constants(): Record<string, string> {
  */
 export function aliases({ themeCss }: { themeCss: boolean }): Record<string, string> {
 	return {
+		'@soxa-ui/theme-burg/setup': resolve('../../themes/burg/setup/index.ts'),
+		'@soxa-ui/theme-oren/variants': resolve('../../themes/oren/setup/variants.ts'),
+		'@soxa-ui/theme-burg/variants': resolve('../../themes/burg/setup/variants.ts'),
 		'@soxa-ui/theme-oren/setup': resolve('../../themes/oren/setup/index.ts'),
 		'@soxa-ui/theme-base/setup': resolve('../../themes/base/setup/index.ts'),
 		...(themeCss

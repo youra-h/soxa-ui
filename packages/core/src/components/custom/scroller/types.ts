@@ -1,6 +1,11 @@
-import type { TValuePayload } from '../../../common'
-import type { IControl, IControlProps, TControlEvents } from '../../base/control'
+import type { TThemeRegistry, TValuePayload } from '../../../common'
+import type { IControl, IControlProps, TControlVariantEvents } from '../../base/control'
 import type { TAria, TAriaAttributes } from '../../../common'
+
+/** Color variants supplied by the theme for Scroller. */
+export interface IScrollerVariants extends TThemeRegistry {}
+
+export type TScrollerVariant = Extract<keyof IScrollerVariants, string>
 
 /**
  * Куда листать ленту: `prev` — к началу строки, `next` — к её концу.
@@ -20,7 +25,7 @@ export type TScrollerViewport = {
 	hasTabStops: boolean
 }
 
-export type TScrollerEvents = TControlEvents & {
+export type TScrollerEvents = TControlVariantEvents<TScrollerVariant | undefined> & {
 	/** change:prevAria — набор атрибутов кнопки «назад» изменился */
 	'change:prevAria': (payload: TValuePayload<TAriaAttributes>) => void
 	/** change:nextAria — набор атрибутов кнопки «вперёд» изменился */
@@ -44,6 +49,7 @@ export type TScrollerEvents = TControlEvents & {
 }
 
 export interface IScrollerProps extends IControlProps {
+	variant?: TScrollerVariant
 	/**
 	 * Атрибуты вьюпорта от потребителя: роль ряда и всё, что к ней прилагается.
 	 *

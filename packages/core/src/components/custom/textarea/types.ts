@@ -1,10 +1,15 @@
-import type { TValuePayload } from '../../../common'
+import type { TThemeRegistry, TValuePayload } from '../../../common'
 import type {
 	IInputControl,
 	IInputControlProps,
-	TInputControlEvents,
+	TInputControlVariantEvents,
 } from '../../base/input-control'
 import type { TAria, TAriaAttributes } from '../../../common'
+
+/** Color variants supplied by the theme for Textarea. */
+export interface ITextareaVariants extends TThemeRegistry {}
+
+export type TTextareaVariant = Extract<keyof ITextareaVariants, string>
 
 /**
  * Набранное у предела `maxlength` — значение `data-limit` корня: `reached` —
@@ -13,7 +18,7 @@ import type { TAria, TAriaAttributes } from '../../../common'
  */
 export type TTextareaLimit = 'reached' | 'exceeded'
 
-export type TTextareaEvents = TInputControlEvents<string> & {
+export type TTextareaEvents = TInputControlVariantEvents<string, TTextareaVariant | undefined> & {
 	/** change:placeholder */
 	'change:placeholder': (payload: TValuePayload<string>) => void
 	/** change:rows */
@@ -31,6 +36,7 @@ export type TTextareaEvents = TInputControlEvents<string> & {
 }
 
 export interface ITextareaProps extends IInputControlProps<string> {
+	variant?: TTextareaVariant
 	/** Подсказка в пустом поле */
 	placeholder?: string
 	/**

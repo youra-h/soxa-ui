@@ -5,7 +5,12 @@ import type {
 	TValuePayload,
 	TThemeRegistry,
 } from '../../../common'
-import type { IStylable, IStylableProps, TStylableEvents } from '../../base/stylable'
+import type { IStylable, IStylableProps, TStylableVariantEvents } from '../../base/stylable'
+
+/** Color variants supplied by the theme for Alert. */
+export interface IAlertVariants extends TThemeRegistry {}
+
+export type TAlertVariant = Extract<keyof IAlertVariants, string>
 
 /** Appearance values are supplied by the active theme. */
 export interface IAlertViews extends TThemeRegistry {}
@@ -13,6 +18,7 @@ export interface IAlertViews extends TThemeRegistry {}
 export type TAlertView = Extract<keyof IAlertViews, string>
 
 export interface IAlertProps extends IStylableProps {
+	variant?: TAlertVariant
 	/** Show a dismissal button. Visibility remains controlled by show()/hide(). */
 	closable?: boolean
 
@@ -20,7 +26,7 @@ export interface IAlertProps extends IStylableProps {
 	view?: TAlertView
 }
 
-export type TAlertEvents = TStylableEvents & {
+export type TAlertEvents = TStylableVariantEvents<TAlertVariant | undefined> & {
 	'change:view': (payload: TValuePayload<TAlertView | undefined>) => void
 	'change:closable:before': (event: TChangeEvent<boolean>) => void
 	'change:closable': (payload: TValuePayload<boolean>) => void

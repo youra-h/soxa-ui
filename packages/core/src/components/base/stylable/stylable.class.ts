@@ -1,8 +1,8 @@
 import { TChangeEvent } from '../../../common'
-import type { TComponentSize, TComponentVariant, TEventSink } from '../../../common'
+import type { TComponentSize, TEventSink } from '../../../common'
 import { TComponentView } from '../component-view'
 import type { TDefaultValues } from '../component'
-import type { IStylableProps, TStylableEvents } from './types'
+import type { IStylableProps, TStylableEvents, TStylableVariantEvents } from './types'
 
 /**
  * Слой "stylable": унифицированные `size` и `variant`.
@@ -12,7 +12,7 @@ import type { IStylableProps, TStylableEvents } from './types'
  */
 export default class TStylable<
 	TProps extends IStylableProps = IStylableProps,
-	TEvents extends TStylableEvents = TStylableEvents,
+	TEvents extends TStylableVariantEvents<TProps['variant']> = TStylableEvents,
 > extends TComponentView<TProps, TEvents> {
 	static defaultValues: typeof TComponentView.defaultValues &
 		TDefaultValues<IStylableProps, 'size', 'variant'> = {
@@ -22,12 +22,13 @@ export default class TStylable<
 	}
 
 	protected _size: TComponentSize
-	protected _variant: TComponentVariant | undefined
+	protected _variant: TProps['variant']
 
-	constructor(props: Partial<TProps> = {}) {
+	// Constructor input must not narrow the mutable component contract to the supplied keys.
+	constructor(props: Partial<NoInfer<TProps>> = {}) {
 		super(props)
 
-		const ctor = new.target as typeof TStylable
+		const ctor = new.target as typeof TStylable & { defaultValues: Partial<TProps> }
 
 		this._size = props.size ?? ctor.defaultValues.size
 		this._variant = props.variant ?? ctor.defaultValues.variant
@@ -40,7 +41,7 @@ export default class TStylable<
 	 * Эмит собственных событий класса — без приведения `this.events` к
 	 * конкретной карте (см. `TEventSink` в `common/event/types.ts`).
 	 */
-	protected get _sink(): TEventSink<TStylableEvents> {
+	protected get _sink(): TEventSink<TStylableVariantEvents<TProps['variant']>> {
 		return this.events
 	}
 
@@ -62,7 +63,7 @@ export default class TStylable<
 		this._sink.emit('change:size', { newValue: e.value, oldValue: e.oldValue })
 	}
 
-	get variant(): TComponentVariant | undefined {
+	get variant(): TProps['variant'] {
 		return this._variant
 	}
 
@@ -70,10 +71,10 @@ export default class TStylable<
 	 * `swap`, а не `swapClass` с шаблонной строкой: значения может не быть, и
 	 * шаблон дал бы `--variant-undefined`.
 	 */
-	set variant(value: TComponentVariant | undefined) {
+	set variant(value: TProps['variant']) {
 		if (value === this._variant) return
 
-		const e = new TChangeEvent(value, this._variant)
+		const e = new TChangeEvent<TProps['variant']>(value, this._variant)
 
 		this._sink.emit('change:variant:before', e)
 

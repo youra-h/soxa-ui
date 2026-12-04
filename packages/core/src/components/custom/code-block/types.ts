@@ -1,4 +1,5 @@
-import type { IStylable, IStylableProps, TStylableEvents } from '../../base/stylable'
+import type { TThemeRegistry } from '../../../common'
+import type { IStylable, IStylableProps, TStylableVariantEvents } from '../../base/stylable'
 import type {
 	TAttributes,
 	TAttributesMap,
@@ -9,6 +10,11 @@ import type {
 } from '../../../common'
 import type { ITabs, TTabsCollection } from '../tabs'
 import type { IButton } from '../button'
+
+/** Color variants supplied by the theme for CodeBlock. */
+export interface ICodeBlockVariants extends TThemeRegistry {}
+
+export type TCodeBlockVariant = Extract<keyof ICodeBlockVariants, string>
 
 /** A source fragment; its value identifies the corresponding Tabs item. */
 export interface ICodeSnippet {
@@ -42,6 +48,7 @@ export interface ICodeBlockPanel {
 	readonly dataset: TDatasetAttributes
 }
 export interface ICodeBlockProps extends IStylableProps {
+	variant?: TCodeBlockVariant
 	/** Exact source and original line endings; snippets takes precedence when supplied. */
 	code?: string
 	/** Syntax language, including aliases such as ts and sh; unknown names render as plain text. */
@@ -58,7 +65,7 @@ export interface ICodeBlockProps extends IStylableProps {
 	maxHeight?: number | string
 	highlightLines?: readonly number[]
 }
-export type TCodeBlockEvents = TStylableEvents & {
+export type TCodeBlockEvents = TStylableVariantEvents<TCodeBlockVariant | undefined> & {
 	'change:code': (payload: TValuePayload<string>) => void
 	'change:language': (payload: TValuePayload<string>) => void
 	'change:title': (payload: TValuePayload<string>) => void

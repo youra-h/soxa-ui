@@ -1,12 +1,16 @@
+import type { TTagsVariant } from '../types'
 import type {
 	IValueControl,
 	IValueControlProps,
-	TValueControlEvents,
+	TValueControlVariantEvents,
 } from '../../../base/value-control'
 import type { TChangeEvent, TValuePayload, TAria, TAriaAttributes } from '../../../../common'
 import type { ITagsCollectionItemProps } from '../collection/types'
 
-export type TTagsItemEvents = TValueControlEvents<string | number> & {
+export type TTagsItemEvents = TValueControlVariantEvents<
+	string | number,
+	TTagsVariant | undefined
+> & {
 	/** change:text */
 	'change:text': (payload: TValuePayload<string>) => void
 	/** Запись своего `text` — подправить или отменить (`TChangeEvent`) */
@@ -23,6 +27,7 @@ export type TTagsItemEvents = TValueControlEvents<string | number> & {
 
 export interface ITagsItemProps
 	extends IValueControlProps<string | number>, ITagsCollectionItemProps {
+	variant?: TTagsVariant
 	/** Текст тега */
 	text?: string
 	/** Можно ли закрыть тег (undefined = наследовать от родителя TTags) */

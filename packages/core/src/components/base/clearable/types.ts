@@ -1,5 +1,9 @@
-import type { TValuePayload } from '../../../common'
-import type { IInputControl, IInputControlProps, TInputControlEvents } from '../input-control'
+import type { TComponentVariant, TValuePayload } from '../../../common'
+import type {
+	IInputControl,
+	IInputControlProps,
+	TInputControlVariantEvents,
+} from '../input-control'
 import type { TAria, TAriaAttributes } from '../../../common'
 
 export interface IClearableProps<T = string> extends IInputControlProps<T> {
@@ -7,7 +11,12 @@ export interface IClearableProps<T = string> extends IInputControlProps<T> {
 	clearable?: boolean
 }
 
-export type TClearableEvents<T = string> = TInputControlEvents<T> & {
+export type TClearableEvents<T = string> = TClearableVariantEvents<T>
+
+export type TClearableVariantEvents<
+	T = string,
+	TVariant extends TComponentVariant | undefined = TComponentVariant | undefined,
+> = TInputControlVariantEvents<T, TVariant> & {
 	/** change:clearable */
 	'change:clearable': (payload: TValuePayload<boolean>) => void
 	/** change:clearAria — набор атрибутов кнопки очистки изменился */

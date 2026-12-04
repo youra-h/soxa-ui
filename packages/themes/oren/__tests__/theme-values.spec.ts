@@ -1,3 +1,4 @@
+import { variants } from '../setup/variants'
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -30,7 +31,6 @@ const INDEX_DTS = fileURLToPath(new URL('../index.d.ts', import.meta.url))
  * `TButtonView`, поэтому их блоки сверяются с реестром Button.
  */
 const REGISTRIES: Record<string, { modifier: string; blocks: readonly string[] | null }> = {
-	IComponentVariants: { modifier: 'variant', blocks: null },
 	IAlertViews: { modifier: 'view', blocks: ['so-alert'] },
 	IToastsItemViews: { modifier: 'view', blocks: ['so-toasts', 'so-toasts-item'] },
 	IBadgeViews: { modifier: 'view', blocks: ['so-badge'] },
@@ -87,6 +87,17 @@ describe('значения темы', () => {
 
 		const undeclared = used
 			.filter(({ block, modifier, value }) => {
+				if (modifier === 'variant') {
+					const component = Object.keys(variants)
+						.sort((a, b) => b.length - a.length)
+						.find((id) => block === 'so-' + id || block.startsWith('so-' + id + '-'))
+					return (
+						!component ||
+						!(
+							variants[component as keyof typeof variants] as readonly string[]
+						).includes(value)
+					)
+				}
 				const registry = Object.entries(REGISTRIES).find(
 					([, target]) =>
 						target.modifier === modifier &&

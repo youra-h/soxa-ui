@@ -1,13 +1,14 @@
-import type { IValueControlProps, TValueControlEvents } from '../../base/value-control'
+import type { IValueControlProps, TValueControlVariantEvents } from '../../base/value-control'
 import { TValueControl } from '../../base/value-control'
 import type { TSelectionMode, TSelectionValue } from '../../base/collection'
 import type { TValuePayload } from '../../../common'
 import { LIST_DEFAULTS } from '../list'
 import type { TListIndicator } from '../list'
 import type { TTreeCollectionFacadeEngine } from './collection/factory'
-import type { ITreeNode, TTreeKey, TTreeLoadChildren } from './types'
+import type { TTreeVariant, ITreeNode, TTreeKey, TTreeLoadChildren } from './types'
 
 export interface ITreeProps extends IValueControlProps<TSelectionValue> {
+	variant?: TTreeVariant
 	/** Nested nodes reconciled by their values. */
 	items?: readonly ITreeNode[]
 	/** Values of the branches that are open. */
@@ -24,7 +25,7 @@ export interface ITreeProps extends IValueControlProps<TSelectionValue> {
 	indicator?: TListIndicator
 }
 
-export type TTreeEvents = TValueControlEvents<TSelectionValue> & {
+export type TTreeEvents = TValueControlVariantEvents<TSelectionValue, TTreeVariant | undefined> & {
 	'change:loadChildren': (payload: TValuePayload<TTreeLoadChildren | undefined>) => void
 	'change:guides': (payload: TValuePayload<boolean>) => void
 	'change:indicator': (payload: TValuePayload<TListIndicator>) => void

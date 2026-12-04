@@ -1,4 +1,5 @@
-import type { IClearable, IClearableProps, TClearableEvents } from '../../base/clearable'
+import type { TThemeRegistry } from '../../../common'
+import type { IClearable, IClearableProps, TClearableVariantEvents } from '../../base/clearable'
 import type {
 	TAria,
 	TAriaAttributes,
@@ -8,6 +9,11 @@ import type {
 	TDatasetAttributes,
 	TValuePayload,
 } from '../../../common'
+
+/** Color variants supplied by the theme for NumberInput. */
+export interface INumberInputVariants extends TThemeRegistry {}
+
+export type TNumberInputVariant = Extract<keyof INumberInputVariants, string>
 
 /** Значение поля числа: число; пусто или набрано не число («-») — `undefined`. */
 export type TNumberInputValue = number | undefined
@@ -48,7 +54,10 @@ export type TNumberInputEdit = {
 	readonly value: TNumberInputValue
 }
 
-export type TNumberInputEvents = TClearableEvents<TNumberInputValue> & {
+export type TNumberInputEvents = TClearableVariantEvents<
+	TNumberInputValue,
+	TNumberInputVariant | undefined
+> & {
 	/** change:min */
 	'change:min': (payload: TValuePayload<number | undefined>) => void
 	/** change:max */
@@ -89,6 +98,7 @@ export type TNumberInputEvents = TClearableEvents<TNumberInputValue> & {
 }
 
 export interface INumberInputProps extends IClearableProps<TNumberInputValue> {
+	variant?: TNumberInputVariant
 	/** Наименьшее значение; не задано — снизу границы нет */
 	min?: number
 	/** Наибольшее значение; не задано — сверху границы нет */

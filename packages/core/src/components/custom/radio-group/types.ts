@@ -2,12 +2,17 @@ import type { TValuePayload } from '../../../common'
 import type {
 	IValueControl,
 	IValueControlProps,
-	TValueControlEvents,
+	TValueControlVariantEvents,
 } from '../../base/value-control'
 import type { TCollectionStorageDriverEvents } from '../../base/collection'
 import type { TThemeRegistry } from '../../../common'
 import type { IRadioGroupCollectionProps } from './collection/types'
 import type { IRadioGroupItem, IRadioGroupItemProps } from './item/types'
+
+/** Color variants supplied by the theme for RadioGroup. */
+export interface IRadioGroupVariants extends TThemeRegistry {}
+
+export type TRadioGroupVariant = Extract<keyof IRadioGroupVariants, string>
 
 /**
  * Реестр видов радио. Значения объявляет тема (см. `TThemeRegistry`).
@@ -29,7 +34,10 @@ export type TRadioGroupView = Extract<keyof IRadioGroupViews, string>
  */
 export type TRadioGroupValue = string | number | undefined
 
-export type TRadioGroupEvents = TValueControlEvents<TRadioGroupValue> &
+export type TRadioGroupEvents = TValueControlVariantEvents<
+	TRadioGroupValue,
+	TRadioGroupVariant | undefined
+> &
 	TCollectionStorageDriverEvents<IRadioGroupItem> & {
 		/** change:view */
 		'change:view': (payload: TValuePayload<TRadioGroupView | undefined>) => void
@@ -37,6 +45,7 @@ export type TRadioGroupEvents = TValueControlEvents<TRadioGroupValue> &
 
 /** Пропсы самого компонента (без коллекционной части). */
 export interface IRadioGroupComponentProps extends IValueControlProps<TRadioGroupValue> {
+	variant?: TRadioGroupVariant
 	/**
 	 * Вид радио группы. Не задан — модификатора нет, и радио выглядят видом
 	 * темы по умолчанию. Каждому радио его раздаёт группа.

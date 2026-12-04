@@ -1,7 +1,16 @@
-import type { TValuePayload } from '../../../common'
-import type { IValueControl, IValueControlProps, TValueControlEvents } from '../value-control'
+import type { TComponentVariant, TValuePayload } from '../../../common'
+import type {
+	IValueControl,
+	IValueControlProps,
+	TValueControlVariantEvents,
+} from '../value-control'
 
-export type TInputControlEvents<T = string> = TValueControlEvents<T> & {
+export type TInputControlEvents<T = string> = TInputControlVariantEvents<T>
+
+export type TInputControlVariantEvents<
+	T = string,
+	TVariant extends TComponentVariant | undefined = TComponentVariant | undefined,
+> = TValueControlVariantEvents<T, TVariant> & {
 	'change:readonly': (payload: TValuePayload<boolean>) => void
 	'change:required': (payload: TValuePayload<boolean>) => void
 }

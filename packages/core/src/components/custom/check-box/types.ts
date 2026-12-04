@@ -2,9 +2,14 @@ import type { TValuePayload } from '../../../common'
 import type {
 	IInputControl,
 	IInputControlProps,
-	TInputControlEvents,
+	TInputControlVariantEvents,
 } from '../../base/input-control'
 import type { TThemeRegistry } from '../../../common'
+
+/** Color variants supplied by the theme for CheckBox. */
+export interface ICheckBoxVariants extends TThemeRegistry {}
+
+export type TCheckBoxVariant = Extract<keyof ICheckBoxVariants, string>
 
 /**
  * Реестр видов чекбокса. Значения объявляет тема (см. `TThemeRegistry`).
@@ -17,6 +22,7 @@ export interface ICheckBoxViews extends TThemeRegistry {}
 export type TCheckBoxView = Extract<keyof ICheckBoxViews, string>
 
 export interface ICheckBoxProps extends IInputControlProps<boolean | undefined> {
+	variant?: TCheckBoxVariant
 	// value наследуется от IInputControlProps<boolean | undefined>
 	// Отображать ли состояние "не определено"
 	indeterminate?: boolean
@@ -24,7 +30,10 @@ export interface ICheckBoxProps extends IInputControlProps<boolean | undefined> 
 	view?: TCheckBoxView
 }
 
-export type TCheckBoxEvents = TInputControlEvents<boolean | undefined> & {
+export type TCheckBoxEvents = TInputControlVariantEvents<
+	boolean | undefined,
+	TCheckBoxVariant | undefined
+> & {
 	'change:indeterminate': (payload: TValuePayload<boolean>) => void
 	'change:view': (payload: TValuePayload<TCheckBoxView | undefined>) => void
 }

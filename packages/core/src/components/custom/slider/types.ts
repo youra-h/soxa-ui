@@ -1,7 +1,8 @@
+import type { TThemeRegistry } from '../../../common'
 import type {
 	IValueControl,
 	IValueControlProps,
-	TValueControlEvents,
+	TValueControlVariantEvents,
 } from '../../base/value-control'
 import type {
 	TAriaAttributes,
@@ -11,6 +12,11 @@ import type {
 	TValuePayload,
 } from '../../../common'
 import type { ISlidable, TSlideSnap } from '../slide'
+
+/** Color variants supplied by the theme for Slider. */
+export interface ISliderVariants extends TThemeRegistry {}
+
+export type TSliderVariant = Extract<keyof ISliderVariants, string>
 
 /**
  * Значение ползунка: число — одна ручка, массив — по ручке на элемент.
@@ -128,7 +134,7 @@ export type TSliderGesture = {
 	before: TSliderValue
 }
 
-export type TSliderEvents = TValueControlEvents<TSliderValue> & {
+export type TSliderEvents = TValueControlVariantEvents<TSliderValue, TSliderVariant | undefined> & {
 	/** change:min */
 	'change:min': (payload: TValuePayload<number>) => void
 	/** change:max */
@@ -167,6 +173,7 @@ export type TSliderEvents = TValueControlEvents<TSliderValue> & {
 }
 
 export interface ISliderProps extends IValueControlProps<TSliderValue> {
+	variant?: TSliderVariant
 	/** Начало хода */
 	min?: number
 	/** Upper bound. A numeric step always includes this value. */

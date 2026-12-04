@@ -36,6 +36,10 @@
     "./setup": {
       "types": "./dist/setup/index.d.ts",
       "default": "./dist/setup/index.js"
+    },
+    "./variants": {
+      "types": "./dist/setup/variants.d.ts",
+      "default": "./dist/setup/variants.js"
     }
   },
   "files": [

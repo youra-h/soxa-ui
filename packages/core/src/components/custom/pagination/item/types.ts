@@ -1,12 +1,16 @@
+import type { TPaginationVariant } from '../types'
 import type { TValuePayload } from '../../../../common'
 import type {
 	IValueControl,
 	IValueControlProps,
-	TValueControlEvents,
+	TValueControlVariantEvents,
 } from '../../../base/value-control'
 import type { TPaginationValue } from '../types'
 
-export type TPaginationItemEvents = TValueControlEvents<TPaginationValue> & {
+export type TPaginationItemEvents = TValueControlVariantEvents<
+	TPaginationValue,
+	TPaginationVariant | undefined
+> & {
 	/** change:text */
 	'change:text': (payload: TValuePayload<string>) => void
 }
@@ -17,6 +21,7 @@ export type TPaginationItemEvents = TValueControlEvents<TPaginationValue> & {
  * пагинации.
  */
 export interface IPaginationItemProps extends IValueControlProps<TPaginationValue> {
+	variant?: TPaginationVariant
 	/** Текст страницы: номер в цифрах локали или текст страницы из `pages` */
 	text?: string
 }

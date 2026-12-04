@@ -14,6 +14,25 @@ beforeAll(async () => {
 })
 
 describe('public documentation artifact', () => {
+	it('preserves component variant aliases in public event payloads without a theme', () => {
+		const styled = Object.values(api.contracts).filter((contract) =>
+			contract.props.some((prop) => prop.name === 'variant'),
+		)
+		expect(styled.length).toBeGreaterThan(30)
+		for (const contract of styled) {
+			const variant = contract.props.find((prop) => prop.name === 'variant')
+			const event = contract.events.find((event) => event.name === 'change:variant')
+			if (!event) continue
+			expect(variant?.declaredType).toMatch(/^T\w+Variant$/)
+			expect(event.type).toContain('.' + variant?.declaredType + ' | undefined>')
+			expect(event.type).not.toContain('TValuePayload<undefined>')
+		}
+		expect(
+			api.contracts['tabs-item'].events.find((event) => event.name === 'change:variant')
+				?.type,
+		).toContain('.TTabsVariant | undefined>')
+	})
+
 	it('matches the committed contract without requiring a library build', () => {
 		expect(api).toEqual(
 			JSON.parse(readFileSync(resolve(root, 'docs/api/generated/contract.json'), 'utf8')),

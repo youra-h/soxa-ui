@@ -2,7 +2,7 @@ import { TStylable } from '../stylable'
 import type { TDefaultValues } from '../component'
 import type { TEventSink } from '../../../common'
 import { clamp, fractionOf } from '../../../common/scale/scale.class'
-import type { IProgress, IProgressProps, TProgressEvents } from './types'
+import type { IProgress, IProgressProps, TProgressEvents, TProgressVariantEvents } from './types'
 
 /**
  * Индикатор выполнения — общая база линии (`TProgressLinear`) и кольца
@@ -39,7 +39,7 @@ import type { IProgress, IProgressProps, TProgressEvents } from './types'
  */
 export default class TProgress<
 	TProps extends IProgressProps = IProgressProps,
-	TEvents extends TProgressEvents = TProgressEvents,
+	TEvents extends TProgressVariantEvents<TProps['variant']> = TProgressEvents,
 >
 	extends TStylable<TProps, TEvents>
 	implements IProgress<TProps, TEvents>
@@ -61,7 +61,7 @@ export default class TProgress<
 	protected _max: number
 	protected _indeterminate: boolean
 
-	constructor(props: Partial<TProps> = {}) {
+	constructor(props: Partial<NoInfer<TProps>> = {}) {
 		super(props)
 
 		const ctor = new.target as typeof TProgress
@@ -85,7 +85,7 @@ export default class TProgress<
 	 * Эмит собственных событий класса — без приведения `this.events` к
 	 * конкретной карте (см. `TEventSink` в `common/event/types.ts`).
 	 */
-	protected override get _sink(): TEventSink<TProgressEvents> {
+	protected override get _sink(): TEventSink<TProgressVariantEvents<TProps['variant']>> {
 		return this.events
 	}
 

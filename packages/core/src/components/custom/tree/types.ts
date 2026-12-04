@@ -1,3 +1,10 @@
+import type { TThemeRegistry } from '../../../common'
+
+/** Color variants supplied by the theme for Tree. */
+export interface ITreeVariants extends TThemeRegistry {}
+
+export type TTreeVariant = Extract<keyof ITreeVariants, string>
+
 /** Values are unique across the entire tree, including different branches. */
 export type TTreeKey = string | number
 

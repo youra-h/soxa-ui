@@ -2,7 +2,7 @@ import { TInputControl } from '../input-control'
 import type { TDefaultValues } from '../component'
 import { TAria } from '../../../common'
 import type { TEventSink } from '../../../common'
-import type { IClearable, IClearableProps, TClearableEvents } from './types'
+import type { IClearable, IClearableProps, TClearableVariantEvents } from './types'
 
 /**
  * Shared clear action for Input, NumberInput, DateInput and DatePicker.
@@ -24,7 +24,10 @@ import type { IClearable, IClearableProps, TClearableEvents } from './types'
 export default class TClearable<
 	TValue = string,
 	TProps extends IClearableProps<TValue> = IClearableProps<TValue>,
-	TEvents extends TClearableEvents<TValue> = TClearableEvents<TValue>,
+	TEvents extends TClearableVariantEvents<TValue, TProps['variant']> = TClearableVariantEvents<
+		TValue,
+		TProps['variant']
+	>,
 >
 	extends TInputControl<TValue, TProps, TEvents>
 	implements IClearable<TValue, TProps, TEvents>
@@ -38,7 +41,7 @@ export default class TClearable<
 	protected _clearable!: boolean
 	protected _clearAria: TAria
 
-	constructor(props: Partial<TProps> = {}) {
+	constructor(props: Partial<NoInfer<TProps>> = {}) {
 		super(props)
 
 		const ctor = new.target as typeof TClearable
@@ -55,7 +58,7 @@ export default class TClearable<
 	 * Эмит собственных событий класса — без приведения `this.events` к
 	 * конкретной карте (см. `TEventSink` в `common/event/types.ts`).
 	 */
-	protected override get _sink(): TEventSink<TClearableEvents<TValue>> {
+	protected override get _sink(): TEventSink<TClearableVariantEvents<TValue, TProps['variant']>> {
 		return this.events
 	}
 

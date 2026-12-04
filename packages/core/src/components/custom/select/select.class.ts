@@ -1,3 +1,4 @@
+import type { TSelectVariant } from './types'
 import { TInputControl } from '../../base/input-control'
 import type { TDefaultValues } from '../../base/component'
 import type { TSwipe, TSwipeSide } from '../../base/layer'
@@ -7,8 +8,8 @@ import type {
 	TScrollBehavior,
 	TValuePayload,
 	TEventSink,
+	TComponentSize,
 } from '../../../common'
-import type { TComponentSize, TComponentVariant } from '../../../common'
 import { LIST_DEFAULTS, LIST_CONTENT_FIT_ATTRIBUTE, LIST_INDICATOR_ATTRIBUTE } from '../list'
 import type { IListProps, TListContentFit, TListIndicator } from '../list'
 import { TInput } from '../input'
@@ -135,7 +136,7 @@ export class TSelect<
 	protected readonly _field: IInput
 	protected readonly _listAria: TAria
 
-	constructor(props: Partial<TProps> = {}) {
+	constructor(props: Partial<NoInfer<TProps>> = {}) {
 		super(props)
 
 		const ctor = new.target as typeof TSelect
@@ -216,12 +217,9 @@ export class TSelect<
 		this.events.on('change:size', (payload: TValuePayload<TComponentSize>) => {
 			this._field.size = payload.newValue
 		})
-		this.events.on(
-			'change:variant',
-			(payload: TValuePayload<TComponentVariant | undefined>) => {
-				this._field.variant = payload.newValue
-			},
-		)
+		this.events.on('change:variant', (payload: TValuePayload<TSelectVariant | undefined>) => {
+			this._field.variant = payload.newValue
+		})
 		this.events.on(
 			'change:readonly',
 			({ newValue: value }: TValuePayload<boolean>) => (this._field.readonly = value),

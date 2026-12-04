@@ -1,6 +1,11 @@
 import { TProgress } from '../../base/progress'
 import { decimal } from '../../../common/utility/percent'
-import type { IProgressSpinner, TProgressSpinnerStyle } from './types'
+import type {
+	IProgressSpinnerProps,
+	TProgressSpinnerEvents,
+	IProgressSpinner,
+	TProgressSpinnerStyle,
+} from './types'
 
 /**
  * Индикатор выполнения кольцом: доля готового, когда она известна, и бег,
@@ -18,7 +23,10 @@ import type { IProgressSpinner, TProgressSpinnerStyle } from './types'
  * Теме на корне — `data-indeterminate` и доля CSS-переменной. Бег по
  * `data-indeterminate` рисует сама тема: движение — её дело, а не ядра.
  */
-export default class TProgressSpinner extends TProgress implements IProgressSpinner {
+export default class TProgressSpinner
+	extends TProgress<IProgressSpinnerProps, TProgressSpinnerEvents>
+	implements IProgressSpinner
+{
 	static override baseClass = 'so-progress-spinner'
 
 	/**

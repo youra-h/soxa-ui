@@ -1,4 +1,5 @@
-import type { TClasses, TComponentVariant, TValuePayload } from '../../../../common'
+import type { TMenuVariant } from '../types'
+import type { TClasses, TValuePayload } from '../../../../common'
 import type { IMenuCollectionProps, IMenuItemSource } from '../collection/types'
 import type { IMenuItem } from '../item/types'
 import type { IMenuPopupItem, IMenuPopupItemProps, TMenuPopupItemEvents } from '../popup-item/types'
@@ -11,7 +12,7 @@ export type TMenuSubmenuEvents = TMenuPopupItemEvents & {
 	 * change:panelVariant — вариант панели подменю сменился: свой вариант или,
 	 * без него, вариант меню над ним
 	 */
-	'change:panelVariant': (payload: TValuePayload<TComponentVariant | undefined>) => void
+	'change:panelVariant': (payload: TValuePayload<TMenuVariant | undefined>) => void
 	/** change:groupSeparators */
 	'change:groupSeparators': (payload: TValuePayload<boolean>) => void
 	/**
@@ -59,7 +60,7 @@ export interface IMenuSubmenu
 	 * проп: пишет коллекция того меню, как размер. Панель подменю красится им,
 	 * пока у подменю нет своего варианта (`panelVariant`)
 	 */
-	menuVariant: TComponentVariant | undefined
+	menuVariant: TMenuVariant | undefined
 	/**
 	 * Классы панели: блок панели меню с размером подменю и вариантом панели
 	 * (`panelVariant`) — до телепортированной панели модификаторы пункта не

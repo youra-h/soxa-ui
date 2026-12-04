@@ -1,5 +1,10 @@
-import type { TOrientation, TValuePayload } from '../../../common'
-import type { IProgress, IProgressProps, TProgressEvents } from '../../base/progress'
+import type { TThemeRegistry, TOrientation, TValuePayload } from '../../../common'
+import type { IProgress, IProgressProps, TProgressVariantEvents } from '../../base/progress'
+
+/** Color variants supplied by the theme for ProgressLinear. */
+export interface IProgressLinearVariants extends TThemeRegistry {}
+
+export type TProgressLinearVariant = Extract<keyof IProgressLinearVariants, string>
 
 /**
  * CSS-переменные корня — и только они: доля готового процентом от `min` до
@@ -15,11 +20,12 @@ export type TProgressLinearStyle = Record<`--${string}`, string>
 export type TProgressLinearOrientation = TOrientation
 
 export interface IProgressLinearProps extends IProgressProps {
+	variant?: TProgressLinearVariant
 	/** Ось полосы */
 	orientation?: TOrientation
 }
 
-export type TProgressLinearEvents = TProgressEvents & {
+export type TProgressLinearEvents = TProgressVariantEvents<TProgressLinearVariant | undefined> & {
 	/** change:orientation */
 	'change:orientation': (payload: TValuePayload<TOrientation>) => void
 }

@@ -1,6 +1,11 @@
-import type { TValuePayload } from '../../../common'
+import type { TThemeRegistry, TValuePayload } from '../../../common'
 import type { TAria, TAriaAttributes } from '../../../common'
-import type { IStylable, IStylableProps, TStylableEvents } from '../../base/stylable'
+import type { IStylable, IStylableProps, TStylableVariantEvents } from '../../base/stylable'
+
+/** Color variants supplied by the theme for Field. */
+export interface IFieldVariants extends TThemeRegistry {}
+
+export type TFieldVariant = Extract<keyof IFieldVariants, string>
 
 /**
  * С какой стороны от контрола стоит подпись поля.
@@ -11,7 +16,7 @@ import type { IStylable, IStylableProps, TStylableEvents } from '../../base/styl
  */
 export type TFieldPosition = 'top' | 'start' | 'end'
 
-export type TFieldEvents = TStylableEvents & {
+export type TFieldEvents = TStylableVariantEvents<TFieldVariant | undefined> & {
 	/** change:label */
 	'change:label': (payload: TValuePayload<string>) => void
 	/** change:helper */
@@ -31,6 +36,7 @@ export type TFieldEvents = TStylableEvents & {
 }
 
 export interface IFieldProps extends IStylableProps {
+	variant?: TFieldVariant
 	/** Подпись — видимое имя контрола. Пусто — подписи нет. Слот `label-content` её переопределяет */
 	label?: string
 	/** Подсказка под контролом. Пусто — подсказки нет; пока видна ошибка, подсказки нет тоже */

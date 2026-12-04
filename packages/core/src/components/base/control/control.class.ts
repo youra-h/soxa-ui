@@ -2,7 +2,7 @@ import { LABELABLE_TAGS, NATIVE_DISABLED_TAGS, TChangeEvent } from '../../../com
 import type { TEventSink } from '../../../common'
 import type { TDefaultValues } from '../component'
 import { TStylable } from '../stylable'
-import type { IControlProps, TControlEvents } from './types'
+import type { IControlProps, TControlEvents, TControlVariantEvents } from './types'
 
 /** Есть ли у тега собственный атрибут `disabled` (см. `NATIVE_DISABLED_TAGS`). */
 function hasNativeDisabled(tag: string | object): boolean {
@@ -18,7 +18,7 @@ function hasNativeDisabled(tag: string | object): boolean {
  */
 export default class TControl<
 	TProps extends IControlProps = IControlProps,
-	TEvents extends TControlEvents = TControlEvents,
+	TEvents extends TControlVariantEvents<TProps['variant']> = TControlEvents,
 > extends TStylable<TProps, TEvents> {
 	static defaultValues: typeof TStylable.defaultValues &
 		TDefaultValues<IControlProps, 'disabled' | 'focused'> = {
@@ -30,7 +30,7 @@ export default class TControl<
 	protected _disabled: boolean
 	protected _focused: boolean
 
-	constructor(props: Partial<TProps> = {}) {
+	constructor(props: Partial<NoInfer<TProps>> = {}) {
 		super(props)
 
 		const ctor = new.target as typeof TControl
@@ -47,7 +47,7 @@ export default class TControl<
 	 * Эмит собственных событий класса — без приведения `this.events` к
 	 * конкретной карте (см. `TEventSink` в `common/event/types.ts`).
 	 */
-	protected get _sink(): TEventSink<TControlEvents> {
+	protected get _sink(): TEventSink<TControlVariantEvents<TProps['variant']>> {
 		return this.events
 	}
 

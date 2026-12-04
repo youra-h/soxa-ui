@@ -1,10 +1,16 @@
+import type { TThemeRegistry } from '../../../common'
 import type {
 	IInputControl,
 	IInputControlProps,
-	TInputControlEvents,
+	TInputControlVariantEvents,
 } from '../../base/input-control'
 import type { TEvented, TValuePayload } from '../../../common'
 import type { ISlidable, TSlideSnap } from '../slide'
+
+/** Color variants supplied by the theme for Rating. */
+export interface IRatingVariants extends TThemeRegistry {}
+
+export type TRatingVariant = Extract<keyof IRatingVariants, string>
 
 /**
  * CSS-переменные узла — и только они. Доля заливки звезды — числом от 0 до 1,
@@ -30,7 +36,7 @@ export type TRatingStar = {
 	style: TRatingStyle
 }
 
-export type TRatingEvents = TInputControlEvents<number> & {
+export type TRatingEvents = TInputControlVariantEvents<number, TRatingVariant | undefined> & {
 	/** change:max */
 	'change:max': (payload: TValuePayload<number>) => void
 	/** change:step */
@@ -56,6 +62,7 @@ export type TRatingEvents = TInputControlEvents<number> & {
 }
 
 export interface IRatingProps extends IInputControlProps<number> {
+	variant?: TRatingVariant
 	/**
 	 * Сколько звёзд — и наибольшая оценка. Целое число: дробная часть
 	 * отбрасывается

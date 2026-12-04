@@ -1,9 +1,14 @@
-import type { TValuePayload } from '../../../common'
-import type { IControl, IControlProps, TControlEvents } from '../../base/control'
+import type { TThemeRegistry, TValuePayload } from '../../../common'
+import type { IControl, IControlProps, TControlVariantEvents } from '../../base/control'
 import type { TCollectionStorageDriverEvents } from '../../base/collection'
 import type { TButtonView } from '../button/types'
 import type { IAccordionCollectionProps } from './collection/types'
 import type { IAccordionItem, IAccordionItemProps } from './item/types'
+
+/** Color variants supplied by the theme for Accordion. */
+export interface IAccordionVariants extends TThemeRegistry {}
+
+export type TAccordionVariant = Extract<keyof IAccordionVariants, string>
 
 /**
  * Вид секций — значение `TButtonView` целиком: заголовок каждой секции рисует
@@ -12,7 +17,7 @@ import type { IAccordionItem, IAccordionItemProps } from './item/types'
  */
 export type TAccordionView = TButtonView
 
-export type TAccordionEvents = TControlEvents &
+export type TAccordionEvents = TControlVariantEvents<TAccordionVariant | undefined> &
 	TCollectionStorageDriverEvents<IAccordionItem> & {
 		/** change:view */
 		'change:view': (payload: TValuePayload<TAccordionView | undefined>) => void
@@ -20,6 +25,7 @@ export type TAccordionEvents = TControlEvents &
 
 /** Пропсы самого компонента Accordion (без коллекционной части). */
 export interface IAccordionComponentProps extends IControlProps {
+	variant?: TAccordionVariant
 	/** Внешний вид секций. Не задан — заголовки выглядят видом темы по умолчанию */
 	view?: TAccordionView
 }

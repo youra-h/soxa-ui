@@ -1,6 +1,6 @@
 import { TControl } from '../control'
 import type { TDefaultValues } from '../component'
-import type { IValueControlProps, TValueControlEvents } from './types'
+import type { IValueControlProps, TValueControlVariantEvents } from './types'
 import { TChangeEvent } from '../../../common'
 import { sameValue } from '../../../common/utility/same-value'
 import type { TValuePayload, TEventSink } from '../../../common'
@@ -9,7 +9,8 @@ import type { TValuePayload, TEventSink } from '../../../common'
 export default class TValueControl<
 	TValue,
 	TProps extends IValueControlProps<TValue> = IValueControlProps<TValue>,
-	TEvents extends TValueControlEvents<TValue> = TValueControlEvents<TValue>,
+	TEvents extends TValueControlVariantEvents<TValue, TProps['variant']> =
+		TValueControlVariantEvents<TValue, TProps['variant']>,
 > extends TControl<TProps, TEvents> {
 	static defaultValues: typeof TControl.defaultValues &
 		TDefaultValues<IValueControlProps<any>, 'name', 'value'> = {
@@ -23,7 +24,7 @@ export default class TValueControl<
 	/** Своё `invalid` — то, что записали. Итог считает геттер. */
 	protected _invalid = false
 
-	constructor(props: Partial<TProps> = {}) {
+	constructor(props: Partial<NoInfer<TProps>> = {}) {
 		super(props)
 
 		const ctor = new.target as typeof TValueControl
@@ -37,7 +38,7 @@ export default class TValueControl<
 	 * Эмит собственных событий класса — без приведения `this.events` к
 	 * конкретной карте (см. `TEventSink` в `common/event/types.ts`).
 	 */
-	protected get _sink(): TEventSink<TValueControlEvents<TValue>> {
+	protected get _sink(): TEventSink<TValueControlVariantEvents<TValue, TProps['variant']>> {
 		return this.events
 	}
 

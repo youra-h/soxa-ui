@@ -1,8 +1,13 @@
-import type { TAttributes, TAttributesMap } from '../../../common'
+import type { TThemeRegistry, TAttributes, TAttributesMap } from '../../../common'
 import type { TValuePayload } from '../../../common'
-import type { IControl, IControlProps, TControlEvents } from '../../base/control'
+import type { IControl, IControlProps, TControlVariantEvents } from '../../base/control'
 import type { ITableCollectionProps } from './collection/types'
 import type { TTableResizePreview } from './column/types'
+
+/** Color variants supplied by the theme for Table. */
+export interface ITableVariants extends TThemeRegistry {}
+
+export type TTableVariant = Extract<keyof ITableVariants, string>
 
 /**
  * Как гибкие колонки — колонки без своей ширины — делят место таблицы.
@@ -48,7 +53,7 @@ export type TTableColumnFit = 'none' | 'auto' | 'contain'
  */
 export type TTableReorderPreview = 'none' | 'head' | 'column'
 
-export type TTableEvents = TControlEvents & {
+export type TTableEvents = TControlVariantEvents<TTableVariant | undefined> & {
 	'change:scrollAttrs': (payload: TValuePayload<TAttributesMap>) => void
 	/** change:locale */
 	'change:locale': (payload: TValuePayload<string>) => void
@@ -68,6 +73,7 @@ export type TTableEvents = TControlEvents & {
 
 /** Полный набор пропсов таблицы: свои и коллекции строк (`ITableCollectionProps`). */
 export interface ITableProps extends IControlProps, ITableCollectionProps {
+	variant?: TTableVariant
 	/**
 	 * Язык таблицы — тег BCP 47. По нему сортировка сравнивает строки:
 	 * алфавит языка и числа внутри строк. Невалидный — `en-US`. В разметке его
