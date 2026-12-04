@@ -95,6 +95,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm run test:cli
+      - run: npm run check:cli-catalog
       - run: npm run check:cli-package
 
   mcp-package:

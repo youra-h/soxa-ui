@@ -92,6 +92,7 @@ jobs:
         name: Тесты и проверка tarball CLI
         run: |
           npm run test:cli
+          npm run check:cli-catalog
           npm run check:cli-package
 
       # Changesets publishes only the artifacts selected from the approved plan.

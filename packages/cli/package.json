@@ -18,12 +18,15 @@
   },
   "files": [
     "cli.mjs",
+    "catalog.json",
     "config.mjs",
+    "templates.mjs",
     "templates/"
   ],
   "publishConfig": {
     "access": "public"
   },
+  "sideEffects": false,
   "scripts": {
     "test": "node --test"
   }

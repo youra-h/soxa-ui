@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { catalog, frameworks, renderComponent } from '../templates.mjs'
 
 const cli = fileURLToPath(new URL('../cli.mjs', import.meta.url))
 const config = { componentsDir: 'src\\shared/ui', componentPrefix: 'App', importPrefix: 'Base' }
@@ -56,6 +57,65 @@ test('installs a configured Vue checkbox with a label and v-model', async (t) =>
 	assert.match(source, /CheckBox as BaseCheckbox, Label as BaseLabel/)
 	assert.match(source, /defineModel<boolean>/)
 	assert.match(source, /<BaseLabel :text="label">/)
+	assert.match(run('add', 'check-box').stderr, /AppCheckbox\.vue already exists/)
+})
+
+for (const framework of frameworks) {
+	test(`renders every ${framework} template under a unique filename`, async () => {
+		const targets = new Set()
+		for (const [id, { frameworks: adapters }] of Object.entries(catalog)) {
+			if (!Object.hasOwn(adapters, framework)) continue
+			const { filename, contents } = await renderComponent(id, framework, config)
+			assert.ok(contents.includes(`@soxa-ui/${framework}`), id)
+			assert.ok(contents.includes(adapters[framework].exportName), id)
+			assert.doesNotMatch(contents, /\{(?:name|file|selector|import|label)\}/, id)
+			assert.equal(targets.has(filename.toLowerCase()), false, filename)
+			targets.add(filename.toLowerCase())
+		}
+		assert.ok(
+			targets.has(
+				framework === 'angular'
+					? 'app-tabs.component.ts'
+					: framework === 'webc'
+						? 'app-tabs.ts'
+						: 'apptabs.ts',
+			),
+		)
+	})
+}
+
+test('lists all catalog IDs or those of one adapter without requiring a project', async (t) => {
+	const { cwd, run } = await fixture(t)
+	await rm(join(cwd, 'package.json'))
+	assert.deepEqual(run('list').stdout.trim().split(/\r?\n/), Object.keys(catalog))
+	const vue = run('list', '--framework', 'vue')
+	assert.equal(vue.status, 0)
+	assert.ok(vue.stdout.split(/\r?\n/).includes('tabs-item'))
+	assert.equal(vue.stdout.split(/\r?\n/).includes('item-row'), false)
+	assert.match(run('list', '--framework', 'unknown').stderr, /Unsupported framework/)
+})
+
+test('creates a local export of a compound component', async (t) => {
+	const { cwd, run, configure } = await fixture(t, 'vue')
+	await configure(config)
+	const result = run('add', 'tabs')
+	assert.equal(result.status, 0, result.stderr)
+	const source = await readFile(join(cwd, 'src/shared/ui/AppTabs.ts'), 'utf8')
+	assert.match(source, /import \{ Tabs as BaseTabs \} from '@soxa-ui\/vue'/)
+	assert.match(source, /export \{ BaseTabs as AppTabs \}/)
+})
+
+test('uses the Web Components entry that exports the requested part', async (t) => {
+	const { cwd, run, configure } = await fixture(t, 'webc')
+	await configure(config)
+	const result = run('add', 'tabs-item')
+	assert.equal(result.status, 0, result.stderr)
+	const source = await readFile(join(cwd, 'src/shared/ui/app-tabs-item.ts'), 'utf8')
+	assert.match(
+		source,
+		/import \{ TTabsItemElement as BaseTabsItem \} from '@soxa-ui\/webc\/tabs'/,
+	)
+	assert.match(source, /export \{ BaseTabsItem as AppTabsItemElement \}/)
 })
 
 test('preserves the default Angular path and uses the configured default Vue alias', async (t) => {
@@ -86,7 +146,7 @@ test('requires a choice for multiple adapters and checks template availability',
 	const { cwd, run } = await fixture(t, 'vue', 'react')
 	assert.match(run('add', 'button').stderr, /multiple Soxa adapters/)
 	assert.match(run('add', 'button', '--framework', 'solid').stderr, /Declare @soxa-ui\/solid/)
-	assert.match(run('add', 'checkbox', '--framework', 'react').stderr, /available for vue/)
+	assert.match(run('add', 'item-row', '--framework', 'react').stderr, /available for angular/)
 	assert.equal(existsSync(join(cwd, 'src')), false)
 	assert.equal(run('add', 'checkbox', '--framework', 'vue').status, 0)
 })

@@ -1,0 +1,2123 @@
+{
+  "accordion": {
+    "name": "Accordion",
+    "frameworks": {
+      "vue": {
+        "exportName": "Accordion"
+      },
+      "react": {
+        "exportName": "Accordion"
+      },
+      "angular": {
+        "exportName": "TAccordionComponent",
+        "selector": "div[so-accordion], [so-accordion]"
+      },
+      "solid": {
+        "exportName": "Accordion"
+      },
+      "svelte": {
+        "exportName": "Accordion"
+      },
+      "webc": {
+        "exportName": "TAccordionElement",
+        "selector": "div[is=\"so-accordion\"]",
+        "subpath": "/accordion"
+      }
+    }
+  },
+  "accordion-item": {
+    "name": "AccordionItem",
+    "frameworks": {
+      "vue": {
+        "exportName": "AccordionItem"
+      },
+      "react": {
+        "exportName": "AccordionItem"
+      },
+      "angular": {
+        "exportName": "TAccordionItemComponent",
+        "selector": "div[so-accordion-item], [so-accordion-item]"
+      },
+      "solid": {
+        "exportName": "AccordionItem"
+      },
+      "svelte": {
+        "exportName": "AccordionItem"
+      },
+      "webc": {
+        "exportName": "TAccordionItemElement",
+        "subpath": "/accordion"
+      }
+    }
+  },
+  "alert": {
+    "name": "Alert",
+    "frameworks": {
+      "vue": {
+        "exportName": "Alert"
+      },
+      "react": {
+        "exportName": "Alert"
+      },
+      "angular": {
+        "exportName": "TAlertComponent",
+        "selector": "div[so-alert], [so-alert]"
+      },
+      "solid": {
+        "exportName": "Alert"
+      },
+      "svelte": {
+        "exportName": "Alert"
+      },
+      "webc": {
+        "exportName": "TAlertElement",
+        "selector": "div[is=\"so-alert\"]",
+        "subpath": "/alert"
+      }
+    }
+  },
+  "alert-dialog": {
+    "name": "AlertDialog",
+    "frameworks": {
+      "vue": {
+        "exportName": "AlertDialog"
+      },
+      "react": {
+        "exportName": "AlertDialog"
+      },
+      "angular": {
+        "exportName": "TAlertDialogComponent",
+        "selector": "div[so-alert-dialog], [so-alert-dialog]"
+      },
+      "solid": {
+        "exportName": "AlertDialog"
+      },
+      "svelte": {
+        "exportName": "AlertDialog"
+      },
+      "webc": {
+        "exportName": "TAlertDialogElement",
+        "selector": "div[is=\"so-alert-dialog\"]",
+        "subpath": "/alert-dialog"
+      }
+    }
+  },
+  "avatar": {
+    "name": "Avatar",
+    "frameworks": {
+      "vue": {
+        "exportName": "Avatar"
+      },
+      "react": {
+        "exportName": "Avatar"
+      },
+      "angular": {
+        "exportName": "TAvatarComponent",
+        "selector": "span[so-avatar], [so-avatar]"
+      },
+      "solid": {
+        "exportName": "Avatar"
+      },
+      "svelte": {
+        "exportName": "Avatar"
+      },
+      "webc": {
+        "exportName": "TAvatarElement",
+        "selector": "span[is=\"so-avatar\"]",
+        "subpath": "/avatar"
+      }
+    }
+  },
+  "avatar-group": {
+    "name": "AvatarGroup",
+    "frameworks": {
+      "vue": {
+        "exportName": "AvatarGroup"
+      },
+      "react": {
+        "exportName": "AvatarGroup"
+      },
+      "angular": {
+        "exportName": "TAvatarGroupComponent",
+        "selector": "span[so-avatar-group], [so-avatar-group]"
+      },
+      "solid": {
+        "exportName": "AvatarGroup"
+      },
+      "svelte": {
+        "exportName": "AvatarGroup"
+      },
+      "webc": {
+        "exportName": "TAvatarGroupElement",
+        "selector": "span[is=\"so-avatar-group\"]",
+        "subpath": "/avatar"
+      }
+    }
+  },
+  "badge": {
+    "name": "Badge",
+    "frameworks": {
+      "vue": {
+        "exportName": "Badge"
+      },
+      "react": {
+        "exportName": "Badge"
+      },
+      "angular": {
+        "exportName": "TBadgeComponent",
+        "selector": "span[so-badge], [so-badge]"
+      },
+      "solid": {
+        "exportName": "Badge"
+      },
+      "svelte": {
+        "exportName": "Badge"
+      },
+      "webc": {
+        "exportName": "TBadgeElement",
+        "selector": "span[is=\"so-badge\"]",
+        "subpath": "/badge"
+      }
+    }
+  },
+  "breadcrumbs": {
+    "name": "Breadcrumbs",
+    "frameworks": {
+      "vue": {
+        "exportName": "Breadcrumbs"
+      },
+      "react": {
+        "exportName": "Breadcrumbs"
+      },
+      "angular": {
+        "exportName": "TBreadcrumbsComponent",
+        "selector": "nav[so-breadcrumbs], [so-breadcrumbs]"
+      },
+      "solid": {
+        "exportName": "Breadcrumbs"
+      },
+      "svelte": {
+        "exportName": "Breadcrumbs"
+      },
+      "webc": {
+        "exportName": "TBreadcrumbsElement",
+        "selector": "nav[is=\"so-breadcrumbs\"]",
+        "subpath": "/breadcrumbs"
+      }
+    }
+  },
+  "breadcrumbs-item": {
+    "name": "BreadcrumbsItem",
+    "frameworks": {
+      "vue": {
+        "exportName": "BreadcrumbsItem"
+      },
+      "react": {
+        "exportName": "BreadcrumbsItem"
+      },
+      "angular": {
+        "exportName": "TBreadcrumbsItemComponent",
+        "selector": "li[so-breadcrumbs-item], [so-breadcrumbs-item]"
+      },
+      "solid": {
+        "exportName": "BreadcrumbsItem"
+      },
+      "svelte": {
+        "exportName": "BreadcrumbsItem"
+      },
+      "webc": {
+        "exportName": "TBreadcrumbsItemElement",
+        "subpath": "/breadcrumbs"
+      }
+    }
+  },
+  "button": {
+    "name": "Button",
+    "frameworks": {
+      "vue": {
+        "exportName": "Button"
+      },
+      "react": {
+        "exportName": "Button"
+      },
+      "angular": {
+        "exportName": "TButtonComponent",
+        "selector": "button[so-button], [so-button]"
+      },
+      "solid": {
+        "exportName": "Button"
+      },
+      "svelte": {
+        "exportName": "Button"
+      },
+      "webc": {
+        "exportName": "TButtonElement",
+        "selector": "button[is=\"so-button\"]",
+        "subpath": "/button"
+      }
+    }
+  },
+  "calendar": {
+    "name": "Calendar",
+    "frameworks": {
+      "vue": {
+        "exportName": "Calendar"
+      },
+      "react": {
+        "exportName": "Calendar"
+      },
+      "angular": {
+        "exportName": "TCalendarComponent",
+        "selector": "div[so-calendar], [so-calendar]"
+      },
+      "solid": {
+        "exportName": "Calendar"
+      },
+      "svelte": {
+        "exportName": "Calendar"
+      },
+      "webc": {
+        "exportName": "TCalendarElement",
+        "selector": "div[is=\"so-calendar\"]",
+        "subpath": "/calendar"
+      }
+    }
+  },
+  "calendar-item": {
+    "name": "CalendarItem",
+    "frameworks": {
+      "vue": {
+        "exportName": "CalendarItem"
+      },
+      "react": {
+        "exportName": "CalendarItem"
+      },
+      "angular": {
+        "exportName": "TCalendarItemComponent",
+        "selector": "td[so-calendar-item], [so-calendar-item]"
+      },
+      "solid": {
+        "exportName": "CalendarItem"
+      },
+      "svelte": {
+        "exportName": "CalendarItem"
+      },
+      "webc": {
+        "exportName": "TCalendarItemElement",
+        "subpath": "/calendar"
+      }
+    }
+  },
+  "check-box": {
+    "name": "CheckBox",
+    "frameworks": {
+      "vue": {
+        "exportName": "CheckBox"
+      },
+      "react": {
+        "exportName": "CheckBox"
+      },
+      "angular": {
+        "exportName": "TCheckBoxComponent",
+        "selector": "span[so-check-box], [so-check-box]"
+      },
+      "solid": {
+        "exportName": "CheckBox"
+      },
+      "svelte": {
+        "exportName": "CheckBox"
+      },
+      "webc": {
+        "exportName": "TCheckBoxElement",
+        "selector": "span[is=\"so-check-box\"]",
+        "subpath": "/check-box"
+      }
+    }
+  },
+  "code-block": {
+    "name": "CodeBlock",
+    "frameworks": {
+      "vue": {
+        "exportName": "CodeBlock"
+      },
+      "react": {
+        "exportName": "CodeBlock"
+      },
+      "angular": {
+        "exportName": "TCodeBlockComponent",
+        "selector": "div[so-code-block], [so-code-block]"
+      },
+      "solid": {
+        "exportName": "CodeBlock"
+      },
+      "svelte": {
+        "exportName": "CodeBlock"
+      },
+      "webc": {
+        "exportName": "TCodeBlockElement",
+        "selector": "div[is=\"so-code-block\"]",
+        "subpath": "/code-block"
+      }
+    }
+  },
+  "component": {
+    "name": "Component",
+    "frameworks": {
+      "angular": {
+        "exportName": "TComponentComponent",
+        "selector": "[so-component]"
+      }
+    }
+  },
+  "component-view": {
+    "name": "ComponentView",
+    "frameworks": {
+      "vue": {
+        "exportName": "ComponentView"
+      },
+      "react": {
+        "exportName": "ComponentView"
+      },
+      "angular": {
+        "exportName": "TComponentViewComponent",
+        "selector": "[so-component-view]"
+      },
+      "solid": {
+        "exportName": "ComponentView"
+      },
+      "svelte": {
+        "exportName": "ComponentView"
+      },
+      "webc": {
+        "exportName": "TComponentViewElement",
+        "selector": "div[is=\"so-component-view\"]",
+        "subpath": "/component-view"
+      }
+    }
+  },
+  "date-input": {
+    "name": "DateInput",
+    "frameworks": {
+      "vue": {
+        "exportName": "DateInput"
+      },
+      "react": {
+        "exportName": "DateInput"
+      },
+      "angular": {
+        "exportName": "TDateInputComponent",
+        "selector": "div[so-date-input], [so-date-input]"
+      },
+      "solid": {
+        "exportName": "DateInput"
+      },
+      "svelte": {
+        "exportName": "DateInput"
+      },
+      "webc": {
+        "exportName": "TDateInputElement",
+        "selector": "div[is=\"so-date-input\"]",
+        "subpath": "/date-input"
+      }
+    }
+  },
+  "date-picker": {
+    "name": "DatePicker",
+    "frameworks": {
+      "vue": {
+        "exportName": "DatePicker"
+      },
+      "react": {
+        "exportName": "DatePicker"
+      },
+      "angular": {
+        "exportName": "TDatePickerComponent",
+        "selector": "div[so-date-picker], [so-date-picker]"
+      },
+      "solid": {
+        "exportName": "DatePicker"
+      },
+      "svelte": {
+        "exportName": "DatePicker"
+      },
+      "webc": {
+        "exportName": "TDatePickerElement",
+        "selector": "div[is=\"so-date-picker\"]",
+        "subpath": "/date-picker"
+      }
+    }
+  },
+  "dialog": {
+    "name": "Dialog",
+    "frameworks": {
+      "vue": {
+        "exportName": "Dialog"
+      },
+      "react": {
+        "exportName": "Dialog"
+      },
+      "angular": {
+        "exportName": "TDialogComponent",
+        "selector": "div[so-dialog], [so-dialog]"
+      },
+      "solid": {
+        "exportName": "Dialog"
+      },
+      "svelte": {
+        "exportName": "Dialog"
+      },
+      "webc": {
+        "exportName": "TDialogElement",
+        "selector": "div[is=\"so-dialog\"]",
+        "subpath": "/dialog"
+      }
+    }
+  },
+  "drag-and-drop": {
+    "name": "DragAndDrop",
+    "frameworks": {
+      "vue": {
+        "exportName": "DragAndDrop"
+      },
+      "react": {
+        "exportName": "DragAndDrop"
+      },
+      "angular": {
+        "exportName": "TDragAndDropComponent",
+        "selector": "[so-drag-and-drop]"
+      },
+      "solid": {
+        "exportName": "DragAndDrop"
+      },
+      "svelte": {
+        "exportName": "DragAndDrop"
+      },
+      "webc": {
+        "exportName": "TDragAndDropElement",
+        "subpath": "/drag-and-drop"
+      }
+    }
+  },
+  "drawer": {
+    "name": "Drawer",
+    "frameworks": {
+      "vue": {
+        "exportName": "Drawer"
+      },
+      "react": {
+        "exportName": "Drawer"
+      },
+      "angular": {
+        "exportName": "TDrawerComponent",
+        "selector": "div[so-drawer], [so-drawer]"
+      },
+      "solid": {
+        "exportName": "Drawer"
+      },
+      "svelte": {
+        "exportName": "Drawer"
+      },
+      "webc": {
+        "exportName": "TDrawerElement",
+        "selector": "div[is=\"so-drawer\"]",
+        "subpath": "/drawer"
+      }
+    }
+  },
+  "field": {
+    "name": "Field",
+    "frameworks": {
+      "vue": {
+        "exportName": "Field"
+      },
+      "react": {
+        "exportName": "Field"
+      },
+      "angular": {
+        "exportName": "TFieldComponent",
+        "selector": "div[so-field], [so-field]"
+      },
+      "solid": {
+        "exportName": "Field"
+      },
+      "svelte": {
+        "exportName": "Field"
+      },
+      "webc": {
+        "exportName": "TFieldElement",
+        "selector": "div[is=\"so-field\"]",
+        "subpath": "/field"
+      }
+    }
+  },
+  "file-upload": {
+    "name": "FileUpload",
+    "frameworks": {
+      "vue": {
+        "exportName": "FileUpload"
+      },
+      "react": {
+        "exportName": "FileUpload"
+      },
+      "angular": {
+        "exportName": "TFileUploadComponent",
+        "selector": "div[so-file-upload], [so-file-upload]"
+      },
+      "solid": {
+        "exportName": "FileUpload"
+      },
+      "svelte": {
+        "exportName": "FileUpload"
+      },
+      "webc": {
+        "exportName": "TFileUploadElement",
+        "selector": "div[is=\"so-file-upload\"]",
+        "subpath": "/file-upload"
+      }
+    }
+  },
+  "frame": {
+    "name": "Frame",
+    "frameworks": {
+      "vue": {
+        "exportName": "Frame"
+      },
+      "react": {
+        "exportName": "Frame"
+      },
+      "angular": {
+        "exportName": "TFrameComponent",
+        "selector": "div[so-frame], [so-frame]"
+      },
+      "solid": {
+        "exportName": "Frame"
+      },
+      "svelte": {
+        "exportName": "Frame"
+      },
+      "webc": {
+        "exportName": "TFrameElement",
+        "selector": "div[is=\"so-frame\"]",
+        "subpath": "/frame"
+      }
+    }
+  },
+  "guide": {
+    "name": "Guide",
+    "frameworks": {
+      "vue": {
+        "exportName": "Guide"
+      },
+      "react": {
+        "exportName": "Guide"
+      },
+      "angular": {
+        "exportName": "TGuideComponent",
+        "selector": "div[so-guide], [so-guide]"
+      },
+      "solid": {
+        "exportName": "Guide"
+      },
+      "svelte": {
+        "exportName": "Guide"
+      },
+      "webc": {
+        "exportName": "TGuideElement",
+        "selector": "div[is=\"so-guide\"]",
+        "subpath": "/guide"
+      }
+    }
+  },
+  "icon": {
+    "name": "Icon",
+    "frameworks": {
+      "vue": {
+        "exportName": "Icon"
+      },
+      "react": {
+        "exportName": "Icon"
+      },
+      "angular": {
+        "exportName": "TIconComponent",
+        "selector": "span[so-icon], [so-icon]"
+      },
+      "solid": {
+        "exportName": "Icon"
+      },
+      "svelte": {
+        "exportName": "Icon"
+      },
+      "webc": {
+        "exportName": "TIconElement",
+        "selector": "span[is=\"so-icon\"]",
+        "subpath": "/icon"
+      }
+    }
+  },
+  "input": {
+    "name": "Input",
+    "frameworks": {
+      "vue": {
+        "exportName": "Input"
+      },
+      "react": {
+        "exportName": "Input"
+      },
+      "angular": {
+        "exportName": "TInputComponent",
+        "selector": "div[so-input], [so-input]"
+      },
+      "solid": {
+        "exportName": "Input"
+      },
+      "svelte": {
+        "exportName": "Input"
+      },
+      "webc": {
+        "exportName": "TInputElement",
+        "selector": "div[is=\"so-input\"]",
+        "subpath": "/input"
+      }
+    }
+  },
+  "item-row": {
+    "name": "ItemRow",
+    "frameworks": {
+      "angular": {
+        "exportName": "TItemRowComponent",
+        "selector": "[so-item-row]"
+      }
+    }
+  },
+  "label": {
+    "name": "Label",
+    "frameworks": {
+      "vue": {
+        "exportName": "Label"
+      },
+      "react": {
+        "exportName": "Label"
+      },
+      "angular": {
+        "exportName": "TLabelComponent",
+        "selector": "label[so-label], [so-label]"
+      },
+      "solid": {
+        "exportName": "Label"
+      },
+      "svelte": {
+        "exportName": "Label"
+      },
+      "webc": {
+        "exportName": "TLabelElement",
+        "selector": "label[is=\"so-label\"]",
+        "subpath": "/label"
+      }
+    }
+  },
+  "list-box": {
+    "name": "ListBox",
+    "frameworks": {
+      "vue": {
+        "exportName": "ListBox"
+      },
+      "react": {
+        "exportName": "ListBox"
+      },
+      "angular": {
+        "exportName": "TListBoxComponent",
+        "selector": "div[so-list-box], [so-list-box]"
+      },
+      "solid": {
+        "exportName": "ListBox"
+      },
+      "svelte": {
+        "exportName": "ListBox"
+      },
+      "webc": {
+        "exportName": "TListBoxElement",
+        "selector": "div[is=\"so-list-box\"]",
+        "subpath": "/list-box"
+      }
+    }
+  },
+  "list-box-group": {
+    "name": "ListBoxGroup",
+    "frameworks": {
+      "vue": {
+        "exportName": "ListBoxGroup"
+      },
+      "react": {
+        "exportName": "ListBoxGroup"
+      },
+      "angular": {
+        "exportName": "TListBoxGroupComponent",
+        "selector": "div[so-list-box-group], [so-list-box-group]"
+      },
+      "solid": {
+        "exportName": "ListBoxGroup"
+      },
+      "svelte": {
+        "exportName": "ListBoxGroup"
+      },
+      "webc": {
+        "exportName": "TListBoxGroupElement",
+        "subpath": "/list-box"
+      }
+    }
+  },
+  "list-box-item": {
+    "name": "ListBoxItem",
+    "frameworks": {
+      "vue": {
+        "exportName": "ListBoxItem"
+      },
+      "react": {
+        "exportName": "ListBoxItem"
+      },
+      "angular": {
+        "exportName": "TListBoxItemComponent",
+        "selector": "div[so-list-box-item], [so-list-box-item]"
+      },
+      "solid": {
+        "exportName": "ListBoxItem"
+      },
+      "svelte": {
+        "exportName": "ListBoxItem"
+      },
+      "webc": {
+        "exportName": "TListBoxItemElement",
+        "subpath": "/list-box"
+      }
+    }
+  },
+  "list-box-separator": {
+    "name": "ListBoxSeparator",
+    "frameworks": {
+      "vue": {
+        "exportName": "ListBoxSeparator"
+      },
+      "react": {
+        "exportName": "ListBoxSeparator"
+      },
+      "angular": {
+        "exportName": "TListBoxSeparatorComponent",
+        "selector": "div[so-list-box-separator], [so-list-box-separator]"
+      },
+      "solid": {
+        "exportName": "ListBoxSeparator"
+      },
+      "svelte": {
+        "exportName": "ListBoxSeparator"
+      },
+      "webc": {
+        "exportName": "TListBoxSeparatorElement",
+        "subpath": "/list-box"
+      }
+    }
+  },
+  "locale-provider": {
+    "name": "LocaleProvider",
+    "frameworks": {
+      "vue": {
+        "exportName": "LocaleProvider"
+      },
+      "react": {
+        "exportName": "LocaleProvider"
+      },
+      "angular": {
+        "exportName": "LocaleProviderDirective",
+        "selector": "[so-locale-provider]"
+      },
+      "solid": {
+        "exportName": "LocaleProvider"
+      },
+      "svelte": {
+        "exportName": "LocaleProvider"
+      },
+      "webc": {
+        "exportName": "TLocaleProviderElement",
+        "selector": "so-locale-provider",
+        "subpath": "/locale-provider"
+      }
+    }
+  },
+  "menu": {
+    "name": "Menu",
+    "frameworks": {
+      "vue": {
+        "exportName": "Menu"
+      },
+      "react": {
+        "exportName": "Menu"
+      },
+      "angular": {
+        "exportName": "TMenuComponent",
+        "selector": "span[so-menu], [so-menu]"
+      },
+      "solid": {
+        "exportName": "Menu"
+      },
+      "svelte": {
+        "exportName": "Menu"
+      },
+      "webc": {
+        "exportName": "TMenuElement",
+        "selector": "span[is=\"so-menu\"]",
+        "subpath": "/menu"
+      }
+    }
+  },
+  "menu-checkbox-item": {
+    "name": "MenuCheckboxItem",
+    "frameworks": {
+      "vue": {
+        "exportName": "MenuCheckboxItem"
+      },
+      "react": {
+        "exportName": "MenuCheckboxItem"
+      },
+      "angular": {
+        "exportName": "TMenuCheckboxItemComponent",
+        "selector": "div[so-menu-checkbox-item], [so-menu-checkbox-item]"
+      },
+      "solid": {
+        "exportName": "MenuCheckboxItem"
+      },
+      "svelte": {
+        "exportName": "MenuCheckboxItem"
+      },
+      "webc": {
+        "exportName": "TMenuCheckboxItemElement",
+        "subpath": "/menu"
+      }
+    }
+  },
+  "menu-group": {
+    "name": "MenuGroup",
+    "frameworks": {
+      "vue": {
+        "exportName": "MenuGroup"
+      },
+      "react": {
+        "exportName": "MenuGroup"
+      },
+      "angular": {
+        "exportName": "TMenuGroupComponent",
+        "selector": "div[so-menu-group], [so-menu-group]"
+      },
+      "solid": {
+        "exportName": "MenuGroup"
+      },
+      "svelte": {
+        "exportName": "MenuGroup"
+      },
+      "webc": {
+        "exportName": "TMenuGroupElement",
+        "subpath": "/menu"
+      }
+    }
+  },
+  "menu-item": {
+    "name": "MenuItem",
+    "frameworks": {
+      "vue": {
+        "exportName": "MenuItem"
+      },
+      "react": {
+        "exportName": "MenuItem"
+      },
+      "angular": {
+        "exportName": "TMenuItemComponent",
+        "selector": "div[so-menu-item], [so-menu-item]"
+      },
+      "solid": {
+        "exportName": "MenuItem"
+      },
+      "svelte": {
+        "exportName": "MenuItem"
+      },
+      "webc": {
+        "exportName": "TMenuItemElement",
+        "subpath": "/menu"
+      }
+    }
+  },
+  "menu-popover-item": {
+    "name": "MenuPopoverItem",
+    "frameworks": {
+      "vue": {
+        "exportName": "MenuPopoverItem"
+      },
+      "react": {
+        "exportName": "MenuPopoverItem"
+      },
+      "angular": {
+        "exportName": "TMenuPopoverItemComponent",
+        "selector": "div[so-menu-popover-item], [so-menu-popover-item]"
+      },
+      "solid": {
+        "exportName": "MenuPopoverItem"
+      },
+      "svelte": {
+        "exportName": "MenuPopoverItem"
+      },
+      "webc": {
+        "exportName": "TMenuPopoverItemElement",
+        "subpath": "/menu"
+      }
+    }
+  },
+  "menu-radio-group": {
+    "name": "MenuRadioGroup",
+    "frameworks": {
+      "vue": {
+        "exportName": "MenuRadioGroup"
+      },
+      "react": {
+        "exportName": "MenuRadioGroup"
+      },
+      "angular": {
+        "exportName": "TMenuRadioGroupComponent",
+        "selector": "div[so-menu-radio-group], [so-menu-radio-group]"
+      },
+      "solid": {
+        "exportName": "MenuRadioGroup"
+      },
+      "svelte": {
+        "exportName": "MenuRadioGroup"
+      },
+      "webc": {
+        "exportName": "TMenuRadioGroupElement",
+        "subpath": "/menu"
+      }
+    }
+  },
+  "menu-radio-item": {
+    "name": "MenuRadioItem",
+    "frameworks": {
+      "vue": {
+        "exportName": "MenuRadioItem"
+      },
+      "react": {
+        "exportName": "MenuRadioItem"
+      },
+      "angular": {
+        "exportName": "TMenuRadioItemComponent",
+        "selector": "div[so-menu-radio-item], [so-menu-radio-item]"
+      },
+      "solid": {
+        "exportName": "MenuRadioItem"
+      },
+      "svelte": {
+        "exportName": "MenuRadioItem"
+      },
+      "webc": {
+        "exportName": "TMenuRadioItemElement",
+        "subpath": "/menu"
+      }
+    }
+  },
+  "menu-separator": {
+    "name": "MenuSeparator",
+    "frameworks": {
+      "vue": {
+        "exportName": "MenuSeparator"
+      },
+      "react": {
+        "exportName": "MenuSeparator"
+      },
+      "angular": {
+        "exportName": "TMenuSeparatorComponent",
+        "selector": "div[so-menu-separator], [so-menu-separator]"
+      },
+      "solid": {
+        "exportName": "MenuSeparator"
+      },
+      "svelte": {
+        "exportName": "MenuSeparator"
+      },
+      "webc": {
+        "exportName": "TMenuSeparatorElement",
+        "subpath": "/menu"
+      }
+    }
+  },
+  "menu-submenu": {
+    "name": "MenuSubmenu",
+    "frameworks": {
+      "vue": {
+        "exportName": "MenuSubmenu"
+      },
+      "react": {
+        "exportName": "MenuSubmenu"
+      },
+      "angular": {
+        "exportName": "TMenuSubmenuComponent",
+        "selector": "div[so-menu-submenu], [so-menu-submenu]"
+      },
+      "solid": {
+        "exportName": "MenuSubmenu"
+      },
+      "svelte": {
+        "exportName": "MenuSubmenu"
+      },
+      "webc": {
+        "exportName": "TMenuSubmenuElement",
+        "subpath": "/menu"
+      }
+    }
+  },
+  "number-input": {
+    "name": "NumberInput",
+    "frameworks": {
+      "vue": {
+        "exportName": "NumberInput"
+      },
+      "react": {
+        "exportName": "NumberInput"
+      },
+      "angular": {
+        "exportName": "TNumberInputComponent",
+        "selector": "div[so-number-input], [so-number-input]"
+      },
+      "solid": {
+        "exportName": "NumberInput"
+      },
+      "svelte": {
+        "exportName": "NumberInput"
+      },
+      "webc": {
+        "exportName": "TNumberInputElement",
+        "selector": "div[is=\"so-number-input\"]",
+        "subpath": "/number-input"
+      }
+    }
+  },
+  "pagination": {
+    "name": "Pagination",
+    "frameworks": {
+      "vue": {
+        "exportName": "Pagination"
+      },
+      "react": {
+        "exportName": "Pagination"
+      },
+      "angular": {
+        "exportName": "TPaginationComponent",
+        "selector": "nav[so-pagination], [so-pagination]"
+      },
+      "solid": {
+        "exportName": "Pagination"
+      },
+      "svelte": {
+        "exportName": "Pagination"
+      },
+      "webc": {
+        "exportName": "TPaginationElement",
+        "selector": "nav[is=\"so-pagination\"]",
+        "subpath": "/pagination"
+      }
+    }
+  },
+  "popover": {
+    "name": "Popover",
+    "frameworks": {
+      "vue": {
+        "exportName": "Popover"
+      },
+      "react": {
+        "exportName": "Popover"
+      },
+      "angular": {
+        "exportName": "TPopoverComponent",
+        "selector": "span[so-popover], [so-popover]"
+      },
+      "solid": {
+        "exportName": "Popover"
+      },
+      "svelte": {
+        "exportName": "Popover"
+      },
+      "webc": {
+        "exportName": "TPopoverElement",
+        "selector": "span[is=\"so-popover\"]",
+        "subpath": "/popover"
+      }
+    }
+  },
+  "progress-linear": {
+    "name": "ProgressLinear",
+    "frameworks": {
+      "vue": {
+        "exportName": "ProgressLinear"
+      },
+      "react": {
+        "exportName": "ProgressLinear"
+      },
+      "angular": {
+        "exportName": "TProgressLinearComponent",
+        "selector": "span[so-progress-linear], [so-progress-linear]"
+      },
+      "solid": {
+        "exportName": "ProgressLinear"
+      },
+      "svelte": {
+        "exportName": "ProgressLinear"
+      },
+      "webc": {
+        "exportName": "TProgressLinearElement",
+        "selector": "span[is=\"so-progress-linear\"]",
+        "subpath": "/progress-linear"
+      }
+    }
+  },
+  "progress-spinner": {
+    "name": "ProgressSpinner",
+    "frameworks": {
+      "vue": {
+        "exportName": "ProgressSpinner"
+      },
+      "react": {
+        "exportName": "ProgressSpinner"
+      },
+      "angular": {
+        "exportName": "TProgressSpinnerComponent",
+        "selector": "span[so-progress-spinner], [so-progress-spinner]"
+      },
+      "solid": {
+        "exportName": "ProgressSpinner"
+      },
+      "svelte": {
+        "exportName": "ProgressSpinner"
+      },
+      "webc": {
+        "exportName": "TProgressSpinnerElement",
+        "selector": "span[is=\"so-progress-spinner\"]",
+        "subpath": "/progress-spinner"
+      }
+    }
+  },
+  "radio-group": {
+    "name": "RadioGroup",
+    "frameworks": {
+      "vue": {
+        "exportName": "RadioGroup"
+      },
+      "react": {
+        "exportName": "RadioGroup"
+      },
+      "angular": {
+        "exportName": "TRadioGroupComponent",
+        "selector": "div[so-radio-group], [so-radio-group]"
+      },
+      "solid": {
+        "exportName": "RadioGroup"
+      },
+      "svelte": {
+        "exportName": "RadioGroup"
+      },
+      "webc": {
+        "exportName": "TRadioGroupElement",
+        "selector": "div[is=\"so-radio-group\"]",
+        "subpath": "/radio-group"
+      }
+    }
+  },
+  "radio-group-item": {
+    "name": "RadioGroupItem",
+    "frameworks": {
+      "vue": {
+        "exportName": "RadioGroupItem"
+      },
+      "react": {
+        "exportName": "RadioGroupItem"
+      },
+      "angular": {
+        "exportName": "TRadioGroupItemComponent",
+        "selector": "label[so-radio-group-item], [so-radio-group-item]"
+      },
+      "solid": {
+        "exportName": "RadioGroupItem"
+      },
+      "svelte": {
+        "exportName": "RadioGroupItem"
+      },
+      "webc": {
+        "exportName": "TRadioGroupItemElement",
+        "subpath": "/radio-group"
+      }
+    }
+  },
+  "rating": {
+    "name": "Rating",
+    "frameworks": {
+      "vue": {
+        "exportName": "Rating"
+      },
+      "react": {
+        "exportName": "Rating"
+      },
+      "angular": {
+        "exportName": "TRatingComponent",
+        "selector": "span[so-rating], [so-rating]"
+      },
+      "solid": {
+        "exportName": "Rating"
+      },
+      "svelte": {
+        "exportName": "Rating"
+      },
+      "webc": {
+        "exportName": "TRatingElement",
+        "selector": "span[is=\"so-rating\"]",
+        "subpath": "/rating"
+      }
+    }
+  },
+  "scroller": {
+    "name": "Scroller",
+    "frameworks": {
+      "vue": {
+        "exportName": "Scroller"
+      },
+      "react": {
+        "exportName": "Scroller"
+      },
+      "angular": {
+        "exportName": "TScrollerComponent",
+        "selector": "div[so-scroller], [so-scroller]"
+      },
+      "solid": {
+        "exportName": "Scroller"
+      },
+      "svelte": {
+        "exportName": "Scroller"
+      },
+      "webc": {
+        "exportName": "TScrollerElement",
+        "selector": "div[is=\"so-scroller\"]",
+        "subpath": "/scroller"
+      }
+    }
+  },
+  "select": {
+    "name": "Select",
+    "frameworks": {
+      "vue": {
+        "exportName": "Select"
+      },
+      "react": {
+        "exportName": "Select"
+      },
+      "angular": {
+        "exportName": "TSelectComponent",
+        "selector": "div[so-select], [so-select]"
+      },
+      "solid": {
+        "exportName": "Select"
+      },
+      "svelte": {
+        "exportName": "Select"
+      },
+      "webc": {
+        "exportName": "TSelectElement",
+        "selector": "div[is=\"so-select\"]",
+        "subpath": "/select"
+      }
+    }
+  },
+  "select-group": {
+    "name": "SelectGroup",
+    "frameworks": {
+      "vue": {
+        "exportName": "SelectGroup"
+      },
+      "react": {
+        "exportName": "SelectGroup"
+      },
+      "angular": {
+        "exportName": "TSelectGroupComponent",
+        "selector": "div[so-select-group], [so-select-group]"
+      },
+      "solid": {
+        "exportName": "SelectGroup"
+      },
+      "svelte": {
+        "exportName": "SelectGroup"
+      },
+      "webc": {
+        "exportName": "TSelectGroupElement",
+        "subpath": "/select"
+      }
+    }
+  },
+  "select-item": {
+    "name": "SelectItem",
+    "frameworks": {
+      "vue": {
+        "exportName": "SelectItem"
+      },
+      "react": {
+        "exportName": "SelectItem"
+      },
+      "angular": {
+        "exportName": "TSelectItemComponent",
+        "selector": "div[so-select-item], [so-select-item]"
+      },
+      "solid": {
+        "exportName": "SelectItem"
+      },
+      "svelte": {
+        "exportName": "SelectItem"
+      },
+      "webc": {
+        "exportName": "TSelectItemElement",
+        "subpath": "/select"
+      }
+    }
+  },
+  "select-separator": {
+    "name": "SelectSeparator",
+    "frameworks": {
+      "vue": {
+        "exportName": "SelectSeparator"
+      },
+      "react": {
+        "exportName": "SelectSeparator"
+      },
+      "angular": {
+        "exportName": "TSelectSeparatorComponent",
+        "selector": "div[so-select-separator], [so-select-separator]"
+      },
+      "solid": {
+        "exportName": "SelectSeparator"
+      },
+      "svelte": {
+        "exportName": "SelectSeparator"
+      },
+      "webc": {
+        "exportName": "TSelectSeparatorElement",
+        "subpath": "/select"
+      }
+    }
+  },
+  "separator": {
+    "name": "Separator",
+    "frameworks": {
+      "vue": {
+        "exportName": "Separator"
+      },
+      "react": {
+        "exportName": "Separator"
+      },
+      "angular": {
+        "exportName": "TSeparatorComponent",
+        "selector": "div[so-separator], [so-separator]"
+      },
+      "solid": {
+        "exportName": "Separator"
+      },
+      "svelte": {
+        "exportName": "Separator"
+      },
+      "webc": {
+        "exportName": "TSeparatorElement",
+        "selector": "div[is=\"so-separator\"]",
+        "subpath": "/separator"
+      }
+    }
+  },
+  "sidebar": {
+    "name": "Sidebar",
+    "frameworks": {
+      "vue": {
+        "exportName": "Sidebar"
+      },
+      "react": {
+        "exportName": "Sidebar"
+      },
+      "angular": {
+        "exportName": "TSidebarComponent",
+        "selector": "aside[so-sidebar], [so-sidebar]"
+      },
+      "solid": {
+        "exportName": "Sidebar"
+      },
+      "svelte": {
+        "exportName": "Sidebar"
+      },
+      "webc": {
+        "exportName": "TSidebarElement",
+        "selector": "aside[is=\"so-sidebar\"]",
+        "subpath": "/sidebar"
+      }
+    }
+  },
+  "sidebar-item": {
+    "name": "SidebarItem",
+    "frameworks": {
+      "vue": {
+        "exportName": "SidebarItem"
+      },
+      "react": {
+        "exportName": "SidebarItem"
+      },
+      "angular": {
+        "exportName": "TSidebarItemComponent",
+        "selector": "button[so-sidebar-item], [so-sidebar-item]"
+      },
+      "solid": {
+        "exportName": "SidebarItem"
+      },
+      "svelte": {
+        "exportName": "SidebarItem"
+      },
+      "webc": {
+        "exportName": "TSidebarItemElement",
+        "selector": "button[is=\"so-sidebar-item\"]",
+        "subpath": "/sidebar"
+      }
+    }
+  },
+  "skeleton": {
+    "name": "Skeleton",
+    "frameworks": {
+      "vue": {
+        "exportName": "Skeleton"
+      },
+      "react": {
+        "exportName": "Skeleton"
+      },
+      "angular": {
+        "exportName": "TSkeletonComponent",
+        "selector": "[so-skeleton]"
+      },
+      "solid": {
+        "exportName": "Skeleton"
+      },
+      "svelte": {
+        "exportName": "Skeleton"
+      },
+      "webc": {
+        "exportName": "TSkeletonElement",
+        "selector": "div[is=\"so-skeleton\"]",
+        "subpath": "/skeleton"
+      }
+    }
+  },
+  "slider": {
+    "name": "Slider",
+    "frameworks": {
+      "vue": {
+        "exportName": "Slider"
+      },
+      "react": {
+        "exportName": "Slider"
+      },
+      "angular": {
+        "exportName": "TSliderComponent",
+        "selector": "span[so-slider], [so-slider]"
+      },
+      "solid": {
+        "exportName": "Slider"
+      },
+      "svelte": {
+        "exportName": "Slider"
+      },
+      "webc": {
+        "exportName": "TSliderElement",
+        "selector": "span[is=\"so-slider\"]",
+        "subpath": "/slider"
+      }
+    }
+  },
+  "splitter": {
+    "name": "Splitter",
+    "frameworks": {
+      "vue": {
+        "exportName": "Splitter"
+      },
+      "react": {
+        "exportName": "Splitter"
+      },
+      "angular": {
+        "exportName": "TSplitterComponent",
+        "selector": "[so-splitter]"
+      },
+      "solid": {
+        "exportName": "Splitter"
+      },
+      "svelte": {
+        "exportName": "Splitter"
+      },
+      "webc": {
+        "exportName": "TSplitterElement",
+        "selector": "div[is=\"so-splitter\"]",
+        "subpath": "/splitter"
+      }
+    }
+  },
+  "splitter-handle": {
+    "name": "SplitterHandle",
+    "frameworks": {
+      "vue": {
+        "exportName": "SplitterHandle"
+      },
+      "react": {
+        "exportName": "SplitterHandle"
+      },
+      "angular": {
+        "exportName": "TSplitterHandleComponent",
+        "selector": "[so-splitter-handle]"
+      },
+      "solid": {
+        "exportName": "SplitterHandle"
+      },
+      "svelte": {
+        "exportName": "SplitterHandle"
+      },
+      "webc": {
+        "exportName": "TSplitterHandleElement",
+        "subpath": "/splitter"
+      }
+    }
+  },
+  "splitter-panel": {
+    "name": "SplitterPanel",
+    "frameworks": {
+      "vue": {
+        "exportName": "SplitterPanel"
+      },
+      "react": {
+        "exportName": "SplitterPanel"
+      },
+      "angular": {
+        "exportName": "TSplitterPanelComponent",
+        "selector": "[so-splitter-panel]"
+      },
+      "solid": {
+        "exportName": "SplitterPanel"
+      },
+      "svelte": {
+        "exportName": "SplitterPanel"
+      },
+      "webc": {
+        "exportName": "TSplitterPanelElement",
+        "subpath": "/splitter"
+      }
+    }
+  },
+  "stepper": {
+    "name": "Stepper",
+    "frameworks": {
+      "vue": {
+        "exportName": "Stepper"
+      },
+      "react": {
+        "exportName": "Stepper"
+      },
+      "angular": {
+        "exportName": "TStepperComponent",
+        "selector": "div[so-stepper], [so-stepper]"
+      },
+      "solid": {
+        "exportName": "Stepper"
+      },
+      "svelte": {
+        "exportName": "Stepper"
+      },
+      "webc": {
+        "exportName": "TStepperElement",
+        "selector": "div[is=\"so-stepper\"]",
+        "subpath": "/stepper"
+      }
+    }
+  },
+  "stepper-content": {
+    "name": "StepperContent",
+    "frameworks": {
+      "vue": {
+        "exportName": "StepperContent"
+      },
+      "react": {
+        "exportName": "StepperContent"
+      },
+      "angular": {
+        "exportName": "TStepperContentComponent",
+        "selector": "div[so-stepper-content], [so-stepper-content]"
+      },
+      "solid": {
+        "exportName": "StepperContent"
+      },
+      "svelte": {
+        "exportName": "StepperContent"
+      },
+      "webc": {
+        "exportName": "TStepperContentElement",
+        "selector": "div[is=\"so-stepper-content\"]",
+        "subpath": "/stepper"
+      }
+    }
+  },
+  "stepper-item": {
+    "name": "StepperItem",
+    "frameworks": {
+      "vue": {
+        "exportName": "StepperItem"
+      },
+      "react": {
+        "exportName": "StepperItem"
+      },
+      "angular": {
+        "exportName": "TStepperItemComponent",
+        "selector": "li[so-stepper-item], [so-stepper-item]"
+      },
+      "solid": {
+        "exportName": "StepperItem"
+      },
+      "svelte": {
+        "exportName": "StepperItem"
+      },
+      "webc": {
+        "exportName": "TStepperItemElement",
+        "selector": "li[is=\"so-stepper-item\"]",
+        "subpath": "/stepper"
+      }
+    }
+  },
+  "switch": {
+    "name": "Switch",
+    "frameworks": {
+      "vue": {
+        "exportName": "Switch"
+      },
+      "react": {
+        "exportName": "Switch"
+      },
+      "angular": {
+        "exportName": "TSwitchComponent",
+        "selector": "span[so-switch], [so-switch]"
+      },
+      "solid": {
+        "exportName": "Switch"
+      },
+      "svelte": {
+        "exportName": "Switch"
+      },
+      "webc": {
+        "exportName": "TSwitchElement",
+        "selector": "span[is=\"so-switch\"]",
+        "subpath": "/switch"
+      }
+    }
+  },
+  "table": {
+    "name": "Table",
+    "frameworks": {
+      "vue": {
+        "exportName": "Table"
+      },
+      "react": {
+        "exportName": "Table"
+      },
+      "angular": {
+        "exportName": "TTableComponent",
+        "selector": "div[so-table], [so-table]"
+      },
+      "solid": {
+        "exportName": "Table"
+      },
+      "svelte": {
+        "exportName": "Table"
+      },
+      "webc": {
+        "exportName": "TTableElement",
+        "selector": "div[is=\"so-table\"]",
+        "subpath": "/table"
+      }
+    }
+  },
+  "table-column": {
+    "name": "TableColumn",
+    "frameworks": {
+      "vue": {
+        "exportName": "TableColumn"
+      },
+      "react": {
+        "exportName": "TableColumn"
+      },
+      "angular": {
+        "exportName": "TTableColumnComponent",
+        "selector": "th[so-table-column], [so-table-column]"
+      },
+      "solid": {
+        "exportName": "TableColumn"
+      },
+      "svelte": {
+        "exportName": "TableColumn"
+      },
+      "webc": {
+        "exportName": "TTableColumnElement",
+        "subpath": "/table"
+      }
+    }
+  },
+  "table-row": {
+    "name": "TableRow",
+    "frameworks": {
+      "vue": {
+        "exportName": "TableRow"
+      },
+      "react": {
+        "exportName": "TableRow"
+      },
+      "angular": {
+        "exportName": "TTableRowComponent",
+        "selector": "tr[so-table-row], [so-table-row]"
+      },
+      "solid": {
+        "exportName": "TableRow"
+      },
+      "svelte": {
+        "exportName": "TableRow"
+      },
+      "webc": {
+        "exportName": "TTableRowElement",
+        "subpath": "/table"
+      }
+    }
+  },
+  "tabs": {
+    "name": "Tabs",
+    "frameworks": {
+      "vue": {
+        "exportName": "Tabs"
+      },
+      "react": {
+        "exportName": "Tabs"
+      },
+      "angular": {
+        "exportName": "TTabsComponent",
+        "selector": "div[so-tabs], [so-tabs]"
+      },
+      "solid": {
+        "exportName": "Tabs"
+      },
+      "svelte": {
+        "exportName": "Tabs"
+      },
+      "webc": {
+        "exportName": "TTabsElement",
+        "selector": "div[is=\"so-tabs\"]",
+        "subpath": "/tabs"
+      }
+    }
+  },
+  "tabs-content": {
+    "name": "TabsContent",
+    "frameworks": {
+      "vue": {
+        "exportName": "TabsContent"
+      },
+      "react": {
+        "exportName": "TabsContent"
+      },
+      "angular": {
+        "exportName": "TTabsContentComponent",
+        "selector": "div[so-tabs-content], [so-tabs-content]"
+      },
+      "solid": {
+        "exportName": "TabsContent"
+      },
+      "svelte": {
+        "exportName": "TabsContent"
+      },
+      "webc": {
+        "exportName": "TTabsContentElement",
+        "subpath": "/tabs"
+      }
+    }
+  },
+  "tabs-item": {
+    "name": "TabsItem",
+    "frameworks": {
+      "vue": {
+        "exportName": "TabsItem"
+      },
+      "react": {
+        "exportName": "TabsItem"
+      },
+      "angular": {
+        "exportName": "TTabsItemComponent",
+        "selector": "div[so-tabs-item], [so-tabs-item]"
+      },
+      "solid": {
+        "exportName": "TabsItem"
+      },
+      "svelte": {
+        "exportName": "TabsItem"
+      },
+      "webc": {
+        "exportName": "TTabsItemElement",
+        "subpath": "/tabs"
+      }
+    }
+  },
+  "tags": {
+    "name": "Tags",
+    "frameworks": {
+      "vue": {
+        "exportName": "Tags"
+      },
+      "react": {
+        "exportName": "Tags"
+      },
+      "angular": {
+        "exportName": "TTagsComponent",
+        "selector": "div[so-tags], [so-tags]"
+      },
+      "solid": {
+        "exportName": "Tags"
+      },
+      "svelte": {
+        "exportName": "Tags"
+      },
+      "webc": {
+        "exportName": "TTagsElement",
+        "selector": "div[is=\"so-tags\"]",
+        "subpath": "/tags"
+      }
+    }
+  },
+  "tags-item": {
+    "name": "TagsItem",
+    "frameworks": {
+      "vue": {
+        "exportName": "TagsItem"
+      },
+      "react": {
+        "exportName": "TagsItem"
+      },
+      "angular": {
+        "exportName": "TTagsItemComponent",
+        "selector": "div[so-tags-item], [so-tags-item]"
+      },
+      "solid": {
+        "exportName": "TagsItem"
+      },
+      "svelte": {
+        "exportName": "TagsItem"
+      },
+      "webc": {
+        "exportName": "TTagsItemElement",
+        "subpath": "/tags"
+      }
+    }
+  },
+  "textarea": {
+    "name": "Textarea",
+    "frameworks": {
+      "vue": {
+        "exportName": "Textarea"
+      },
+      "react": {
+        "exportName": "Textarea"
+      },
+      "angular": {
+        "exportName": "TTextareaComponent",
+        "selector": "div[so-textarea], [so-textarea]"
+      },
+      "solid": {
+        "exportName": "Textarea"
+      },
+      "svelte": {
+        "exportName": "Textarea"
+      },
+      "webc": {
+        "exportName": "TTextareaElement",
+        "selector": "div[is=\"so-textarea\"]",
+        "subpath": "/textarea"
+      }
+    }
+  },
+  "toasts": {
+    "name": "Toasts",
+    "frameworks": {
+      "vue": {
+        "exportName": "Toasts"
+      },
+      "react": {
+        "exportName": "Toasts"
+      },
+      "angular": {
+        "exportName": "TToastsComponent",
+        "selector": "div[so-toasts], [so-toasts]"
+      },
+      "solid": {
+        "exportName": "Toasts"
+      },
+      "svelte": {
+        "exportName": "Toasts"
+      },
+      "webc": {
+        "exportName": "TToastsElement",
+        "subpath": "/toasts"
+      }
+    }
+  },
+  "toggle-button": {
+    "name": "ToggleButton",
+    "frameworks": {
+      "vue": {
+        "exportName": "ToggleButton"
+      },
+      "react": {
+        "exportName": "ToggleButton"
+      },
+      "angular": {
+        "exportName": "TToggleButtonComponent",
+        "selector": "button[so-toggle-button], [so-toggle-button]"
+      },
+      "solid": {
+        "exportName": "ToggleButton"
+      },
+      "svelte": {
+        "exportName": "ToggleButton"
+      },
+      "webc": {
+        "exportName": "TToggleButtonElement",
+        "selector": "button[is=\"so-toggle-button\"]",
+        "subpath": "/toggle-button"
+      }
+    }
+  },
+  "toggle-group": {
+    "name": "ToggleGroup",
+    "frameworks": {
+      "vue": {
+        "exportName": "ToggleGroup"
+      },
+      "react": {
+        "exportName": "ToggleGroup"
+      },
+      "angular": {
+        "exportName": "TToggleGroupComponent",
+        "selector": "div[so-toggle-group], [so-toggle-group]"
+      },
+      "solid": {
+        "exportName": "ToggleGroup"
+      },
+      "svelte": {
+        "exportName": "ToggleGroup"
+      },
+      "webc": {
+        "exportName": "TToggleGroupElement",
+        "selector": "div[is=\"so-toggle-group\"]",
+        "subpath": "/toggle-group"
+      }
+    }
+  },
+  "toggle-group-item": {
+    "name": "ToggleGroupItem",
+    "frameworks": {
+      "vue": {
+        "exportName": "ToggleGroupItem"
+      },
+      "react": {
+        "exportName": "ToggleGroupItem"
+      },
+      "angular": {
+        "exportName": "TToggleGroupItemComponent",
+        "selector": "button[so-toggle-group-item], [so-toggle-group-item]"
+      },
+      "solid": {
+        "exportName": "ToggleGroupItem"
+      },
+      "svelte": {
+        "exportName": "ToggleGroupItem"
+      },
+      "webc": {
+        "exportName": "TToggleGroupItemElement",
+        "subpath": "/toggle-group"
+      }
+    }
+  },
+  "tooltip": {
+    "name": "Tooltip",
+    "frameworks": {
+      "vue": {
+        "exportName": "Tooltip"
+      },
+      "react": {
+        "exportName": "Tooltip"
+      },
+      "angular": {
+        "exportName": "TTooltipComponent",
+        "selector": "span[so-tooltip], [so-tooltip]"
+      },
+      "solid": {
+        "exportName": "Tooltip"
+      },
+      "svelte": {
+        "exportName": "Tooltip"
+      },
+      "webc": {
+        "exportName": "TTooltipElement",
+        "selector": "span[is=\"so-tooltip\"]",
+        "subpath": "/tooltip"
+      }
+    }
+  },
+  "tree": {
+    "name": "Tree",
+    "frameworks": {
+      "vue": {
+        "exportName": "Tree"
+      },
+      "react": {
+        "exportName": "Tree"
+      },
+      "angular": {
+        "exportName": "TTreeComponent",
+        "selector": "[so-tree]"
+      },
+      "solid": {
+        "exportName": "Tree"
+      },
+      "svelte": {
+        "exportName": "Tree"
+      },
+      "webc": {
+        "exportName": "TTreeElement",
+        "selector": "div[is=\"so-tree\"]",
+        "subpath": "/tree"
+      }
+    }
+  },
+  "virtual": {
+    "name": "Virtual",
+    "frameworks": {
+      "vue": {
+        "exportName": "Virtual"
+      },
+      "react": {
+        "exportName": "Virtual"
+      },
+      "angular": {
+        "exportName": "TVirtualComponent",
+        "selector": "[so-virtual]"
+      },
+      "solid": {
+        "exportName": "Virtual"
+      },
+      "svelte": {
+        "exportName": "Virtual"
+      },
+      "webc": {
+        "exportName": "TVirtualElement",
+        "subpath": "/virtual"
+      }
+    }
+  }
+}

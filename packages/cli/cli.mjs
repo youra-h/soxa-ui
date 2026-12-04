@@ -4,38 +4,23 @@ import { lstat, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { readConfig, readJson } from './config.mjs'
+import { catalog, frameworks, renderComponent } from './templates.mjs'
 
-const catalog = {
-	button: {
-		name: 'Button',
-		templates: {
-			vue: '{name}.vue',
-			react: '{name}.tsx',
-			solid: '{name}.tsx',
-			svelte: '{name}.svelte',
-			angular: '{file}.component.ts',
-			webc: '{file}.ts',
-		},
-	},
-	checkbox: {
-		name: 'Checkbox',
-		templates: { vue: '{name}.vue' },
-	},
-}
-const frameworks = Object.keys(catalog.button.templates)
 const usage = [
 	'Usage: soxa add <component> [--framework <framework>]',
+	'       soxa list [--framework <framework>]',
 	'       soxa --version',
 	'',
-	'Components: button, checkbox (Vue)',
 	`Frameworks: ${frameworks.join(', ')}`,
 ].join('\n')
 
-async function frameworkFor(option) {
+function assertFramework(option) {
 	if (option !== undefined && !frameworks.includes(option)) {
 		throw new Error(`Unsupported framework "${option}". Choose from ${frameworks.join(', ')}.`)
 	}
+}
 
+async function frameworkFor(option) {
 	const manifest = await readJson('package.json', null)
 	if (!manifest) throw new Error('Run soxa from a project directory containing package.json.')
 	const dependencies = {
@@ -76,44 +61,21 @@ async function ensureDirectory(parts) {
 	return directory
 }
 
-function kebabCase(name) {
-	return name
-		.replace(/([A-Z])([A-Z][a-z])/g, '$1-$2')
-		.replace(/([a-z0-9])([A-Z])/g, '$1-$2')
-		.toLowerCase()
-}
-
-function render(pattern, names) {
-	return pattern.replace(/\{([a-zA-Z]+)\}/g, (match, key) =>
-		Object.hasOwn(names, key) ? names[key] : match,
-	)
-}
-
 async function add(component, option) {
-	if (!Object.hasOwn(catalog, component)) {
-		throw new Error(
-			`Unknown component "${component}". Choose from ${Object.keys(catalog).join(', ')}.`,
-		)
+	const id = component === 'checkbox' ? 'check-box' : component
+	if (!Object.hasOwn(catalog, id)) {
+		throw new Error(`Unknown component "${component}". Run soxa list to see the catalog.`)
 	}
 	const framework = await frameworkFor(option)
-	const { name, templates } = catalog[component]
-	if (!Object.hasOwn(templates, framework)) {
-		throw new Error(`"${component}" is available for ${Object.keys(templates).join(', ')}.`)
+	const adapters = catalog[id].frameworks
+	if (!Object.hasOwn(adapters, framework)) {
+		throw new Error(`"${component}" is available for ${Object.keys(adapters).join(', ')}.`)
 	}
 
-	const { componentPrefix, importPrefix, directoryParts } = await readConfig(framework)
-	const componentName = componentPrefix + name
-	const names = {
-		name: componentName,
-		file: kebabCase(componentName),
-		selector: kebabCase((componentPrefix || 'App') + name),
-		import: importPrefix + name,
-		label: importPrefix + 'Label',
-	}
-	const template = new URL(`./templates/${framework}/${component}.template`, import.meta.url)
-	const contents = render(await readFile(template, 'utf8'), names)
-	const directory = await ensureDirectory(directoryParts)
-	const target = join(directory, render(templates[framework], names))
+	const config = await readConfig(framework)
+	const { filename, contents } = await renderComponent(id, framework, config)
+	const directory = await ensureDirectory(config.directoryParts)
+	const target = join(directory, filename)
 
 	try {
 		await writeFile(target, contents, { flag: 'wx' })
@@ -141,8 +103,16 @@ try {
 		console.log(usage)
 	} else {
 		const [command, component] = positionals
-		if (command !== 'add' || positionals.length !== 2) throw new Error(usage)
-		await add(component, values.framework)
+		assertFramework(values.framework)
+		if (command === 'list' && positionals.length === 1) {
+			for (const [id, { frameworks: adapters }] of Object.entries(catalog)) {
+				if (!values.framework || Object.hasOwn(adapters, values.framework)) console.log(id)
+			}
+		} else if (command === 'add' && positionals.length === 2) {
+			await add(component, values.framework)
+		} else {
+			throw new Error(usage)
+		}
 	}
 } catch (error) {
 	console.error(error.message)
