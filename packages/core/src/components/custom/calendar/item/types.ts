@@ -1,8 +1,9 @@
+import type { TCalendarVariant } from '../types'
 import type { TValuePayload } from '../../../../common'
-import type { IControl, IControlProps, TControlEvents } from '../../../base/control'
+import type { IControl, IControlProps, TControlVariantEvents } from '../../../base/control'
 import type { TChangeEvent, TCalendarDate } from '../../../../common'
 
-export type TCalendarItemEvents = TControlEvents & {
+export type TCalendarItemEvents = TControlVariantEvents<TCalendarVariant | undefined> & {
 	/** change:date */
 	'change:date': (payload: TValuePayload<TCalendarDate>) => void
 	/** change:text */
@@ -14,6 +15,7 @@ export type TCalendarItemEvents = TControlEvents & {
 }
 
 export interface ICalendarItemProps extends IControlProps {
+	variant?: TCalendarVariant
 	/** Дата дня */
 	date?: TCalendarDate
 	/** Номер дня в цифрах локали — текст ячейки */

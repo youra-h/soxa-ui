@@ -8,6 +8,7 @@
     // запрещает. Безопасно: пакет ничего не эмитит.
     "allowImportingTsExtensions": true,
     "paths": {
+      "@soxa-ui/theme-burg/setup": ["../../themes/burg/setup/index.ts"],
       "@soxa-ui/theme-oren/setup": ["../../themes/oren/setup/index.ts"],
       "@soxa-ui/theme-base/setup": ["../../themes/base/setup/index.ts"],
       "@soxa-ui/core": ["../../core/src"],

@@ -1,3 +1,5 @@
+import oren from '@soxa-ui/theme-oren/setup'
+import burg from '@soxa-ui/theme-burg/setup'
 import { TSplitter, type ISplitterPanelConfig } from '@soxa-ui/core'
 import type { TPropSpec } from '@soxa-ui/setup'
 import { underscorePropNaming } from '@soxa-ui/setup'
@@ -1282,48 +1284,23 @@ function byName(a: TPropControl, b: TPropControl): number {
 	return a.name.localeCompare(b.name)
 }
 
-const BURG_VARIANT_COMPONENTS = new Set([
-	'button',
-	'toggle-button',
-	'toggle-group',
-	'input',
-	'number-input',
-	'textarea',
-	'select',
-	'date-input',
-	'date-picker',
-	'calendar',
-	'check-box',
-	'switch',
-	'radio-group',
-	'slider',
-	'rating',
-	'file-upload',
-	'avatar',
-	'badge',
-	'progress-linear',
-	'progress-spinner',
-	'skeleton',
-	'stepper',
-	'tags',
-])
+function themeControls(
+	componentId: string,
+	controls: TPropControl[],
+	theme?: string,
+): TPropControl[] {
+	const catalogue: Readonly<Record<string, readonly string[]>> =
+		theme === 'burg' ? burg.variants : oren.variants
+	return controls.map((control) => {
+		if (control.name !== 'variant') return control
 
-const BURG_STANDARD_VARIANTS = [
-	'normal',
-	'negative',
-	'positive',
-] as const satisfies readonly (typeof COMPONENT_VARIANTS)[number][]
+		const options = catalogue[componentId]
+		if (!options) throw new Error('Missing theme variants for ' + componentId)
 
-function burgControls(componentId: string, controls: TPropControl[]): TPropControl[] {
-	if (componentId === 'alert') return controls
-
-	if (!BURG_VARIANT_COMPONENTS.has(componentId)) {
-		return controls.filter(({ name }) => name !== 'variant')
-	}
-
-	return controls.map((control) =>
-		control.name === 'variant' ? { ...control, options: BURG_STANDARD_VARIANTS } : control,
-	)
+		return options.length === 1
+			? { ...control, options, initial: options[0] }
+			: { ...control, options }
+	})
 }
 
 /**
@@ -1348,8 +1325,7 @@ export function propControls(entry: TComponentEntry, theme?: string): TPropContr
 		.sort(byName)
 
 	return {
-		componentControls:
-			theme === 'burg' ? burgControls(entry.id, componentControls) : componentControls,
+		componentControls: themeControls(entry.id, componentControls, theme),
 		collectionControls: collectionProps
 			.filter(editable)
 			.map((prop) => propControl(entry.id, prop, { scope: 'collection' }))

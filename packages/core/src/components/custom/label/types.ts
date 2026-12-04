@@ -1,5 +1,11 @@
+import type { TThemeRegistry } from '../../../common'
 import type { TChangeEvent, TValuePayload } from '../../../common'
-import type { IStylable, IStylableProps, TStylableEvents } from '../../base/stylable'
+import type { IStylable, IStylableProps, TStylableVariantEvents } from '../../base/stylable'
+
+/** Color variants supplied by the theme for Label. */
+export interface ILabelVariants extends TThemeRegistry {}
+
+export type TLabelVariant = Extract<keyof ILabelVariants, string>
 
 /**
  * С какой стороны от контрола стоит текст подписи.
@@ -10,7 +16,7 @@ import type { IStylable, IStylableProps, TStylableEvents } from '../../base/styl
  */
 export type TLabelPosition = 'start' | 'end' | 'top' | 'bottom'
 
-export type TLabelEvents = TStylableEvents & {
+export type TLabelEvents = TStylableVariantEvents<TLabelVariant | undefined> & {
 	/** change:text */
 	'change:text': (payload: TValuePayload<string>) => void
 	/** Запись своего `text` — подправить или отменить (`TChangeEvent`) */
@@ -20,6 +26,7 @@ export type TLabelEvents = TStylableEvents & {
 }
 
 export interface ILabelProps extends IStylableProps {
+	variant?: TLabelVariant
 	/** Текст подписи. Слот `content` его переопределяет */
 	text?: string
 	/** С какой стороны от контрола стоит текст */

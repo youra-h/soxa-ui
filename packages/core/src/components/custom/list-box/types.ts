@@ -1,14 +1,20 @@
+import type { TThemeRegistry } from '../../../common'
 import type { TValuePayload } from '../../../common'
 import type {
 	IValueControl,
 	IValueControlProps,
-	TValueControlEvents,
+	TValueControlVariantEvents,
 } from '../../base/value-control'
 import type { TCollectionStorageDriverEvents } from '../../base/collection'
 import type { IList, IListProps, TListEvents } from '../list'
 import type { TButtonView } from '../button/types'
 import type { IListBoxCollectionProps } from './collection/types'
 import type { IListBoxItem, IListBoxItemProps } from './item/types'
+
+/** Color variants supplied by the theme for ListBox. */
+export interface IListBoxVariants extends TThemeRegistry {}
+
+export type TListBoxVariant = Extract<keyof IListBoxVariants, string>
 
 /**
  * Вид списка — значение `TButtonView` целиком: каждую строку рисует `Button`,
@@ -26,7 +32,10 @@ export type TListBoxView = TButtonView
  */
 export type TListBoxValue = string | number | (string | number)[] | undefined
 
-export type TListBoxEvents = TValueControlEvents<TListBoxValue> &
+export type TListBoxEvents = TValueControlVariantEvents<
+	TListBoxValue,
+	TListBoxVariant | undefined
+> &
 	TCollectionStorageDriverEvents<IListBoxItem> &
 	TListEvents & {
 		/** change:view */
@@ -41,6 +50,7 @@ export type TListBoxEvents = TValueControlEvents<TListBoxValue> &
  * занят (`TValueControl` здесь, `TInputControl` там).
  */
 export interface IListBoxComponentProps extends IValueControlProps<TListBoxValue>, IListProps {
+	variant?: TListBoxVariant
 	/** Внешний вид компонента */
 	view?: TListBoxView
 }

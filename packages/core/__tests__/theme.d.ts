@@ -13,6 +13,146 @@
 export {}
 
 declare module '@soxa-ui/core' {
+	interface IAccordionVariants {
+		brand: true
+		danger: true
+	}
+	interface IAlertVariants {
+		brand: true
+		danger: true
+	}
+	interface IAvatarVariants {
+		brand: true
+		danger: true
+	}
+	interface IBadgeVariants {
+		brand: true
+		danger: true
+	}
+	interface IBreadcrumbsVariants {
+		brand: true
+		danger: true
+	}
+	interface IButtonVariants {
+		brand: true
+		danger: true
+	}
+	interface ICalendarVariants {
+		brand: true
+		danger: true
+	}
+	interface ICheckBoxVariants {
+		brand: true
+		danger: true
+	}
+	interface ICodeBlockVariants {
+		brand: true
+		danger: true
+	}
+	interface IDateInputVariants {
+		brand: true
+		danger: true
+	}
+	interface IDatePickerVariants {
+		brand: true
+		danger: true
+	}
+	interface IFieldVariants {
+		brand: true
+		danger: true
+	}
+	interface IFileUploadVariants {
+		brand: true
+		danger: true
+	}
+	interface IInputVariants {
+		brand: true
+		danger: true
+	}
+	interface ILabelVariants {
+		brand: true
+		danger: true
+	}
+	interface IListBoxVariants {
+		brand: true
+		danger: true
+	}
+	interface IMenuVariants {
+		brand: true
+		danger: true
+	}
+	interface INumberInputVariants {
+		brand: true
+		danger: true
+	}
+	interface IPaginationVariants {
+		brand: true
+		danger: true
+	}
+	interface IProgressLinearVariants {
+		brand: true
+		danger: true
+	}
+	interface IProgressSpinnerVariants {
+		brand: true
+		danger: true
+	}
+	interface IRadioGroupVariants {
+		brand: true
+		danger: true
+	}
+	interface IRatingVariants {
+		brand: true
+		danger: true
+	}
+	interface IScrollerVariants {
+		brand: true
+		danger: true
+	}
+	interface ISelectVariants {
+		brand: true
+		danger: true
+	}
+	interface ISkeletonVariants {
+		brand: true
+		danger: true
+	}
+	interface ISliderVariants {
+		brand: true
+		danger: true
+	}
+	interface IStepperVariants {
+		brand: true
+		danger: true
+	}
+	interface ISwitchVariants {
+		brand: true
+		danger: true
+	}
+	interface ITableVariants {
+		brand: true
+		danger: true
+	}
+	interface ITabsVariants {
+		brand: true
+		danger: true
+	}
+	interface ITagsVariants {
+		brand: true
+		danger: true
+	}
+	interface ITextareaVariants {
+		brand: true
+		danger: true
+	}
+	interface ITreeVariants {
+		brand: true
+		danger: true
+	}
+	interface ISidebarItemVariants {
+		brand: true
+		danger: true
+	}
 	interface IAlertViews {
 		solid: true
 		hollow: true
@@ -24,11 +164,6 @@ declare module '@soxa-ui/core' {
 	interface IBadgeViews {
 		solid: true
 		hollow: true
-	}
-
-	interface IComponentVariants {
-		brand: true
-		danger: true
 	}
 
 	interface IButtonViews {

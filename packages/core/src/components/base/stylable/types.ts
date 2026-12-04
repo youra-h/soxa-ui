@@ -1,20 +1,20 @@
-import type {
-	TChangeEvent,
-	TComponentSize,
-	TComponentVariant,
-	TValuePayload,
-} from '../../../common'
+import type { TComponentVariant } from '../../../common'
+import type { TChangeEvent, TComponentSize, TValuePayload } from '../../../common'
 import type { IComponentView, IComponentViewProps, TComponentViewEvents } from '../component-view'
 
-export type TStylableEvents = TComponentViewEvents & {
+export type TStylableEvents = TStylableVariantEvents
+
+export type TStylableVariantEvents<
+	TVariant extends TComponentVariant | undefined = TComponentVariant | undefined,
+> = TComponentViewEvents & {
 	/** change:size */
 	'change:size': (payload: TValuePayload<TComponentSize>) => void
 	/** Запись своего `size` — подправить или отменить (`TChangeEvent`) */
 	'change:size:before': (e: TChangeEvent<TComponentSize>) => void
 	/** change:variant */
-	'change:variant': (payload: TValuePayload<TComponentVariant | undefined>) => void
+	'change:variant': (payload: TValuePayload<TVariant>) => void
 	/** Запись своего `variant` — подправить или отменить (`TChangeEvent`) */
-	'change:variant:before': (e: TChangeEvent<TComponentVariant | undefined>) => void
+	'change:variant:before': (e: TChangeEvent<TVariant>) => void
 }
 
 export interface IStylableProps extends IComponentViewProps {
@@ -28,5 +28,5 @@ export interface IStylable<
 	TEvents extends Record<string, (...args: any) => any> = TStylableEvents,
 > extends IComponentView<TProps, TEvents> {
 	size: TComponentSize
-	variant: TComponentVariant | undefined
+	variant: TProps['variant']
 }

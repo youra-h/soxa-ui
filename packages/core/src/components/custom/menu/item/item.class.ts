@@ -42,7 +42,7 @@ export default class TMenuItem<
 
 	protected _text: string
 
-	constructor(props: Partial<TProps> = {}) {
+	constructor(props: Partial<NoInfer<TProps>> = {}) {
 		super(props)
 
 		const ctor = new.target as typeof TMenuItem

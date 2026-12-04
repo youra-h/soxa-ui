@@ -1,11 +1,17 @@
+import type { TThemeRegistry } from '../../../common'
 import type { TValuePayload } from '../../../common'
 import type {
 	IValueControl,
 	IValueControlProps,
-	TValueControlEvents,
+	TValueControlVariantEvents,
 } from '../../base/value-control'
 import type { TAria, TAriaAttributes } from '../../../common'
 import type { IPaginationCollectionProps } from './collection/types'
+
+/** Color variants supplied by the theme for Pagination. */
+export interface IPaginationVariants extends TThemeRegistry {}
+
+export type TPaginationVariant = Extract<keyof IPaginationVariants, string>
 
 /**
  * Ключ страницы. У числовой пагинации — номер страницы, с единицы. У
@@ -34,7 +40,10 @@ export type TPaginationPage = {
 	readonly value?: string | number
 }
 
-export type TPaginationEvents = TValueControlEvents<TPaginationValue> & {
+export type TPaginationEvents = TValueControlVariantEvents<
+	TPaginationValue,
+	TPaginationVariant | undefined
+> & {
 	/** change:total */
 	'change:total': (payload: TValuePayload<number>) => void
 	/** change:pageSize */
@@ -53,6 +62,7 @@ export type TPaginationEvents = TValueControlEvents<TPaginationValue> & {
 
 /** Пропсы самой пагинации (без коллекционной части). */
 export interface IPaginationComponentProps extends IValueControlProps<TPaginationValue> {
+	variant?: TPaginationVariant
 	/**
 	 * Сколько всего элементов листают — число страниц по нему и `pageSize`.
 	 * Без `pages` пагинация числовая

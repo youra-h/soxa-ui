@@ -1,5 +1,6 @@
+import type { TTableVariant } from '../types'
 import type { TValuePayload } from '../../../../common'
-import type { IControl, IControlProps, TControlEvents } from '../../../base/control'
+import type { IControl, IControlProps, TControlVariantEvents } from '../../../base/control'
 import type { TAria, TAriaAttributes } from '../../../../common'
 import type { ITableCollectionItemProps } from '../collection/types'
 
@@ -12,7 +13,7 @@ import type { ITableCollectionItemProps } from '../collection/types'
  */
 export type TTableRecord = object
 
-export type TTableRowEvents = TControlEvents & {
+export type TTableRowEvents = TControlVariantEvents<TTableVariant | undefined> & {
 	/** Строке дали другую запись — её ячейки надо перечитать */
 	'change:data': (payload: TValuePayload<TTableRecord | undefined>) => void
 	/** Набор атрибутов заголовка строки изменился */
@@ -20,6 +21,7 @@ export type TTableRowEvents = TControlEvents & {
 }
 
 export interface ITableRowProps extends IControlProps, ITableCollectionItemProps {
+	variant?: TTableVariant
 	/** Запись приложения, которую показывает строка */
 	data?: TTableRecord
 }

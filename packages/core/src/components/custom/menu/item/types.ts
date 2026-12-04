@@ -1,11 +1,15 @@
+import type { TMenuVariant } from '../types'
 import type {
 	IValueControl,
 	IValueControlProps,
-	TValueControlEvents,
+	TValueControlVariantEvents,
 } from '../../../base/value-control'
 import type { TChangeEvent, TValuePayload } from '../../../../common'
 
-export type TMenuItemEvents = TValueControlEvents<string | number> & {
+export type TMenuItemEvents = TValueControlVariantEvents<
+	string | number,
+	TMenuVariant | undefined
+> & {
 	/** change:text */
 	'change:text': (payload: TValuePayload<string>) => void
 	/** Запись своего `text` — подправить или отменить (`TChangeEvent`) */
@@ -20,6 +24,7 @@ export type TMenuItemEvents = TValueControlEvents<string | number> & {
  * идёт набор по первым буквам.
  */
 export interface IMenuItemProps extends IValueControlProps<string | number> {
+	variant?: TMenuVariant
 	/** Текст пункта */
 	text?: string
 }

@@ -1,4 +1,4 @@
-# Оформление, движение, иконки
+﻿# Оформление, движение, иконки
 
 > Раздел корневого `AGENTS.md`, вынесен дословно, чтобы не грузиться в каждую
 > сессию. Сквозные правила — в корне; этот файл читается перед задачей в своей
@@ -245,7 +245,13 @@ export interface IButtonViews extends TThemeRegistry {}
 export type TButtonView = Extract<keyof IButtonViews, string>
 ```
 
-Реестры: `IComponentVariants`, `IButtonViews`, `ITabsViews`, `ICheckBoxViews`,
+Реестры вариантов отдельные у компонентов: `IButtonVariants`, `ITabsVariants`,
+`IInputVariants` и т. д. `IComponentVariants` собирает их для общих базовых
+слоёв; его расширение само по себе не задаёт варианты конкретного компонента.
+Тема хранит наборы в `variants` своего объекта и выводит из них декларации
+и варианты на стенде.
+
+Реестры остальных свойств: `IButtonViews`, `ITabsViews`, `ICheckBoxViews`,
 `IRadioGroupViews`, `ISkeletonShapes`, `ISkeletonAnimations`. Тема дополняет
 модуль в своём `index.d.ts`:
 

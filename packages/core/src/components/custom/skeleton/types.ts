@@ -3,12 +3,12 @@ import type {
 	IComponentViewProps,
 	TComponentViewEvents,
 } from '../../base/component-view'
-import type {
-	TChangeEvent,
-	TComponentVariant,
-	TThemeRegistry,
-	TValuePayload,
-} from '../../../common'
+import type { TChangeEvent, TThemeRegistry, TValuePayload } from '../../../common'
+
+/** Color variants supplied by the theme for Skeleton. */
+export interface ISkeletonVariants extends TThemeRegistry {}
+
+export type TSkeletonVariant = Extract<keyof ISkeletonVariants, string>
 
 /** Реестр форм заглушки. Значения объявляет тема (см. `TThemeRegistry`). */
 export interface ISkeletonShapes extends TThemeRegistry {}
@@ -25,15 +25,15 @@ export interface ISkeletonProps extends IComponentViewProps {
 	shape?: TSkeletonShape
 	/** Анимация заглушки. Не задана — модификатора нет, как и у `shape` */
 	animation?: TSkeletonAnimation
-	variant?: TComponentVariant
+	variant?: TSkeletonVariant
 	width?: number | string
 	height?: number | string
 }
 
 export type TSkeletonEvents = TComponentViewEvents & {
-	'change:variant': (payload: TValuePayload<TComponentVariant | undefined>) => void
+	'change:variant': (payload: TValuePayload<TSkeletonVariant | undefined>) => void
 	/** Запись своего `variant` — подправить или отменить (`TChangeEvent`) */
-	'change:variant:before': (e: TChangeEvent<TComponentVariant | undefined>) => void
+	'change:variant:before': (e: TChangeEvent<TSkeletonVariant | undefined>) => void
 	'change:shape': (payload: TValuePayload<TSkeletonShape | undefined>) => void
 	'change:animation': (payload: TValuePayload<TSkeletonAnimation | undefined>) => void
 	'change:width': (payload: TValuePayload<number | string>) => void
@@ -43,7 +43,7 @@ export type TSkeletonEvents = TComponentViewEvents & {
 export interface ISkeleton extends IComponentView<ISkeletonProps, TSkeletonEvents> {
 	shape: TSkeletonShape | undefined
 	animation: TSkeletonAnimation | undefined
-	variant: TComponentVariant | undefined
+	variant: TSkeletonVariant | undefined
 	width: number | string
 	height: number | string
 }

@@ -1,5 +1,6 @@
+import type { TThemeRegistry } from '../../../common'
 import type { TValuePayload } from '../../../common'
-import type { IClearable, IClearableProps, TClearableEvents } from '../../base/clearable'
+import type { IClearable, IClearableProps, TClearableVariantEvents } from '../../base/clearable'
 import type {
 	TAria,
 	TAriaAttributes,
@@ -10,6 +11,11 @@ import type {
 	TDatePart,
 } from '../../../common'
 import type { TCalendarUnavailable } from '../calendar'
+
+/** Color variants supplied by the theme for DateInput. */
+export interface IDateInputVariants extends TThemeRegistry {}
+
+export type TDateInputVariant = Extract<keyof IDateInputVariants, string>
 
 /**
  * Часть времени в поле: час, минута, секунда и период суток — до полудня или
@@ -171,7 +177,10 @@ export type TDateInputEdit = {
 	readonly value: TDateInputValue
 }
 
-export type TDateInputEvents = TClearableEvents<TDateInputValue> & {
+export type TDateInputEvents = TClearableVariantEvents<
+	TDateInputValue,
+	TDateInputVariant | undefined
+> & {
 	/** change:min */
 	'change:min': (payload: TValuePayload<TDateInputBound>) => void
 	/** change:max */
@@ -197,6 +206,7 @@ export type TDateInputEvents = TClearableEvents<TDateInputValue> & {
 }
 
 export interface IDateInputProps extends IClearableProps<TDateInputValue> {
+	variant?: TDateInputVariant
 	/**
 	 * Первый день или момент, который поле считает верным; раньше —
 	 * `aria-invalid`

@@ -1,13 +1,19 @@
+import type { TThemeRegistry } from '../../../common'
 import type { TValuePayload } from '../../../common'
 import type {
 	IValueControl,
 	IValueControlProps,
-	TValueControlEvents,
+	TValueControlVariantEvents,
 } from '../../base/value-control'
 import type { TCollectionStorageDriverEvents } from '../../base/collection'
 import type { TButtonView } from '../button/types'
 import type { ITagsCollectionProps } from './collection/types'
 import type { ITagsItem, ITagsItemProps } from './item/types'
+
+/** Color variants supplied by the theme for Tags. */
+export interface ITagsVariants extends TThemeRegistry {}
+
+export type TTagsVariant = Extract<keyof ITagsVariants, string>
 
 /**
  * Значение Tags — то, что выбрано, в виде значений элементов.
@@ -43,7 +49,7 @@ export type TTagsView = TButtonView
  */
 export type TTagsOverflow = 'wrap' | 'scroll'
 
-export type TTagsEvents = TValueControlEvents<TTagsValue> &
+export type TTagsEvents = TValueControlVariantEvents<TTagsValue, TTagsVariant | undefined> &
 	TCollectionStorageDriverEvents<ITagsItem> & {
 		/** change:closable */
 		'change:closable': (payload: TValuePayload<boolean>) => void
@@ -55,6 +61,7 @@ export type TTagsEvents = TValueControlEvents<TTagsValue> &
 
 /** Пропсы самого компонента (без коллекционной части). */
 export interface ITagsComponentProps extends IValueControlProps<TTagsValue> {
+	variant?: TTagsVariant
 	/** Разрешить закрытие тегов (по умолчанию false); тег переопределяет своим `closable` */
 	closable?: boolean
 	/** Внешний вид тегов — модификатор набора; по нему тема рисует пилюлю каждого тега */

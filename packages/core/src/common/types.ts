@@ -1,3 +1,39 @@
+﻿import type { IAccordionVariants } from '../components/custom/accordion/types'
+import type { IAlertVariants } from '../components/custom/alert/types'
+import type { IAvatarVariants } from '../components/custom/avatar/types'
+import type { IBadgeVariants } from '../components/custom/badge/types'
+import type { IBreadcrumbsVariants } from '../components/custom/breadcrumbs/types'
+import type { IButtonVariants } from '../components/custom/button/types'
+import type { ICalendarVariants } from '../components/custom/calendar/types'
+import type { ICheckBoxVariants } from '../components/custom/check-box/types'
+import type { ICodeBlockVariants } from '../components/custom/code-block/types'
+import type { IDateInputVariants } from '../components/custom/date-input/types'
+import type { IDatePickerVariants } from '../components/custom/date-picker/types'
+import type { IFieldVariants } from '../components/custom/field/types'
+import type { IFileUploadVariants } from '../components/custom/file-upload/types'
+import type { IInputVariants } from '../components/custom/input/types'
+import type { ILabelVariants } from '../components/custom/label/types'
+import type { IListBoxVariants } from '../components/custom/list-box/types'
+import type { IMenuVariants } from '../components/custom/menu/types'
+import type { INumberInputVariants } from '../components/custom/number-input/types'
+import type { IPaginationVariants } from '../components/custom/pagination/types'
+import type { IProgressLinearVariants } from '../components/custom/progress-linear/types'
+import type { IProgressSpinnerVariants } from '../components/custom/progress-spinner/types'
+import type { IRadioGroupVariants } from '../components/custom/radio-group/types'
+import type { IRatingVariants } from '../components/custom/rating/types'
+import type { IScrollerVariants } from '../components/custom/scroller/types'
+import type { ISelectVariants } from '../components/custom/select/types'
+import type { ISkeletonVariants } from '../components/custom/skeleton/types'
+import type { ISliderVariants } from '../components/custom/slider/types'
+import type { IStepperVariants } from '../components/custom/stepper/types'
+import type { ISwitchVariants } from '../components/custom/switch/types'
+import type { ITableVariants } from '../components/custom/table/types'
+import type { ITabsVariants } from '../components/custom/tabs/types'
+import type { ITagsVariants } from '../components/custom/tags/types'
+import type { ITextareaVariants } from '../components/custom/textarea/types'
+import type { ITreeVariants } from '../components/custom/tree/types'
+import type { ISidebarItemVariants } from '../components/custom/sidebar/types'
+
 export type TConstructor<T = object> = new (...args: any[]) => T
 
 export type TAbstractConstructor<T = object> = abstract new (...args: any[]) => T
@@ -29,8 +65,45 @@ export type TAbstractConstructor<T = object> = abstract new (...args: any[]) => 
  */
 export type TThemeRegistry = Record<never, true>
 
-/** Реестр вариантов — смыслового цвета компонента. Значения объявляет тема. */
-export interface IComponentVariants extends TThemeRegistry {}
+/** Aggregate of component variant registries for shared base layers. Themes extend each component. */
+export interface IComponentVariants
+	extends
+		TThemeRegistry,
+		IAccordionVariants,
+		IAlertVariants,
+		IAvatarVariants,
+		IBadgeVariants,
+		IBreadcrumbsVariants,
+		IButtonVariants,
+		ICalendarVariants,
+		ICheckBoxVariants,
+		ICodeBlockVariants,
+		IDateInputVariants,
+		IDatePickerVariants,
+		IFieldVariants,
+		IFileUploadVariants,
+		IInputVariants,
+		ILabelVariants,
+		IListBoxVariants,
+		IMenuVariants,
+		INumberInputVariants,
+		IPaginationVariants,
+		IProgressLinearVariants,
+		IProgressSpinnerVariants,
+		IRadioGroupVariants,
+		IRatingVariants,
+		IScrollerVariants,
+		ISelectVariants,
+		ISkeletonVariants,
+		ISliderVariants,
+		IStepperVariants,
+		ISwitchVariants,
+		ITableVariants,
+		ITabsVariants,
+		ITagsVariants,
+		ITextareaVariants,
+		ITreeVariants,
+		ISidebarItemVariants {}
 
 export type TComponentVariant = Extract<keyof IComponentVariants, string>
 

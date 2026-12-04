@@ -1,8 +1,10 @@
-import type { IValueControlProps, TValueControlEvents } from '../../../base/value-control'
+import type { TTreeVariant } from '../types'
+import type { IValueControlProps, TValueControlVariantEvents } from '../../../base/value-control'
 import type { TValuePayload } from '../../../../common'
 import type { TTreeKey } from '../types'
 
 export interface ITreeItemProps extends IValueControlProps<TTreeKey> {
+	variant?: TTreeVariant
 	text?: string
 	selected?: boolean
 	href?: string
@@ -17,7 +19,7 @@ export interface ITreeItemPlacement {
 	siblingOrder?: number
 }
 
-export type TTreeItemEvents = TValueControlEvents<TTreeKey> & {
+export type TTreeItemEvents = TValueControlVariantEvents<TTreeKey, TTreeVariant | undefined> & {
 	'change:text': (payload: TValuePayload<string>) => void
 	'change:href': (payload: TValuePayload<string | undefined>) => void
 }

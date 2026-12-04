@@ -1,7 +1,14 @@
+import type { TThemeRegistry } from '../../../common'
 import type { TValuePayload } from '../../../common'
-import type { IControl, IControlProps, TControlEvents } from '../../base/control'
+import type { IControl, IControlProps, TControlVariantEvents } from '../../base/control'
+
+/** Color variants supplied by the theme for FileUpload. */
+export interface IFileUploadVariants extends TThemeRegistry {}
+
+export type TFileUploadVariant = Extract<keyof IFileUploadVariants, string>
 
 export interface IFileUploadProps extends IControlProps {
+	variant?: TFileUploadVariant
 	accept?: string
 	name?: string
 	form?: string
@@ -25,7 +32,7 @@ export interface IFileUploadRejection {
 	readonly reason: TFileUploadRejectionReason
 }
 
-export type TFileUploadEvents = TControlEvents & {
+export type TFileUploadEvents = TControlVariantEvents<TFileUploadVariant | undefined> & {
 	'change:settings': () => void
 	'change:files': (payload: TValuePayload<readonly File[]>) => void
 	'change:rejections': () => void

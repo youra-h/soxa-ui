@@ -189,7 +189,9 @@ watch(
 			typeof value.value === 'string' &&
 			!options?.includes(value.value)
 		) {
-			value.value = props.control.default
+			value.value = Object.hasOwn(props.control, 'initial')
+				? props.control.initial
+				: props.control.default
 		}
 	},
 )

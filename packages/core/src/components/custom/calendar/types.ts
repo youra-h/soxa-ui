@@ -1,11 +1,17 @@
+import type { TThemeRegistry } from '../../../common'
 import type { TValuePayload } from '../../../common'
 import type {
 	IValueControl,
 	IValueControlProps,
-	TValueControlEvents,
+	TValueControlVariantEvents,
 } from '../../base/value-control'
 import type { TAria, TAriaAttributes, TCalendarDate, TWeekday } from '../../../common'
 import type { ICalendarCollectionProps } from './collection/types'
+
+/** Color variants supplied by the theme for Calendar. */
+export interface ICalendarVariants extends TThemeRegistry {}
+
+export type TCalendarVariant = Extract<keyof ICalendarVariants, string>
 
 /** Диапазон дат: начало и конец по возрастанию; одна дата — однодневный диапазон. */
 export type TCalendarRange = [TCalendarDate, TCalendarDate]
@@ -45,7 +51,10 @@ export type TCalendarWeekday = {
 	long: string
 }
 
-export type TCalendarEvents = TValueControlEvents<TCalendarValue> & {
+export type TCalendarEvents = TValueControlVariantEvents<
+	TCalendarValue,
+	TCalendarVariant | undefined
+> & {
 	/** change:min */
 	'change:min': (payload: TValuePayload<TCalendarDate | undefined>) => void
 	/** change:max */
@@ -68,6 +77,7 @@ export type TCalendarEvents = TValueControlEvents<TCalendarValue> & {
 
 /** Пропсы самого календаря (без коллекционной части). */
 export interface ICalendarComponentProps extends IValueControlProps<TCalendarValue> {
+	variant?: TCalendarVariant
 	/** Первый день, который можно выбрать; раньше — ни фокуса, ни выбора */
 	min?: TCalendarDate
 	/** Последний день, который можно выбрать */

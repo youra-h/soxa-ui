@@ -1,12 +1,23 @@
+import type { TThemeRegistry } from '../../../common'
 import type {
 	IInputControl,
 	IInputControlProps,
-	TInputControlEvents,
+	TInputControlVariantEvents,
 } from '../../base/input-control'
 
-export interface ISwitchProps extends IInputControlProps<boolean | undefined> {}
+/** Color variants supplied by the theme for Switch. */
+export interface ISwitchVariants extends TThemeRegistry {}
 
-export type TSwitchEvents = TInputControlEvents<boolean | undefined> & {}
+export type TSwitchVariant = Extract<keyof ISwitchVariants, string>
+
+export interface ISwitchProps extends IInputControlProps<boolean | undefined> {
+	variant?: TSwitchVariant
+}
+
+export type TSwitchEvents = TInputControlVariantEvents<
+	boolean | undefined,
+	TSwitchVariant | undefined
+> & {}
 
 export interface ISwitch extends IInputControl<boolean | undefined, ISwitchProps, TSwitchEvents> {
 	/** Переключает состояние компонента */

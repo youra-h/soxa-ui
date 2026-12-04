@@ -1,7 +1,8 @@
+import type { TMenuVariant } from './types'
 import { TStylable } from '../../base/stylable'
 import type { TDefaultValues } from '../../base/component'
 import { TAria, TClasses } from '../../../common'
-import type { TComponentSize, TComponentVariant, TDatasetAttributes } from '../../../common'
+import type { TComponentSize, TDatasetAttributes } from '../../../common'
 import type {
 	IMenu,
 	IMenuProps,
@@ -286,7 +287,7 @@ export class TMenu extends TStylable<IMenuProps, TMenuEvents> implements IMenu {
 	 * Владелец пунктов отдаёт коллекции его, а не `variant`: у подменю вариант
 	 * панели — не его вариант.
 	 */
-	get panelVariant(): TComponentVariant | undefined {
+	get panelVariant(): TMenuVariant | undefined {
 		return this.variant
 	}
 
@@ -332,8 +333,8 @@ export class TMenu extends TStylable<IMenuProps, TMenuEvents> implements IMenu {
 
 	/** `swap` пропускает пустое значение: без варианта модификатора нет. */
 	protected _applyPanelVariant(
-		newValue: TComponentVariant | undefined,
-		oldValue?: TComponentVariant,
+		newValue: TMenuVariant | undefined,
+		oldValue?: TMenuVariant,
 	): void {
 		this._panelClasses.swap({ prefix: '--variant-', oldValue, newValue })
 	}

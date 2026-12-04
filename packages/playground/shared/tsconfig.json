@@ -6,7 +6,10 @@
     "paths": {
       "@soxa-ui/core": ["../../core/src"],
       "@soxa-ui/plugins": ["../../plugins/src"],
-      "@soxa-ui/setup": ["../../setup/index.ts"]
+      "@soxa-ui/setup": ["../../setup/index.ts"],
+      "@soxa-ui/theme-oren/setup": ["../../themes/oren/setup/index.ts"],
+      "@soxa-ui/theme-burg/setup": ["../../themes/burg/setup/index.ts"],
+      "@soxa-ui/theme-base/setup": ["../../themes/base/setup/index.ts"]
     }
   },
   "include": ["src/**/*", "__tests__/**/*"]

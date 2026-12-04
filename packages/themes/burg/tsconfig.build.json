@@ -5,7 +5,10 @@
     "emitDeclarationOnly": true,
     "declarationMap": false,
     "outDir": "dist/setup",
-    "rootDir": "setup"
+    "rootDir": "setup",
+    "paths": {
+      "@soxa-ui/theme-burg/setup": ["./setup/index.ts"]
+    }
   },
   "include": ["setup/**/*.ts"]
 }

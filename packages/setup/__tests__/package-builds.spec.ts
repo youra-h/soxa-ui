@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+﻿import { describe, it, expect } from 'vitest'
 import { existsSync, readFileSync, realpathSync } from 'node:fs'
 import { dirname, join, posix, relative, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -213,7 +213,9 @@ function checkNeighbours(name: string, options: ts.CompilerOptions): string[] {
 
 	// Ссылка пакета на самого себя допустима, соседа в paths быть не может:
 	// по ней сборка прочитала бы его исходники и увела бы туда декларации
-	for (const key of Object.keys(options.paths ?? {}).filter((key) => key !== name)) {
+	for (const key of Object.keys(options.paths ?? {}).filter(
+		(key) => key !== name && !key.startsWith(name + '/'),
+	)) {
 		violations.push(`paths знает соседа ${key} — сосед резолвится как пакет, по своему dist`)
 	}
 
@@ -1069,6 +1071,16 @@ describe('сторож рецептов', () => {
 					[BUILD]: text(build),
 				}),
 			)
+
+		it('allows a source reference to the same package subpath only', () => {
+			expect(check({ compilerOptions: { paths: { [NAME + '/setup']: ['./src'] } } })).toEqual(
+				[],
+			)
+			const sibling = NAME + '-other/setup'
+			expect(check({ compilerOptions: { paths: { [sibling]: ['../other/src'] } } })).toEqual([
+				`paths знает соседа ${sibling} — ${WHY}`,
+			])
+		})
 
 		it('пустые paths поверх соседей и ссылка пакета на себя — без нарушений', () => {
 			const own = { extends: './tsconfig.json', compilerOptions: { paths: {} } }

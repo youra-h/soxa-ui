@@ -1,14 +1,18 @@
+import type { TAccordionVariant } from '../types'
 import type {
 	IValueControl,
 	IValueControlProps,
-	TValueControlEvents,
+	TValueControlVariantEvents,
 } from '../../../base/value-control'
 import type { TAria, TAriaAttributes, TChangeEvent, TValuePayload } from '../../../../common'
 import type { IAccordionCollectionItemProps } from '../collection/types'
 
 export type TAccordionArrowPlacement = 'start' | 'end'
 
-export type TAccordionItemEvents = TValueControlEvents<string | number> & {
+export type TAccordionItemEvents = TValueControlVariantEvents<
+	string | number,
+	TAccordionVariant | undefined
+> & {
 	/** change:text */
 	'change:text': (payload: TValuePayload<string>) => void
 	/** Запись своего `text` — подправить или отменить (`TChangeEvent`) */
@@ -21,6 +25,7 @@ export type TAccordionItemEvents = TValueControlEvents<string | number> & {
 
 export interface IAccordionItemProps
 	extends IValueControlProps<string | number>, IAccordionCollectionItemProps {
+	variant?: TAccordionVariant
 	/** Текст заголовка элемента */
 	text?: string
 	/** Позиция иконки-стрелки */

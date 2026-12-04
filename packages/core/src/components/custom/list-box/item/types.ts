@@ -1,13 +1,17 @@
+import type { TListBoxVariant } from '../types'
 import type {
 	IValueControl,
 	IValueControlProps,
-	TValueControlEvents,
+	TValueControlVariantEvents,
 } from '../../../base/value-control'
 import type { TChangeEvent, TValuePayload } from '../../../../common'
 import type { TListItemContentFit } from '../../list'
 import type { IListBoxCollectionItemProps } from '../collection/types'
 
-export type TListBoxItemEvents = TValueControlEvents<string | number> & {
+export type TListBoxItemEvents = TValueControlVariantEvents<
+	string | number,
+	TListBoxVariant | undefined
+> & {
 	/** change:text */
 	'change:text': (payload: TValuePayload<string>) => void
 	/** Запись своего `text` — подправить или отменить (`TChangeEvent`) */
@@ -18,6 +22,7 @@ export type TListBoxItemEvents = TValueControlEvents<string | number> & {
 
 export interface IListBoxItemProps
 	extends IValueControlProps<string | number>, IListBoxCollectionItemProps {
+	variant?: TListBoxVariant
 	/** Текст элемента */
 	text?: string
 	/**

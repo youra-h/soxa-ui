@@ -1,14 +1,18 @@
+import type { TTabsVariant } from '../types'
 import type {
 	IValueControl,
 	IValueControlProps,
-	TValueControlEvents,
+	TValueControlVariantEvents,
 } from '../../../base/value-control'
 import type { TAria, TAriaAttributes, TChangeEvent, TValuePayload } from '../../../../common'
 import type { ITabsCollectionItemProps } from '../collection/types'
 
 // Параметр держит арность дженерика: аргумент передают на вызовах.
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-export type TTabsItemEvents<TTab = any> = TValueControlEvents<string | number> & {
+export type TTabsItemEvents<TTab = any> = TValueControlVariantEvents<
+	string | number,
+	TTabsVariant | undefined
+> & {
 	/** change:text */
 	'change:text': (payload: TValuePayload<string>) => void
 	/** Запись своего `text` — подправить или отменить (`TChangeEvent`) */
@@ -23,6 +27,7 @@ export type TTabsItemEvents<TTab = any> = TValueControlEvents<string | number> &
 
 export interface ITabsItemProps
 	extends IValueControlProps<string | number>, ITabsCollectionItemProps {
+	variant?: TTabsVariant
 	/** Текст таба */
 	text?: string
 	/** Можно ли закрыть таб (undefined = наследовать от родителя TTabs) */

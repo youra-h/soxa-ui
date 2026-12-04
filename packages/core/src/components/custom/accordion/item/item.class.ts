@@ -38,7 +38,7 @@ export default class TAccordionItem<
 
 	protected _contentAria: TAria
 
-	constructor(props: Partial<TProps> = {}) {
+	constructor(props: Partial<NoInfer<TProps>> = {}) {
 		super(props)
 
 		const ctor = new.target as typeof TAccordionItem

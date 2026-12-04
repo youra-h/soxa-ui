@@ -22,7 +22,7 @@ export default class TButton<
 
 	protected _view: TButtonView | undefined
 
-	constructor(props: Partial<TProps> = {}) {
+	constructor(props: Partial<NoInfer<TProps>> = {}) {
 		super(props)
 
 		const ctor = new.target as typeof TButton

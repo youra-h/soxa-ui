@@ -1,3 +1,5 @@
+import { variants as orenVariants } from '../../../themes/oren/setup/variants'
+import { variants as burgVariants } from '../../../themes/burg/setup/variants'
 /**
  * Манифест стенда не должен расходиться с компонентами.
  *
@@ -221,6 +223,25 @@ it('shows the supported variants for the selected theme', () => {
 	expect(variants('alert', 'burg')).toEqual(variants('alert', 'oren'))
 	expect(variants('button', 'burg')).toEqual(['normal', 'negative', 'positive'])
 	expect(variants('date-picker', 'burg')).toEqual(['normal', 'negative', 'positive'])
-	expect(variants('tabs', 'burg')).toBeUndefined()
+	expect(variants('tabs', 'burg')).toEqual(['normal'])
 	expect(variants('tabs', 'oren')).toHaveLength(5)
+})
+
+it.each([
+	['oren', orenVariants],
+	['burg', burgVariants],
+] as const)('keeps variant visible for every styled component in %s', (theme, catalogue) => {
+	for (const entry of COMPONENTS) {
+		const hasVariant = entry
+			.descriptor()
+			.props.some((prop) => underscorePropNaming(prop.name) === 'variant' && !prop.protected)
+		if (!hasVariant) continue
+		const control = propControls(entry, theme).componentControls.find(
+			({ name }) => name === 'variant',
+		)
+		const expected = (catalogue as Readonly<Record<string, readonly string[]>>)[entry.id]
+		expect(expected, entry.id).toBeDefined()
+		expect(control?.options, entry.id).toEqual(expected)
+		if (expected?.length === 1) expect(control?.initial, entry.id).toBe(expected[0])
+	}
 })

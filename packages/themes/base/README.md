@@ -270,13 +270,16 @@ without a modifier is the default look.
 
 The library declares no `variant`, `view`, `shape` or `animation` values: the theme does, by
 augmenting the registries of `@soxa-ui/core`, and the props of every component take exactly these
-names. A registry the theme leaves empty gives its prop the type `never`.
+names. A registry the theme leaves empty gives its prop the type `never`. Color variants
+are component-specific: use `IButtonVariants`, `ITabsVariants`, `IAlertVariants`,
+and the other component registries. `IComponentVariants` is their aggregate for
+the shared base classes, not a way to register colors for all components.
 
 ```ts
 export {}
 
 declare module '@soxa-ui/core' {
-  interface IComponentVariants {
+  interface IButtonVariants {
     accent: true
   }
 

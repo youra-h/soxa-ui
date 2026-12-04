@@ -1,8 +1,13 @@
+import type { TComponentVariant } from '../../../common'
 import type { TValuePayload } from '../../../common'
-import type { IStylable, IStylableProps, TStylableEvents } from '../stylable'
+import type { IStylable, IStylableProps, TStylableVariantEvents } from '../stylable'
 import type { TChangeEvent } from '../../../common'
 
-export type TControlEvents = TStylableEvents & {
+export type TControlEvents = TControlVariantEvents
+
+export type TControlVariantEvents<
+	TVariant extends TComponentVariant | undefined = TComponentVariant | undefined,
+> = TStylableVariantEvents<TVariant> & {
 	'change:disabled': (payload: TValuePayload<boolean>) => void
 	/** Запись своего `disabled` — подправить или отменить (`TChangeEvent`) */
 	'change:disabled:before': (e: TChangeEvent<boolean>) => void

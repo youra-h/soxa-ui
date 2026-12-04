@@ -26,8 +26,12 @@ Button, ToggleButton, ToggleGroup, Input, NumberInput, Textarea, Select,
 DateInput, DatePicker, Calendar, CheckBox, Switch, RadioGroup, Slider, Rating,
 FileUpload, Avatar, Badge, ProgressLinear, ProgressSpinner, Skeleton, Stepper,
 and Tags support `normal`, `negative`, and `positive`. Other Burg components
-use their default palette. The shared Soxa UI prop types list theme variant
-names across components.
+support `normal` only. Each component has its own theme variant registry, so
+its props, model property, and change events accept only its supported values.
+
+The theme object exported by `@soxa-ui/theme-burg/setup` exposes `variants`,
+the same catalogue used by the TypeScript declarations and the Playground.
+For example, `burg.variants.tabs` is `['normal']`.
 
 ### Button press effect
 

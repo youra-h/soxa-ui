@@ -1,17 +1,22 @@
-import type { IStylable, IStylableProps, TStylableEvents } from '../../base/stylable'
+import type { TThemeRegistry } from '../../../common'
+import type { IStylable, IStylableProps, TStylableVariantEvents } from '../../base/stylable'
 import type { TCollectionStorageDriverEvents } from '../../base/collection'
 import type {
 	TAria,
 	TAriaAttributes,
 	TClasses,
 	TComponentSize,
-	TComponentVariant,
 	TDatasetAttributes,
 	TEvented,
 	TValuePayload,
 } from '../../../common'
 import type { IMenuCollectionProps, IMenuItemSource } from './collection/types'
 import type { IMenuItem } from './item/types'
+
+/** Color variants supplied by the theme for Menu. */
+export interface IMenuVariants extends TThemeRegistry {}
+
+export type TMenuVariant = Extract<keyof IMenuVariants, string>
 
 /** События владельца пунктов меню, которые слушает его коллекция. */
 export type TMenuOwnerEvents = {
@@ -20,7 +25,7 @@ export type TMenuOwnerEvents = {
 	/** change:size */
 	'change:size': (payload: TValuePayload<TComponentSize>) => void
 	/** change:panelVariant — вариант панели с пунктами сменился */
-	'change:panelVariant': (payload: TValuePayload<TComponentVariant | undefined>) => void
+	'change:panelVariant': (payload: TValuePayload<TMenuVariant | undefined>) => void
 }
 
 /**
@@ -48,7 +53,7 @@ export interface IMenuOwner<TEvents extends TMenuOwnerEvents = TMenuOwnerEvents>
 	 * (`menuVariant`). Его же несёт модификатор панели
 	 * (`so-menu__panel--variant-<v>`)
 	 */
-	readonly panelVariant: TComponentVariant | undefined
+	readonly panelVariant: TMenuVariant | undefined
 	readonly events: TEvented<TEvents>
 	/**
 	 * Пункт-действие этого меню выбрали — меню закрывается. Зовёт коллекция
@@ -84,7 +89,7 @@ export type TMenuOpenOn = 'press' | 'contextmenu'
 /** Точка в координатах окна — как `clientX` и `clientY` события. */
 export type TMenuPoint = { readonly x: number; readonly y: number }
 
-export type TMenuEvents = TStylableEvents &
+export type TMenuEvents = TStylableVariantEvents<TMenuVariant | undefined> &
 	TCollectionStorageDriverEvents<IMenuItem> & {
 		/** change:open */
 		'change:open': (payload: TValuePayload<boolean>) => void
@@ -99,13 +104,14 @@ export type TMenuEvents = TStylableEvents &
 		/** change:panelClasses — классы панели изменились */
 		'change:panelClasses': (payload: TValuePayload<string[]>) => void
 		/** change:panelVariant — вариант панели сменился: у меню — с его вариантом */
-		'change:panelVariant': (payload: TValuePayload<TComponentVariant | undefined>) => void
+		'change:panelVariant': (payload: TValuePayload<TMenuVariant | undefined>) => void
 		/** change:groupSeparators */
 		'change:groupSeparators': (payload: TValuePayload<boolean>) => void
 	}
 
 /** Пропсы самого меню (без коллекционной части). */
 export interface IMenuComponentProps extends IStylableProps {
+	variant?: TMenuVariant
 	/** Открыта ли панель */
 	open?: boolean
 	/** Сторона и выравнивание панели у триггера */

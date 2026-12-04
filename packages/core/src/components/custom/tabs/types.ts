@@ -1,10 +1,15 @@
 import type { TAttributes, TAttributesMap } from '../../../common'
 import type { TOrientation, TValuePayload } from '../../../common'
-import type { IControl, IControlProps, TControlEvents } from '../../base/control'
+import type { IControl, IControlProps, TControlVariantEvents } from '../../base/control'
 import type { TThemeRegistry } from '../../../common'
 import type { TCollectionStorageDriverEvents } from '../../base/collection'
 import type { ITabsCollectionProps } from './collection/types'
 import type { ITabsItem, ITabsItemProps } from './item/types'
+
+/** Color variants supplied by the theme for Tabs. */
+export interface ITabsVariants extends TThemeRegistry {}
+
+export type TTabsVariant = Extract<keyof ITabsVariants, string>
 
 export type TTabsOrientation = TOrientation
 export type TTabsAlignment = 'start' | 'center' | 'end' | 'stretch'
@@ -19,7 +24,7 @@ export interface ITabsViews extends TThemeRegistry {}
 
 export type TTabsView = Extract<keyof ITabsViews, string>
 
-export type TTabsEvents = TControlEvents &
+export type TTabsEvents = TControlVariantEvents<TTabsVariant | undefined> &
 	TCollectionStorageDriverEvents<ITabsItem> & {
 		'change:scrollAttrs': (payload: TValuePayload<TAttributesMap>) => void
 		/** change:orientation */
@@ -54,6 +59,7 @@ export type TTabsEvents = TControlEvents &
 
 /** Пропсы самого компонента Tabs (без коллекционной части). */
 export interface ITabsComponentProps extends IControlProps {
+	variant?: TTabsVariant
 	/** Ориентация табов */
 	orientation?: TOrientation
 	/** Выравнивание табов */
