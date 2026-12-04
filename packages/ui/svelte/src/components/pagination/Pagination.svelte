@@ -1,10 +1,16 @@
 <script lang="ts">
+	import { requestPaginationPage, submitPaginationPage } from '@soxa-ui/plugins'
+	import type { DescriptorSlots, PopoverDescriptor } from '@soxa-ui/setup'
 	import { clickAction, Dynamic, roleIcon, toRootProps } from '../../adapter'
 	import { Button } from '../button'
 	import { Icon } from '../icon'
+	import { Input } from '../input'
+	import { Popover } from '../popover'
 	import { PaginationItem } from './item'
 	import { setupPagination } from './setup.component'
 	import type { PaginationProps } from './base.component'
+
+	type TTriggerScope = DescriptorSlots<typeof PopoverDescriptor>['trigger']
 
 	let { ref = $bindable(), ...props }: PaginationProps = $props()
 	const mountId = $props.id()
@@ -14,6 +20,7 @@
 	const ctrl = binding.ctrl
 	const prev = clickAction(() => ctrl.prev())
 	const next = clickAction(() => ctrl.next())
+	const jump = clickAction(requestPaginationPage)
 
 	// Одна иконка на обе стрелки: роли «влево» нет, стрелку «назад» зеркалит тема
 	const ARROW = roleIcon('arrowRight')
@@ -58,7 +65,93 @@
 				{/snippet}
 				<PaginationItem ctrl={page} children={props.item ? content : undefined} />
 			{:else}
-				<li class="so-pagination__ellipsis">…</li>
+				{@const picker = cell.picker}
+				<li class="so-pagination__ellipsis">
+					{#if picker}
+						{#key picker.popover.uid}
+							<Popover embedded="pagination.picker" ctrl={picker.popover} aria_label={picker.name}>
+								{#snippet trigger({ triggerAria, triggerDataset }: TTriggerScope)}
+									<Button
+										embedded="pagination.ellipsis"
+										type="button"
+										class="so-pagination__ellipsis-trigger"
+										size={state.size}
+										variant={state.variant}
+										disabled={state.disabled}
+										aria_label={picker.name}
+										{...triggerAria}
+										{...triggerDataset}
+									>…</Button>
+								{/snippet}
+								<div class="so-pagination__picker">
+									<div class="so-pagination__picker-heading">
+										<span>{picker.labels.hiddenPages}</span>
+										<span aria-live="polite" aria-atomic="true">{picker.range}</span>
+									</div>
+									<div class="so-pagination__picker-pages">
+										{#each picker.pages as page (page.position)}
+											<Button
+												embedded="pagination.picker-page"
+												type="button"
+												class="so-pagination__picker-page"
+												{...page.aria}
+												{...page.dataset}
+												{@attach clickAction(() => picker.choose(page.position))}
+											>{page.text}</Button>
+										{/each}
+									</div>
+									{#if picker.paged}
+										<div class="so-pagination__picker-arrows">
+											<Button
+												embedded="pagination.picker-prev"
+												type="button"
+												class="so-pagination__picker-prev"
+												{...picker.prevButton.aria}
+												{...picker.prevButton.dataset}
+												{@attach clickAction(picker.prev)}
+											>
+												<Icon embedded="pagination.picker-prev-icon" tag={ARROW} />
+											</Button>
+											<Button
+												embedded="pagination.picker-next"
+												type="button"
+												class="so-pagination__picker-next"
+												{...picker.nextButton.aria}
+												{...picker.nextButton.dataset}
+												{@attach clickAction(picker.next)}
+											>
+												<Icon embedded="pagination.picker-next-icon" tag={ARROW} />
+											</Button>
+										</div>
+									{/if}
+									<form class="so-pagination__picker-jump" onsubmit={(event) => submitPaginationPage(event, picker)}>
+										<span class="so-pagination__picker-jump-label" aria-hidden="true">{picker.labels.jumpLabel}</span>
+										<Input
+											embedded="pagination.picker-input"
+											class="so-pagination__picker-field"
+											name="page"
+											size="sm"
+											inputmode="numeric"
+											type="number"
+											aria_label={picker.labels.jump}
+										/>
+										<Button
+											embedded="pagination.picker-go"
+											type="button"
+											class="so-pagination__picker-go"
+											{@attach jump}
+											aria_label={picker.labels.jump}
+										>
+											<Icon embedded="pagination.picker-go-icon" tag={ARROW} />
+										</Button>
+									</form>
+								</div>
+							</Popover>
+						{/key}
+					{:else}
+						…
+					{/if}
+				</li>
 			{/if}
 		{/each}
 	</ol><Button

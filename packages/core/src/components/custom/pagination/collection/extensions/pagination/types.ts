@@ -1,7 +1,10 @@
 import type { TValuePayload } from '../../../../../../common'
 import type { IExtension } from '../../../../../base/collection'
 import type { IPaginationItem } from '../../../item/types'
-import type { IPagination } from '../../../types'
+import type { IPagination, TPaginationValue } from '../../../types'
+import type { TPaginationPickerView } from '../../../picker'
+
+export type { TPaginationPickerView } from '../../../picker'
 
 /** Страница окна — элемент коллекции. Ключ — `uid` страницы. */
 export type TPaginationItemCell = {
@@ -11,8 +14,7 @@ export type TPaginationItemCell = {
 }
 
 /**
- * Пропуск — место пропущенных страниц, разметка владельца: на нём ничего не
- * нажимают, и экземпляра у него нет.
+ * A gap between shown pages. Its picker displays the pages at the skipped positions.
  *
  * Ключ — от страницы, перед которой он стоит: её `uid` с минусом, как у
  * распорки рисования коллекции. С ключами страниц (их `uid`, от единицы) он
@@ -22,12 +24,14 @@ export type TPaginationItemCell = {
 export type TPaginationEllipsisCell = {
 	readonly kind: 'ellipsis'
 	readonly key: number
+	readonly picker?: TPaginationPickerView
 }
 
 /** Место окна пагинации по порядку: страница или пропуск. */
 export type TPaginationCell = TPaginationItemCell | TPaginationEllipsisCell
 
 export type TPaginationExtensionEvents = {
+	'picker:choose': (value: TPaginationValue) => void
 	/** Сменилось окно: страницы или пропуски между ними */
 	'change:cells': (payload: TValuePayload<ReadonlyArray<TPaginationCell>>) => void
 }

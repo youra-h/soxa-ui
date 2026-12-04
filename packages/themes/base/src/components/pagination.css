@@ -9,7 +9,7 @@
  *     .so-pagination__list         the list — `ol`: pages and gaps in order
  *       .so-pagination-item        a page — `li`, an item of the collection
  *         .so-button               the row of a page: number or text (Button)
- *       .so-pagination__ellipsis   a gap — `li` with "…", markup of the owner
+ *       .so-pagination__ellipsis   a gap — `li` with a Popover trigger
  *     .so-pagination__next         the "forward" arrow (Button)
  *
  * One line without wrapping, as wide as its content: a container cannot
@@ -39,8 +39,7 @@
  * file is imported below `button.css`.
  *
  * The current page is `data-selected` on the wrapper of the page: a click on
- * it changes nothing, and the cursor is the default. A gap is a cell as wide
- * as a narrow page, on which nothing is pressed. A disabled component fades as
+ * it changes nothing, and the cursor is the default. The gap keeps the width of a narrow page when its picker is open. A disabled component fades as
  * a whole at its root (`disabled.css`); pages and arrows are disabled with it
  * and do not fade a second time under the faded root.
  *
@@ -204,4 +203,94 @@
 		--so-pagination-spacing-scale,
 		var(--so-control-scale-normal, 1)
 	);
+}
+
+.so-pagination__ellipsis > .so-popover {
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+.so-pagination__ellipsis-trigger.so-button {
+	inline-size: 100%;
+	min-inline-size: 0;
+	block-size: 100%;
+	padding-inline: 0;
+}
+
+.so-pagination__picker {
+	display: grid;
+	gap: 0.5rem;
+	box-sizing: border-box;
+	inline-size: min(13rem, calc(100vw - 2rem));
+	padding: 0.25rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.so-pagination__picker-heading,
+.so-pagination__picker-arrows,
+.so-pagination__picker-jump {
+	display: flex;
+	align-items: center;
+	gap: 0.375rem;
+}
+
+.so-pagination__picker-heading {
+	justify-content: space-between;
+	font-size: 0.8125rem;
+}
+
+.so-pagination__picker-heading > :last-child {
+	white-space: nowrap;
+}
+
+.so-pagination__picker-pages {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(2.75rem, 100%), 1fr));
+	gap: 0.125rem;
+}
+
+.so-pagination__picker-page.so-button {
+	min-inline-size: 0;
+	padding-inline: 0.125rem;
+}
+
+.so-pagination__picker-page .so-button__text {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.so-pagination__picker-arrows {
+	justify-content: end;
+}
+
+.so-pagination__picker-arrows[hidden] {
+	display: none;
+}
+
+.so-pagination__picker-arrows > [data-unavailable='true'] {
+	opacity: 0.55;
+	cursor: default;
+}
+
+.so-pagination__picker-jump {
+	padding-block-start: 0.5rem;
+	border-block-start: 1px solid;
+}
+
+.so-pagination__picker-jump-label {
+	font-size: 0.8125rem;
+}
+
+.so-pagination__picker-field {
+	flex: 1;
+	min-inline-size: 0;
+}
+
+.so-pagination__picker-prev .so-icon {
+	scale: calc(-1 * var(--so-dir-sign)) 1;
+}
+
+.so-pagination__picker-next .so-icon,
+.so-pagination__picker-go .so-icon {
+	scale: var(--so-dir-sign) 1;
 }

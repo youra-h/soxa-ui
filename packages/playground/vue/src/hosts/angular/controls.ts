@@ -886,6 +886,7 @@ export class DatePickerPreview implements TFixture {
 				[pageSize]="pageSize()"
 				[pages]="pages()"
 				[middleCount]="middleCount()"
+				[pickerPageSize]="pickerPageSize()"
 				[aria_label]="aria_label()"
 				[aria_labelledBy]="aria_labelledBy()"
 				[aria_describedBy]="aria_describedBy()"
@@ -909,6 +910,7 @@ export class PaginationPreview implements TFixture {
 	readonly pageSize = input<TPaginationComponent['pageSize']>()
 	readonly pages = input<TPaginationComponent['pages']>()
 	readonly middleCount = input<TPaginationComponent['middleCount']>()
+	readonly pickerPageSize = input<TPaginationComponent['pickerPageSize']>()
 	readonly aria_label = input<TPaginationComponent['aria_label']>()
 	readonly aria_labelledBy = input<TPaginationComponent['aria_labelledBy']>()
 	readonly aria_describedBy = input<TPaginationComponent['aria_describedBy']>()

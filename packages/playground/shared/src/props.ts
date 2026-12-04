@@ -336,6 +336,8 @@ const OWN: Record<string, Record<string, string>> = {
 		value: 'Ключ текущей страницы: номер, у текстовых страниц — их value. Страницы с таким ключом нет — текущей нет, обе стрелки выключены',
 		total: 'Сколько всего элементов листают. Страниц — total / pageSize с округлением вверх, но не меньше одной',
 		pageSize: 'Сколько элементов на странице',
+		pickerPageSize:
+			'Максимум страниц в одной группе. Нажмите на многоточие в превью, чтобы открыть окно и проверить листание',
 		middleCount:
 			'Сколько страниц стоит в середине, вокруг текущей. Ещё видны первая и последняя, а между ними и серединой — многоточие или одна страница на его месте: ряд при листании не меняет длины. Прижимается к 0…страниц − 2',
 	},
@@ -805,6 +807,7 @@ const GROUPED = { items: GROUPED_ITEMS, groups: PRODUCE_GROUPS }
  */
 export const PRESETS: Record<string, Record<string, Record<string, unknown>>> = {
 	'date-picker': { mode: { clearable: true } },
+	pagination: { pickerPageSize: { total: 1087, pageSize: 1, value: 5, middleCount: 1 } },
 	'code-block': {
 		snippets: { code: '' },
 		variant: { code: '', snippets: INSTALL_SNIPPETS },

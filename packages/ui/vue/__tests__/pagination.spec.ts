@@ -16,12 +16,14 @@ import { LocaleProvider, Pagination } from '@soxa-ui/vue'
 import { TPagination } from '@soxa-ui/core'
 import { arEG, ruRU } from '@soxa-ui/plugins'
 import type { IPaginationItem, TPaginationValue } from '@soxa-ui/core'
+import { hydrate, unmountHydrated } from './hydrate'
 
 let wrapper: ReturnType<typeof mount> | null = null
 
 afterEach(() => {
 	wrapper?.unmount()
 	wrapper = null
+	unmountHydrated()
 	document.body.innerHTML = ''
 })
 
@@ -359,16 +361,13 @@ describe('локаль поддерева', () => {
 })
 
 describe('серверный рендер', () => {
-	const app = () =>
-		createSSRApp({
-			render: () =>
-				h(LocaleProvider, { locale: ruRU }, () =>
-					h(Pagination, { total: 100, value: 5, aria_label: 'Страницы' }),
-				),
-		})
+	const tree = () =>
+		h(LocaleProvider, { locale: ruRU }, () =>
+			h(Pagination, { total: 100, value: 5, aria_label: 'Страницы' }),
+		)
 
 	it('окно, текущая и имена — уже в разметке сервера', async () => {
-		const html = await renderToString(app())
+		const html = await renderToString(createSSRApp({ render: tree }))
 		const container = document.createElement('div')
 
 		container.innerHTML = html
@@ -381,22 +380,11 @@ describe('серверный рендер', () => {
 	})
 
 	it('гидратация — без расхождений', async () => {
-		const html = await renderToString(app())
-		const container = document.createElement('div')
-		const warnings: string[] = []
+		const { client, warnings } = await hydrate(tree)
 
-		container.innerHTML = html
-		document.body.append(container)
-
-		const client = app()
-
-		client.config.warnHandler = (message) => warnings.push(message)
-		client.mount(container)
 		await nextTick()
 
 		expect(warnings).toEqual([])
-		expect(row(container)).toBe('1 … 4 [5] 6 … 10')
-
-		client.unmount()
+		expect(row(client)).toBe('1 … 4 [5] 6 … 10')
 	})
 })

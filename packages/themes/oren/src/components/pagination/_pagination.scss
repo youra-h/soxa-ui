@@ -38,6 +38,12 @@
 // Нулевая специфичность, как у базового вида Button.
 :where(.so-pagination__prev),
 :where(.so-pagination__next),
+:where(
+	.so-pagination__ellipsis-trigger,
+	.so-pagination__picker-page,
+	.so-pagination__picker-prev,
+	.so-pagination__picker-next
+),
 :where(.so-pagination-item > .so-button) {
 	@include button.button-view('plain');
 }
@@ -107,10 +113,12 @@
 	}
 }
 
-// Пропуск — приглушённым текстом: на нём ничего не нажимают, и выглядеть
-// кнопкой он не должен. Многоточие стоит на линии цифр, как в строке текста.
-.so-pagination__ellipsis {
-	@apply text-so-neutral-500;
+.so-pagination__picker-heading {
+	@apply text-so-neutral-600;
+}
+
+.so-pagination__picker-jump {
+	@apply border-so-neutral-300;
 }
 
 // Стрелка смотрит в свою сторону. Роль в контракте иконок одна — `arrowRight`,

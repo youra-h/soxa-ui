@@ -86,7 +86,7 @@ export const COMPONENTS: Readonly<Record<string, readonly string[]>> = {
 	tree: ['icon', 'button', 'tree'],
 	menu: ['icon', 'button', 'group', 'anchored', 'place', 'menu'],
 	'number-input': ['icon', 'button', 'number-input'],
-	pagination: ['icon', 'button', 'pagination'],
+	pagination: [...POPOVER, 'input', 'pagination'],
 	popover: POPOVER,
 	guide: ['icon', 'button', 'modal', 'guide'],
 	'progress-linear': ['progress-linear'],

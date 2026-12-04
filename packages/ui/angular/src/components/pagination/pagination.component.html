@@ -42,10 +42,134 @@
 				}
 			</li>
 		} @else {
-			<!--
-				Пропуск — не кнопка: на нём ничего не нажимают, и фокуса у него нет.
-			-->
-			<li class="so-pagination__ellipsis">…</li>
+			<li class="so-pagination__ellipsis">
+				@if (cell.picker; as picker) {
+					<div
+						so-popover
+						embedded="pagination.picker"
+						[ctrl]="picker.popover"
+						[aria_label]="picker.name"
+					>
+						<ng-template
+							slot="trigger"
+							let-triggerAria="triggerAria"
+							let-triggerDataset="triggerDataset"
+						>
+							<button
+								so-button
+								embedded="pagination.ellipsis"
+								type="button"
+								class="so-pagination__ellipsis-trigger"
+								[size]="state()['size']"
+								[variant]="state()['variant']"
+								[disabled]="state()['disabled']"
+								[aria_label]="picker.name"
+								[so-attributes]="{ ...triggerAria, ...triggerDataset }"
+								[text]="'…'"
+							></button>
+						</ng-template>
+						<ng-template slot="default">
+							<div class="so-pagination__picker">
+								<div class="so-pagination__picker-heading">
+									<span [textContent]="picker.labels.hiddenPages"></span>
+									<span
+										aria-live="polite"
+										aria-atomic="true"
+										[textContent]="picker.range"
+									></span>
+								</div>
+								<div class="so-pagination__picker-pages">
+									@for (page of picker.pages; track page.position) {
+										<button
+											so-button
+											embedded="pagination.picker-page"
+											type="button"
+											class="so-pagination__picker-page"
+											[so-attributes]="{ ...page.aria, ...page.dataset }"
+											[text]="page.text"
+											(click)="picker.choose(page.position)"
+										></button>
+									}
+								</div>
+								@if (picker.paged) {
+									<div class="so-pagination__picker-arrows">
+										<button
+											so-button
+											embedded="pagination.picker-prev"
+											type="button"
+											class="so-pagination__picker-prev"
+											[so-attributes]="{
+												...picker.prevButton.aria,
+												...picker.prevButton.dataset,
+											}"
+											(click)="picker.prev()"
+										>
+											<svg
+												so-icon
+												embedded="pagination.picker-prev-icon"
+												so-role-icon="arrowRight"
+											></svg>
+										</button>
+										<button
+											so-button
+											embedded="pagination.picker-next"
+											type="button"
+											class="so-pagination__picker-next"
+											[so-attributes]="{
+												...picker.nextButton.aria,
+												...picker.nextButton.dataset,
+											}"
+											(click)="picker.next()"
+										>
+											<svg
+												so-icon
+												embedded="pagination.picker-next-icon"
+												so-role-icon="arrowRight"
+											></svg>
+										</button>
+									</div>
+								}
+								<form
+									class="so-pagination__picker-jump"
+									(submit)="submitPaginationPage($event, picker)"
+								>
+									<span
+										class="so-pagination__picker-jump-label"
+										aria-hidden="true"
+										[textContent]="picker.labels.jumpLabel"
+									></span>
+									<div
+										so-input
+										embedded="pagination.picker-input"
+										class="so-pagination__picker-field"
+										name="page"
+										size="sm"
+										inputmode="numeric"
+										type="number"
+										[aria_label]="picker.labels.jump"
+									></div>
+									<button
+										so-button
+										embedded="pagination.picker-go"
+										type="button"
+										class="so-pagination__picker-go"
+										(click)="requestPaginationPage($event)"
+										[aria_label]="picker.labels.jump"
+									>
+										<svg
+											so-icon
+											embedded="pagination.picker-go-icon"
+											so-role-icon="arrowRight"
+										></svg>
+									</button>
+								</form>
+							</div>
+						</ng-template>
+					</div>
+				} @else {
+					<span [textContent]="'…'"></span>
+				}
+			</li>
 		}
 	}
 </ol>

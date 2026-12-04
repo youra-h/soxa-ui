@@ -118,14 +118,17 @@ describe('разметка', () => {
 		expect(findAll('[aria-current]')).toHaveLength(1)
 	})
 
-	it('пропуск — многоточие текстом, без кнопки и остановки', () => {
+	it('each gap has a button labelled with its hidden range', () => {
 		mount(() => <Pagination total={100} value={5} />)
 
 		const gaps = findAll('.so-pagination__ellipsis')
 
 		expect(gaps.map((gap) => gap.localName)).toEqual(['li', 'li'])
 		expect(gaps.map((gap) => gap.textContent)).toEqual(['…', '…'])
-		expect(gaps.every((gap) => gap.children.length === 0)).toBe(true)
+		expect(gaps.map((gap) => gap.querySelector('button')?.getAttribute('aria-label'))).toEqual([
+			'Hidden pages 2–3',
+			'Hidden pages 7–9',
+		])
 	})
 
 	it('стрелки: имена от локали, type="button", без вида', () => {

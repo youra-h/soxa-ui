@@ -1,10 +1,17 @@
 <script lang="ts">
+import { requestPaginationPage, submitPaginationPage } from '@soxa-ui/plugins'
+import { Popover } from '../popover'
 import { Button } from '../button'
 import { Icon } from '../icon'
+import { Input } from '../input'
 import { PaginationItem } from './item'
 import SetupPagination from './setup.component'
 
-export default { ...SetupPagination, components: { Button, Icon, PaginationItem } }
+export default {
+	...SetupPagination,
+	components: { Button, Icon, Input, PaginationItem, Popover },
+	methods: { requestPaginationPage, submitPaginationPage },
+}
 </script>
 
 <template>
@@ -80,12 +87,112 @@ export default { ...SetupPagination, components: { Button, Icon, PaginationItem 
 				</PaginationItem>
 				<PaginationItem v-else-if="cell.kind === 'item'" :ctrl="cell.item" />
 
-				<!--
-					A gap is neither a button nor an icon: nothing is pressed on it, and
-					it has no focus. The ellipsis is text. The theme gives the cell the
-					width of a narrow page.
-				-->
-				<li v-else class="so-pagination__ellipsis">…</li>
+				<li v-else class="so-pagination__ellipsis">
+					<Popover
+						v-if="cell.picker"
+						:key="cell.picker.popover.uid"
+						embedded="pagination.picker"
+						:ctrl="cell.picker.popover"
+						:aria_label="cell.picker.name"
+					>
+						<template #trigger="{ triggerAria, triggerDataset }">
+							<Button
+								embedded="pagination.ellipsis"
+								type="button"
+								class="so-pagination__ellipsis-trigger"
+								:size="size"
+								:variant="variant"
+								:disabled="disabled"
+								:aria_label="cell.picker.name"
+								v-bind="{ ...triggerAria, ...triggerDataset }"
+								>…</Button
+							>
+						</template>
+
+						<div class="so-pagination__picker">
+							<div class="so-pagination__picker-heading">
+								<span>{{ cell.picker.labels.hiddenPages }}</span>
+								<span aria-live="polite" aria-atomic="true">{{
+									cell.picker.range
+								}}</span>
+							</div>
+							<div class="so-pagination__picker-pages">
+								<Button
+									v-for="page in cell.picker.pages"
+									:key="page.position"
+									embedded="pagination.picker-page"
+									type="button"
+									class="so-pagination__picker-page"
+									v-bind="{ ...page.aria, ...page.dataset }"
+									@click="cell.picker.choose(page.position)"
+									>{{ page.text }}</Button
+								>
+							</div>
+							<div v-if="cell.picker.paged" class="so-pagination__picker-arrows">
+								<Button
+									embedded="pagination.picker-prev"
+									type="button"
+									class="so-pagination__picker-prev"
+									v-bind="{
+										...cell.picker.prevButton.aria,
+										...cell.picker.prevButton.dataset,
+									}"
+									@click="cell.picker.prev()"
+								>
+									<Icon
+										embedded="pagination.picker-prev-icon"
+										:tag="arrowIconTag"
+									/>
+								</Button>
+								<Button
+									embedded="pagination.picker-next"
+									type="button"
+									class="so-pagination__picker-next"
+									v-bind="{
+										...cell.picker.nextButton.aria,
+										...cell.picker.nextButton.dataset,
+									}"
+									@click="cell.picker.next()"
+								>
+									<Icon
+										embedded="pagination.picker-next-icon"
+										:tag="arrowIconTag"
+									/>
+								</Button>
+							</div>
+							<form
+								class="so-pagination__picker-jump"
+								@submit="submitPaginationPage($event, cell.picker)"
+							>
+								<span class="so-pagination__picker-jump-label" aria-hidden="true">{{
+									cell.picker.labels.jumpLabel
+								}}</span>
+								<Input
+									embedded="pagination.picker-input"
+									class="so-pagination__picker-field"
+									name="page"
+									size="sm"
+									inputmode="numeric"
+									type="number"
+									:aria_label="cell.picker.labels.jump"
+								/>
+								<Button
+									embedded="pagination.picker-go"
+									type="button"
+									class="so-pagination__picker-go"
+									@click="requestPaginationPage"
+									:aria_label="cell.picker.labels.jump"
+								>
+									<Icon
+										embedded="pagination.picker-go-icon"
+										:tag="arrowIconTag"
+									/>
+								</Button>
+							</form>
+						</div>
+					</Popover>
+					<template v-else>…</template>
+				</li>
 			</template>
 		</ol>
 

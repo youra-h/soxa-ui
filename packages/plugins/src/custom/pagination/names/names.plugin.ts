@@ -15,5 +15,7 @@ export class TPaginationNamesPlugin extends TNamesPlugin<IPagination> {
 	protected override _name(owner: IPagination, translations: TTranslations): void {
 		owner.prevAria.add('aria-label', translations.pagination.prev)
 		owner.nextAria.add('aria-label', translations.pagination.next)
+
+		owner.pickerLabels = translations.pagination
 	}
 }

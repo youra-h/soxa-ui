@@ -1,12 +1,14 @@
 import { TValueControl } from '../../base/value-control'
 import type { TDefaultValues } from '../../base/component'
 import { DEFAULT_LOCALE, TAria } from '../../../common'
+import { DEFAULT_PICKER_PAGE_SIZE } from './picker'
 import { pageCount, pageKey, pagePosition, samePages } from './window'
 import type {
 	IPagination,
 	IPaginationProps,
 	TPaginationEvents,
 	TPaginationPage,
+	TPaginationPickerLabels,
 	TPaginationValue,
 } from './types'
 
@@ -47,22 +49,28 @@ export default class TPagination
 	static override baseClass = 'so-pagination'
 
 	static defaultValues: typeof TValueControl.defaultValues &
-		TDefaultValues<IPaginationProps, 'total' | 'pageSize' | 'middleCount' | 'locale', 'pages'> =
-		{
-			...TValueControl.defaultValues,
-			value: 1,
-			total: 0,
-			pageSize: 10,
-			pages: undefined,
-			middleCount: 3,
-			locale: DEFAULT_LOCALE,
-			tag: 'nav',
-		}
+		TDefaultValues<
+			IPaginationProps,
+			'total' | 'pageSize' | 'middleCount' | 'pickerPageSize' | 'locale',
+			'pages'
+		> = {
+		...TValueControl.defaultValues,
+		value: 1,
+		total: 0,
+		pageSize: 10,
+		pages: undefined,
+		middleCount: 3,
+		pickerPageSize: DEFAULT_PICKER_PAGE_SIZE,
+		locale: DEFAULT_LOCALE,
+		tag: 'nav',
+	}
 
 	protected _total: number
 	protected _pageSize: number
 	protected _pages: TPaginationPage[] | undefined
 	protected _middleCount: number
+	protected _pickerPageSize: number
+	protected _pickerLabels: Partial<TPaginationPickerLabels> | undefined
 	protected _locale: string
 	protected _prevAria: TAria
 	protected _nextAria: TAria
@@ -76,6 +84,7 @@ export default class TPagination
 		this._pageSize = props.pageSize ?? ctor.defaultValues.pageSize
 		this._pages = props.pages ?? ctor.defaultValues.pages
 		this._middleCount = props.middleCount ?? ctor.defaultValues.middleCount
+		this._pickerPageSize = props.pickerPageSize ?? ctor.defaultValues.pickerPageSize
 		this._locale = props.locale ?? ctor.defaultValues.locale
 
 		this._prevAria = new TAria()
@@ -146,6 +155,32 @@ export default class TPagination
 		this.events.emit('change:middleCount', { newValue: value, oldValue: oldMiddleCount })
 	}
 
+	get pickerPageSize(): number {
+		return this._pickerPageSize
+	}
+
+	set pickerPageSize(value: number) {
+		const oldValue = this._pickerPageSize
+
+		if (Object.is(oldValue, value)) return
+
+		this._pickerPageSize = value
+		this.events.emit('change:pickerPageSize', { newValue: value, oldValue })
+	}
+
+	get pickerLabels(): Partial<TPaginationPickerLabels> | undefined {
+		return this._pickerLabels
+	}
+
+	set pickerLabels(value: Partial<TPaginationPickerLabels> | undefined) {
+		const oldValue = this._pickerLabels
+
+		if (oldValue === value) return
+
+		this._pickerLabels = value
+		this.events.emit('change:pickerLabels', { newValue: value, oldValue })
+	}
+
 	get locale(): string {
 		return this._locale
 	}
@@ -214,6 +249,7 @@ export default class TPagination
 			pageSize: this._pageSize,
 			pages: this._pages,
 			middleCount: this._middleCount,
+			pickerPageSize: this._pickerPageSize,
 			locale: this._locale,
 		}
 	}

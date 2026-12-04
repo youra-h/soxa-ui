@@ -35,6 +35,7 @@ export const PaginationInputNames = [
 	'pageSize',
 	'pages',
 	'middleCount',
+	'pickerPageSize',
 	'aria_label',
 	'aria_labelledBy',
 	'aria_describedBy',
@@ -51,6 +52,7 @@ export const PaginationOutputNames = [
 	'soChangePageSize',
 	'soChangePages',
 	'soChangeMiddleCount',
+	'soChangePickerPageSize',
 	'soChangeLocale',
 	'soActionPress',
 	'soActionClick',
@@ -73,6 +75,7 @@ export const PaginationOutputNames = [
 	'pageSizeChange',
 	'pagesChange',
 	'middleCountChange',
+	'pickerPageSizeChange',
 	'aria_labelChange',
 	'aria_labelledByChange',
 	'aria_describedByChange',
@@ -95,6 +98,7 @@ export const PaginationOutputNames = [
 		'pageSize',
 		'pages',
 		'middleCount',
+		'pickerPageSize',
 		'aria_label',
 		'aria_labelledBy',
 		'aria_describedBy',
@@ -137,6 +141,7 @@ export abstract class TPaginationSurface<TInstance extends IEntity> extends TVie
 	declare pageSize: TInputValue<typeof descriptor, 'pageSize'>
 	declare pages: TInputValue<typeof descriptor, 'pages'>
 	declare middleCount: TInputValue<typeof descriptor, 'middleCount'>
+	declare pickerPageSize: TInputValue<typeof descriptor, 'pickerPageSize'>
 	declare aria_label: TInputValue<typeof descriptor, 'aria_label'>
 	declare aria_labelledBy: TInputValue<typeof descriptor, 'aria_labelledBy'>
 	declare aria_describedBy: TInputValue<typeof descriptor, 'aria_describedBy'>
@@ -162,6 +167,10 @@ export abstract class TPaginationSurface<TInstance extends IEntity> extends TVie
 	declare readonly soChangePageSize: TOutputEmitter<typeof descriptor, 'change:pageSize'>
 	declare readonly soChangePages: TOutputEmitter<typeof descriptor, 'change:pages'>
 	declare readonly soChangeMiddleCount: TOutputEmitter<typeof descriptor, 'change:middleCount'>
+	declare readonly soChangePickerPageSize: TOutputEmitter<
+		typeof descriptor,
+		'change:pickerPageSize'
+	>
 	declare readonly soChangeLocale: TOutputEmitter<typeof descriptor, 'change:locale'>
 	declare readonly soElementReady: TOutputEmitter<typeof descriptor, 'element:ready'>
 	declare readonly soElementRemoved: TOutputEmitter<typeof descriptor, 'element:removed'>
@@ -192,6 +201,7 @@ export abstract class TPaginationSurface<TInstance extends IEntity> extends TVie
 	declare readonly pageSizeChange: TModelEmitter<typeof descriptor, 'pageSize'>
 	declare readonly pagesChange: TModelEmitter<typeof descriptor, 'pages'>
 	declare readonly middleCountChange: TModelEmitter<typeof descriptor, 'middleCount'>
+	declare readonly pickerPageSizeChange: TModelEmitter<typeof descriptor, 'pickerPageSize'>
 	declare readonly aria_labelChange: TModelEmitter<typeof descriptor, 'aria_label'>
 	declare readonly aria_labelledByChange: TModelEmitter<typeof descriptor, 'aria_labelledBy'>
 	declare readonly aria_describedByChange: TModelEmitter<typeof descriptor, 'aria_describedBy'>

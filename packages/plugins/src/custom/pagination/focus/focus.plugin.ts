@@ -1,4 +1,4 @@
-import type { IPagination, TPaginationCollection } from '@soxa-ui/core'
+import type { IPagination, TPaginationCollection, TPaginationValue } from '@soxa-ui/core'
 import { TBasePlugin } from '../../../base'
 import type { IPluginContext } from '../../../base'
 import { TElementPlugin } from '../../element'
@@ -61,6 +61,7 @@ export class TPaginationFocusPlugin extends TBasePlugin<IPagination, TPagination
 	private _root: Element | null = null
 	private _elements: TCollectionElements | null = null
 	private _engine: TPaginationCollection | null = null
+	private _stopWaiting: (() => void) | undefined
 
 	override install(ctx: IPluginContext): void {
 		super.install(ctx)
@@ -75,13 +76,19 @@ export class TPaginationFocusPlugin extends TBasePlugin<IPagination, TPagination
 		})
 		elementPlugin?.events.on('removed', () => {
 			this._root = null
+			this._stopWaiting?.()
 		})
 
 		// Коллекция привязывается после install — ждём момент привязки
 		ctx.get(TCollectionBundlesPlugin)?.events.on(
 			'engine:bound',
 			(engine: TPaginationCollection) => {
+				this._engine?.extensions.pagination.events.off(
+					'picker:choose',
+					this._onPickerChoose,
+				)
 				this._engine = engine
+				engine.extensions.pagination.events.on('picker:choose', this._onPickerChoose)
 			},
 		)
 
@@ -98,9 +105,39 @@ export class TPaginationFocusPlugin extends TBasePlugin<IPagination, TPagination
 		this._owner = null
 		this._root = null
 		this._elements = null
+		this._engine?.extensions.pagination.events.off('picker:choose', this._onPickerChoose)
 		this._engine = null
+		this._stopWaiting?.()
 
 		super.destroy()
+	}
+
+	/** A jump can replace its own ellipsis. Focus the new page when its button mounts. */
+	private readonly _onPickerChoose = (value: TPaginationValue): void => {
+		this._stopWaiting?.()
+
+		const { _owner: owner, _root: root, _engine: engine, _elements: elements } = this
+
+		if (!owner || !root || !engine?.extensions.batch.items.some((item) => item.value === value))
+			return
+
+		const document = root.ownerDocument
+		const active = document.activeElement
+		const focus = (): boolean => {
+			if (owner.value !== value || !root.isConnected || owner.disabled) return true
+
+			const current = document.activeElement
+			if (current !== active && current !== document.body) return true
+
+			const button = currentButtonOf(owner, engine, elements)
+
+			if (!button) return false
+
+			button.focus({ preventScroll: true })
+			return true
+		}
+
+		if (!focus()) this._stopWaiting = elements?.waitFor(focus)
 	}
 
 	/** Стрелка под фокусом погасла — фокус на кнопку текущей страницы. */
