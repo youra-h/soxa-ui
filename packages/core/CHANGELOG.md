@@ -1,5 +1,11 @@
 # @soxa-ui/core
 
+## 1.2.1
+
+### Patch Changes
+
+- fcb7f67: Open a keyboard-accessible page picker from Pagination ellipses. Use `pickerPageSize` to limit each group of hidden pages, or enter a page number to jump directly to it.
+
 ## 1.2.0
 
 ### Minor Changes

@@ -1,5 +1,17 @@
 # @soxa-ui/theme-oren
 
+## 0.8.1
+
+### Patch Changes
+
+- fcb7f67: Open a keyboard-accessible page picker from Pagination ellipses. Use `pickerPageSize` to limit each group of hidden pages, or enter a page number to jump directly to it.
+- Updated dependencies [ff476ff]
+- Updated dependencies [fcb7f67]
+- Updated dependencies [f94ddbb]
+  - @soxa-ui/theme-base@0.8.0
+  - @soxa-ui/core@1.2.1
+  - @soxa-ui/setup@1.2.1
+
 ## 0.8.0
 
 ### Minor Changes
