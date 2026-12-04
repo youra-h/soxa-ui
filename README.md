@@ -21,8 +21,7 @@ render it in Vue, React, Angular, Svelte, Solid and Web Components.**
 > breaking changes require an explicit owner decision and migration guidance.
 > Components, themes and icon packs have independent releases; compatible fixes use patch versions.
 
-The [Soxa UI CLI](packages/cli/README.md) has its own release for adding editable
-component templates to an existing project.
+Use the [Soxa UI CLI](#add-components-with-the-cli) to add editable component templates to your project.
 
 ## What it is
 
@@ -103,6 +102,42 @@ and the icons at the application entry point, as shown below.
 
 Use the component packages at `1.2.0`, Theme Base at `0.7.3`, Oren at `0.8.0`, and Burg at
 `0.3.0`. Use `0.3.5` for either icon pack. See the [1.2.0 upgrade guide](docs/upgrade/1.2.0.md).
+
+## Add components with the CLI
+
+The CLI copies editable templates into an existing project with a Soxa UI adapter in the `^1.2.0`
+range. It supports Vue, React, Angular, Svelte, Solid and Web Components. The templates use the
+adapter for behavior and your app's theme for styling, including the default `variant` and `view`.
+
+Run these commands from the directory containing your project's `package.json`. `npx` uses the CLI
+package from npm.
+
+```sh
+npx @soxa-ui/cli list
+npx @soxa-ui/cli add button
+npx @soxa-ui/cli add checkbox
+```
+
+The CLI detects the adapter from `package.json`. If your project declares multiple Soxa adapters,
+select one explicitly, for example `npx @soxa-ui/cli add button --framework vue`.
+
+Templates go in `src/components/ui` by default, or `src/app/components/ui` for Angular. To change the
+directory and names, create `soxa.json` next to `package.json` before running `add`.
+
+```json
+{
+  "componentsDir": "src/shared/ui",
+  "componentPrefix": "App",
+  "importPrefix": "Base"
+}
+```
+
+With this configuration in Vue, `add button` creates `src/shared/ui/AppButton.vue` and aliases the
+adapter button as `BaseButton` inside it. From `src/App.vue`, use
+`import AppButton from './shared/ui/AppButton.vue'` and render `<AppButton>Save</AppButton>`. Edit the
+generated file as part of your app. Running `add` again preserves existing files.
+
+See the [CLI package README](packages/cli/README.md) for framework-specific exports and naming rules.
 
 ## Compatibility and support
 
