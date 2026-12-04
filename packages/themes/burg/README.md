@@ -154,6 +154,11 @@ npm run test:theme
 
 View choices are available through the optional named views export from
 @soxa-ui/theme-burg/views. Each component has its own catalogue entry. Button,
-ToggleButton and ItemRow now support none: a transparent surface and border in
+ToggleButton, ToggleGroup items and ItemRow support none: a transparent surface and border in
 rest, hover and selected states, with the keyboard focus indicator preserved.
 The ordinary setup import does not load this catalogue into the application.
+
+ToggleGroup passes its view to each item, which renders the shared
+so-button--view-* modifier. Filled, outlined, plain and none change the segments;
+the group's outer frame and background stay the same. In particular, none removes
+the segment surfaces, including selected segments, while retaining keyboard focus.

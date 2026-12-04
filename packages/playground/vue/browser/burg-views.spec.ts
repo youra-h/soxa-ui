@@ -1,7 +1,8 @@
 ﻿import { expect, it } from 'vitest'
 import { commands, userEvent } from 'vitest/browser'
-import { h } from 'vue'
-import { Button, ToggleButton, ListBox, Tags } from '@soxa-ui/vue'
+import { h, nextTick } from 'vue'
+import { TToggleGroup } from '@soxa-ui/core'
+import { Button, ToggleButton, ToggleGroup, ListBox, Tags } from '@soxa-ui/vue'
 import { find, style } from './colors'
 import { render } from './render'
 import '@soxa-ui/theme-burg'
@@ -79,5 +80,72 @@ it.each(['burg', 'burg-dark'])(
 		check()
 		await userEvent.hover(row)
 		check()
+	},
+)
+
+it.each(['burg', 'burg-dark'])(
+	'applies every ToggleGroup view to its segments while retaining the outer frame in %s',
+	async (theme) => {
+		const ctrl = new TToggleGroup({ view: 'filled' })
+		const scene = render({
+			render: () =>
+				h('div', { 'data-so-theme': theme }, [
+					h(ToggleGroup, { ctrl, mode: 'single' }, () => [
+						h(ToggleGroup.Item, { value: 'first', text: 'First' }),
+						h(ToggleGroup.Item, { value: 'second', text: 'Second' }),
+					]),
+				]),
+		})
+		const group = find('.so-toggle-group', scene)
+		const first = find('.so-toggle-group-item', group)
+		const second = find('.so-toggle-group-item + .so-toggle-group-item', group)
+		await userEvent.click(first)
+		await expect.poll(() => first.getAttribute('aria-pressed')).toBe('true')
+		const frame = () => [
+			style(group).backgroundColor,
+			style(group).borderTopColor,
+			style(group).borderTopWidth,
+		]
+		const originalFrame = frame()
+		const appearance = (element: HTMLElement) => [
+			style(element, '::after').backgroundColor,
+			style(element, '::after').borderTopColor,
+		]
+		const idle: Record<string, string[]> = {}
+		for (const view of ['filled', 'outlined', 'plain', 'none'] as const) {
+			ctrl.view = view
+			await nextTick()
+			for (const item of [first, second])
+				expect(item.classList.contains('so-button--view-' + view)).toBe(true)
+			expect(frame()).toEqual(originalFrame)
+			idle[view] = appearance(second)
+		}
+		expect(idle.filled[0]).not.toBe(transparent)
+		expect(idle.outlined[0]).toBe(transparent)
+		expect(idle.outlined[1]).not.toBe(transparent)
+		expect(idle.plain).toEqual([transparent, transparent])
+		expect(idle.none).toEqual([transparent, transparent])
+		expect(appearance(first)).toEqual([transparent, transparent])
+		await userEvent.hover(first)
+		expect(appearance(first)).toEqual([transparent, transparent])
+		await commands.mouseDown()
+		try {
+			expect(appearance(first)).toEqual([transparent, transparent])
+		} finally {
+			await commands.mouseUp()
+		}
+		// Unlike none, plain still highlights an unselected segment on hover.
+		ctrl.view = 'plain'
+		await nextTick()
+		await userEvent.hover(second)
+		expect(appearance(second)[0]).not.toBe(transparent)
+		ctrl.view = 'none'
+		await nextTick()
+		expect(appearance(second)).toEqual([transparent, transparent])
+		first.focus()
+		await userEvent.keyboard('{ArrowRight}')
+		await expect.poll(() => document.activeElement).toBe(second)
+		expect(second.matches(':focus-visible')).toBe(true)
+		expect(style(second).outlineStyle).toBe('solid')
 	},
 )
