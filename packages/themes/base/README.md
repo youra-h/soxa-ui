@@ -465,8 +465,12 @@ padding shorthand; `--so-alert-body-gap` overrides only the title-to-description
 
 ## Button press effect
 
-Visual themes can read `--so-button-press-effect` to move the Button face down
-with `translateY(...)` or narrow it with `scaleX(...)`. Set `none` to cancel an
-inherited effect. Apply the effect while pressed under the library's motion
-policy. Keep the hit target stationary so a press at the edge can still activate
-the button on release. Theme Base leaves the setting unset.
+Set `--so-button-press-effect` on a Button, a container, or a theme boundary.
+Use `translateY(1px)` to move the content down, `scaleX(0.97)` to narrow it
+toward the center, or `none` to cancel an inherited effect. Theme Base leaves
+the setting unset by default.
+
+Theme Base applies the transform to the direct children and `::after` while the
+Button is pressed and the Soxa motion policy allows it. A theme can draw the
+moving surface on `::after`, as Burg does. The Button root keeps its position
+so a press at the edge can still activate it on release.

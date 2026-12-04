@@ -60,6 +60,24 @@
 	cursor: pointer;
 }
 
+/* Move the content and the optional theme surface while the hit target stays in place. */
+@media (prefers-reduced-motion: no-preference) {
+	:where(:root:not([data-so-motion='reduce']))
+		:where(.so-button:active:not([data-disabled='true'])) {
+		&::after,
+		& > :where(*) {
+			transform: var(--so-button-press-effect, revert-layer);
+		}
+	}
+}
+
+:where(:root[data-so-motion='full']) :where(.so-button:active:not([data-disabled='true'])) {
+	&::after,
+	& > :where(*) {
+		transform: var(--so-button-press-effect, revert-layer);
+	}
+}
+
 /* Область текста — блок, растущий на всё место между слотами. Строчное
  * содержимое области (текст) двигает `text-align`, блочное — нет, а иконка
  * в слоте по умолчанию — блок (корень `.so-icon`, `icon.css`; `svg`

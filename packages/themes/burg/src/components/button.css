@@ -77,26 +77,6 @@
 	}
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	:where(:root:not([data-so-motion='reduce']))
-		:where([data-so-theme='burg'], [data-so-theme='burg-dark'])
-		:where(.so-button:active:not([data-disabled='true'])) {
-		&::after,
-		& > :where(*) {
-			transform: var(--so-button-press-effect, revert-layer);
-		}
-	}
-}
-
-:where(:root[data-so-motion='full'])
-	:where([data-so-theme='burg'], [data-so-theme='burg-dark'])
-	:where(.so-button:active:not([data-disabled='true'])) {
-	&::after,
-	& > :where(*) {
-		transform: var(--so-button-press-effect, revert-layer);
-	}
-}
-
 :where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
 	.so-button--view-none {
 		--so-burg-button-fill: transparent;
