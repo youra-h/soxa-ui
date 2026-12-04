@@ -7,7 +7,7 @@
     "outDir": "dist/setup",
     "rootDir": "setup",
     "paths": {
-      "@soxa-ui/theme-burg/setup": ["./setup/index.ts"]
+      "@soxa-ui/theme-burg/variants": ["./setup/variants.ts"]
     }
   },
   "include": ["setup/**/*.ts"]

@@ -8,7 +8,7 @@
     "outDir": "dist/setup",
     "rootDir": "setup",
     "paths": {
-      "@soxa-ui/theme-oren/setup": ["./setup/index.ts"]
+      "@soxa-ui/theme-oren/variants": ["./setup/variants.ts"]
     }
   },
   "include": ["setup/**/*.ts"]

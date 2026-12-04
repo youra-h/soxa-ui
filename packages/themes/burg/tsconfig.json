@@ -4,12 +4,12 @@
     "types": ["node"],
     "allowImportingTsExtensions": true,
     "paths": {
+      "@soxa-ui/theme-burg/variants": ["./setup/variants.ts"],
       "@soxa-ui/core": ["../../core/src"],
       "@soxa-ui/plugins": ["../../plugins/src"],
       "@soxa-ui/setup": ["../../setup/index.ts"],
       "@soxa-ui/theme-base/setup": ["../base/setup/index.ts"],
       "@soxa-ui/theme-burg": ["./index.d.ts"],
-      "@soxa-ui/theme-oren/setup": ["../oren/setup/index.ts"],
       "@soxa-ui/theme-burg/setup": ["./setup/index.ts"]
     }
   },

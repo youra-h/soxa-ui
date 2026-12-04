@@ -9,8 +9,7 @@ export const variants = {
 	'input-control': base,
 	'value-control': base,
 	textable: base,
-	clearable: base,
-	progress: base,
+
 	accordion: ['normal', 'accent', 'positive', 'negative', 'caution'],
 	alert: ['normal', 'accent', 'positive', 'negative', 'caution'],
 	avatar: ['normal', 'accent', 'positive', 'negative', 'caution'],

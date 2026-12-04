@@ -1,5 +1,6 @@
-import oren from '@soxa-ui/theme-oren/setup'
 /// <reference types="@soxa-ui/theme-oren" />
+
+import { variants as orenVariants } from '@soxa-ui/theme-oren/variants'
 
 import type {
 	TComponentSize,
@@ -104,7 +105,7 @@ function enumOf<TUnion extends string>() {
  */
 export const COMPONENT_SIZES = enumOf<TComponentSize>()(['sm', 'normal', 'lg', 'xl', '2xl'])
 
-export const COMPONENT_VARIANTS = enumOf<TComponentVariant>()(oren.variants.button)
+export const COMPONENT_VARIANTS = enumOf<TComponentVariant>()(orenVariants.button)
 
 /**
  * Вид кнопки — он же вид строк, которые рисует Button: у ListBox, Accordion и

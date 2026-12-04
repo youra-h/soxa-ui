@@ -29,9 +29,11 @@ and Tags support `normal`, `negative`, and `positive`. Other Burg components
 support `normal` only. Each component has its own theme variant registry, so
 its props, model property, and change events accept only its supported values.
 
-The theme object exported by `@soxa-ui/theme-burg/setup` exposes `variants`,
-the same catalogue used by the TypeScript declarations and the Playground.
-For example, `burg.variants.tabs` is `['normal']`.
+The optional `@soxa-ui/theme-burg/variants` entry exports the same catalogue used
+by the TypeScript declarations and the Playground.
+For example, `variants.tabs` is `['normal']` after
+`import { variants } from '@soxa-ui/theme-burg/variants'`. This optional tooling entry
+is separate from `./setup` and does not increase ordinary application bundles.
 
 ### Button press effect
 

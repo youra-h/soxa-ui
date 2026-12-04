@@ -4,6 +4,8 @@
     "types": ["node"],
     "noEmit": true,
     "paths": {
+      "@soxa-ui/theme-oren/variants": ["../../themes/oren/setup/variants.ts"],
+      "@soxa-ui/theme-burg/variants": ["../../themes/burg/setup/variants.ts"],
       "@soxa-ui/core": ["../../core/src"],
       "@soxa-ui/plugins": ["../../plugins/src"],
       "@soxa-ui/setup": ["../../setup/index.ts"],

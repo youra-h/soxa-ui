@@ -1,5 +1,5 @@
-import oren from '@soxa-ui/theme-oren/setup'
-import burg from '@soxa-ui/theme-burg/setup'
+import { variants as orenVariants } from '@soxa-ui/theme-oren/variants'
+import { variants as burgVariants } from '@soxa-ui/theme-burg/variants'
 import { TSplitter, type ISplitterPanelConfig } from '@soxa-ui/core'
 import type { TPropSpec } from '@soxa-ui/setup'
 import { underscorePropNaming } from '@soxa-ui/setup'
@@ -1290,7 +1290,7 @@ function themeControls(
 	theme?: string,
 ): TPropControl[] {
 	const catalogue: Readonly<Record<string, readonly string[]>> =
-		theme === 'burg' ? burg.variants : oren.variants
+		theme === 'burg' ? burgVariants : orenVariants
 	return controls.map((control) => {
 		if (control.name !== 'variant') return control
 

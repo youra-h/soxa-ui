@@ -248,8 +248,9 @@ export type TButtonView = Extract<keyof IButtonViews, string>
 Реестры вариантов отдельные у компонентов: `IButtonVariants`, `ITabsVariants`,
 `IInputVariants` и т. д. `IComponentVariants` собирает их для общих базовых
 слоёв; его расширение само по себе не задаёт варианты конкретного компонента.
-Тема хранит наборы в `variants` своего объекта и выводит из них декларации
-и варианты на стенде.
+Тема хранит наборы в отдельном экспорте `./variants` и выводит из них декларации
+и варианты на стенде. Поведение `./setup` не импортирует каталог: обычному
+приложению он не нужен в runtime.
 
 Реестры остальных свойств: `IButtonViews`, `ITabsViews`, `ICheckBoxViews`,
 `IRadioGroupViews`, `ISkeletonShapes`, `ISkeletonAnimations`. Тема дополняет

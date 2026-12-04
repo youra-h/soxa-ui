@@ -45,13 +45,6 @@
 import { defineTheme } from '@soxa-ui/setup'
 import { plugins } from './plugins'
 
-import { variants } from './variants'
-
-const theme: { name: string; readonly variants: typeof variants; plugins: typeof plugins } =
-	defineTheme({
-		variants,
-		name: 'oren',
-		plugins,
-	})
+const theme = defineTheme({ name: 'oren', plugins })
 
 export default theme

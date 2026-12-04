@@ -1,3 +1,5 @@
+import { mergeConfig } from 'vite'
+import { resolve } from 'node:path'
 // Расширение обязательно: с ним конфиг читает и нативный загрузчик Vite
 import { libConfig } from '../../../tools/vite/lib.config.ts'
 
@@ -12,9 +14,21 @@ import { libConfig } from '../../../tools/vite/lib.config.ts'
  * Декларации собирает `tsc -p tsconfig.build.json` третьим шагом скрипта
  * `build`.
  */
-export default libConfig({
-	name: '@soxa-ui/theme-oren',
-	root: import.meta.dirname,
-	entry: 'setup/index.ts',
-	outDir: 'dist/setup',
-})
+export default mergeConfig(
+	libConfig({
+		name: '@soxa-ui/theme-oren',
+		root: import.meta.dirname,
+		entry: 'setup/index.ts',
+		outDir: 'dist/setup',
+	}),
+	{
+		build: {
+			lib: {
+				entry: [
+					resolve(import.meta.dirname, 'setup/index.ts'),
+					resolve(import.meta.dirname, 'setup/variants.ts'),
+				],
+			},
+		},
+	},
+)

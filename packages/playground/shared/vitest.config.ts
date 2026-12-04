@@ -17,6 +17,14 @@ export default defineConfig({
 	},
 	resolve: {
 		alias: {
+			'@soxa-ui/theme-oren/variants': path.resolve(
+				import.meta.dirname,
+				'../../themes/oren/setup/variants.ts',
+			),
+			'@soxa-ui/theme-burg/variants': path.resolve(
+				import.meta.dirname,
+				'../../themes/burg/setup/variants.ts',
+			),
 			'@soxa-ui/theme-oren/setup': path.resolve(
 				import.meta.dirname,
 				'../../themes/oren/setup/index.ts',
