@@ -7,6 +7,7 @@ compatibility ranges in their manifests.
 
 | Upgrade                                    | Status                                                  | Guide                                      |
 | ------------------------------------------ | ------------------------------------------------------- | ------------------------------------------ |
+| CLI 0.1.0                                  | Editable templates with configurable paths and names    | [CLI adoption](./cli-0.1.0.md)             |
 | 1.2.0                                      | Component-specific theme variants                       | [Variant registries](./1.2.0.md)           |
 | Components 1.1.0 to 1.1.1                  | Angular authoring runtime and Splitter pointer feedback | [Upgrade guide](./1.1.1.md)                |
 | Oren 0.7.5 and Burg 0.2.7                  | Splitter hover delay                                    | [Upgrade guide](./theme-oren-0.7.5.md)     |

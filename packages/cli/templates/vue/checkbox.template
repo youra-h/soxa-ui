@@ -1,0 +1,20 @@
+<script setup lang="ts">
+import { CheckBox as {import}, Label as {label} } from '@soxa-ui/vue'
+
+defineProps<{
+	label: string
+	disabled?: boolean
+}>()
+
+const checked = defineModel<boolean>({ required: true })
+</script>
+
+<template>
+	<{label} :text="label">
+		<{import}
+			:value="checked"
+			:disabled="disabled"
+			@update:value="checked = $event ?? false"
+		/>
+	</{label}>
+</template>

@@ -80,6 +80,23 @@ jobs:
       - if: matrix.version != '0.3.0'
         run: npm run check:ai-docs:svelte
 
+  cli-package:
+    name: CLI package - ${{ matrix.os }} / Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, node: '22.12.0' }
+          - { os: windows-latest, node: '24' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm run test:cli
+      - run: npm run check:cli-package
+
   mcp-package:
     name: MCP package - ${{ matrix.os }} / Node ${{ matrix.node }}
     runs-on: ${{ matrix.os }}

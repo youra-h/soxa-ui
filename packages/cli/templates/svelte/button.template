@@ -1,0 +1,8 @@
+<script lang="ts">
+	import { Button as {import} } from '@soxa-ui/svelte'
+	import type { ComponentProps } from 'svelte'
+
+	let { ref = $bindable(), ...props }: ComponentProps<typeof {import}> = $props()
+</script>
+
+<{import} variant="accent" {...props} bind:ref />

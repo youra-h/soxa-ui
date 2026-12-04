@@ -9,7 +9,7 @@
 // `https://github.com/<owner>/<repo>/blob/<sha>`. `notes` previews on a release
 // branch what `release` will publish: `unpublished` lists what the branch bumped.
 
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import {
@@ -24,6 +24,7 @@ import {
 	packagesOfPlan,
 	assertPlannedUnpublished,
 	registryVersion,
+	selectPublishPlan,
 	withChangelogs,
 } from './release-notes.mjs'
 
@@ -33,6 +34,7 @@ const USAGE = [
 	'node tools/release-notes/cli.mjs unpublished',
 	'node tools/release-notes/cli.mjs planned',
 	'node tools/release-notes/cli.mjs channel',
+	'node tools/release-notes/cli.mjs restrict-publish-plan <file>',
 	'node tools/release-notes/cli.mjs notes <links>',
 	'node tools/release-notes/cli.mjs release <links> <sha>',
 ].join('\n')
@@ -87,12 +89,20 @@ function run(command, args) {
 		for (const pkg of planned()) console.log(pkg.name + '@' + pkg.version)
 		return 0
 	}
+	if (command === 'restrict-publish-plan' && args.length === 1) {
+		const [file] = args
+		const candidate = JSON.parse(readFileSync(file, 'utf8'))
+		const selected = selectPublishPlan(planned(), candidate)
+		writeFileSync(file, JSON.stringify(selected, null, 2) + '\n')
+		return 0
+	}
 	if (command === 'unpublished' && args.length === 0) {
 		const approved = planned()
 		const missing = unpublishedOf(npmPackages(ROOT), view)
 		assertPlannedUnpublished(approved, missing)
-		for (const { name, version } of missing) {
-			console.log(`${name}@${version}`)
+		const missingNames = new Set(missing.map((pkg) => pkg.name))
+		for (const { name, version } of approved) {
+			if (missingNames.has(name)) console.log(`${name}@${version}`)
 		}
 
 		return 0

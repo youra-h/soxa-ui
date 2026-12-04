@@ -1,0 +1,22 @@
+<script setup lang="ts">
+import { Button as {import}, type ButtonProps } from '@soxa-ui/vue'
+
+defineOptions({ inheritAttrs: false })
+
+const props = withDefaults(
+	defineProps<{
+		text?: string
+		disabled?: boolean
+		variant?: ButtonProps['variant']
+	}>(),
+	{ variant: 'accent' },
+)
+</script>
+
+<template>
+	<{import} v-bind="{ ...props, ...$attrs }">
+		<template v-if="$slots.default" #default>
+			<slot />
+		</template>
+	</{import}>
+</template>

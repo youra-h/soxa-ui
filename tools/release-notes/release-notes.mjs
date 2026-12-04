@@ -12,7 +12,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { SCOPES, scopeOfPackage } from '../release-plan/scopes.mjs'
+import { SCOPES, includesScope, scopeOfPackage } from '../release-plan/scopes.mjs'
 
 /** More items than this, and the notes link to the changelogs instead. */
 export const INLINE_LIMIT = 15
@@ -267,7 +267,7 @@ export function withChangelogs(root, published) {
 	})
 }
 
-/** Separate release histories for components, themes, icons and documentation MCP. */
+/** Separate GitHub Release histories by scope. */
 export function releaseGroups(packages, shared) {
 	const groups = new Map()
 	for (const pkg of packages) {
@@ -286,6 +286,10 @@ export function publicationTag(packages) {
 	if (packages.some((pkg) => pkg.version.includes('-')))
 		throw new Error('Mixed or unsupported prerelease channels in the approved release')
 	return 'latest'
+}
+
+function isCliSeed(pkg) {
+	return pkg.name === '@soxa-ui/cli' && pkg.dir === 'packages/cli' && pkg.version === '0.0.0'
 }
 
 /** Validate the approved versions against the checkout before querying or publishing. */
@@ -307,8 +311,9 @@ export function packagesOfPlan(plan, packages, shared) {
 		if (!pkg || pkg.version !== entry.version || seen.has(entry.name))
 			throw new Error('Approved release does not match checkout: ' + entry.name)
 		const scope = scopeOfPackage(pkg, shared)
-		if (scope !== entry.scope || (plan.scope !== 'all' && plan.scope !== scope))
+		if (scope !== entry.scope || !includesScope(plan.scope, scope))
 			throw new Error('Package is outside the approved release scope: ' + entry.name)
+		if (isCliSeed(pkg)) throw new Error('The CLI seed version cannot be published')
 		seen.add(entry.name)
 		return pkg
 	})
@@ -316,12 +321,41 @@ export function packagesOfPlan(plan, packages, shared) {
 
 export function assertPlannedUnpublished(approved, unpublished) {
 	const allowed = new Set(approved.map((pkg) => pkg.name + '@' + pkg.version))
-	const unexpected = unpublished.filter((pkg) => !allowed.has(pkg.name + '@' + pkg.version))
+	const unexpected = unpublished.filter(
+		(pkg) => !allowed.has(pkg.name + '@' + pkg.version) && !isCliSeed(pkg),
+	)
 	if (unexpected.length)
 		throw new Error(
 			'Unpublished packages outside the approved release: ' +
 				unexpected.map((pkg) => pkg.name).join(', '),
 		)
+}
+
+/** Apply the approved package and channel boundary to Changesets' artifact plan. */
+export function selectPublishPlan(approved, candidate) {
+	if (
+		candidate?.version !== 1 ||
+		!Array.isArray(candidate.plan) ||
+		!candidate.plan.every(Array.isArray)
+	)
+		throw new Error('Invalid Changesets publish plan')
+
+	const allowed = new Map(approved.map(({ name, version }) => [name, version]))
+	const tag = publicationTag(approved)
+	const plan = candidate.plan
+		.map((group) =>
+			group
+				.filter(
+					(entry) => allowed.has(entry.name) && allowed.get(entry.name) === entry.version,
+				)
+				.map((entry) => {
+					if (entry.kind === 'publish') return { ...entry, tag }
+					if (entry.kind === 'tag-only') return entry
+					throw new Error('Unsupported Changesets publish entry for ' + entry.name)
+				}),
+		)
+		.filter((group) => group.length)
+	return { version: 1, plan }
 }
 
 /** Registry outages and authorization failures must never look like an unpublished version. */

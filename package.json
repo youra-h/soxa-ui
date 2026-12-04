@@ -59,6 +59,8 @@
     "release:plan": "node tools/release-plan/cli.mjs plan",
     "release:prepare": "node tools/release-plan/cli.mjs prepare",
     "test:release-plan": "vitest run --root tools/release-plan",
+    "test:cli": "npm run test --workspace=@soxa-ui/cli",
+    "check:cli-package": "node tools/cli-package/smoke.mjs",
     "build:ai-docs": "node tools/ai-docs/cli.mjs",
     "test:ai-docs": "node --test tools/ai-docs/corpus.test.mjs tools/ai-docs/mcp.test.mjs tools/ai-docs/release.test.mjs",
     "check:ai-docs:mcp": "node tools/ai-docs/mcp-smoke.mjs",

@@ -8,7 +8,7 @@ import { readPreState } from '@changesets/pre'
 import { assembleReleasePlan } from '@changesets/assemble-release-plan'
 import { applyReleasePlan } from '@changesets/apply-release-plan'
 
-import { SCOPES, scopeOfPackage } from './scopes.mjs'
+import { SCOPES, includesScope, scopeOfPackage } from './scopes.mjs'
 export { SCOPES } from './scopes.mjs'
 export const PLAN_PATH = '.release/plan.json'
 
@@ -25,8 +25,7 @@ export function planRelease(
 	scope,
 	{ beta = false } = {},
 ) {
-	if (![...SCOPES, 'all'].includes(scope))
-		throw new Error('Choose components, themes, icons, mcp or all')
+	if (![...SCOPES, 'all'].includes(scope)) throw new Error(`Choose ${SCOPES.join(', ')} or all`)
 	if (preState && scope !== 'all')
 		throw new Error(
 			'The existing global prerelease must first graduate with release:prepare -- all',
@@ -38,14 +37,15 @@ export function planRelease(
 	const byName = new Map(publishable.map((pkg) => [pkg.packageJson.name, pkg]))
 	const included = new Set(
 		publishable
-			.filter(
-				(pkg) => scope === 'all' || packageScope(pkg, packages.rootDir, shared) === scope,
-			)
+			.filter((pkg) => includesScope(scope, packageScope(pkg, packages.rootDir, shared)))
 			.map((pkg) => pkg.packageJson.name),
 	)
-	const selected = changesets
-		.map((cs) => ({ ...cs, releases: cs.releases.filter((r) => included.has(r.name)) }))
-		.filter((cs) => scope === 'all' || cs.releases.length)
+	const selected = changesets.flatMap((cs) => {
+		const releases = cs.releases.filter((r) => included.has(r.name))
+		return releases.length || (scope === 'all' && !cs.releases.length)
+			? [{ ...cs, releases }]
+			: []
+	})
 	// Keep new beta state local to this plan; legacy global state still graduates together.
 	const channel = beta
 		? { mode: 'pre', tag: 'beta' }
