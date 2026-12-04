@@ -12,7 +12,7 @@
     "id": "pagination-page-picker",
     "baseline": "a9f38b4769a1eeee7993add7d09556c1aa6527903c1a87d4b2260a7bccf121dd",
     "impact": "compatible",
-    "reason": "Existing Pagination props, events and slots keep their signatures. The picker adds optional configuration, events and locale strings with defaults, and its framework bindings and internal helpers do not require changes in existing apps. The theme contract describes new picker parts and adds picker scopes to existing state attributes. The existing scopes and values stay valid.",
+    "reason": "Existing Pagination props, events and slots keep their signatures. The picker adds optional configuration, events and locale strings with defaults, and its framework bindings and internal helpers do not require changes in existing apps.",
     "guide": "docs/upgrade/pagination-page-picker.md",
     "changes": [
       "e4f76c17874ae2413c931c4af1575b4e28e13f1353744b61a8bc4b4ab4ac7d2d",
@@ -28,9 +28,7 @@
       "71086e899601de11d3de429c343e14268326caee8068af92e6626b3ead935250",
       "c2d11db8da37cb5eedbeb7982aa6e891f9800410827c9793b54de338b5658601",
       "288a689e3cf8122be38c34b9d7a49b5a2dbb3993b8f4ae86dfc01d437cbb5cbd",
-      "61af958aca9aa695ae03b1f05ad598207c935ea19f38e4b5a7f828eb9480d091",
-      "0a4ae037402c82e413d4a0220a23e3f74d27b1f69c5ce96bd8a43a6965c5afbe",
-      "bba617ee9610a77879ea484ee9e4b57be946c1de1139a789514e1451729f85f2"
+      "61af958aca9aa695ae03b1f05ad598207c935ea19f38e4b5a7f828eb9480d091"
     ]
   }
 ]

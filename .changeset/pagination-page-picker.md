@@ -14,5 +14,3 @@
 ---
 
 Open a keyboard-accessible page picker from Pagination ellipses. Use `pickerPageSize` to limit each group of hidden pages, or enter a page number to jump directly to it.
-
-The published theme contract lists the picker parts and their state markers. See the [Pagination page picker guide](docs/upgrade/pagination-page-picker.md).
