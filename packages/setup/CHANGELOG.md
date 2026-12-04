@@ -1,5 +1,18 @@
 # @soxa-ui/setup
 
+## 1.2.0
+
+### Minor Changes
+
+- 2d09005: Use component-specific theme variant registries for props, model properties and change events. Custom themes must register each supported component instead of only IComponentVariants. Upgrade instructions: https://github.com/youra-h/soxa-ui/blob/main/docs/upgrade/1.2.0.md
+
+### Patch Changes
+
+- Updated dependencies [c88a586]
+- Updated dependencies [2d09005]
+  - @soxa-ui/core@1.2.0
+  - @soxa-ui/plugins@1.2.0
+
 ## 1.1.1
 
 ### Patch Changes

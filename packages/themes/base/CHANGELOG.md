@@ -1,5 +1,22 @@
 # @soxa-ui/theme-base
 
+## 0.7.3
+
+### Patch Changes
+
+- c88a586: Move theme view choices into optional per-component /views catalogues without
+  loading them from /setup. Burg adds transparent none views for button-style
+  controls and Tags, preserving keyboard focus styling.
+
+  Breaking for custom themes: Accordion, ListBox and Tags now use IAccordionViews,
+  IListBoxViews and ITagsViews instead of inheriting IButtonViews. Declare their
+  values explicitly, or leave a registry empty and omit view to use the CSS default.
+  See [the 1.2.0 upgrade guide](https://github.com/youra-h/soxa-ui/blob/main/docs/upgrade/1.2.0.md).
+- Updated dependencies [c88a586]
+- Updated dependencies [2d09005]
+  - @soxa-ui/core@1.2.0
+  - @soxa-ui/plugins@1.2.0
+
 ## 0.7.2
 
 ### Patch Changes
