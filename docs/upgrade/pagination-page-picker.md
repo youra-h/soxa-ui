@@ -17,6 +17,10 @@ Set `pickerPageSize` to change the number of hidden pages listed per group.
 It defaults to 12. Existing custom locale dictionaries use the built-in
 fallbacks for any picker labels they omit.
 
+Custom themes can style the picker using the documented `so-pagination__picker`
+parts. The current page button uses `data-selected`. The group navigation
+buttons use `data-unavailable`.
+
 ## Verification
 
 With enough pages to show an ellipsis, focus it and press Enter. Choose a hidden

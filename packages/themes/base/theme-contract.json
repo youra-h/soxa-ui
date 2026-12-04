@@ -2417,6 +2417,19 @@
       "scope": "so-pagination"
     },
     {
+      "name": "so-pagination__ellipsis-trigger",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Button on a Pagination ellipsis that opens the hidden-page picker.",
+      "scope": "Pagination"
+    },
+    {
       "name": "so-pagination__list",
       "sources": [
         "packages/ui/angular/src/components/pagination/pagination.component.html",
@@ -2441,6 +2454,149 @@
       ],
       "description": "next part of pagination. Availability follows the rendered component structure.",
       "scope": "so-pagination"
+    },
+    {
+      "name": "so-pagination__picker",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Panel that contains controls for choosing or entering a hidden page.",
+      "scope": "Pagination"
+    },
+    {
+      "name": "so-pagination__picker-arrows",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Container for the previous and next hidden-page group buttons.",
+      "scope": "Pagination"
+    },
+    {
+      "name": "so-pagination__picker-field",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Input for entering a hidden page number directly.",
+      "scope": "Pagination"
+    },
+    {
+      "name": "so-pagination__picker-go",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Submit button that jumps to the page entered in the picker.",
+      "scope": "Pagination"
+    },
+    {
+      "name": "so-pagination__picker-heading",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Heading of the hidden-page picker panel.",
+      "scope": "Pagination"
+    },
+    {
+      "name": "so-pagination__picker-jump",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Form that submits a page number entered in the picker.",
+      "scope": "Pagination"
+    },
+    {
+      "name": "so-pagination__picker-jump-label",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Visible label next to the picker page number input.",
+      "scope": "Pagination"
+    },
+    {
+      "name": "so-pagination__picker-next",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Button that shows the next group of hidden pages.",
+      "scope": "Pagination"
+    },
+    {
+      "name": "so-pagination__picker-page",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Button that selects a hidden page from the current group.",
+      "scope": "Pagination"
+    },
+    {
+      "name": "so-pagination__picker-pages",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Container for the current group of hidden-page buttons.",
+      "scope": "Pagination"
+    },
+    {
+      "name": "so-pagination__picker-prev",
+      "sources": [
+        "packages/ui/angular/src/components/pagination/pagination.component.html",
+        "packages/ui/react/src/components/pagination/Pagination.tsx",
+        "packages/ui/solid/src/components/pagination/Pagination.tsx",
+        "packages/ui/svelte/src/components/pagination/Pagination.svelte",
+        "packages/ui/vue/src/components/pagination/Pagination.vue",
+        "packages/ui/webc/src/components/pagination/picker.template.ts"
+      ],
+      "description": "Button that shows the previous group of hidden pages.",
+      "scope": "Pagination"
     },
     {
       "name": "so-pagination__prev",
@@ -4479,11 +4635,12 @@
         "packages/core/src/components/custom/calendar/collection/extensions/selection/selection.extension.ts",
         "packages/core/src/components/custom/date-picker/date-picker.class.ts",
         "packages/core/src/components/custom/menu/menu.class.ts",
+        "packages/core/src/components/custom/pagination/picker.ts",
         "packages/core/src/components/custom/popover/popover.class.ts",
         "packages/core/src/components/custom/toggle-button/toggle-button.class.ts"
       ],
       "description": "Selected/active state; for popup triggers indicates the open popup.",
-      "scope": "Selectable/activatable collection item; ListBox/Select inner row; popup triggerDataset (consumer trigger, Select arrow, DatePicker button)",
+      "scope": "Selectable/activatable collection item; ListBox/Select inner row; popup triggerDataset (consumer trigger, Select arrow, DatePicker button); current page button in the Pagination picker",
       "values": "true | false",
       "presence": "TDataset serializes false as \"false\"; null/undefined removes the attribute. See scope for the bound DOM node."
     },
@@ -4656,9 +4813,12 @@
     },
     {
       "name": "data-unavailable",
-      "sources": ["packages/core/src/components/custom/calendar/item/item.class.ts"],
-      "description": "Date cannot be selected.",
-      "scope": "Calendar day item",
+      "sources": [
+        "packages/core/src/components/custom/calendar/item/item.class.ts",
+        "packages/core/src/components/custom/pagination/picker.ts"
+      ],
+      "description": "Date or hidden-page group cannot be selected.",
+      "scope": "Calendar day item; Pagination hidden-page group button",
       "values": "true | false",
       "presence": "TDataset serializes false as \"false\"; null/undefined removes the attribute. See scope for the bound DOM node."
     },
