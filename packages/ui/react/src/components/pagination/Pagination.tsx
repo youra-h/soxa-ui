@@ -1,3 +1,5 @@
+import type { TPaginationPickerView } from '@soxa-ui/core'
+import { submitPaginationPage } from '@soxa-ui/plugins'
 import type { ElementType, ReactElement } from 'react'
 import {
 	Elevate,
@@ -10,6 +12,7 @@ import {
 } from '../../adapter'
 import { Button } from '../button'
 import { Icon } from '../icon'
+import { Popover } from '../popover'
 import { PaginationItem } from './item'
 import { useSetupPagination } from './setup.component'
 import type { PaginationProps } from './base.component'
@@ -34,6 +37,7 @@ export function Pagination(props: PaginationProps): ReactElement | null {
 		dataset,
 		size,
 		variant,
+		disabled,
 		prevDisabled,
 		nextDisabled,
 		prevAria,
@@ -71,7 +75,17 @@ export function Pagination(props: PaginationProps): ReactElement | null {
 							</PaginationItem>
 						) : (
 							<li key={cell.key} className="so-pagination__ellipsis">
-								…
+								{cell.picker ? (
+									<Picker
+										key={cell.picker.popover.uid}
+										picker={cell.picker}
+										size={size}
+										variant={variant}
+										disabled={disabled}
+									/>
+								) : (
+									'…'
+								)}
 							</li>
 						),
 					)}
@@ -93,5 +107,125 @@ export function Pagination(props: PaginationProps): ReactElement | null {
 				</Button>
 			</Elevate>
 		</Tag>
+	)
+}
+
+function Picker({
+	picker,
+	size,
+	variant,
+	disabled,
+}: Pick<PaginationProps, 'size' | 'variant' | 'disabled'> & { picker: TPaginationPickerView }) {
+	const prev = useClickAction(picker.prev)
+	const next = useClickAction(picker.next)
+
+	return (
+		<Popover
+			embedded="pagination.picker"
+			ctrl={picker.popover}
+			aria_label={picker.name}
+			trigger={({ triggerAria, triggerDataset }) => (
+				<Button
+					embedded="pagination.ellipsis"
+					type="button"
+					className="so-pagination__ellipsis-trigger"
+					size={size}
+					variant={variant}
+					disabled={disabled}
+					aria_label={picker.name}
+					{...toAriaProps(triggerAria)}
+					{...toAriaProps(triggerDataset)}
+				>
+					…
+				</Button>
+			)}
+		>
+			<div className="so-pagination__picker">
+				<div className="so-pagination__picker-heading">
+					<span>{picker.labels.hiddenPages}</span>
+					<span aria-live="polite" aria-atomic="true">
+						{picker.range}
+					</span>
+				</div>
+				<div className="so-pagination__picker-pages">
+					{picker.pages.map((page) => (
+						<PickerPage key={page.position} page={page} choose={picker.choose} />
+					))}
+				</div>
+				{picker.paged && (
+					<div className="so-pagination__picker-arrows">
+						<Button
+							embedded="pagination.picker-prev"
+							type="button"
+							className="so-pagination__picker-prev"
+							aria_label={picker.labels.previousGroup}
+							aria-disabled={picker.prevDisabled}
+							data-unavailable={picker.prevDisabled}
+							ref={prev}
+						>
+							<Icon embedded="pagination.picker-prev-icon" tag={Arrow} />
+						</Button>
+						<Button
+							embedded="pagination.picker-next"
+							type="button"
+							className="so-pagination__picker-next"
+							aria_label={picker.labels.nextGroup}
+							aria-disabled={picker.nextDisabled}
+							data-unavailable={picker.nextDisabled}
+							ref={next}
+						>
+							<Icon embedded="pagination.picker-next-icon" tag={Arrow} />
+						</Button>
+					</div>
+				)}
+				<form
+					className="so-pagination__picker-jump"
+					onSubmit={(event) => submitPaginationPage(event, picker)}
+				>
+					<label>
+						<span>{picker.labels.jump}</span>
+						<input
+							name="page"
+							type="number"
+							inputMode="numeric"
+							min={1}
+							max={picker.count}
+							required
+						/>
+					</label>
+					<Button
+						embedded="pagination.picker-go"
+						type="submit"
+						className="so-pagination__picker-go"
+						aria_label={picker.labels.jump}
+					>
+						<Icon embedded="pagination.picker-go-icon" tag={Arrow} />
+					</Button>
+				</form>
+			</div>
+		</Popover>
+	)
+}
+
+function PickerPage({
+	page,
+	choose,
+}: {
+	page: TPaginationPickerView['pages'][number]
+	choose: TPaginationPickerView['choose']
+}) {
+	const activate = useClickAction(() => choose(page.position))
+
+	return (
+		<Button
+			embedded="pagination.picker-page"
+			type="button"
+			className="so-pagination__picker-page"
+			aria-current={page.current ? 'page' : undefined}
+			data-selected={page.current ? 'true' : undefined}
+			ref={activate}
+		>
+			{page.text}
+		</Button>
 	)
 }

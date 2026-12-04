@@ -13,7 +13,15 @@
 		scroll-padding-inline: 3px;
 	}
 
-	:where(.so-pagination__prev, .so-pagination__next, .so-pagination-item > .so-button) {
+	:where(
+		.so-pagination__prev,
+		.so-pagination__next,
+		.so-pagination__ellipsis-trigger,
+		.so-pagination__picker-page,
+		.so-pagination__picker-prev,
+		.so-pagination__picker-next,
+		.so-pagination-item > .so-button
+	) {
 		--so-burg-button-fill: transparent;
 		--so-burg-button-ink: var(--so-burg-button-tone);
 	}
@@ -40,6 +48,14 @@
 
 	:where(.so-pagination__next) :where(.so-icon) {
 		scale: var(--so-dir-sign) 1;
+	}
+
+	:where(.so-pagination__picker-jump, .so-pagination__picker-jump input) {
+		border-color: var(--so-burg-border);
+	}
+
+	:where(.so-pagination__picker-jump input) {
+		border-radius: var(--so-radius);
 	}
 
 	@media (forced-colors: active) {

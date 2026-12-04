@@ -204,7 +204,7 @@ describe('фокус', () => {
 
 		const stops: unknown[] = []
 
-		for (let step = 0; step < 8; step++) {
+		for (let step = 0; step < 10; step++) {
 			await tab()
 			stops.push(focused())
 		}
@@ -212,9 +212,11 @@ describe('фокус', () => {
 		expect(stops).toEqual([
 			expect.stringContaining('so-pagination__prev'),
 			'1',
+			'…',
 			'4',
 			'5',
 			'6',
+			'…',
 			'10',
 			expect.stringContaining('so-pagination__next'),
 			'После',
@@ -383,7 +385,7 @@ describe('отметка текущей без перехода', () => {
 		// С клавиатуры: кольцо фокуса зажигается до действия, а не от Enter
 		find('.so-test-before').focus()
 
-		for (let step = 0; step < 5; step++) await tab()
+		for (let step = 0; step < 6; step++) await tab()
 
 		expect(document.activeElement, 'под фокусом').toBe(six)
 
@@ -470,5 +472,56 @@ describe('текущая в режиме принудительных цвето
 		await settled(current)
 
 		expectHighlight(current)
+	})
+})
+
+describe('hidden pages', () => {
+	it('supports keyboard entry, reverse Tab, Escape, and jumping to a distant page', async () => {
+		await show({ total: 10870, value: 500, pickerPageSize: 4 })
+
+		const [left, right] = findAll('.so-pagination__ellipsis-trigger')
+
+		page('1').focus()
+		await tab()
+		expect(document.activeElement).toBe(left)
+		await userEvent.keyboard('{Enter}')
+		await expect.poll(() => focused()).toBe('2')
+
+		await userEvent.keyboard('{Shift>}{Tab}{/Shift}')
+		expect(document.activeElement).toBe(left)
+		await tab()
+		expect(focused()).toBe('2')
+
+		await userEvent.keyboard('{Escape}')
+		await expect.poll(() => document.activeElement).toBe(left)
+		expect(left.getAttribute('aria-expanded')).toBe('false')
+
+		right.focus()
+		await userEvent.keyboard('{Space}')
+		await expect.poll(() => focused()).toBe('502')
+
+		const panel = document.getElementById(right.getAttribute('aria-controls') ?? '')
+		const group = () =>
+			[...(panel?.querySelectorAll('.so-pagination__picker-page') ?? [])].map((button) =>
+				button.textContent?.trim(),
+			)
+		const next = panel?.querySelector('.so-pagination__picker-next')
+		const input = panel?.querySelector('.so-pagination__picker-jump input')
+
+		expect(group()).toEqual(['502', '503', '504', '505'])
+		if (!(next instanceof HTMLElement) || !(input instanceof HTMLInputElement)) {
+			throw new Error('The picker must have paging controls and a jump input')
+		}
+
+		next.focus()
+		await userEvent.keyboard('{Enter}')
+		await expect.poll(group).toEqual(['506', '507', '508', '509'])
+		expect(document.activeElement).toBe(next)
+
+		await userEvent.fill(input, '934')
+		input.focus()
+		await userEvent.keyboard('{Enter}')
+		await expect.poll(() => current().textContent?.trim()).toBe('934')
+		await expect.poll(() => document.activeElement).toBe(current())
 	})
 })

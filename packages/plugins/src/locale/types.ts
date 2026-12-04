@@ -92,6 +92,10 @@ export type TTranslations = {
 		readonly prev: string
 		/** Имя стрелки «вперёд» — на следующую страницу */
 		readonly next: string
+		readonly hiddenPages?: string
+		readonly previousGroup?: string
+		readonly nextGroup?: string
+		readonly jump?: string
 	}
 	/** Поле ввода — текстовое, даты и числа */
 	readonly field: {

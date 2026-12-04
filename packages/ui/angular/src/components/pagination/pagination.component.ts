@@ -1,6 +1,7 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import type { IPagination } from '@soxa-ui/core'
+import { submitPaginationPage } from '@soxa-ui/plugins'
 import {
 	AttributesDirective,
 	RoleIconDirective,
@@ -9,6 +10,7 @@ import {
 } from '../../adapter'
 import { TButtonComponent } from '../button'
 import { TIconComponent } from '../icon'
+import { TPopoverComponent } from '../popover'
 import { TPaginationItemComponent } from './item'
 import { TPaginationSurface } from '../../generated/pagination.metadata'
 import { setupPagination } from './setup.component'
@@ -26,6 +28,7 @@ import { setupPagination } from './setup.component'
 		SlotDirective,
 		TButtonComponent,
 		TIconComponent,
+		TPopoverComponent,
 		TPaginationItemComponent,
 	],
 	providers: [provideElevator()],
@@ -33,6 +36,8 @@ import { setupPagination } from './setup.component'
 	templateUrl: './pagination.component.html',
 })
 export class TPaginationComponent extends TPaginationSurface<IPagination> {
+	protected readonly submitPaginationPage = submitPaginationPage
+
 	constructor() {
 		super((ctrl, inputs) => setupPagination(ctrl, inputs, this.engine), { strategy: 'host' })
 	}

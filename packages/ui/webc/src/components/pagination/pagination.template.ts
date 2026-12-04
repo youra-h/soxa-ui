@@ -26,6 +26,7 @@ import {
 } from '../common/icon-button'
 import { type TButtonElementProps } from '../button'
 import { TPaginationItemElement } from './item'
+import { syncPaginationPicker } from './picker.template'
 
 /** Слот пагинации → слот страницы; сторож — `setup/__tests__/item-slots.spec.ts`. */
 export const PAGINATION_ITEM_SLOTS: TItemSlots = {
@@ -95,7 +96,13 @@ function cellOf(ctx: TPaginationContext, cell: TPaginationCell): HTMLElement {
 		const ellipsis = ownerDocument.createElement('li')
 
 		ellipsis.className = 'so-pagination__ellipsis'
-		ellipsis.textContent = '…'
+		syncPaginationPicker(
+			ellipsis,
+			cell.picker,
+			ctx.state.size,
+			ctx.state.variant,
+			ctx.state.disabled === true,
+		)
 
 		return ellipsis
 	}
@@ -155,8 +162,18 @@ export const paginationTemplate: ITemplate<IPagination, TPaginationCollectionFac
 			if (button) ownerAttributes(button, state.nextAria)
 		}),
 
-		bind('cells', (ctx) => {
-			parts.get(ctx.root)?.loop.draw(ctx.state.cells ?? [], (cell) => cellOf(ctx, cell))
+		bind(['cells', 'size', 'variant', 'disabled'], (ctx) => {
+			const { cells, size, variant, disabled } = ctx.state
+
+			parts.get(ctx.root)?.loop.draw(
+				cells ?? [],
+				(cell) => cellOf(ctx, cell),
+				(node, cell) => {
+					if (cell.kind === 'ellipsis') {
+						syncPaginationPicker(node, cell.picker, size, variant, disabled === true)
+					}
+				},
+			)
 		}),
 	],
 }

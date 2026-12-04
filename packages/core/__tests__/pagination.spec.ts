@@ -441,7 +441,7 @@ describe('окно в коллекции', () => {
 		const [first, gap, four] = facade.cells
 
 		expect(first).toMatchObject({ kind: 'item', key: pageOf(facade, '1').uid })
-		expect(gap).toEqual({ kind: 'ellipsis', key: -pageOf(facade, '4').uid })
+		expect(gap).toMatchObject({ kind: 'ellipsis', key: -pageOf(facade, '4').uid })
 		expect(four).toMatchObject({ kind: 'item', key: pageOf(facade, '4').uid })
 		expect(new Set(facade.cells.map((cell) => cell.key)).size).toBe(facade.cells.length)
 	})

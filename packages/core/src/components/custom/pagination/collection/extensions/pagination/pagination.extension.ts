@@ -2,6 +2,8 @@ import type { TValuePayload } from '../../../../../../common'
 import { TBaseExtension, activationOf, batchOf } from '../../../../../base/collection'
 import type { IActivationExtension, IExtensionContext } from '../../../../../base/collection'
 import { pageCount, pageKey, pageNumber, pagePosition, pageWindow } from '../../../window'
+import { TPaginationPicker } from '../../../picker'
+import type { TPaginationPickerView } from '../../../picker'
 import type { TPageWindowEntry } from '../../../window'
 import type { IPaginationItem, IPaginationItemProps } from '../../../item/types'
 import type { IPagination, TPaginationValue } from '../../../types'
@@ -32,10 +34,8 @@ const NO_CELLS: ReadonlyArray<TPaginationCell> = Object.freeze([])
  * Сверка — по ключу страницы (`trackBy`), поэтому страница, оставшаяся на
  * экране, — тот же экземпляр: узел и фокус на нём переживают сдвиг окна.
  *
- * **Окно для разметки** — `cells`: страницы и пропуски по порядку. Пропуск —
- * разметка владельца, а не элемент: на нём ничего не нажимают. Порядок
- * страниц в хранилище с окном не совпадает (сверка дописывает новые в
- * конец), поэтому разметка рисует `cells`, а не состав.
+ * A gap has a picker for the skipped positions. Its pages are generated in
+ * groups when opened and stay outside the main collection.
  *
  * **Текущая страница — активация коллекции**, связь с `value` пагинации — в
  * обе стороны. Нажали страницу — значение; записали значение — окно вокруг
@@ -64,6 +64,8 @@ export class TPaginationExtension
 	 * `item:deactivated`, и сравнение вернуло бы его в синхронизацию.
 	 */
 	private _syncing = false
+
+	private readonly _pickers = new Map<number, TPaginationPicker>()
 
 	private _cells: ReadonlyArray<TPaginationCell> = NO_CELLS
 
@@ -112,6 +114,8 @@ export class TPaginationExtension
 		// неё живут в области наблюдателя — сменилась пагинация, прежние сняты
 		ctx.options.watch('owner', (owner, scope) => {
 			if (!owner) {
+				for (const picker of this._pickers.values()) picker.popover.open = false
+				this._pickers.clear()
 				this._setCells(NO_CELLS)
 
 				return
@@ -130,6 +134,11 @@ export class TPaginationExtension
 			scope.on(owner.events, 'change:pageSize', rebuild)
 			scope.on(owner.events, 'change:pages', rebuild)
 			scope.on(owner.events, 'change:middleCount', rebuild)
+			scope.on(owner.events, 'change:pickerPageSize', () => {
+				for (const picker of this._pickers.values()) picker.resetGroup()
+				this._refreshPickers()
+			})
+			scope.on(owner.events, 'change:pickerLabels', () => this._refreshPickers())
 			// Номер — в цифрах локали: страницы те же, текст новый
 			scope.on(owner.events, 'change:locale', rebuild)
 
@@ -139,6 +148,10 @@ export class TPaginationExtension
 				owner.events,
 				'change:disabled',
 				({ newValue: value }: TValuePayload<boolean>) => {
+					if (value) {
+						for (const picker of this._pickers.values()) picker.popover.open = false
+					}
+
 					ctx.driver.valueOf().forEach((item) => {
 						item.disabled = value
 					})
@@ -295,6 +308,7 @@ export class TPaginationExtension
 			return key === undefined ? undefined : byKey.get(key)
 		})
 		const cells: TPaginationCell[] = []
+		const gaps = new Set<number>()
 
 		plan.forEach((entry, index) => {
 			const page = pages[index]
@@ -308,10 +322,51 @@ export class TPaginationExtension
 			// За пропуском страница есть всегда: последняя видна всегда
 			const next = pages[index + 1]
 
-			if (next) cells.push({ kind: 'ellipsis', key: -next.uid })
+			if (!next) return
+
+			const key = -next.uid
+			const picker = this._pickerOf(owner, key)
+
+			gaps.add(key)
+			picker.setRange(entry.from, entry.to)
+			cells.push({ kind: 'ellipsis', key, picker: picker.view })
 		})
 
+		for (const [key, picker] of this._pickers) {
+			if (gaps.has(key)) continue
+
+			picker.popover.open = false
+			this._pickers.delete(key)
+		}
+
 		return cells
+	}
+
+	private _pickerOf(owner: IPagination, key: number): TPaginationPicker {
+		const current = this._pickers.get(key)
+
+		if (current?.owner === owner) return current
+
+		if (current) current.popover.open = false
+
+		const picker = new TPaginationPicker(
+			owner,
+			() => this._refreshPickers(),
+			(value) => this.events.emit('picker:choose', value),
+		)
+		this._pickers.set(key, picker)
+
+		return picker
+	}
+
+	private _refreshPickers(): void {
+		this._setCells(
+			this._cells.map((cell) => {
+				const picker = this._pickers.get(cell.key)
+
+				return cell.kind === 'ellipsis' && picker ? { ...cell, picker: picker.view } : cell
+			}),
+		)
 	}
 
 	/** Записать окно; событие — только на смену. */
@@ -371,7 +426,40 @@ function sameCells(a: ReadonlyArray<TPaginationCell>, b: ReadonlyArray<TPaginati
 
 			if (cell.kind === 'item') return other.kind === 'item' && other.item === cell.item
 
-			return other.kind === 'ellipsis' && other.key === cell.key
+			return (
+				other.kind === 'ellipsis' &&
+				other.key === cell.key &&
+				samePicker(other.picker, cell.picker)
+			)
+		})
+	)
+}
+
+/** Changes outside a gap should leave its closed view and the main cells untouched. */
+function samePicker(a?: TPaginationPickerView, b?: TPaginationPickerView): boolean {
+	if (a === b) return true
+	if (!a || !b) return false
+
+	return (
+		a.popover === b.popover &&
+		a.name === b.name &&
+		a.range === b.range &&
+		a.count === b.count &&
+		a.paged === b.paged &&
+		a.prevDisabled === b.prevDisabled &&
+		a.nextDisabled === b.nextDisabled &&
+		a.labels.previousGroup === b.labels.previousGroup &&
+		a.labels.nextGroup === b.labels.nextGroup &&
+		a.labels.jump === b.labels.jump &&
+		a.pages.length === b.pages.length &&
+		a.pages.every((page, index) => {
+			const other = b.pages[index]
+
+			return (
+				page.position === other.position &&
+				page.text === other.text &&
+				page.current === other.current
+			)
 		})
 	)
 }

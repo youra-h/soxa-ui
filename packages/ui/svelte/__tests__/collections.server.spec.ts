@@ -572,7 +572,7 @@ describe('Pagination · серверный рендер', () => {
 
 		return [...list.matchAll(/<li ([^>]*)>([\s\S]*?)<\/li>/g)]
 			.map(([, attributes, inner]) => {
-				if (attributes.includes('so-pagination__ellipsis')) return inner
+				if (attributes.includes('so-pagination__ellipsis')) return textOf(inner).trim()
 
 				const text = textOf(inner).trim()
 				const current = inner.includes('aria-current="page"')

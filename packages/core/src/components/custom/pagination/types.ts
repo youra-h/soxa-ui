@@ -39,6 +39,13 @@ export type TPaginationPage = {
 	readonly value?: string | number
 }
 
+export type TPaginationPickerLabels = Readonly<{
+	hiddenPages: string
+	previousGroup: string
+	nextGroup: string
+	jump: string
+}>
+
 export type TPaginationEvents = TValueControlVariantEvents<
 	TPaginationValue,
 	TPaginationVariant | undefined
@@ -51,6 +58,10 @@ export type TPaginationEvents = TValueControlVariantEvents<
 	'change:pages': (payload: TValuePayload<TPaginationPage[] | undefined>) => void
 	/** change:middleCount */
 	'change:middleCount': (payload: TValuePayload<number>) => void
+	'change:pickerPageSize': (payload: TValuePayload<number>) => void
+	'change:pickerLabels': (
+		payload: TValuePayload<Partial<TPaginationPickerLabels> | undefined>,
+	) => void
 	/** change:locale */
 	'change:locale': (payload: TValuePayload<string>) => void
 	/** change:prevAria — набор атрибутов стрелки «назад» изменился */
@@ -81,6 +92,8 @@ export interface IPaginationComponentProps extends IValueControlProps<TPaginatio
 	 * прижимает его к числу страниц: от 0 до «страниц − 2»
 	 */
 	middleCount?: number
+	/** Maximum number of pages in one group of the hidden-page picker. */
+	pickerPageSize?: number
 	/**
 	 * Локаль номеров страниц (BCP 47): номер — в цифрах локали («12 345»). В
 	 * разметке её нет: язык задаёт приложение на всю библиотеку, и пишет его
@@ -105,6 +118,9 @@ export interface IPagination extends IValueControl<
 	pages: TPaginationPage[] | undefined
 	/** Сколько страниц стоит в середине окна, вокруг текущей, — как задано */
 	middleCount: number
+	pickerPageSize?: number
+	/** Labels from the pagination names plugin. */
+	pickerLabels?: Partial<TPaginationPickerLabels>
 	/** Локаль номеров страниц */
 	locale: string
 	/**

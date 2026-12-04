@@ -22,7 +22,8 @@ export type TPageSource = {
 
 /** Место в окне: страница на своём месте (с единицы) или пропуск между страницами. */
 export type TPageWindowEntry =
-	{ readonly kind: 'page'; readonly position: number } | { readonly kind: 'ellipsis' }
+	| { readonly kind: 'page'; readonly position: number }
+	| { readonly kind: 'ellipsis'; readonly from: number; readonly to: number }
 
 /**
  * Сколько страниц.
@@ -141,7 +142,7 @@ export function pageWindow(
 
 		// Пропущена одна страница — на месте пропуска стоит она: место то же
 		if (skipped === 1) entries.push({ kind: 'page', position: previous + 1 })
-		else if (skipped > 1) entries.push({ kind: 'ellipsis' })
+		else if (skipped > 1) entries.push({ kind: 'ellipsis', from: previous + 1, to: place - 1 })
 
 		entries.push({ kind: 'page', position: place })
 		previous = place

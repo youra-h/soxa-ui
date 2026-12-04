@@ -75,6 +75,7 @@ export const PaginationDescriptor = defineDescriptor(() =>
 				 */
 				pages: { type: Array, triggers: ['change:pages'] },
 				middleCount: { type: Number, triggers: ['change:middleCount'] },
+				pickerPageSize: { type: Number, triggers: ['change:pickerPageSize'] },
 				/**
 				 * Язык номеров страниц — не вход: это тег локали поддерева, и
 				 * пишет его плагин языка.
@@ -119,6 +120,7 @@ export const PaginationDescriptor = defineDescriptor(() =>
 				'change:pageSize',
 				'change:pages',
 				'change:middleCount',
+				'change:pickerPageSize',
 				'change:locale',
 			],
 		},
