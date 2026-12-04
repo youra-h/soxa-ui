@@ -7,6 +7,7 @@ compatibility ranges in their manifests.
 
 | Upgrade                                    | Status                                                  | Guide                                      |
 | ------------------------------------------ | ------------------------------------------------------- | ------------------------------------------ |
+| Components 1.2.1 and themes                | Pagination page picker and shared press effect          | [Upgrade guide](./1.2.1.md)                |
 | Pagination page picker                     | Optional configuration for hidden page groups           | [Page picker](./pagination-page-picker.md) |
 | CLI 0.0.1                                  | Editable templates with configurable paths and names    | [CLI adoption](./cli-0.0.1.md)             |
 | Theme press effect                         | CSS variable renamed                                    | [Guide](./theme-press-effect.md)           |
