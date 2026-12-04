@@ -1,7 +1,6 @@
 import type { TThemeRegistry, TValuePayload } from '../../../common'
 import type { IControl, IControlProps, TControlVariantEvents } from '../../base/control'
 import type { TCollectionStorageDriverEvents } from '../../base/collection'
-import type { TButtonView } from '../button/types'
 import type { IAccordionCollectionProps } from './collection/types'
 import type { IAccordionItem, IAccordionItemProps } from './item/types'
 
@@ -10,12 +9,10 @@ export interface IAccordionVariants extends TThemeRegistry {}
 
 export type TAccordionVariant = Extract<keyof IAccordionVariants, string>
 
-/**
- * Вид секций — значение `TButtonView` целиком: заголовок каждой секции рисует
- * `Button`, и вид Accordion это ровно вид, который он берёт. Своего реестра
- * нет: пробрасывая значение в строку, его нельзя было бы типизировать.
- */
-export type TAccordionView = TButtonView
+/** View values supplied independently by the theme for Accordion. */
+export interface IAccordionViews extends TThemeRegistry {}
+
+export type TAccordionView = Extract<keyof IAccordionViews, string>
 
 export type TAccordionEvents = TControlVariantEvents<TAccordionVariant | undefined> &
 	TCollectionStorageDriverEvents<IAccordionItem> & {

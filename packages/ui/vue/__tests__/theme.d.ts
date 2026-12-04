@@ -160,6 +160,18 @@ declare module '@soxa-ui/core' {
 		solid: true
 		ghost: true
 	}
+	interface IAccordionViews {
+		solid: true
+		ghost: true
+	}
+	interface IListBoxViews {
+		solid: true
+		ghost: true
+	}
+	interface ITagsViews {
+		solid: true
+		ghost: true
+	}
 
 	interface ITabsViews {
 		pills: true

@@ -5,7 +5,6 @@ import type {
 	TValueControlVariantEvents,
 } from '../../base/value-control'
 import type { TCollectionStorageDriverEvents } from '../../base/collection'
-import type { TButtonView } from '../button/types'
 import type { ITagsCollectionProps } from './collection/types'
 import type { ITagsItem, ITagsItemProps } from './item/types'
 
@@ -24,12 +23,10 @@ export type TTagsVariant = Extract<keyof ITagsVariants, string>
  */
 export type TTagsValue = string | number | (string | number)[] | undefined
 
-/**
- * Внешний вид тегов — значение `TButtonView`: пилюля тега (строка вместе с
- * кнопкой закрытия) — это вид кнопки. Значение — модификатор набора, по нему
- * тема рисует пилюлю каждого тега; сам тег значения не получает.
- */
-export type TTagsView = TButtonView
+/** View values supplied independently by the theme for Tags. */
+export interface ITagsViews extends TThemeRegistry {}
+
+export type TTagsView = Extract<keyof ITagsViews, string>
 
 /**
  * Что делать с тегами, которым не хватило ширины ряда.

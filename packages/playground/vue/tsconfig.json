@@ -9,7 +9,9 @@
     "allowImportingTsExtensions": true,
     "paths": {
       "@soxa-ui/theme-oren/variants": ["../../themes/oren/setup/variants.ts"],
+      "@soxa-ui/theme-oren/views": ["../../themes/oren/setup/views.ts"],
       "@soxa-ui/theme-burg/variants": ["../../themes/burg/setup/variants.ts"],
+      "@soxa-ui/theme-burg/views": ["../../themes/burg/setup/views.ts"],
       "@soxa-ui/theme-burg/setup": ["../../themes/burg/setup/index.ts"],
       "@soxa-ui/theme-oren/setup": ["../../themes/oren/setup/index.ts"],
       "@soxa-ui/theme-base/setup": ["../../themes/base/setup/index.ts"],

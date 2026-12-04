@@ -101,7 +101,9 @@ export function aliases({ themeCss }: { themeCss: boolean }): Record<string, str
 	return {
 		'@soxa-ui/theme-burg/setup': resolve('../../themes/burg/setup/index.ts'),
 		'@soxa-ui/theme-oren/variants': resolve('../../themes/oren/setup/variants.ts'),
+		'@soxa-ui/theme-oren/views': resolve('../../themes/oren/setup/views.ts'),
 		'@soxa-ui/theme-burg/variants': resolve('../../themes/burg/setup/variants.ts'),
+		'@soxa-ui/theme-burg/views': resolve('../../themes/burg/setup/views.ts'),
 		'@soxa-ui/theme-oren/setup': resolve('../../themes/oren/setup/index.ts'),
 		'@soxa-ui/theme-base/setup': resolve('../../themes/base/setup/index.ts'),
 		...(themeCss

@@ -37,6 +37,9 @@ describe('реестры значений оформления', () => {
 			alertView: true satisfies TExact<TAlertView, 'solid' | 'hollow'>,
 			backdropView: true satisfies TExact<TBackdropView, 'clear' | 'frosted'>,
 			badgeView: true satisfies TExact<TBadgeView, 'solid' | 'hollow'>,
+			accordionView: true satisfies TExact<TAccordionView, 'solid' | 'ghost'>,
+			listBoxView: true satisfies TExact<TListBoxView, 'solid' | 'ghost'>,
+			tagsView: true satisfies TExact<TTagsView, 'solid' | 'ghost'>,
 			buttonView: true satisfies TExact<TButtonView, 'solid' | 'ghost'>,
 			tabsView: true satisfies TExact<TTabsView, 'pills' | 'cards'>,
 			checkBoxView: true satisfies TExact<TCheckBoxView, 'bare' | 'boxed'>,
@@ -47,22 +50,6 @@ describe('реестры значений оформления', () => {
 		}
 
 		expect(Object.values(exact).every(Boolean)).toBe(true)
-	})
-
-	/**
-	 * Вид списка — это вид его строк: строку рисует `Button`, и значение уходит
-	 * в неё как есть. Свой реестр у ListBox или Accordion сделал бы этот
-	 * проброс нетипизируемым. У Tags проброса в строку нет, но пилюля тега —
-	 * тоже вид кнопки.
-	 */
-	it('виды ListBox, Accordion и Tags — реестр Button', () => {
-		const aliases: Record<string, true> = {
-			listBox: true satisfies TExact<TListBoxView, TButtonView>,
-			accordion: true satisfies TExact<TAccordionView, TButtonView>,
-			tags: true satisfies TExact<TTagsView, TButtonView>,
-		}
-
-		expect(Object.values(aliases).every(Boolean)).toBe(true)
 	})
 
 	/**

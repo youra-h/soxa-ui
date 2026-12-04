@@ -1,7 +1,7 @@
 # @soxa-ui/theme-burg
 
 Burg is a theme for Soxa UI. The initial Button styles include `filled`,
-`outlined`, and `plain` views in light and dark schemes. Theme Base handles size,
+`outlined`, `plain`, and `none` views in light and dark schemes. Theme Base handles size,
 spacing, and disabled state.
 
 | Button size | Height | Font size |
@@ -151,3 +151,9 @@ npm run watch --workspace=@soxa-ui/theme-burg
 npm run build --workspace=@soxa-ui/theme-burg
 npm run test:theme
 ```
+
+View choices are available through the optional named views export from
+@soxa-ui/theme-burg/views. Each component has its own catalogue entry. Button,
+ToggleButton and ItemRow now support none: a transparent surface and border in
+rest, hover and selected states, with the keyboard focus indicator preserved.
+The ordinary setup import does not load this catalogue into the application.

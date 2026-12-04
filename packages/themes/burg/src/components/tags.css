@@ -93,3 +93,11 @@
 		}
 	}
 }
+
+:where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
+	.so-tags--view-none :where(.so-tags-item) {
+		--so-burg-tag-fill: transparent;
+		--so-burg-tag-border: transparent;
+		background: transparent;
+	}
+}
