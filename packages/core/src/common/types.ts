@@ -1,4 +1,4 @@
-﻿import type { IAccordionVariants } from '../components/custom/accordion/types'
+import type { IAccordionVariants } from '../components/custom/accordion/types'
 import type { IAlertVariants } from '../components/custom/alert/types'
 import type { IAvatarVariants } from '../components/custom/avatar/types'
 import type { IBadgeVariants } from '../components/custom/badge/types'

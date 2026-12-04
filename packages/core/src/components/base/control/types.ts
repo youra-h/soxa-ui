@@ -1,5 +1,4 @@
-import type { TComponentVariant } from '../../../common'
-import type { TValuePayload } from '../../../common'
+import type { TComponentVariant, TValuePayload } from '../../../common'
 import type { IStylable, IStylableProps, TStylableVariantEvents } from '../stylable'
 import type { TChangeEvent } from '../../../common'
 

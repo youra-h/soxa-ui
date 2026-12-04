@@ -8,8 +8,8 @@ import type {
 	TScrollBehavior,
 	TValuePayload,
 	TEventSink,
+	TComponentSize,
 } from '../../../common'
-import type { TComponentSize } from '../../../common'
 import { LIST_DEFAULTS, LIST_CONTENT_FIT_ATTRIBUTE, LIST_INDICATOR_ATTRIBUTE } from '../list'
 import type { IListProps, TListContentFit, TListIndicator } from '../list'
 import { TInput } from '../input'

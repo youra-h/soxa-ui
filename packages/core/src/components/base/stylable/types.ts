@@ -1,5 +1,9 @@
-import type { TComponentVariant } from '../../../common'
-import type { TChangeEvent, TComponentSize, TValuePayload } from '../../../common'
+import type {
+	TComponentVariant,
+	TChangeEvent,
+	TComponentSize,
+	TValuePayload,
+} from '../../../common'
 import type { IComponentView, IComponentViewProps, TComponentViewEvents } from '../component-view'
 
 export type TStylableEvents = TStylableVariantEvents

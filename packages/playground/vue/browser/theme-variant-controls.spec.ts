@@ -1,4 +1,4 @@
-﻿import { afterEach, expect, it } from 'vitest'
+import { afterEach, expect, it } from 'vitest'
 import { page, userEvent } from 'vitest/browser'
 import { useIcons, useTheme as installTheme } from '@soxa-ui/setup'
 import * as material from '@soxa-ui/icons-material'

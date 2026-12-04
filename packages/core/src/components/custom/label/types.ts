@@ -1,5 +1,4 @@
-import type { TThemeRegistry } from '../../../common'
-import type { TChangeEvent, TValuePayload } from '../../../common'
+import type { TThemeRegistry, TChangeEvent, TValuePayload } from '../../../common'
 import type { IStylable, IStylableProps, TStylableVariantEvents } from '../../base/stylable'
 
 /** Color variants supplied by the theme for Label. */

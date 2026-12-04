@@ -1,5 +1,4 @@
-import type { TThemeRegistry } from '../../../common'
-import type { TAttributes, TAttributesMap } from '../../../common'
+import type { TThemeRegistry, TAttributes, TAttributesMap } from '../../../common'
 import type { TValuePayload } from '../../../common'
 import type { IControl, IControlProps, TControlVariantEvents } from '../../base/control'
 import type { ITableCollectionProps } from './collection/types'

@@ -1,5 +1,4 @@
-import type { TThemeRegistry } from '../../../common'
-import type { TValuePayload } from '../../../common'
+import type { TThemeRegistry, TValuePayload } from '../../../common'
 import type {
 	IValueControl,
 	IValueControlProps,

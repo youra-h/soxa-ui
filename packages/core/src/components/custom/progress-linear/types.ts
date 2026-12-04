@@ -1,5 +1,4 @@
-import type { TThemeRegistry } from '../../../common'
-import type { TOrientation, TValuePayload } from '../../../common'
+import type { TThemeRegistry, TOrientation, TValuePayload } from '../../../common'
 import type { IProgress, IProgressProps, TProgressVariantEvents } from '../../base/progress'
 
 /** Color variants supplied by the theme for ProgressLinear. */

@@ -1,5 +1,4 @@
-import type { TAttributes, TAttributesMap } from '../../../common'
-import type { TOrientation, TValuePayload } from '../../../common'
+import type { TAttributes, TAttributesMap, TOrientation, TValuePayload } from '../../../common'
 import type { IControl, IControlProps, TControlVariantEvents } from '../../base/control'
 import type { TThemeRegistry } from '../../../common'
 import type { TCollectionStorageDriverEvents } from '../../base/collection'
