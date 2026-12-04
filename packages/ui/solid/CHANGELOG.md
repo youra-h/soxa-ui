@@ -1,5 +1,15 @@
 # @soxa-ui/solid
 
+## 1.2.0
+
+### Patch Changes
+
+- Updated dependencies [c88a586]
+- Updated dependencies [2d09005]
+  - @soxa-ui/core@1.2.0
+  - @soxa-ui/setup@1.2.0
+  - @soxa-ui/plugins@1.2.0
+
 ## 1.1.1
 
 ### Patch Changes
