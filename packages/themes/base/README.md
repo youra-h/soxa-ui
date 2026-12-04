@@ -290,9 +290,19 @@ declare module '@soxa-ui/core' {
 }
 ```
 
-The registries: `IComponentVariants`, `IButtonViews` (also the rows of ListBox and Accordion and the
-pills of Tags), `ITabsViews`, `ICheckBoxViews`, `IRadioGroupViews`, `ISkeletonShapes`,
-`ISkeletonAnimations`. Declare every modifier your CSS has, and nothing it does not have.
+View registries are component-specific: `IButtonViews`, `IAccordionViews`, `IListBoxViews`,
+`ITagsViews`, `ITabsViews`, `ICheckBoxViews`, `IRadioGroupViews`, `IAlertViews`, `IBadgeViews`,
+`IToastsItemViews`, `IBackdropViews` and `ISplitterViews`. Button, ToggleButton, ToggleGroup
+and ItemRow share `IButtonViews`; Toasts and Toasts.Item share `IToastsItemViews`.
+`ISkeletonShapes`, `ISkeletonAnimations` and `IAvatarShapes` describe the other visual choices.
+
+A theme may export an optional `./views` catalogue and derive its declarations using
+`Record<(typeof views)['button'][number], true>`. Oren and Burg use that arrangement;
+`./setup` does not import the catalogue at runtime. A custom theme may instead augment
+the interfaces directly. If it needs only one appearance, leave the view registries
+empty and style the component without a `--view-*` modifier. No runtime fallback
+value or registration is required. Splitter's built-in `none` remains available
+because it hides the grip through component behavior.
 
 The augmentation works once the file is in the application's program, and the package name brings
 it there only from a module of TS. The stylesheet is not always imported from one: Angular CLI and

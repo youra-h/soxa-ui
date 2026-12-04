@@ -1,8 +1,12 @@
+import type { views } from '@soxa-ui/theme-burg/views'
 import type { variants } from '@soxa-ui/theme-burg/variants'
 
 export {}
 
 declare module '@soxa-ui/core' {
+	interface IAccordionViews extends Record<(typeof views)['accordion'][number], true> {}
+	interface IListBoxViews extends Record<(typeof views)['list-box'][number], true> {}
+	interface ITagsViews extends Record<(typeof views)['tags'][number], true> {}
 	interface IAccordionVariants extends Record<(typeof variants)['accordion'][number], true> {}
 	interface IAlertVariants extends Record<(typeof variants)['alert'][number], true> {}
 	interface IAvatarVariants extends Record<(typeof variants)['avatar'][number], true> {}
@@ -51,22 +55,11 @@ declare module '@soxa-ui/core' {
 		true
 	> {}
 
-	interface IAlertViews {
-		soft: true
-		outlined: true
-		filled: true
-	}
+	interface IAlertViews extends Record<(typeof views)['alert'][number], true> {}
 
-	interface IToastsItemViews {
-		soft: true
-		outlined: true
-		filled: true
-	}
+	interface IToastsItemViews extends Record<(typeof views)['toasts'][number], true> {}
 
-	interface IBadgeViews {
-		filled: true
-		outlined: true
-	}
+	interface IBadgeViews extends Record<(typeof views)['badge'][number], true> {}
 
 	interface ISkeletonShapes {
 		rounded: true
@@ -86,38 +79,15 @@ declare module '@soxa-ui/core' {
 		rect: true
 	}
 
-	interface ISplitterViews {
-		line: true
-		ribs: true
-		rails: true
-	}
+	interface ISplitterViews extends Record<(typeof views)['splitter'][number], true> {}
 
-	interface ITabsViews {
-		line: true
-		contained: true
-		outline: true
-	}
+	interface ITabsViews extends Record<(typeof views)['tabs'][number], true> {}
 
-	interface IButtonViews {
-		filled: true
-		outlined: true
-		plain: true
-	}
+	interface IButtonViews extends Record<(typeof views)['button'][number], true> {}
 
-	interface ICheckBoxViews {
-		filled: true
-		outlined: true
-		plain: true
-	}
+	interface ICheckBoxViews extends Record<(typeof views)['check-box'][number], true> {}
 
-	interface IBackdropViews {
-		dim: true
-		blur: true
-		none: true
-	}
+	interface IBackdropViews extends Record<(typeof views)['backdrop'][number], true> {}
 
-	interface IRadioGroupViews {
-		dot: true
-		ring: true
-	}
+	interface IRadioGroupViews extends Record<(typeof views)['radio-group'][number], true> {}
 }

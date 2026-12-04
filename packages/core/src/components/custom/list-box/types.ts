@@ -6,7 +6,6 @@ import type {
 } from '../../base/value-control'
 import type { TCollectionStorageDriverEvents } from '../../base/collection'
 import type { IList, IListProps, TListEvents } from '../list'
-import type { TButtonView } from '../button/types'
 import type { IListBoxCollectionProps } from './collection/types'
 import type { IListBoxItem, IListBoxItemProps } from './item/types'
 
@@ -15,12 +14,10 @@ export interface IListBoxVariants extends TThemeRegistry {}
 
 export type TListBoxVariant = Extract<keyof IListBoxVariants, string>
 
-/**
- * Вид списка — значение `TButtonView` целиком: каждую строку рисует `Button`,
- * и вид списка это ровно вид его строк. Своего реестра нет: пробрасывая
- * значение в строку, его нельзя было бы типизировать.
- */
-export type TListBoxView = TButtonView
+/** View values supplied independently by the theme for ListBox. */
+export interface IListBoxViews extends TThemeRegistry {}
+
+export type TListBoxView = Extract<keyof IListBoxViews, string>
 
 /**
  * Значение списка — то, что выбрано, в виде значений элементов.

@@ -5,6 +5,7 @@
     "allowImportingTsExtensions": true,
     "paths": {
       "@soxa-ui/theme-burg/variants": ["./setup/variants.ts"],
+      "@soxa-ui/theme-burg/views": ["./setup/views.ts"],
       "@soxa-ui/core": ["../../core/src"],
       "@soxa-ui/plugins": ["../../plugins/src"],
       "@soxa-ui/setup": ["../../setup/index.ts"],

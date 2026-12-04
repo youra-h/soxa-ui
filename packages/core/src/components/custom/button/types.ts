@@ -7,13 +7,7 @@ export interface IButtonVariants extends TThemeRegistry {}
 
 export type TButtonVariant = Extract<keyof IButtonVariants, string>
 
-/**
- * Реестр видов кнопки. Значения объявляет тема (см. `TThemeRegistry`).
- *
- * Один реестр на всё, что выглядит кнопкой: `view` у ListBox и Accordion —
- * псевдоним `TButtonView`, потому что вид списка и есть вид его строк, у Tags —
- * потому что пилюля тега и есть вид кнопки.
- */
+/** Theme views shared by Button, ToggleButton, ToggleGroup and ItemRow. */
 export interface IButtonViews extends TThemeRegistry {}
 
 export type TButtonView = Extract<keyof IButtonViews, string>

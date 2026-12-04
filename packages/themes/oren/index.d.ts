@@ -1,3 +1,4 @@
+import type { views } from '@soxa-ui/theme-oren/views'
 /**
  * The values of the look of the oren theme — exactly those it has CSS for.
  *
@@ -25,6 +26,9 @@ import type { variants } from '@soxa-ui/theme-oren/variants'
 export {}
 
 declare module '@soxa-ui/core' {
+	interface IAccordionViews extends Record<(typeof views)['accordion'][number], true> {}
+	interface IListBoxViews extends Record<(typeof views)['list-box'][number], true> {}
+	interface ITagsViews extends Record<(typeof views)['tags'][number], true> {}
 	interface IAccordionVariants extends Record<(typeof variants)['accordion'][number], true> {}
 	interface IAlertVariants extends Record<(typeof variants)['alert'][number], true> {}
 	interface IAvatarVariants extends Record<(typeof variants)['avatar'][number], true> {}
@@ -80,23 +84,12 @@ declare module '@soxa-ui/core' {
 	}
 
 	/** Inline message surfaces. Without a view: a soft fill. */
-	interface IAlertViews {
-		outlined: true
-		soft: true
-		filled: true
-	}
+	interface IAlertViews extends Record<(typeof views)['alert'][number], true> {}
 
 	/** Shared surface treatments for Toasts and individual toast items. */
-	interface IToastsItemViews {
-		outlined: true
-		filled: true
-		soft: true
-	}
+	interface IToastsItemViews extends Record<(typeof views)['toasts'][number], true> {}
 
-	interface IBadgeViews {
-		filled: true
-		outlined: true
-	}
+	interface IBadgeViews extends Record<(typeof views)['badge'][number], true> {}
 
 	/**
 	 * The color by meaning. Without a variant — the neutral; `accent` for
@@ -106,27 +99,14 @@ declare module '@soxa-ui/core' {
 	 * same family the indicator nearly disappears.
 	 */
 
-	/** The view of a button and of the rows Button draws: ListBox, Accordion, Tags. */
-	interface IButtonViews {
-		filled: true
-		plain: true
-		outlined: true
-		none: true
-	}
+	/** Button views, also used by ToggleButton, ToggleGroup and ItemRow. */
+	interface IButtonViews extends Record<(typeof views)['button'][number], true> {}
 
 	/** Modal backdrop. The default is the same tint as dim. */
-	interface IBackdropViews {
-		none: true
-		dim: true
-		blur: true
-	}
+	interface IBackdropViews extends Record<(typeof views)['backdrop'][number], true> {}
 
 	/** The view of tabs. Without a view — `line`. */
-	interface ITabsViews {
-		line: true
-		contained: true
-		outline: true
-	}
+	interface ITabsViews extends Record<(typeof views)['tabs'][number], true> {}
 
 	/**
 	 * The view of a checkbox. Without a view — `outlined`: a box in a border,
@@ -135,28 +115,17 @@ declare module '@soxa-ui/core' {
 	 * white check on it; an unchecked one looks as in `outlined`. `plain` — no
 	 * border and no background, for dense lists.
 	 */
-	interface ICheckBoxViews {
-		outlined: true
-		filled: true
-		plain: true
-	}
+	interface ICheckBoxViews extends Record<(typeof views)['check-box'][number], true> {}
 
 	/**
 	 * The view of a radio — what marks the choice. Without a view — `dot`: a
 	 * dot inside a thin ring, like the check inside the box of a checkbox.
 	 * `ring` — the ring thickens.
 	 */
-	interface IRadioGroupViews {
-		dot: true
-		ring: true
-	}
+	interface IRadioGroupViews extends Record<(typeof views)['radio-group'][number], true> {}
 
 	/** The grip on a Splitter divider. Without a view: a single mark on the divider. */
-	interface ISplitterViews {
-		line: true
-		ribs: true
-		rails: true
-	}
+	interface ISplitterViews extends Record<(typeof views)['splitter'][number], true> {}
 
 	/** The shape of a skeleton. Without a shape — `rounded`. */
 	interface ISkeletonShapes {

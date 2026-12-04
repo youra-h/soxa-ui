@@ -1,3 +1,4 @@
+import { views } from '../setup/views'
 import { variants } from '../setup/variants'
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
@@ -25,24 +26,8 @@ import { compile } from 'sass'
 const INDEX_SCSS = fileURLToPath(new URL('../src/index.scss', import.meta.url))
 const INDEX_DTS = fileURLToPath(new URL('../index.d.ts', import.meta.url))
 
-/**
- * Какие модификаторы какого блока берут значения из реестра. `null` — любой
- * блок: вариант есть у всех. `view` у ListBox, Accordion и Tags — псевдоним
- * `TButtonView`, поэтому их блоки сверяются с реестром Button.
- */
+/** Shape and animation registries remain inline; variant and view use theme catalogues. */
 const REGISTRIES: Record<string, { modifier: string; blocks: readonly string[] | null }> = {
-	IAlertViews: { modifier: 'view', blocks: ['so-alert'] },
-	IToastsItemViews: { modifier: 'view', blocks: ['so-toasts', 'so-toasts-item'] },
-	IBadgeViews: { modifier: 'view', blocks: ['so-badge'] },
-	IButtonViews: {
-		modifier: 'view',
-		blocks: ['so-button', 'so-list-box', 'so-accordion', 'so-tags', 'so-toggle-group'],
-	},
-	IBackdropViews: { modifier: 'view', blocks: ['so-backdrop'] },
-	ITabsViews: { modifier: 'view', blocks: ['so-tabs'] },
-	ISplitterViews: { modifier: 'view', blocks: ['so-splitter'] },
-	ICheckBoxViews: { modifier: 'view', blocks: ['so-check-box'] },
-	IRadioGroupViews: { modifier: 'view', blocks: ['so-radio-group-item'] },
 	IAvatarShapes: { modifier: 'shape', blocks: ['so-avatar'] },
 	ISkeletonShapes: { modifier: 'shape', blocks: ['so-skeleton'] },
 	ISkeletonAnimations: { modifier: 'animation', blocks: ['so-skeleton'] },
@@ -87,16 +72,13 @@ describe('значения темы', () => {
 
 		const undeclared = used
 			.filter(({ block, modifier, value }) => {
-				if (modifier === 'variant') {
-					const component = Object.keys(variants)
+				if (modifier === 'variant' || modifier === 'view') {
+					const catalogue: Readonly<Record<string, readonly string[]>> =
+						modifier === 'variant' ? variants : views
+					const component = Object.keys(catalogue)
 						.sort((a, b) => b.length - a.length)
 						.find((id) => block === 'so-' + id || block.startsWith('so-' + id + '-'))
-					return (
-						!component ||
-						!(
-							variants[component as keyof typeof variants] as readonly string[]
-						).includes(value)
-					)
+					return !component || !catalogue[component].includes(value)
 				}
 				const registry = Object.entries(REGISTRIES).find(
 					([, target]) =>

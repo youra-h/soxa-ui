@@ -26,6 +26,10 @@ function diagnostics(theme: 'oren' | 'burg' | undefined, source: string): string
 			...Object.fromEntries(
 				['oren', 'burg'].flatMap((name) => [
 					[
+						'@soxa-ui/theme-' + name + '/views',
+						[path.join(root, 'packages/themes/' + name + '/setup/views.ts')],
+					],
+					[
 						'@soxa-ui/theme-' + name + '/variants',
 						[path.join(root, 'packages/themes/' + name + '/setup/variants.ts')],
 					],

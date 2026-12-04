@@ -27,6 +27,7 @@ export default mergeConfig(
 				entry: [
 					resolve(import.meta.dirname, 'setup/index.ts'),
 					resolve(import.meta.dirname, 'setup/variants.ts'),
+					resolve(import.meta.dirname, 'setup/views.ts'),
 				],
 			},
 		},

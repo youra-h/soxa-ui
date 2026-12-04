@@ -1,11 +1,16 @@
 /// <reference types="@soxa-ui/theme-oren" />
 
+import { views as orenViews } from '@soxa-ui/theme-oren/views'
+
 import { variants as orenVariants } from '@soxa-ui/theme-oren/variants'
 
 import type {
 	TComponentSize,
 	TComponentVariant,
 	TButtonView,
+	TAccordionView,
+	TListBoxView,
+	TTagsView,
 	TBadgeView,
 	TAlertView,
 	TBackdropView,
@@ -58,27 +63,9 @@ import type {
 import type { TFramePlacement } from '@soxa-ui/plugins'
 
 /**
- * Списки допустимых значений перечислимых пропов.
- *
- * **Почему здесь, а не в библиотеке.** В рантайме у таких пропов лежит просто
- * `String`, а значения существуют только как TS-типы — типы же стираются. То
- * есть массив придётся написать руками в любом случае, вопрос лишь где.
- * Проверка показала: рантайм-потребителей у этих списков в библиотеке нет ни
- * одного (единственное исключение — шкала размеров, она нужна `shiftSize` и
- * потому живёт в ядре). Класть остальные пятнадцать в компоненты значило бы
- * усложнять их ради стенда.
- *
- * **Почему это не разъедется с библиотекой.** Каждый список сверяется с
- * исходным типом на компиляции — см. `enumOf` ниже. Добавили значение в
- * `TTabsAlignment` и забыли сюда — `vue-tsc` покажет, какого именно не хватает.
- * Ровно этой сверки не было у прежнего демо, где такие же списки лежали в
- * `playgrounds/Tabs.vue` и тихо устаревали.
- *
- * **Значения оформления — из темы.** `variant`, `view`, `shape` и `animation`
- * объявляет не библиотека, а тема (корневой `AGENTS.md`, «Оформление: значения
- * объявляет тема»): реестры ядра пусты. Стенд рисует тему oren, поэтому её
- * объявление подключено к программе типов директивой выше, и эти списки
- * сверяются с ним. Тема добавила вид — `vue-tsc` попросит его и здесь.
+ * Runtime choices for Playground controls. Behavioral enums are checked against
+ * their core unions by enumOf. Variant and view lists come directly from Oren's
+ * optional catalogues; shape and animation still mirror its declarations.
  */
 
 /**
@@ -107,13 +94,14 @@ export const COMPONENT_SIZES = enumOf<TComponentSize>()(['sm', 'normal', 'lg', '
 
 export const COMPONENT_VARIANTS = enumOf<TComponentVariant>()(orenVariants.button)
 
-/**
- * Вид кнопки — он же вид строк, которые рисует Button: у ListBox, Accordion и
- * Tags `view` — псевдоним `TButtonView`, и список у них этот же.
- */
-export const BUTTON_VIEWS = enumOf<TButtonView>()(['filled', 'plain', 'outlined', 'none'])
+/** Button and collection view catalogues come from the theme. */
+export const ACCORDION_VIEWS = enumOf<TAccordionView>()(orenViews.accordion)
+export const LIST_BOX_VIEWS = enumOf<TListBoxView>()(orenViews['list-box'])
+export const TAGS_VIEWS = enumOf<TTagsView>()(orenViews.tags)
 
-export const CHECK_BOX_VIEWS = enumOf<TCheckBoxView>()(['outlined', 'filled', 'plain'])
+export const BUTTON_VIEWS = enumOf<TButtonView>()(orenViews['button'])
+
+export const CHECK_BOX_VIEWS = enumOf<TCheckBoxView>()(orenViews['check-box'])
 
 /** С какой стороны от контрола стоит текст подписи. */
 export const LABEL_POSITIONS = enumOf<TLabelPosition>()(['start', 'end', 'top', 'bottom'])
@@ -122,7 +110,7 @@ export const LABEL_POSITIONS = enumOf<TLabelPosition>()(['start', 'end', 'top', 
 export const FIELD_POSITIONS = enumOf<TFieldPosition>()(['top', 'start', 'end'])
 
 /** Чем отмечено выбранное радио: точкой внутри кольца или утолщённым кольцом. */
-export const RADIO_GROUP_VIEWS = enumOf<TRadioGroupView>()(['dot', 'ring'])
+export const RADIO_GROUP_VIEWS = enumOf<TRadioGroupView>()(orenViews['radio-group'])
 
 export const ACCORDION_ARROW_PLACEMENTS = enumOf<TAccordionArrowPlacement>()(['start', 'end'])
 
@@ -148,7 +136,7 @@ export const TABS_ALIGNMENTS = enumOf<TTabsAlignment>()(['start', 'center', 'end
 
 export const TABS_POSITIONS = enumOf<TTabsPosition>()(['start', 'end'])
 
-export const TABS_VIEWS = enumOf<TTabsView>()(['line', 'contained', 'outline'])
+export const TABS_VIEWS = enumOf<TTabsView>()(orenViews['tabs'])
 
 /** Что делать с тегами, которым не хватило ширины ряда. */
 export const TAGS_OVERFLOWS = enumOf<TTagsOverflow>()(['wrap', 'scroll'])
@@ -267,9 +255,9 @@ export const TOASTS_PLACEMENTS = enumOf<TToastsPlacement>()([
 /** Как тосты стоят в регионе: столбцом или стопкой. */
 export const TOASTS_LAYOUTS = enumOf<TToastsLayout>()(['list', 'cascade'])
 
-export const SPLITTER_VIEWS = enumOf<TSplitterView>()(['line', 'ribs', 'rails', 'none'])
+export const SPLITTER_VIEWS = enumOf<TSplitterView>()(orenViews['splitter'])
 
-export const TOASTS_VIEWS = enumOf<TToastsItemView>()(['outlined', 'filled', 'soft'])
+export const TOASTS_VIEWS = enumOf<TToastsItemView>()(orenViews['toasts'])
 
 /**
  * Вид сообщения тоста — значок вида в начале строки. Обычного сообщения в
@@ -306,10 +294,10 @@ export const FRAME_PLACEMENTS = enumOf<TFramePlacement>()([
  */
 export const HTML_TAGS = ['div', 'span', 'label', 'button', 'a', 'section', 'li'] as const
 
-export const BACKDROP_VIEWS = enumOf<TBackdropView>()(['none', 'dim', 'blur'])
+export const BACKDROP_VIEWS = enumOf<TBackdropView>()(orenViews['backdrop'])
 
-export const ALERT_VIEWS = enumOf<TAlertView>()(['outlined', 'soft', 'filled'])
+export const ALERT_VIEWS = enumOf<TAlertView>()(orenViews['alert'])
 
-export const BADGE_VIEWS = enumOf<TBadgeView>()(['filled', 'outlined'])
+export const BADGE_VIEWS = enumOf<TBadgeView>()(orenViews['badge'])
 
 export const AVATAR_SHAPES = enumOf<TAvatarShape>()(['circle', 'rounded', 'rect'])

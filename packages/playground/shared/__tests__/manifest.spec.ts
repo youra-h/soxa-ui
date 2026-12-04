@@ -1,3 +1,5 @@
+import { views as orenViews } from '../../../themes/oren/setup/views'
+import { views as burgViews } from '../../../themes/burg/setup/views'
 import { variants as orenVariants } from '../../../themes/oren/setup/variants'
 import { variants as burgVariants } from '../../../themes/burg/setup/variants'
 /**
@@ -243,5 +245,21 @@ it.each([
 		expect(expected, entry.id).toBeDefined()
 		expect(control?.options, entry.id).toEqual(expected)
 		if (expected?.length === 1) expect(control?.initial, entry.id).toBe(expected[0])
+	}
+})
+
+it.each([
+	['oren', orenViews],
+	['burg', burgViews],
+] as const)('takes every %s view control from its theme catalogue', (theme, views) => {
+	const catalogue: Readonly<Record<string, readonly string[]>> = views
+	for (const entry of COMPONENTS) {
+		for (const control of propControls(entry, theme).componentControls) {
+			if (control.name === 'view' || control.name === 'backdrop') {
+				expect(control.options, entry.id + '.' + control.name).toEqual(
+					catalogue[control.name === 'backdrop' ? 'backdrop' : entry.id],
+				)
+			}
+		}
 	}
 })
