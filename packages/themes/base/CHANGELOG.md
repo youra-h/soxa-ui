@@ -1,5 +1,21 @@
 # @soxa-ui/theme-base
 
+## 0.8.0
+
+### Minor Changes
+
+- ff476ff: Share the opt-in press effect across themes and interactive surfaces, including Button, ListBox item rows, and Accordion headers. Replace `--so-button-press-effect` with `--so-press-effect` in custom styles.
+
+  See the [press effect migration guide](https://github.com/youra-h/soxa-ui/blob/main/docs/upgrade/theme-press-effect.md).
+
+### Patch Changes
+
+- fcb7f67: Open a keyboard-accessible page picker from Pagination ellipses. Use `pickerPageSize` to limit each group of hidden pages, or enter a page number to jump directly to it.
+- f94ddbb: Document the hidden-page picker parts and states in the published Pagination theme contract.
+- Updated dependencies [fcb7f67]
+  - @soxa-ui/core@1.2.1
+  - @soxa-ui/plugins@1.2.1
+
 ## 0.7.3
 
 ### Patch Changes

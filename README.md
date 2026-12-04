@@ -13,8 +13,8 @@ render it in Vue, React, Angular, Svelte, Solid and Web Components.**
 [![npm](https://img.shields.io/npm/v/@soxa-ui/core?label=npm)](https://www.npmjs.com/org/soxa-ui)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-> **Status** Soxa UI `1.2.0` gives themes component-specific variant and view registries.
-> Burg adds transparent `none` views for button-style controls and Tags.
+> **Status** Soxa UI `1.2.1` adds a keyboard-accessible page picker to Pagination.
+> The bundled themes share an opt-in press effect for Button, ListBox item rows and Accordion headers.
 > Sidebar, Tree, Guide, Stepper, Splitter and FileUpload are included across all six adapters.
 > Every released component in [the component table](#components) is available in all six adapters:
 > Vue, React, Angular, Svelte, Solid and Web Components. The public API has been frozen since the first beta;
@@ -100,8 +100,8 @@ dependency on that same version. A theme and an icon pack have versions of their
 the range of library versions they work with, which npm checks on install. Then plug in the theme
 and the icons at the application entry point, as shown below.
 
-Use the component packages at `1.2.0`, Theme Base at `0.7.3`, Oren at `0.8.0`, and Burg at
-`0.3.0`. Use `0.3.5` for either icon pack. See the [1.2.0 upgrade guide](docs/upgrade/1.2.0.md).
+Use the component packages at `1.2.1`, Theme Base at `0.8.0`, Oren at `0.8.1`, and Burg at
+`0.4.0`. Use `0.3.5` for either icon pack. See the [1.2.1 upgrade guide](docs/upgrade/1.2.1.md).
 
 ## Add components with the CLI
 
@@ -352,7 +352,7 @@ release that includes the component in at least one adapter. `0.3.0` is the firs
 | Skeleton        | Placeholder while content loads                                                                               | *          | 0.3.0   |
 | DragAndDrop     | Drag and drop of collection items                                                                             | *          | 0.3.0   |
 | Virtual         | Window for long lists: ListBox and Table inside render only the visible items                                 | *          | 0.3.0   |
-| Pagination      | Page navigation: page numbers with gaps, previous and next, first and last                                    | *          | 0.3.0   |
+| Pagination      | Page navigation with a picker for hidden pages, previous and next, first and last                             | *          | 0.3.0   |
 | Menu            | Action menu at a button or on right click: submenus, checkbox and radio items                                 | *          | 0.3.0   |
 | Textarea        | Multi-line text field that grows with its content                                                             | *          | 0.3.0   |
 | Field           | Field wrapper: description, error message and invalid state linked to the control                             | *          | 0.3.0   |

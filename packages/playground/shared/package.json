@@ -11,12 +11,12 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@soxa-ui/core": "1.2.0",
-    "@soxa-ui/plugins": "1.2.0",
-    "@soxa-ui/setup": "1.2.0"
+    "@soxa-ui/core": "1.2.1",
+    "@soxa-ui/plugins": "1.2.1",
+    "@soxa-ui/setup": "1.2.1"
   },
   "devDependencies": {
-    "@soxa-ui/theme-oren": "0.8.0",
-    "@soxa-ui/theme-burg": "0.3.0"
+    "@soxa-ui/theme-oren": "0.8.1",
+    "@soxa-ui/theme-burg": "0.4.0"
   }
 }
