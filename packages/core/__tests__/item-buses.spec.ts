@@ -35,7 +35,7 @@
  * instance.
  */
 
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { queryObjects } from 'node:v8'
 import {
 	TEvented,
@@ -50,6 +50,9 @@ import {
 	createEngineSelect,
 	createEngineTable,
 } from '@soxa-ui/core'
+
+// Each census forces four full garbage collections; allow for shared CI CPU contention.
+vi.setConfig({ testTimeout: 15_000 })
 
 /** Items per measurement; the larger set of items holds twice as many. */
 const COUNT = 200

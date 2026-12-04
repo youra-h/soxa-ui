@@ -421,5 +421,14 @@
       "31f19c6ca5e1f9f19fe2a8d82e9bb1328d1ede3af57a9903265907e46a95152b"
     ],
     "approvedMinorVersion": "1.2.0"
+  },
+  {
+    "id": "shared-theme-press-effect",
+    "baseline": "044dc9119636cf279fa74391b2c538aeb770f58285de3abc118111a63601c5d7",
+    "impact": "breaking",
+    "reason": "The published Button-specific CSS variable is replaced by a shared press effect for interactive surfaces. Custom styles using the old name must switch to --so-press-effect.",
+    "guide": "docs/upgrade/theme-press-effect.md",
+    "changeset": "better-emus-flash",
+    "changes": ["38b64764d897e2c86168fde5260c02494d0c3b3fc9b40a823c801bcfca17cf93"]
   }
 ]
