@@ -1,3 +1,4 @@
+import type { TAriaAttributes, TDatasetAttributes } from '../../../common'
 import { TPopover } from '../popover'
 import type { IPopover } from '../popover'
 import type { IPagination, TPaginationPickerLabels, TPaginationValue } from './types'
@@ -13,10 +14,33 @@ const LABELS: TPaginationPickerLabels = {
 	jumpLabel: 'Go to:',
 }
 
-type TPickerPage = {
+type TPickerButton = {
+	readonly aria: TAriaAttributes
+	readonly dataset: TDatasetAttributes
+}
+
+const CURRENT_PAGE: TPickerButton = {
+	aria: { 'aria-current': 'page' },
+	dataset: { 'data-selected': 'true' },
+}
+
+const OTHER_PAGE: TPickerButton = {
+	aria: { 'aria-current': null },
+	dataset: { 'data-selected': null },
+}
+
+type TPickerPage = TPickerButton & {
 	readonly position: number
 	readonly text: string
-	readonly current: boolean
+}
+
+function groupButton(name: string, unavailable: boolean): TPickerButton {
+	const state = String(unavailable)
+
+	return {
+		aria: { 'aria-label': name, 'aria-disabled': state },
+		dataset: { 'data-unavailable': state },
+	}
 }
 
 export type TPaginationPickerView = {
@@ -26,8 +50,8 @@ export type TPaginationPickerView = {
 	readonly range: string
 	readonly pages: readonly TPickerPage[]
 	readonly paged: boolean
-	readonly prevDisabled: boolean
-	readonly nextDisabled: boolean
+	readonly prevButton: TPickerButton
+	readonly nextButton: TPickerButton
 	readonly prev: () => void
 	readonly next: () => void
 	readonly choose: (position: number) => void
@@ -91,7 +115,7 @@ export class TPaginationPicker {
 				pages.push({
 					position,
 					text: owner.pages?.[position - 1]?.text ?? pageNumber(position, owner.locale),
-					current: pageKey(owner, position) === owner.value,
+					...(pageKey(owner, position) === owner.value ? CURRENT_PAGE : OTHER_PAGE),
 				})
 			}
 		}
@@ -103,8 +127,8 @@ export class TPaginationPicker {
 			range: this._range(from, to),
 			pages,
 			paged: this._to - this._from + 1 > size,
-			prevDisabled: this._offset === 0,
-			nextDisabled: to >= this._to,
+			prevButton: groupButton(labels.previousGroup, this._offset === 0),
+			nextButton: groupButton(labels.nextGroup, to >= this._to),
 			prev: this._prev,
 			next: this._next,
 			choose: this._choose,

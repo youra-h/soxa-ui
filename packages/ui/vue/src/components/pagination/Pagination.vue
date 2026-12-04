@@ -1,5 +1,5 @@
 <script lang="ts">
-import { submitPaginationPage } from '@soxa-ui/plugins'
+import { requestPaginationPage, submitPaginationPage } from '@soxa-ui/plugins'
 import { Popover } from '../popover'
 import { Button } from '../button'
 import { Icon } from '../icon'
@@ -10,7 +10,7 @@ import SetupPagination from './setup.component'
 export default {
 	...SetupPagination,
 	components: { Button, Icon, Input, PaginationItem, Popover },
-	methods: { submitPaginationPage },
+	methods: { requestPaginationPage, submitPaginationPage },
 }
 </script>
 
@@ -123,8 +123,7 @@ export default {
 									embedded="pagination.picker-page"
 									type="button"
 									class="so-pagination__picker-page"
-									:aria-current="page.current ? 'page' : undefined"
-									:data-selected="page.current ? 'true' : undefined"
+									v-bind="{ ...page.aria, ...page.dataset }"
 									@click="cell.picker.choose(page.position)"
 									>{{ page.text }}</Button
 								>
@@ -134,9 +133,10 @@ export default {
 									embedded="pagination.picker-prev"
 									type="button"
 									class="so-pagination__picker-prev"
-									:aria_label="cell.picker.labels.previousGroup"
-									:aria-disabled="cell.picker.prevDisabled"
-									:data-unavailable="cell.picker.prevDisabled"
+									v-bind="{
+										...cell.picker.prevButton.aria,
+										...cell.picker.prevButton.dataset,
+									}"
 									@click="cell.picker.prev()"
 								>
 									<Icon
@@ -148,9 +148,10 @@ export default {
 									embedded="pagination.picker-next"
 									type="button"
 									class="so-pagination__picker-next"
-									:aria_label="cell.picker.labels.nextGroup"
-									:aria-disabled="cell.picker.nextDisabled"
-									:data-unavailable="cell.picker.nextDisabled"
+									v-bind="{
+										...cell.picker.nextButton.aria,
+										...cell.picker.nextButton.dataset,
+									}"
 									@click="cell.picker.next()"
 								>
 									<Icon
@@ -177,8 +178,9 @@ export default {
 								/>
 								<Button
 									embedded="pagination.picker-go"
-									type="submit"
+									type="button"
 									class="so-pagination__picker-go"
+									@click="requestPaginationPage"
 									:aria_label="cell.picker.labels.jump"
 								>
 									<Icon

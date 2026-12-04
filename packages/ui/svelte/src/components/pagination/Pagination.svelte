@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { submitPaginationPage } from '@soxa-ui/plugins'
+	import { requestPaginationPage, submitPaginationPage } from '@soxa-ui/plugins'
 	import type { DescriptorSlots, PopoverDescriptor } from '@soxa-ui/setup'
 	import { clickAction, Dynamic, roleIcon, toRootProps } from '../../adapter'
 	import { Button } from '../button'
@@ -20,6 +20,7 @@
 	const ctrl = binding.ctrl
 	const prev = clickAction(() => ctrl.prev())
 	const next = clickAction(() => ctrl.next())
+	const jump = clickAction(requestPaginationPage)
 
 	// Одна иконка на обе стрелки: роли «влево» нет, стрелку «назад» зеркалит тема
 	const ARROW = roleIcon('arrowRight')
@@ -93,8 +94,8 @@
 												embedded="pagination.picker-page"
 												type="button"
 												class="so-pagination__picker-page"
-												aria-current={page.current ? 'page' : undefined}
-												data-selected={page.current ? 'true' : undefined}
+												{...page.aria}
+												{...page.dataset}
 												{@attach clickAction(() => picker.choose(page.position))}
 											>{page.text}</Button>
 										{/each}
@@ -105,9 +106,8 @@
 												embedded="pagination.picker-prev"
 												type="button"
 												class="so-pagination__picker-prev"
-												aria_label={picker.labels.previousGroup}
-												aria-disabled={picker.prevDisabled}
-												data-unavailable={picker.prevDisabled}
+												{...picker.prevButton.aria}
+												{...picker.prevButton.dataset}
 												{@attach clickAction(picker.prev)}
 											>
 												<Icon embedded="pagination.picker-prev-icon" tag={ARROW} />
@@ -116,9 +116,8 @@
 												embedded="pagination.picker-next"
 												type="button"
 												class="so-pagination__picker-next"
-												aria_label={picker.labels.nextGroup}
-												aria-disabled={picker.nextDisabled}
-												data-unavailable={picker.nextDisabled}
+												{...picker.nextButton.aria}
+												{...picker.nextButton.dataset}
 												{@attach clickAction(picker.next)}
 											>
 												<Icon embedded="pagination.picker-next-icon" tag={ARROW} />
@@ -138,8 +137,9 @@
 										/>
 										<Button
 											embedded="pagination.picker-go"
-											type="submit"
+											type="button"
 											class="so-pagination__picker-go"
+											{@attach jump}
 											aria_label={picker.labels.jump}
 										>
 											<Icon embedded="pagination.picker-go-icon" tag={ARROW} />

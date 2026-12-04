@@ -13,3 +13,10 @@ export function submitPaginationPage(
 	const page = new FormData(form).get('page')
 	if (typeof page === 'string' && page !== '') picker.choose(Number(page))
 }
+
+/** Submit through the form so the jump button and Enter use the same path. */
+export function requestPaginationPage(event: Pick<Event, 'currentTarget'>): void {
+	const button = event.currentTarget
+
+	if (button instanceof HTMLButtonElement) button.form?.requestSubmit()
+}

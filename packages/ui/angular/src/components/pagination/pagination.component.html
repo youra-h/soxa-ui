@@ -85,8 +85,7 @@
 											embedded="pagination.picker-page"
 											type="button"
 											class="so-pagination__picker-page"
-											[attr.aria-current]="page.current ? 'page' : null"
-											[attr.data-selected]="page.current ? 'true' : null"
+											[so-attributes]="{ ...page.aria, ...page.dataset }"
 											[text]="page.text"
 											(click)="picker.choose(page.position)"
 										></button>
@@ -99,9 +98,10 @@
 											embedded="pagination.picker-prev"
 											type="button"
 											class="so-pagination__picker-prev"
-											[aria_label]="picker.labels.previousGroup"
-											[attr.aria-disabled]="picker.prevDisabled"
-											[attr.data-unavailable]="picker.prevDisabled"
+											[so-attributes]="{
+												...picker.prevButton.aria,
+												...picker.prevButton.dataset,
+											}"
 											(click)="picker.prev()"
 										>
 											<svg
@@ -115,9 +115,10 @@
 											embedded="pagination.picker-next"
 											type="button"
 											class="so-pagination__picker-next"
-											[aria_label]="picker.labels.nextGroup"
-											[attr.aria-disabled]="picker.nextDisabled"
-											[attr.data-unavailable]="picker.nextDisabled"
+											[so-attributes]="{
+												...picker.nextButton.aria,
+												...picker.nextButton.dataset,
+											}"
 											(click)="picker.next()"
 										>
 											<svg
@@ -150,8 +151,9 @@
 									<button
 										so-button
 										embedded="pagination.picker-go"
-										type="submit"
+										type="button"
 										class="so-pagination__picker-go"
+										(click)="requestPaginationPage($event)"
 										[aria_label]="picker.labels.jump"
 									>
 										<svg

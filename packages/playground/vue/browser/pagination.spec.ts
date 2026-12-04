@@ -22,6 +22,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { render, cleanup } from './render'
 import { userEvent } from 'vitest/browser'
 import { defineComponent, h, nextTick } from 'vue'
+import { TPagination } from '@soxa-ui/core'
 import { Pagination } from '@soxa-ui/vue'
 import { COMPONENT_SIZES } from '@soxa-ui/playground-shared'
 
@@ -476,6 +477,43 @@ describe('текущая в режиме принудительных цвето
 })
 
 describe('hidden pages', () => {
+	it.each(['visible', 'rendered'] as const)(
+		'closes the teleported panel when %s becomes false',
+		async (prop) => {
+			const ctrl = new TPagination({ total: 10870, value: 500 })
+			await show({ ctrl })
+
+			await userEvent.click(find('.so-pagination__ellipsis-trigger'))
+			const panel = find('.so-popover__panel[data-open="true"]')
+
+			ctrl[prop] = false
+			await expect
+				.poll(() => panel.isConnected && panel.getAttribute('data-open') === 'true')
+				.toBe(false)
+
+			ctrl[prop] = true
+			await nextTick()
+			expect(find('.so-pagination__ellipsis-trigger').getAttribute('aria-expanded')).toBe(
+				'false',
+			)
+		},
+	)
+
+	it('jumps when the button explicitly submits the form', async () => {
+		await show({ total: 10870, value: 500 })
+
+		await userEvent.click(find('.so-pagination__ellipsis-trigger'))
+		const panel = find('.so-popover__panel[data-open="true"]')
+		const input = find('.so-pagination__picker-jump input', panel)
+		const go = find('.so-pagination__picker-go', panel)
+
+		expect(go.getAttribute('type')).toBe('button')
+		await userEvent.fill(input, '934')
+		await userEvent.click(go)
+		await expect.poll(() => current().textContent?.trim()).toBe('934')
+		await expect.poll(() => document.activeElement).toBe(current())
+	})
+
 	it('supports keyboard entry, reverse Tab, Escape, and jumping to a distant page', async () => {
 		await show({ total: 10870, value: 500, pickerPageSize: 4 })
 

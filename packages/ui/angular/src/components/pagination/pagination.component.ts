@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import type { IPagination } from '@soxa-ui/core'
-import { submitPaginationPage } from '@soxa-ui/plugins'
+import { requestPaginationPage, submitPaginationPage } from '@soxa-ui/plugins'
 import {
 	AttributesDirective,
 	RoleIconDirective,
@@ -38,6 +38,7 @@ import { setupPagination } from './setup.component'
 	templateUrl: './pagination.component.html',
 })
 export class TPaginationComponent extends TPaginationSurface<IPagination> {
+	protected readonly requestPaginationPage = requestPaginationPage
 	protected readonly submitPaginationPage = submitPaginationPage
 
 	constructor() {

@@ -1,5 +1,5 @@
 import type { TPaginationPickerView } from '@soxa-ui/core'
-import { submitPaginationPage } from '@soxa-ui/plugins'
+import { requestPaginationPage, submitPaginationPage } from '@soxa-ui/plugins'
 import { DEFAULT_SLOT } from '@soxa-ui/setup'
 import { createDetail, lend, ownerAttributes, patch, TKeyedLoop } from '../../adapter'
 import { TButtonElement, type TButtonElementProps } from '../button'
@@ -85,7 +85,6 @@ function createPicker(cell: HTMLElement, view: TPaginationPickerView): TPickerPa
 	input.className = 'so-pagination__picker-field'
 	input.name = 'page'
 	input.size = 'sm'
-	go.button.setAttribute('type', 'submit')
 
 	heading.append(title, range)
 	arrows.append(prev.button, next.button)
@@ -110,6 +109,7 @@ function createPicker(cell: HTMLElement, view: TPaginationPickerView): TPickerPa
 	}
 	prev.button.addEventListener('click', () => parts.view.prev())
 	next.button.addEventListener('click', () => parts.view.next())
+	go.button.addEventListener('click', requestPaginationPage)
 	form.addEventListener('submit', (event) => submitPaginationPage(event, parts.view))
 
 	return parts
@@ -117,10 +117,7 @@ function createPicker(cell: HTMLElement, view: TPaginationPickerView): TPickerPa
 
 function syncPage(button: TButtonElementProps, page: TPage): void {
 	patch(button, { text: page.text })
-	ownerAttributes(button, {
-		'aria-current': page.current ? 'page' : null,
-		'data-selected': page.current ? 'true' : null,
-	})
+	ownerAttributes(button, { ...page.aria, ...page.dataset })
 }
 
 function createPage(parts: TPickerParts, page: TPage): TButtonElementProps {
@@ -160,16 +157,8 @@ export function syncPaginationPicker(
 	patch(parts.label, { textContent: view.labels.jumpLabel })
 	patch(parts.input, { aria_label: view.labels.jump })
 	patch(parts.arrows, { hidden: !view.paged })
-	ownerAttributes(parts.prev.button, {
-		'aria-label': view.labels.previousGroup,
-		'aria-disabled': String(view.prevDisabled),
-		'data-unavailable': String(view.prevDisabled),
-	})
-	ownerAttributes(parts.next.button, {
-		'aria-label': view.labels.nextGroup,
-		'aria-disabled': String(view.nextDisabled),
-		'data-unavailable': String(view.nextDisabled),
-	})
+	ownerAttributes(parts.prev.button, { ...view.prevButton.aria, ...view.prevButton.dataset })
+	ownerAttributes(parts.next.button, { ...view.nextButton.aria, ...view.nextButton.dataset })
 	ownerAttributes(parts.go.button, { 'aria-label': view.labels.jump })
 	parts.pages.draw(view.pages, (page) => createPage(parts, page), syncPage)
 

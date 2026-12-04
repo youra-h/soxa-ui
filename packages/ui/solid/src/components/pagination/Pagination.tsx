@@ -1,5 +1,5 @@
 import type { Accessor, JSX } from 'solid-js'
-import { submitPaginationPage } from '@soxa-ui/plugins'
+import { requestPaginationPage, submitPaginationPage } from '@soxa-ui/plugins'
 import type { DescriptorSlots, PopoverDescriptor } from '@soxa-ui/setup'
 import type { IPaginationItem, TPaginationCell, TPaginationPickerView } from '@soxa-ui/core'
 import {
@@ -144,6 +144,7 @@ function Picker(
 	const picker = () => props.picker
 	const prev = clickAction(() => picker().prev())
 	const next = clickAction(() => picker().next())
+	const jump = clickAction(requestPaginationPage)
 
 	return (
 		<Popover
@@ -180,8 +181,8 @@ function Picker(
 								embedded="pagination.picker-page"
 								type="button"
 								class="so-pagination__picker-page"
-								aria-current={page().current ? 'page' : undefined}
-								data-selected={page().current ? 'true' : undefined}
+								{...page().aria}
+								{...page().dataset}
 								ref={clickAction(() => picker().choose(page().position))}
 							>
 								{page().text}
@@ -195,9 +196,8 @@ function Picker(
 							embedded="pagination.picker-prev"
 							type="button"
 							class="so-pagination__picker-prev"
-							aria_label={picker().labels.previousGroup}
-							aria-disabled={picker().prevDisabled}
-							data-unavailable={picker().prevDisabled}
+							{...picker().prevButton.aria}
+							{...picker().prevButton.dataset}
 							ref={prev}
 						>
 							<Icon embedded="pagination.picker-prev-icon" tag={ARROW} />
@@ -206,9 +206,8 @@ function Picker(
 							embedded="pagination.picker-next"
 							type="button"
 							class="so-pagination__picker-next"
-							aria_label={picker().labels.nextGroup}
-							aria-disabled={picker().nextDisabled}
-							data-unavailable={picker().nextDisabled}
+							{...picker().nextButton.aria}
+							{...picker().nextButton.dataset}
 							ref={next}
 						>
 							<Icon embedded="pagination.picker-next-icon" tag={ARROW} />
@@ -233,8 +232,9 @@ function Picker(
 					/>
 					<Button
 						embedded="pagination.picker-go"
-						type="submit"
+						type="button"
 						class="so-pagination__picker-go"
+						ref={jump}
 						aria_label={picker().labels.jump}
 					>
 						<Icon embedded="pagination.picker-go-icon" tag={ARROW} />

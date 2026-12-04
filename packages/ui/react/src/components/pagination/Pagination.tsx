@@ -1,5 +1,5 @@
 import type { TPaginationPickerView } from '@soxa-ui/core'
-import { submitPaginationPage } from '@soxa-ui/plugins'
+import { requestPaginationPage, submitPaginationPage } from '@soxa-ui/plugins'
 import type { ElementType, ReactElement } from 'react'
 import {
 	Elevate,
@@ -119,6 +119,7 @@ function Picker({
 }: Pick<PaginationProps, 'size' | 'variant' | 'disabled'> & { picker: TPaginationPickerView }) {
 	const prev = useClickAction(picker.prev)
 	const next = useClickAction(picker.next)
+	const jump = useClickAction(requestPaginationPage)
 
 	return (
 		<Popover
@@ -159,9 +160,8 @@ function Picker({
 							embedded="pagination.picker-prev"
 							type="button"
 							className="so-pagination__picker-prev"
-							aria_label={picker.labels.previousGroup}
-							aria-disabled={picker.prevDisabled}
-							data-unavailable={picker.prevDisabled}
+							{...toAriaProps(picker.prevButton.aria)}
+							{...toAriaProps(picker.prevButton.dataset)}
 							ref={prev}
 						>
 							<Icon embedded="pagination.picker-prev-icon" tag={Arrow} />
@@ -170,9 +170,8 @@ function Picker({
 							embedded="pagination.picker-next"
 							type="button"
 							className="so-pagination__picker-next"
-							aria_label={picker.labels.nextGroup}
-							aria-disabled={picker.nextDisabled}
-							data-unavailable={picker.nextDisabled}
+							{...toAriaProps(picker.nextButton.aria)}
+							{...toAriaProps(picker.nextButton.dataset)}
 							ref={next}
 						>
 							<Icon embedded="pagination.picker-next-icon" tag={Arrow} />
@@ -197,8 +196,9 @@ function Picker({
 					/>
 					<Button
 						embedded="pagination.picker-go"
-						type="submit"
+						type="button"
 						className="so-pagination__picker-go"
+						ref={jump}
 						aria_label={picker.labels.jump}
 					>
 						<Icon embedded="pagination.picker-go-icon" tag={Arrow} />
@@ -223,8 +223,8 @@ function PickerPage({
 			embedded="pagination.picker-page"
 			type="button"
 			className="so-pagination__picker-page"
-			aria-current={page.current ? 'page' : undefined}
-			data-selected={page.current ? 'true' : undefined}
+			{...toAriaProps(page.aria)}
+			{...toAriaProps(page.dataset)}
 			ref={activate}
 		>
 			{page.text}

@@ -114,7 +114,7 @@ export class TPaginationExtension
 		// неё живут в области наблюдателя — сменилась пагинация, прежние сняты
 		ctx.options.watch('owner', (owner, scope) => {
 			if (!owner) {
-				for (const picker of this._pickers.values()) picker.popover.open = false
+				this._closePickers()
 				this._pickers.clear()
 				this._setCells(NO_CELLS)
 
@@ -148,15 +148,16 @@ export class TPaginationExtension
 				owner.events,
 				'change:disabled',
 				({ newValue: value }: TValuePayload<boolean>) => {
-					if (value) {
-						for (const picker of this._pickers.values()) picker.popover.open = false
-					}
+					if (value) this._closePickers()
 
 					ctx.driver.valueOf().forEach((item) => {
 						item.disabled = value
 					})
 				},
 			)
+			scope.on(owner.events, 'change:present', ({ newValue: present }) => {
+				if (!present) this._closePickers()
+			})
 			scope.on(owner.events, 'change:size', () =>
 				ctx.driver.valueOf().forEach((item) => this._applyStyle(item, owner)),
 			)
@@ -359,6 +360,11 @@ export class TPaginationExtension
 		return picker
 	}
 
+	/** A teleported panel must close when its owner leaves the page. */
+	private _closePickers(): void {
+		for (const picker of this._pickers.values()) picker.popover.open = false
+	}
+
 	private _refreshPickers(): void {
 		this._setCells(
 			this._cells.map((cell) => {
@@ -445,8 +451,8 @@ function samePicker(a?: TPaginationPickerView, b?: TPaginationPickerView): boole
 		a.name === b.name &&
 		a.range === b.range &&
 		a.paged === b.paged &&
-		a.prevDisabled === b.prevDisabled &&
-		a.nextDisabled === b.nextDisabled &&
+		a.prevButton.aria['aria-disabled'] === b.prevButton.aria['aria-disabled'] &&
+		a.nextButton.aria['aria-disabled'] === b.nextButton.aria['aria-disabled'] &&
 		a.labels.previousGroup === b.labels.previousGroup &&
 		a.labels.nextGroup === b.labels.nextGroup &&
 		a.labels.jump === b.labels.jump &&
@@ -458,7 +464,7 @@ function samePicker(a?: TPaginationPickerView, b?: TPaginationPickerView): boole
 			return (
 				page.position === other.position &&
 				page.text === other.text &&
-				page.current === other.current
+				page.aria === other.aria
 			)
 		})
 	)
