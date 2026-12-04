@@ -1,4 +1,4 @@
-# Soxa CLI 0.1.0
+# Soxa CLI 0.0.1
 
 ## Who is affected
 
@@ -11,8 +11,8 @@ Import the component from the adapter or create an application wrapper by hand.
 
 ## After
 
-Run `npx @soxa-ui/cli@0.1.0 list` to see the catalog, then run
-`npx @soxa-ui/cli@0.1.0 add button` or select another component.
+Run `npx @soxa-ui/cli@0.0.1 list` to see the catalog, then run
+`npx @soxa-ui/cli@0.0.1 add button` or select another component.
 Add a `soxa.json` to configure the destination and naming. The generated view
 uses the app theme's defaults for `variant` and `view`. The
 [package README](../../packages/cli/README.md) describes the configuration and exports.

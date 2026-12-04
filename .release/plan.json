@@ -1,79 +1,13 @@
 {
   "schemaVersion": 1,
-  "scope": "all",
+  "scope": "cli",
   "packages": [
     {
-      "name": "@soxa-ui/core",
-      "version": "1.2.0",
-      "previousVersion": "1.1.1",
-      "scope": "components"
-    },
-    {
-      "name": "@soxa-ui/theme-oren",
-      "version": "0.8.0",
-      "previousVersion": "0.7.5",
-      "scope": "themes"
-    },
-    {
-      "name": "@soxa-ui/theme-burg",
-      "version": "0.3.0",
-      "previousVersion": "0.2.7",
-      "scope": "themes"
-    },
-    {
-      "name": "@soxa-ui/theme-base",
-      "version": "0.7.3",
-      "previousVersion": "0.7.2",
-      "scope": "themes"
-    },
-    {
-      "name": "@soxa-ui/setup",
-      "version": "1.2.0",
-      "previousVersion": "1.1.1",
-      "scope": "components"
-    },
-    {
-      "name": "@soxa-ui/vue",
-      "version": "1.2.0",
-      "previousVersion": "1.1.1",
-      "scope": "components"
-    },
-    {
-      "name": "@soxa-ui/plugins",
-      "version": "1.2.0",
-      "previousVersion": "1.1.1",
-      "scope": "components"
-    },
-    {
-      "name": "@soxa-ui/angular",
-      "version": "1.2.0",
-      "previousVersion": "1.1.1",
-      "scope": "components"
-    },
-    {
-      "name": "@soxa-ui/react",
-      "version": "1.2.0",
-      "previousVersion": "1.1.1",
-      "scope": "components"
-    },
-    {
-      "name": "@soxa-ui/solid",
-      "version": "1.2.0",
-      "previousVersion": "1.1.1",
-      "scope": "components"
-    },
-    {
-      "name": "@soxa-ui/svelte",
-      "version": "1.2.0",
-      "previousVersion": "1.1.1",
-      "scope": "components"
-    },
-    {
-      "name": "@soxa-ui/webc",
-      "version": "1.2.0",
-      "previousVersion": "1.1.1",
-      "scope": "components"
+      "name": "@soxa-ui/cli",
+      "version": "0.0.1",
+      "previousVersion": "0.0.0",
+      "scope": "cli"
     }
   ],
-  "upgradeGuide": "docs/upgrade/1.2.0.md"
+  "upgradeGuide": "docs/upgrade/cli-0.0.1.md"
 }
