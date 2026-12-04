@@ -21,9 +21,17 @@ export default defineConfig({
 				import.meta.dirname,
 				'../../themes/oren/setup/variants.ts',
 			),
+			'@soxa-ui/theme-oren/views': path.resolve(
+				import.meta.dirname,
+				'../../themes/oren/setup/views.ts',
+			),
 			'@soxa-ui/theme-burg/variants': path.resolve(
 				import.meta.dirname,
 				'../../themes/burg/setup/variants.ts',
+			),
+			'@soxa-ui/theme-burg/views': path.resolve(
+				import.meta.dirname,
+				'../../themes/burg/setup/views.ts',
 			),
 			'@soxa-ui/theme-oren/setup': path.resolve(
 				import.meta.dirname,

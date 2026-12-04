@@ -49,6 +49,7 @@ describe.each(['oren', 'burg'])('%s variant catalogue', (theme) => {
 		expect(chunks.find((chunk) => chunk.fileName === 'variants.js')?.exports).toContain(
 			'variants',
 		)
+		expect(chunks.find((chunk) => chunk.fileName === 'views.js')?.exports).toContain('views')
 		const setup = chunks.find((chunk) => chunk.fileName === 'index.js')
 		if (!setup) throw new Error('Missing theme setup entry')
 		const pending = [setup]
@@ -57,9 +58,9 @@ describe.each(['oren', 'burg'])('%s variant catalogue', (theme) => {
 			const chunk = pending.pop()
 			if (!chunk || visited.has(chunk.fileName)) continue
 			visited.add(chunk.fileName)
-			expect(chunk.moduleIds.some((id) => /[/\\]setup[/\\]variants\.ts$/.test(id))).toBe(
-				false,
-			)
+			expect(
+				chunk.moduleIds.some((id) => /[/\\]setup[/\\](?:variants|views)\.ts$/.test(id)),
+			).toBe(false)
 			for (const name of [...chunk.imports, ...chunk.dynamicImports]) {
 				const dependency = chunks.find((chunk) => chunk.fileName === name)
 				if (dependency) pending.push(dependency)

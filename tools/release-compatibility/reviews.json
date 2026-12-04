@@ -377,23 +377,49 @@
     "id": "theme-catalogue",
     "baseline": "044dc9119636cf279fa74391b2c538aeb770f58285de3abc118111a63601c5d7",
     "impact": "compatible",
-    "reason": "Theme default exports retain name and plugin registrations. The old _default declaration was an internal identifier, not a named export. The optional /variants tooling entry supplies the per-component catalogue without a runtime import from /setup. Oren still supplies exactly the same five variant values to every styled component; its augmentation now derives them from that catalogue.",
+    "reason": "Theme default exports retain name and plugin registrations. The old _default declaration was an internal identifier, not a named export. The optional /variants tooling entry supplies the per-component catalogue without a runtime import from /setup. Oren still supplies exactly the same five variant values to every styled component; its augmentation now derives them from that catalogue. The optional /views catalogue preserves all Oren views and supplies the new independent Accordion, ListBox and Tags registries; neither catalogue is imported by setup.",
     "guide": "docs/upgrade/1.2.0.md",
     "changes": [
       "4a375799a466eb0cfcfbb16cf77e1b4485092a8d68e2239b9ddcb33693ce204d",
       "a59c77c375538b6c9c431e98229ab134441e5ffdf092e4b8ca359547b6a7f0ea",
       "4c84470bd4c23e778f9bec9a7f530af2001f98b6c7445608d582cae97de5d0b4",
       "527df259ebdaaf51d8e2d026a77bf3b92e5a94ce09687777c83818622f11bc04",
-      "9bcbf2ea3bd3ef0922f20059a5743dc2504257f644dc119d6c4828cebabbda3f"
+      "52a03244caeada91693544cfbd905d6ab7855ef7eb6544bae60b62f2b5928387"
     ]
   },
   {
     "id": "burg-component-palettes",
     "baseline": "044dc9119636cf279fa74391b2c538aeb770f58285de3abc118111a63601c5d7",
     "impact": "breaking",
-    "reason": "Burg now registers only the variants styled by each component. Components with one color treatment accept normal; Button-style controls accept normal, negative and positive; Alert retains all five semantic colors. Consumers replace unsupported values or omit variant, as documented.",
+    "reason": "Burg now registers only the variants styled by each component. Components with one color treatment accept normal; Button-style controls accept normal, negative and positive; Alert retains all five semantic colors. Consumers replace unsupported values or omit variant, as documented. View declarations now derive from /views and add none without removing existing values; the breaking palette restriction remains the owner-approved variant change.",
     "guide": "docs/upgrade/1.2.0.md",
     "changeset": "tender-papayas-sip",
-    "changes": ["aace837df0a419664e2ef12268cdef4cb2d09ae809984d7b037594242d16131b"]
+    "changes": ["0cf9cc3d7faeb85291db157ce060f539d6af47ff0eae5f6cf2365d6bdfd9e251"]
+  },
+  {
+    "id": "view-registry-imports",
+    "baseline": "044dc9119636cf279fa74391b2c538aeb770f58285de3abc118111a63601c5d7",
+    "impact": "compatible",
+    "reason": "The removed TButtonView declarations were type-only imports inside collection type modules, not re-exports. The public TButtonView export remains available.",
+    "guide": "docs/upgrade/1.2.0.md",
+    "changes": [
+      "09e64021b52eae4664b41f0c8fb06bb4554ae8322f8abdfc5672a5bf6a5636ca",
+      "7c12c74b6365c99085bfaf2caf8b5d94138269f8b2579e2d7cb072500c7e529b",
+      "98b0a6f8e28c89d77aad3780f11a667eb2fd43418d9f35304264bb3789da12ad"
+    ]
+  },
+  {
+    "id": "component-view-contracts",
+    "baseline": "044dc9119636cf279fa74391b2c538aeb770f58285de3abc118111a63601c5d7",
+    "impact": "breaking",
+    "reason": "Accordion, ListBox and Tags now resolve view through their own empty theme registries. Custom themes declare these views separately or omit view to retain their CSS defaults; Button registration no longer automatically supplies collection views.",
+    "guide": "docs/upgrade/1.2.0.md",
+    "changeset": "quiet-views-belong",
+    "changes": [
+      "1920fa93c3a3af96c9b62d40668e318914d7ebe6bb8f26456a5c9b73faaf62b7",
+      "ed3ca1583d8e3f291148055c42d56e64361b134638a90f80988d5a78cc302a9c",
+      "31f19c6ca5e1f9f19fe2a8d82e9bb1328d1ede3af57a9903265907e46a95152b"
+    ],
+    "approvedMinorVersion": "1.2.0"
   }
 ]

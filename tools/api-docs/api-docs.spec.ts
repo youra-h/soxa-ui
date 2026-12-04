@@ -14,6 +14,19 @@ beforeAll(async () => {
 })
 
 describe('public documentation artifact', () => {
+	it('preserves view aliases in every public view event without a theme', () => {
+		const viewed = Object.values(api.contracts).filter((contract) =>
+			contract.props.some((prop) => prop.name === 'view'),
+		)
+		expect(viewed.length).toBeGreaterThan(10)
+		for (const contract of viewed) {
+			const event = contract.events.find((event) => event.name === 'change:view')
+			if (!event) continue
+			expect(event.type).toMatch(/T\w+View/)
+			expect(event.type).not.toContain('TValuePayload<undefined>')
+		}
+	})
+
 	it('preserves component variant aliases in public event payloads without a theme', () => {
 		const styled = Object.values(api.contracts).filter((contract) =>
 			contract.props.some((prop) => prop.name === 'variant'),

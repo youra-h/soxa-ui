@@ -10,6 +10,7 @@
     "allowImportingTsExtensions": true,
     "paths": {
       "@soxa-ui/theme-oren/variants": ["./setup/variants.ts"],
+      "@soxa-ui/theme-oren/views": ["./setup/views.ts"],
       "@soxa-ui/core": ["../../core/src"],
       "@soxa-ui/plugins": ["../../plugins/src"],
       "@soxa-ui/setup": ["../../setup/index.ts"],

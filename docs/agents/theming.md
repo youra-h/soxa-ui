@@ -252,8 +252,10 @@ export type TButtonView = Extract<keyof IButtonViews, string>
 и варианты на стенде. Поведение `./setup` не импортирует каталог: обычному
 приложению он не нужен в runtime.
 
-Реестры остальных свойств: `IButtonViews`, `ITabsViews`, `ICheckBoxViews`,
-`IRadioGroupViews`, `ISkeletonShapes`, `ISkeletonAnimations`. Тема дополняет
+Реестры видов: `IButtonViews`, `IAccordionViews`, `IListBoxViews`, `ITagsViews`,
+`ITabsViews`, `ICheckBoxViews`, `IRadioGroupViews`, `IAlertViews`, `IBadgeViews`,
+`IToastsItemViews`, `IBackdropViews`, `ISplitterViews`. Другие свойства описывают
+`ISkeletonShapes`, `ISkeletonAnimations` и `IAvatarShapes`. Тема дополняет
 модуль в своём `index.d.ts`:
 
 ```ts
@@ -281,22 +283,27 @@ assignable to type 'undefined'`). Поведение темы (`./setup`) при
 `./setup` приносят `index.d.ts` с собой. Форма — суть решения: `import type {}`
 tsc из деклараций выкидывает, директиву без `preserve="true"` — тоже (TS ≥
 5.5), а `path` запрещает `@typescript-eslint/triple-slash-reference`. Список
-значений остаётся один, в `index.d.ts`: копия дополнения в `setup/` или другой
+значений остаётся один: каталог для `variant`/`view`, `index.d.ts` для остальных
+свойств. Копия дополнения в `setup/` или другой
 `types` в манифесте были бы вторым путём к тем же типам. Строка
 `import type {}` в каждом приложении, которую велел бы README, отвергнута:
 забытая, она молча делала бы тип `never`. Так устроена oren
 (`packages/themes/oren/AGENTS.md`, «Поведение темы: `setup/`») и своя тема по
 шагам (`packages/themes/base/README.md`, «Make your own theme»).
 
-`view` у ListBox и Accordion — псевдоним `TButtonView`, а не свой реестр:
-строку рисует `Button`, и вид списка — это вид его строк. Со своим реестром
-проброс `view` в строку нельзя было бы типизировать. Проброс остаётся: это
-значение потребителя, а не библиотеки.
+`view` у Accordion, ListBox и Tags имеет собственный реестр: `IAccordionViews`,
+`IListBoxViews`, `ITagsViews`. Тема может задавать разные значения каждому из них.
+Значение владельца по-прежнему передаётся его частям; у Tags тема читает его с
+класса набора `so-tags--view-<v>`. Button, ToggleButton, ToggleGroup и ItemRow
+используют `IButtonViews`; Toasts и Toasts.Item — `IToastsItemViews`.
 
-У Tags `view` — тоже псевдоним `TButtonView`: пилюля тега — это вид кнопки. Но
-в строку вид не пробрасывается, и тегу он не доставляется вовсе. Крестик —
-сосед строки, и фон вида обязан покрывать и его, поэтому пилюлю рисует элемент
-тега, а тема читает вид с класса набора (`so-tags--view-<v>`). Сторожит
+Каталоги `view` экспортируются через `./views`, отдельно от `./setup`, как `variant`
+через `./variants`. Декларации темы и стенд получают значения из одного каталога.
+Без регистрации значений тип `view` пуст, проп можно не задавать: оформление по
+умолчанию задаёт CSS без модификатора. `Splitter.view="none"` остаётся встроенным
+поведенческим значением, поскольку скрывает ручку через логику компонента.
+
+У Tags вид остаётся у набора, а не у строки: пилюля покрывает и кнопку закрытия. Сторожит
 `packages/ui/vue/__tests__/tags-close.spec.ts`,
 `describe('вид — у пилюли, а не у строки')`. Вариант набора тегу тоже не
 доставляется: тема красит им тег без своего варианта — с класса набора
@@ -346,7 +353,7 @@ tsc из деклараций выкидывает, директиву без `p
 - отдавать значения темы через `data-*`: модификатор — это класс, а `dataset` —
   состояние;
 - дублировать списки `variant` на стенде: он читает каталог темы, из которого
-  выводятся и её декларации. Значения остальных свойств пока объявляет `index.d.ts`.
+  выводятся и её декларации. Значения `view` находятся в `./views`; `shape` и `animation` пока объявляет `index.d.ts`.
 
 **Чем стережётся.**
 

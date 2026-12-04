@@ -40,6 +40,10 @@
     "./variants": {
       "types": "./dist/setup/variants.d.ts",
       "default": "./dist/setup/variants.js"
+    },
+    "./views": {
+      "types": "./dist/setup/views.d.ts",
+      "default": "./dist/setup/views.js"
     }
   },
   "files": [

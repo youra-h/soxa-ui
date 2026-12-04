@@ -1,3 +1,5 @@
+import { views as orenViews } from '@soxa-ui/theme-oren/views'
+import { views as burgViews } from '@soxa-ui/theme-burg/views'
 import { variants as orenVariants } from '@soxa-ui/theme-oren/variants'
 import { variants as burgVariants } from '@soxa-ui/theme-burg/variants'
 import { TSplitter, type ISplitterPanelConfig } from '@soxa-ui/core'
@@ -6,6 +8,9 @@ import { underscorePropNaming } from '@soxa-ui/setup'
 import {
 	COMPONENT_SIZES,
 	BUTTON_VIEWS,
+	ACCORDION_VIEWS,
+	LIST_BOX_VIEWS,
+	TAGS_VIEWS,
 	BADGE_VIEWS,
 	ALERT_VIEWS,
 	BACKDROP_VIEWS,
@@ -608,8 +613,8 @@ const OPTIONS: Record<string, Record<string, readonly string[]>> = {
 	avatar: { shape: AVATAR_SHAPES },
 	label: { position: LABEL_POSITIONS },
 	field: { position: FIELD_POSITIONS },
-	accordion: { view: BUTTON_VIEWS },
-	'list-box': { view: BUTTON_VIEWS },
+	accordion: { view: ACCORDION_VIEWS },
+	'list-box': { view: LIST_BOX_VIEWS },
 	'radio-group': { view: RADIO_GROUP_VIEWS },
 	select: {
 		editableMode: SELECT_EDITABLE_MODES,
@@ -634,7 +639,7 @@ const OPTIONS: Record<string, Record<string, readonly string[]>> = {
 		alignment: TABS_ALIGNMENTS,
 		position: TABS_POSITIONS,
 	},
-	tags: { view: BUTTON_VIEWS, overflow: TAGS_OVERFLOWS },
+	tags: { view: TAGS_VIEWS, overflow: TAGS_OVERFLOWS },
 	table: {
 		sortMode: TABLE_SORT_MODES,
 		columnFit: TABLE_COLUMN_FITS,
@@ -1289,13 +1294,18 @@ function themeControls(
 	controls: TPropControl[],
 	theme?: string,
 ): TPropControl[] {
-	const catalogue: Readonly<Record<string, readonly string[]>> =
-		theme === 'burg' ? burgVariants : orenVariants
+	const catalogues: Record<string, Readonly<Record<string, readonly string[]>>> = {
+		variant: theme === 'burg' ? burgVariants : orenVariants,
+		view: theme === 'burg' ? burgViews : orenViews,
+		backdrop: theme === 'burg' ? burgViews : orenViews,
+	}
 	return controls.map((control) => {
-		if (control.name !== 'variant') return control
+		const catalogue = catalogues[control.name]
+		if (!catalogue) return control
 
-		const options = catalogue[componentId]
-		if (!options) throw new Error('Missing theme variants for ' + componentId)
+		const options = catalogue[control.name === 'backdrop' ? 'backdrop' : componentId]
+		if (!options)
+			throw new Error('Missing theme ' + control.name + ' values for ' + componentId)
 
 		return options.length === 1
 			? { ...control, options, initial: options[0] }
