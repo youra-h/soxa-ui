@@ -1,5 +1,6 @@
 import { resolve } from 'node:path'
 import ts from 'typescript'
+import { SymbolicMemberTypes } from './symbolic-members'
 import { frameworks } from './frameworks'
 import { root, sourcePath } from './discover'
 import type { TContractTypes, TFramework, TMemberType } from './types'
@@ -7,6 +8,7 @@ import type { TContractTypes, TFramework, TMemberType } from './types'
 /** Runtime constructors erase generics and literal unions; use the adapter's inferred contracts. */
 export class TypeReader {
 	private readonly _checker: ts.TypeChecker
+	private readonly _symbolic: SymbolicMemberTypes
 	private readonly _source: ts.SourceFile
 	private readonly _aliases = new Map<string, ts.Type>()
 	private readonly _program: ts.Program
@@ -59,6 +61,9 @@ export class TypeReader {
 		if (!source) throw new Error('Missing documentation type module')
 		this._source = source
 		this._checker = this._program.getTypeChecker()
+		const core = this._program.getSourceFile(resolve(root, 'packages/core/src/index.ts'))
+		if (!core) throw new Error('Missing core source module')
+		this._symbolic = new SymbolicMemberTypes(this._checker, core)
 		const diagnostics = this._program.getSemanticDiagnostics(source)
 		if (diagnostics.length)
 			throw new Error(
@@ -105,13 +110,16 @@ export class TypeReader {
 				return [
 					symbol.name,
 					{
-						type: this._checker
-							.typeToString(
-								memberType,
-								this._source,
-								ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.InTypeAlias,
-							)
-							.replace(/\bSetup\./g, 'import("@soxa-ui/setup").'),
+						type:
+							(declaration ? this._symbolic.read(type, declaration) : undefined) ??
+							this._checker
+								.typeToString(
+									memberType,
+									this._source,
+									ts.TypeFormatFlags.NoTruncation |
+										ts.TypeFormatFlags.InTypeAlias,
+								)
+								.replace(/\bSetup\./g, 'import("@soxa-ui/setup").'),
 						...(declaredType ? { declaredType } : {}),
 						...(values.length ? { values } : {}),
 						required: !(symbol.flags & ts.SymbolFlags.Optional),

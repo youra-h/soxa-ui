@@ -2221,7 +2221,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TAccordionVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -2831,7 +2831,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TAccordionVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -2982,7 +2982,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TAccordionVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -3766,7 +3766,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TAlertVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -3872,7 +3872,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TAlertVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -5418,7 +5418,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TAvatarVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -5532,7 +5532,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TAvatarVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -5955,7 +5955,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TBadgeVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -6080,7 +6080,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TBadgeVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -6637,7 +6637,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TBreadcrumbsVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -7172,7 +7172,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TBreadcrumbsVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -7271,7 +7271,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TBreadcrumbsVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -7888,7 +7888,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TButtonVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -8012,7 +8012,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TButtonVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -8540,7 +8540,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TCalendarVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -8871,7 +8871,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TCalendarVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -9072,7 +9072,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TCalendarVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -9722,7 +9722,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TCheckBoxVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -9889,7 +9889,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TCheckBoxVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -10481,7 +10481,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TCodeBlockVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -10638,7 +10638,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TCodeBlockVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -11548,7 +11548,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TDateInputVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -11768,7 +11768,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TDateInputVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -12461,7 +12461,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TDatePickerVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -12768,7 +12768,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TDatePickerVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -15329,7 +15329,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TFieldVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -15442,7 +15442,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TFieldVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -15887,7 +15887,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TFileUploadVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -16056,7 +16056,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TFileUploadVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -18304,7 +18304,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TInputVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -18471,7 +18471,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TInputVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -19057,7 +19057,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TButtonVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -19181,7 +19181,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TButtonVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -19667,7 +19667,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TLabelVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -19750,7 +19750,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TLabelVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -20585,7 +20585,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TListBoxVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -21155,7 +21155,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TListBoxVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -21397,7 +21397,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TListBoxVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -22660,7 +22660,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TMenuVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -22802,7 +22802,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TMenuVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -23662,7 +23662,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TMenuVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -23794,7 +23794,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TMenuVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -24296,7 +24296,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TMenuVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -24455,7 +24455,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TMenuVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -25247,7 +25247,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TMenuVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -25415,7 +25415,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TMenuVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -26359,7 +26359,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TMenuVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -26501,7 +26501,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TMenuVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -27332,7 +27332,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TMenuVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -27547,7 +27547,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TMenuVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -28510,7 +28510,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TNumberInputVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -28728,7 +28728,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TNumberInputVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -29469,7 +29469,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TPaginationVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -29639,7 +29639,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TPaginationVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -30877,7 +30877,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TProgressLinearVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -31014,7 +31014,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TProgressLinearVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -31462,7 +31462,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TProgressSpinnerVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -31588,7 +31588,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TProgressSpinnerVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -32120,7 +32120,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TRadioGroupVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -32594,7 +32594,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TRadioGroupVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -32753,7 +32753,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TRadioGroupVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -33498,7 +33498,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TRatingVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -33666,7 +33666,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TRatingVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -34244,7 +34244,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TScrollerVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -34358,7 +34358,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TScrollerVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -35277,7 +35277,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TSelectVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -35828,7 +35828,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TSelectVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -36198,7 +36198,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TSelectVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -38163,7 +38163,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TSidebarItemVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -38287,7 +38287,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TSidebarItemVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -39230,7 +39230,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TSkeletonVariant",
           "required": false,
           "hasDefault": true,
           "default": "undefined"
@@ -39324,7 +39324,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void"
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TSkeletonVariant | undefined>) => void"
         },
         {
           "name": "change:shape",
@@ -39686,7 +39686,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TSliderVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -39941,7 +39941,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TSliderVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -42443,7 +42443,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TStepperVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -43069,7 +43069,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TStepperVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -43256,7 +43256,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TStepperVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -44045,7 +44045,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TSwitchVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -44193,7 +44193,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TSwitchVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -45071,7 +45071,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TTableVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -45326,7 +45326,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TTableVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -46338,7 +46338,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TTableVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -47207,7 +47207,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TTabsVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -47776,7 +47776,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TTabsVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -47968,7 +47968,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TTabsVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -48835,7 +48835,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TTagsVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -48995,7 +48995,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TTagsVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -49554,7 +49554,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TTagsVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -49752,7 +49752,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TTagsVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -50608,7 +50608,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TTextareaVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -50816,7 +50816,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TTextareaVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -52271,7 +52271,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TButtonVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -52405,7 +52405,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TButtonVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -53033,7 +53033,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TButtonVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -53531,7 +53531,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TButtonVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -53693,7 +53693,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TButtonVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -54951,7 +54951,7 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TTreeVariant",
           "required": false,
           "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
           "hasDefault": true,
@@ -55142,7 +55142,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TTreeVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
