@@ -7,6 +7,19 @@ import type { AccordionProps } from './base.component'
 /**
  * Accordion — the set of expanding sections; section slots — AGENTS.md
  * (React), «Слоты».
+ */
+export function Accordion(props: AccordionProps): ReactElement | null {
+	return renderAccordion(useSetupAccordion(props), props)
+}
+
+/** What the accordion markup needs from its binding. */
+export type TAccordionBinding = Pick<
+	ReturnType<typeof useSetupAccordion>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+/**
+ * Accordion markup over its binding.
  *
  * The item slots go to each section as the owner's own props, not already
  * called: calling one here would build a new React element on every redraw
@@ -15,9 +28,10 @@ import type { AccordionProps } from './base.component'
  * section calls them itself, with its own `ctrl` in their scope, the item
  * identity it already carries as a stable prop (AGENTS.md, Pitfalls).
  */
-export function Accordion(props: AccordionProps): ReactElement | null {
-	const { ref, forwardProps, state, layer } = useSetupAccordion(props)
-
+export function renderAccordion(
+	{ ref, forwardProps, state, layer }: TAccordionBinding,
+	props: AccordionProps,
+): ReactElement | null {
 	const { rendered, shown, attrs } = state
 
 	if (!rendered) return null
