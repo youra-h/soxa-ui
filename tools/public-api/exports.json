@@ -182,8 +182,32 @@
     ],
     "subpaths": {
       "./authoring": {
-        "values": ["createVueAdapterContext", "useAdapter", "useEmits", "useExpose", "useProps"],
-        "types": ["TBinding", "TClosedComponent"]
+        "values": [
+          "BaseAccordion",
+          "BaseAccordionItem",
+          "BaseButton",
+          "SetupAccordion",
+          "SetupAccordionItem",
+          "SetupButton",
+          "createVueAdapterContext",
+          "emitsAccordion",
+          "emitsAccordionItem",
+          "emitsButton",
+          "propsAccordion",
+          "propsAccordionItem",
+          "propsButton",
+          "useAdapter",
+          "useEmits",
+          "useExpose",
+          "useProps"
+        ],
+        "types": [
+          "AccordionItemProps",
+          "AccordionProps",
+          "ButtonProps",
+          "TBinding",
+          "TClosedComponent"
+        ]
       }
     }
   },
@@ -476,8 +500,28 @@
     ],
     "subpaths": {
       "./authoring": {
-        "values": ["renderSlot", "toRootProps", "useComponent"],
-        "types": ["TSlotContent"]
+        "values": [
+          "Elevate",
+          "renderAccordion",
+          "renderAccordionItem",
+          "renderButton",
+          "renderSlot",
+          "toAriaProps",
+          "toRootProps",
+          "useComponent",
+          "useSetupAccordion",
+          "useSetupAccordionItem",
+          "useSetupButton"
+        ],
+        "types": [
+          "AccordionItemProps",
+          "AccordionProps",
+          "ButtonProps",
+          "TAccordionBinding",
+          "TAccordionItemBinding",
+          "TButtonBinding",
+          "TSlotContent"
+        ]
       }
     }
   },
@@ -771,13 +815,30 @@
     "subpaths": {
       "./authoring": {
         "values": [
+          "Elevate",
           "Root",
+          "clickAction",
+          "createPartProps",
           "createRootProps",
           "createSolidAdapterContext",
+          "renderAccordion",
+          "renderAccordionItem",
+          "renderButton",
           "renderSlot",
+          "setupAccordion",
+          "setupAccordionItem",
+          "setupButton",
           "useAdapter"
         ],
-        "types": ["TSlotContent"]
+        "types": [
+          "AccordionItemProps",
+          "AccordionProps",
+          "ButtonProps",
+          "TAccordionBinding",
+          "TAccordionItemBinding",
+          "TButtonBinding",
+          "TSlotContent"
+        ]
       }
     }
   },
@@ -1069,8 +1130,17 @@
     ],
     "subpaths": {
       "./authoring": {
-        "values": ["Dynamic", "createSvelteAdapterContext", "toRootProps", "useAdapter"],
-        "types": []
+        "values": [
+          "Dynamic",
+          "clickAction",
+          "createSvelteAdapterContext",
+          "setupAccordion",
+          "setupAccordionItem",
+          "setupButton",
+          "toRootProps",
+          "useAdapter"
+        ],
+        "types": ["AccordionItemProps", "AccordionProps", "ButtonProps"]
       }
     }
   },
@@ -1510,9 +1580,15 @@
       "./authoring": {
         "values": [
           "ElementBase",
+          "accordionItemTemplate",
+          "accordionTemplate",
           "bind",
+          "buttonTemplate",
           "createWebcAdapterContext",
           "defineElement",
+          "setupAccordion",
+          "setupAccordionItem",
+          "setupButton",
           "useAdapter"
         ],
         "types": ["ITemplate", "TElementClassOf", "TElementType", "TUpdateListener"]
@@ -1613,11 +1689,17 @@
       "provideAttrs",
       "useToasts",
       "ɵSubtreeDirective",
+      "ɵTAccordionItemSurface",
+      "ɵTAccordionSurface",
       "ɵTButtonSurface",
       "ɵTComponentBase",
       "ɵValueAccessorDirective",
       "ɵcreateAngularAdapterContext",
       "ɵjoinBindings",
+      "ɵprovideElevator",
+      "ɵsetupAccordion",
+      "ɵsetupAccordionItem",
+      "ɵsetupButton",
       "ɵuseAdapter",
       "ɵuseCollectionAdapter"
     ],
@@ -1641,10 +1723,16 @@
     "subpaths": {
       "./authoring": {
         "values": [
+          "TAccordionItemSurface",
+          "TAccordionSurface",
           "TButtonSurface",
           "TComponentBase",
           "createAngularAdapterContext",
           "joinBindings",
+          "provideElevator",
+          "setupAccordion",
+          "setupAccordionItem",
+          "setupButton",
           "useAdapter",
           "useCollectionAdapter",
           "ɵSubtreeDirective"

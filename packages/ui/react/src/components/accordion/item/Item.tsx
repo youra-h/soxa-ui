@@ -7,7 +7,6 @@ import {
 	toControlAttrs,
 	toRootForward,
 	toRootProps,
-	useClickAction,
 	withRenderBoundary,
 } from '../../../adapter'
 import type { TSlotContent } from '../../../adapter'
@@ -23,9 +22,20 @@ import type { AccordionItemAttributes, AccordionItemProps } from './base.compone
 export const AccordionItem = withRenderBoundary(function AccordionItem(
 	props: AccordionItemProps,
 ): ReactElement | null {
-	const { ref, forwardProps, state, context, ctrl } = useSetupAccordionItem(props)
-	const toggle = useClickAction(() => context?.adapters.selection.toggle())
+	return renderAccordionItem(useSetupAccordionItem(props), props)
+})
 
+/** What the section markup needs from its binding. */
+export type TAccordionItemBinding = Pick<
+	ReturnType<typeof useSetupAccordionItem>,
+	'ref' | 'forwardProps' | 'state' | 'ctrl' | 'toggle'
+>
+
+/** Section markup over its binding. */
+export function renderAccordionItem(
+	{ ref, forwardProps, state, ctrl, toggle }: TAccordionItemBinding,
+	props: AccordionItemProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,
@@ -106,4 +116,4 @@ export const AccordionItem = withRenderBoundary(function AccordionItem(
 			</div>
 		</Tag>
 	)
-})
+}
