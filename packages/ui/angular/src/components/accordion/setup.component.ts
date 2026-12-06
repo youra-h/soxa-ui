@@ -3,6 +3,8 @@ import {
 	AccordionDescriptor,
 	TCollectionExtension,
 	TDragAndDropCollectionExtension,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
 import type { IAccordion, IAccordionProps, TAccordionCollectionFacade } from '@soxa-ui/core'
 import {
@@ -14,11 +16,12 @@ import {
 } from '../../adapter'
 import type { TBinding } from '../../adapter'
 
-/** Аккордеон; `engine` — готовая коллекция снаружи (`completeEngine`). */
+/** Binds the owner and collection facade for an Accordion mount. */
 export function setupAccordion(
 	ctrl: IAccordion | undefined,
 	props: object,
 	engine: IAccordionProps['engine'],
+	options?: ICollectionAdapterSetupOptions<TAccordionCollectionFacade>,
 ): TBinding<IAccordion, TAccordionCollectionFacade> {
 	const adapter = createAngularAdapterContext(AccordionDescriptor(), { ctrl, props })
 	const owner = useAdapter(adapter)
@@ -30,6 +33,8 @@ export function setupAccordion(
 	)
 		.use(TCollectionExtension, { elevator: AngularElevatorFactory })
 		.use(TDragAndDropCollectionExtension, { elevator: AngularElevatorFactory })
+
+	installCollectionAdapterExtensions(collectionAdapter, AngularElevatorFactory, options)
 
 	return joinBindings(owner, useCollectionAdapter(collectionAdapter))
 }

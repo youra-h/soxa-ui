@@ -163,12 +163,18 @@ try {
 		JSON.stringify({
 			private: true,
 			workspaces: frameworks,
-			devDependencies: Object.fromEntries(
-				Object.entries(themes).map(([theme, version]) => [
-					`@soxa-ui/theme-${theme}`,
-					version,
-				]),
-			),
+			devDependencies: {
+				// Theme augmentations and adapters must resolve the same core identity.
+				'@soxa-ui/core': adapterVersion,
+				'@soxa-ui/setup': adapterVersion,
+				'@soxa-ui/plugins': adapterVersion,
+				...Object.fromEntries(
+					Object.entries(themes).map(([theme, version]) => [
+						`@soxa-ui/theme-${theme}`,
+						version,
+					]),
+				),
+			},
 		}),
 	)
 	await Promise.all(frameworks.map(prepare))
