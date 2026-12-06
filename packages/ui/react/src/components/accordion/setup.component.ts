@@ -1,13 +1,19 @@
+import type { TAccordionCollectionFacade } from '@soxa-ui/core'
 import {
 	AccordionCollectionDescriptor,
 	AccordionDescriptor,
 	TCollectionExtension,
 	TDragAndDropCollectionExtension,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
 import { useAdapter, useAdapterContext, useCollectionAdapter } from '../../adapter'
 import type { AccordionProps } from './base.component'
 
-export function useSetupAccordion(props: AccordionProps) {
+export function useSetupAccordion(
+	props: AccordionProps,
+	options?: ICollectionAdapterSetupOptions<TAccordionCollectionFacade>,
+) {
 	const {
 		contexts: [adapter, collectionAdapter],
 		layer,
@@ -24,6 +30,8 @@ export function useSetupAccordion(props: AccordionProps) {
 		)
 			.use(TCollectionExtension, { elevator })
 			.use(TDragAndDropCollectionExtension, { elevator })
+
+		installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 		return [adapter, collectionAdapter] as const
 	})

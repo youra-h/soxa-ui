@@ -459,7 +459,7 @@
         "packages/ui/angular/src/components/accordion/item/accordion-item.component.html",
         "packages/ui/react/src/components/accordion/item/Item.tsx",
         "packages/ui/solid/src/components/accordion/item/Item.tsx",
-        "packages/ui/svelte/src/components/accordion/item/Item.svelte",
+        "packages/ui/svelte/src/components/accordion/item/AccordionItemTemplate.svelte",
         "packages/ui/vue/src/components/accordion/item/Item.vue",
         "packages/ui/webc/src/components/accordion/item/accordion-item.template.ts"
       ],
@@ -472,7 +472,7 @@
         "packages/ui/angular/src/components/accordion/item/accordion-item.component.html",
         "packages/ui/react/src/components/accordion/item/Item.tsx",
         "packages/ui/solid/src/components/accordion/item/Item.tsx",
-        "packages/ui/svelte/src/components/accordion/item/Item.svelte",
+        "packages/ui/svelte/src/components/accordion/item/AccordionItemTemplate.svelte",
         "packages/ui/vue/src/components/accordion/item/Item.vue",
         "packages/ui/webc/src/components/accordion/item/accordion-item.template.ts"
       ],
@@ -485,7 +485,7 @@
         "packages/ui/angular/src/components/accordion/item/accordion-item.component.html",
         "packages/ui/react/src/components/accordion/item/Item.tsx",
         "packages/ui/solid/src/components/accordion/item/Item.tsx",
-        "packages/ui/svelte/src/components/accordion/item/Item.svelte",
+        "packages/ui/svelte/src/components/accordion/item/AccordionItemTemplate.svelte",
         "packages/ui/vue/src/components/accordion/item/Item.vue",
         "packages/ui/webc/src/components/accordion/item/accordion-item.template.ts"
       ],
@@ -498,7 +498,7 @@
         "packages/ui/angular/src/components/accordion/item/accordion-item.component.html",
         "packages/ui/react/src/components/accordion/item/Item.tsx",
         "packages/ui/solid/src/components/accordion/item/Item.tsx",
-        "packages/ui/svelte/src/components/accordion/item/Item.svelte",
+        "packages/ui/svelte/src/components/accordion/item/AccordionItemTemplate.svelte",
         "packages/ui/vue/src/components/accordion/item/Item.vue",
         "packages/ui/webc/src/components/accordion/item/accordion-item.template.ts"
       ],
@@ -813,7 +813,7 @@
         "packages/ui/solid/src/components/button/Button.tsx",
         "packages/ui/solid/src/components/toggle-button/ToggleButton.tsx",
         "packages/ui/solid/src/components/toggle-group/item/Item.tsx",
-        "packages/ui/svelte/src/components/button/Button.svelte",
+        "packages/ui/svelte/src/components/button/ButtonTemplate.svelte",
         "packages/ui/svelte/src/components/item-row/ItemRow.svelte",
         "packages/ui/svelte/src/components/toggle-button/ToggleButton.svelte",
         "packages/ui/svelte/src/components/toggle-group/item/Item.svelte",

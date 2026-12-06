@@ -24,6 +24,8 @@ export const EMITTER_ROOTS = [
 function files(dir: string): string[] {
 	return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
 		const file = join(dir, entry.name)
+		// Generated template constants duplicate the component HTML sources already scanned.
+		if (entry.name === 'authoring-templates.ts') return []
 		return entry.isDirectory()
 			? files(file)
 			: /\.(?:ts|tsx|vue|svelte|html)$/.test(file)

@@ -133,6 +133,18 @@ export {
 	type TRootTeleport as ɵTRootTeleport,
 	type TSetup as ɵTSetup,
 	type TTemplateRef as ɵTTemplateRef,
+	provideElevator as ɵprovideElevator,
 } from './adapter'
 
 export { TButtonSurface as ɵTButtonSurface } from './generated/button.metadata'
+export { TAccordionSurface as ɵTAccordionSurface } from './generated/accordion.metadata'
+export { TAccordionItemSurface as ɵTAccordionItemSurface } from './generated/accordion-item.metadata'
+export { setupButton as ɵsetupButton } from './components/button/setup.component'
+export { setupAccordion as ɵsetupAccordion } from './components/accordion/setup.component'
+export { setupAccordionItem as ɵsetupAccordionItem } from './components/accordion/item/setup.component'
+
+export {
+	buttonTemplate as ɵbuttonTemplate,
+	accordionTemplate as ɵaccordionTemplate,
+	accordionItemTemplate as ɵaccordionItemTemplate,
+} from './generated/authoring-templates'

@@ -13,6 +13,11 @@ import {
 } from '../../../adapter'
 import type { AccordionItemProps } from './base.component'
 
+export type TAccordionItemBinding = Pick<
+	ReturnType<typeof setupAccordionItem>,
+	'state' | 'forwardProps' | 'attachElement' | 'ctrl' | 'context'
+>
+
 export function setupAccordionItem(
 	getProps: () => AccordionItemProps,
 	mountId: string,
