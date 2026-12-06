@@ -21,6 +21,17 @@ export interface ICollectionExtensionOptions {
 	elevator: TElevatorFactory
 }
 
+export type TCollectionAdapterExtension<TInstance extends TCollectionOwner = TCollectionOwner> = (
+	context: TInstanceContext<TInstance>,
+	elevator: TElevatorFactory,
+) => void
+
+export interface ICollectionAdapterSetupOptions<
+	TInstance extends TCollectionOwner = TCollectionOwner,
+> {
+	readonly extensions?: readonly TCollectionAdapterExtension<TInstance>[]
+}
+
 /**
  * The instance `TCollectionItemExtension` is installed on: the item facade,
  * which takes the item context for the mount and lets it go at the end.

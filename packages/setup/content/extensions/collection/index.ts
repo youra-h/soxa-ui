@@ -1,10 +1,13 @@
 export { TCollectionExtension } from './collection.extension.class'
+export { collectionAdapterExtension, installCollectionAdapterExtensions } from './authoring'
 export { TCollectionItemExtension } from './collection-item.extension.class'
 export type {
+	ICollectionAdapterSetupOptions,
 	ICollectionExtensionOptions,
 	ICollectionItemExtensionOptions,
 	TCollectionItemFacade,
 	TCollectionOwner,
+	TCollectionAdapterExtension,
 	TMemberAdapter,
 } from './types'
 

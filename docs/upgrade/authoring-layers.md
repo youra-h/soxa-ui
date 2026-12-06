@@ -26,6 +26,15 @@ elevator provider, as in the original component. The generator derives the
 constants from the existing HTML files; there is no second handwritten template.
 
 Import from `@soxa-ui/<adapter>/authoring`, not `/authoring/button`.
+
+Each Accordion setup accepts a final `ICollectionAdapterSetupOptions` argument.
+Supply `extensions: [collectionAdapterExtension(MyExtension, myOptions)]`, where
+`collectionAdapterExtension` is imported from `@soxa-ui/setup`. It checks the
+constructor's options and supplies the adapter's elevator. The shared installer
+runs after the normal collection and drag-and-drop extensions and before the
+facade attaches. Extensions are built per context, in the order supplied.
+The ready Accordion uses the same setup and omits the optional argument.
+
 Collection engine extensions continue to use `engine.use`, `engine:create`,
 `useExtensions` or `defineTheme`; these are distinct from adapter context wiring.
 
