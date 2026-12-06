@@ -1,5 +1,12 @@
 # @soxa-ui/theme-base
 
+## 0.8.1-alpha.0
+
+### Patch Changes
+
+- @soxa-ui/core@1.3.0-alpha.0
+  - @soxa-ui/plugins@1.3.0-alpha.0
+
 ## 0.8.0
 
 ### Minor Changes

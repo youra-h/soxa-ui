@@ -281,8 +281,16 @@ export function releaseGroups(packages, shared) {
 
 /** Derive npm's channel from every approved version; stable packages stay on latest. */
 export function publicationTag(packages) {
-	const beta = packages.filter((pkg) => /^\d+\.\d+\.\d+-beta\.\d+$/.test(pkg.version))
-	if (beta.length === packages.length && beta.length) return 'beta'
+	const prereleases = packages.map(
+		(pkg) => pkg.version.match(/^\d+\.\d+\.\d+-([a-z]+)\.\d+$/)?.[1],
+	)
+	const channels = new Set(prereleases.filter(Boolean))
+	if (
+		channels.size === 1 &&
+		['alpha', 'beta'].includes([...channels][0]) &&
+		prereleases.every(Boolean)
+	)
+		return [...channels][0]
 	if (packages.some((pkg) => pkg.version.includes('-')))
 		throw new Error('Mixed or unsupported prerelease channels in the approved release')
 	return 'latest'

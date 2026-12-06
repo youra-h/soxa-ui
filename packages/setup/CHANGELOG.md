@@ -1,5 +1,18 @@
 # @soxa-ui/setup
 
+## 1.3.0-alpha.0
+
+### Minor Changes
+
+- 5a57f02: Export the setup, base and template layers of Button, Accordion and AccordionItem from each adapter's ./authoring entry, so authors can combine a Soxa setup with own markup or own setup with the Soxa markup.
+
+  Accordion authors can supply collection adapter extensions through the setup options on every adapter. The setup installs them after the built-ins and supplies the framework elevator.
+
+### Patch Changes
+
+- @soxa-ui/core@1.3.0-alpha.0
+  - @soxa-ui/plugins@1.3.0-alpha.0
+
 ## 1.2.1
 
 ### Patch Changes
