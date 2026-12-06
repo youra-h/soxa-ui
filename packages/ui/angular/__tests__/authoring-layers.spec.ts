@@ -6,6 +6,9 @@
 
 import { describe, it, expect } from 'vitest'
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import { TButton } from '@soxa-ui/core'
+import { ButtonDescriptor } from '@soxa-ui/setup'
 import type { IAccordion, IAccordionItem, IButton } from '@soxa-ui/core'
 import { AttributesDirective } from '@soxa-ui/angular'
 import {
@@ -16,8 +19,53 @@ import {
 	setupAccordion,
 	setupAccordionItem,
 	setupButton,
+	buttonTemplate,
+	createAngularAdapterContext,
+	useAdapter,
 } from '@soxa-ui/angular/authoring'
 import { find, findIn, mountHost } from './mount'
+
+@Component({
+	selector: 'button[own-setup-button]',
+	imports: [NgTemplateOutlet],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	template: buttonTemplate,
+})
+class OwnSetupButton extends TButtonSurface<IButton> {
+	constructor() {
+		super(
+			(ctrl, props) =>
+				useAdapter(
+					createAngularAdapterContext(ButtonDescriptor(), {
+						ctrl: ctrl ?? new TButton({ text: 'Own model' }),
+						props,
+					}),
+				),
+			{ strategy: 'host' },
+		)
+	}
+}
+
+@Component({
+	selector: 'probe-authoring-own-setup',
+	imports: [OwnSetupButton],
+	template: `<button own-setup-button [text]="text()" [disabled]="disabled()"></button>`,
+})
+class OwnSetupHost {
+	readonly text = signal('Save')
+	readonly disabled = signal(false)
+}
+
+it('reuses the published Button template with an own setup', () => {
+	const fixture = mountHost(OwnSetupHost)
+	const root = findIn(fixture, 'button', HTMLButtonElement)
+	expect(find(root, '.so-button__text', HTMLElement).textContent).toBe('Save')
+	fixture.componentInstance.text.set('Saved')
+	fixture.componentInstance.disabled.set(true)
+	fixture.detectChanges()
+	expect(find(root, '.so-button__text', HTMLElement).textContent).toBe('Saved')
+	expect(root.disabled).toBe(true)
+})
 
 @Component({
 	selector: 'button[own-button]',

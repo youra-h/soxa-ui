@@ -1,16 +1,28 @@
-/**
- * Setups of ready components from `@soxa-ui/svelte/authoring` under own markup.
- * A Svelte template is not separable from its component, so there is no case
- * of the Soxa markup over an own setup here.
- */
+/** Tests both a Soxa setup with own markup and Soxa markup with an own setup. */
 
 import { describe, it, expect } from 'vitest'
 import { flushSync } from 'svelte'
 import OwnButton from './AuthoringButton.test.svelte'
+import OwnSetup from './AuthoringOwnSetup.test.svelte'
+import { TButton } from '@soxa-ui/core'
 import OwnAccordionSet from './AuthoringAccordionSet.test.svelte'
 import { find, mount } from './mount'
 import { reactiveProps } from './reactive-props.svelte'
 import type { ButtonProps } from '../src/authoring'
+
+it('reuses Button markup with an own setup and the supplied model', () => {
+	const ctrl = new TButton({ text: 'Own model' })
+	const props = reactiveProps<ButtonProps>({ ctrl })
+	const { root } = mount(OwnSetup, props)
+	expect(find(root(), '.so-button__text', HTMLElement).textContent).toBe('Own model')
+	ctrl.text = 'Changed model'
+	flushSync()
+	expect(find(root(), '.so-button__text', HTMLElement).textContent).toBe('Changed model')
+	props.disabled = true
+	flushSync()
+	expect(ctrl.disabled).toBe(true)
+	expect(root().hasAttribute('disabled')).toBe(true)
+})
 
 describe('own markup over setupButton', () => {
 	it('renders the root with Soxa classes and follows props', () => {
