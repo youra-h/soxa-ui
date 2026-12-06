@@ -7,7 +7,17 @@ import type { AccordionProps } from './base.component'
 
 /** Набор раскрывающихся секций: секции — содержимое или `shown`. */
 export function Accordion(props: AccordionProps): JSX.Element {
-	const binding = setupAccordion(props)
+	return renderAccordion(setupAccordion(props), props)
+}
+
+/** What the accordion markup needs from its binding. */
+export type TAccordionBinding = Pick<
+	ReturnType<typeof setupAccordion>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+/** Accordion markup over its binding. */
+export function renderAccordion(binding: TAccordionBinding, props: AccordionProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

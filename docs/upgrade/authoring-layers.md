@@ -1,0 +1,56 @@
+# Component authoring layers
+
+## Who is affected
+
+Authors reusing Button, Accordion and AccordionItem through adapter `/authoring`
+entries. Existing applications using ready components need no migration.
+
+## Before
+
+Adapter primitives were public, but component setup and presentation layers were
+not consistently available from the authoring entry.
+
+## After
+
+Vue exports base contracts, setup objects, `useSetup*` functions and `*Template`
+components (`ButtonTemplate`, `AccordionTemplate`, `AccordionItemTemplate`);
+spread a template into an own definition with a replacement setup to reuse the
+Soxa markup.
+React and Solid export setup functions, render functions and binding types.
+Web Components exports setup functions and templates for `ElementBase`.
+Svelte exports setup functions and presentation components (`ButtonTemplate`,
+`AccordionTemplate`, `AccordionItemTemplate`) accepting `binding` and `props`.
+They do not assemble another model. Angular exports generated surfaces, setup
+functions and literal HTML constants (`buttonTemplate`, `accordionTemplate`,
+`accordionItemTemplate`) for the author's `@Component({ template })`. Import
+the directives used by that template and keep its root spec and collection
+elevator provider, as in the original component. The generator derives the
+constants from the existing HTML files; there is no second handwritten template.
+
+Import from `@soxa-ui/<adapter>/authoring`, not `/authoring/button`.
+
+Each Accordion setup accepts a final `ICollectionAdapterSetupOptions` argument.
+Supply `extensions: [collectionAdapterExtension(MyExtension, myOptions)]` (or
+`collectionAdapterExtension(MyExtension)` when the extension needs no extra
+options beyond `elevator`), where `collectionAdapterExtension` is imported from
+`@soxa-ui/setup`. It checks the
+constructor's options and supplies the adapter's elevator. The shared installer
+runs after the normal collection and drag-and-drop extensions and before the
+facade attaches. Extensions are built per context, in the order supplied.
+The ready Accordion uses the same setup and omits the optional argument.
+
+Collection engine extensions continue to use `engine.use`, `engine:create`,
+`useExtensions` or `defineTheme`; these are distinct from adapter context wiring.
+
+Declaration emission may reorder existing unions and intersections when more
+component symbols become reachable through authoring. Reviewed declaration
+deltas preserve their constituents, property types and event signatures. The
+Pagination delta also retains its separately reviewed optional page-picker API.
+
+## Verification
+
+Adapter authoring tests cover custom markup, a custom setup, live input changes
+and collection interaction. Public API guards compare source, declarations and
+runtime exports. SOXA-PRO's `check:authoring` installs local npm archives in
+isolated consumers and checks all six adapters, including Angular AOT against
+the installed literal template declarations.

@@ -24,7 +24,20 @@ const ARROW = roleIcon('arrowRight')
  * стрелки — на обёртке, а не на иконке: тема поворачивает и подменённую слотом.
  */
 export function AccordionItem(props: AccordionItemProps): JSX.Element {
-	const binding = setupAccordionItem(props)
+	return renderAccordionItem(setupAccordionItem(props), props)
+}
+
+/** What the section markup needs from its binding. */
+export type TAccordionItemBinding = Pick<
+	ReturnType<typeof setupAccordionItem>,
+	'ref' | 'forwardProps' | 'state' | 'ctrl' | 'context'
+>
+
+/** Section markup over its binding. */
+export function renderAccordionItem(
+	binding: TAccordionItemBinding,
+	props: AccordionItemProps,
+): JSX.Element {
 	const state = binding.state
 	const context = binding.context
 	const root = createRootProps(() => ({

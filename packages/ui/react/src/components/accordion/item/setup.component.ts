@@ -3,9 +3,19 @@ import {
 	AccordionItemDescriptor,
 	TCollectionItemExtension,
 } from '@soxa-ui/setup'
-import { useAdapter, useAdapterContext, useCollectionAdapter } from '../../../adapter'
+import {
+	useAdapter,
+	useAdapterContext,
+	useClickAction,
+	useCollectionAdapter,
+} from '../../../adapter'
 import type { AccordionItemProps } from './base.component'
 
+/**
+ * Assembles the section and its collection facade. `toggle` is the ref for the
+ * header node: a click toggles the section through the collection
+ * (AGENTS.md (React), «Клик части»).
+ */
 export function useSetupAccordionItem(props: AccordionItemProps) {
 	const {
 		contexts: [adapter, item],
@@ -21,8 +31,9 @@ export function useSetupAccordionItem(props: AccordionItemProps) {
 		return [adapter, item] as const
 	})
 
-	return {
-		...useCollectionAdapter(useAdapter(adapter, props), item, props),
-		context: item.instance.context,
-	}
+	const binding = useCollectionAdapter(useAdapter(adapter, props), item, props)
+	const context = item.instance.context
+	const toggle = useClickAction(() => context?.adapters.selection.toggle())
+
+	return { ...binding, context, toggle }
 }

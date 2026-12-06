@@ -17,30 +17,37 @@ import {
 } from '../../../adapter'
 import BaseAccordionItem, { type AccordionItemProps } from './base.component'
 
+export function useSetupAccordionItem(
+	props: AccordionItemProps,
+	{ emit }: Pick<SetupContext, 'emit'>,
+) {
+	const adapter = createVueAdapterContext(AccordionItemDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	})
+
+	const itemAdapter = createVueAdapterContext(
+		AccordionCollectionItemDescriptor(),
+		{ props },
+		{ bundle: adapter.bundle },
+	).use(TCollectionItemExtension, { adapter, elevator: VueElevatorFactory })
+
+	const itemBinding = useCollectionAdapter(itemAdapter, props, emit)
+	const ownerBinding = useAdapter(adapter, props, emit)
+
+	return extendBinding(joinBindings(ownerBinding, itemBinding), {
+		context: itemAdapter.instance.context,
+		arrowIconTag: roleIcon('arrowRight'),
+		...useSplitAttrs(),
+	})
+}
+
 export default {
 	name: '_AccordionItem',
 	inheritAttrs: false,
 	extends: BaseAccordionItem,
 	expose: useExpose(),
-	setup(props: AccordionItemProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(AccordionItemDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		})
-
-		const itemAdapter = createVueAdapterContext(
-			AccordionCollectionItemDescriptor(),
-			{ props },
-			{ bundle: adapter.bundle },
-		).use(TCollectionItemExtension, { adapter, elevator: VueElevatorFactory })
-
-		const itemBinding = useCollectionAdapter(itemAdapter, props, emit)
-		const ownerBinding = useAdapter(adapter, props, emit)
-
-		return extendBinding(joinBindings(ownerBinding, itemBinding), {
-			context: itemAdapter.instance.context,
-			arrowIconTag: roleIcon('arrowRight'),
-			...useSplitAttrs(),
-		})
+	setup(props: AccordionItemProps, context: SetupContext) {
+		return useSetupAccordionItem(props, context)
 	},
 }

@@ -29,10 +29,19 @@ const authoring =
 	await import('../../packages/ui/angular/dist/fesm2022/soxa-ui-angular-authoring.mjs')
 
 for (const name of [
+	'TAccordionItemSurface',
+	'TAccordionSurface',
 	'TButtonSurface',
 	'TComponentBase',
+	'accordionItemTemplate',
+	'accordionTemplate',
+	'buttonTemplate',
 	'createAngularAdapterContext',
 	'joinBindings',
+	'provideElevator',
+	'setupAccordion',
+	'setupAccordionItem',
+	'setupButton',
 	'useAdapter',
 	'useCollectionAdapter',
 ]) {
