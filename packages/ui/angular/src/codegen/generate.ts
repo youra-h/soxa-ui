@@ -268,7 +268,24 @@ async function generate(): Promise<void> {
 		fs.writeFileSync(filePath, await format(content, filePath))
 	}
 
-	console.log(`${manifests.length + 1} files generated.`)
+	const templates = [
+		['buttonTemplate', 'button/button.component.html'],
+		['accordionTemplate', 'accordion/accordion.component.html'],
+		['accordionItemTemplate', 'accordion/item/accordion-item.component.html'],
+	] as const
+	const templatePath = path.join(generatedDir, 'authoring-templates.ts')
+	const templateSource = [
+		'// Auto-generated from component HTML by the Angular generator. DO NOT EDIT.',
+		...templates.map(([name, file]) => {
+			const html = fs
+				.readFileSync(path.join(generatedDir, '../components', file), 'utf8')
+				.replace(/\r\n/g, '\n')
+			return `export const ${name} = ${JSON.stringify(html)}`
+		}),
+	].join('\n')
+	fs.writeFileSync(templatePath, await format(templateSource, templatePath))
+
+	console.log(`${manifests.length + 2} files generated.`)
 }
 
 generate().catch((err) => {

@@ -1131,6 +1131,9 @@
     "subpaths": {
       "./authoring": {
         "values": [
+          "AccordionItemTemplate",
+          "AccordionTemplate",
+          "ButtonTemplate",
           "Dynamic",
           "clickAction",
           "createSvelteAdapterContext",
@@ -1694,6 +1697,9 @@
       "ɵTButtonSurface",
       "ɵTComponentBase",
       "ɵValueAccessorDirective",
+      "ɵaccordionItemTemplate",
+      "ɵaccordionTemplate",
+      "ɵbuttonTemplate",
       "ɵcreateAngularAdapterContext",
       "ɵjoinBindings",
       "ɵprovideElevator",
@@ -1727,6 +1733,9 @@
           "TAccordionSurface",
           "TButtonSurface",
           "TComponentBase",
+          "accordionItemTemplate",
+          "accordionTemplate",
+          "buttonTemplate",
           "createAngularAdapterContext",
           "joinBindings",
           "provideElevator",

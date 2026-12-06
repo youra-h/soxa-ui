@@ -36,3 +36,9 @@ export {
 	ɵTAccordionItemSurface as TAccordionItemSurface,
 	ɵsetupAccordionItem as setupAccordionItem,
 } from '@soxa-ui/angular'
+
+export {
+	ɵbuttonTemplate as buttonTemplate,
+	ɵaccordionTemplate as accordionTemplate,
+	ɵaccordionItemTemplate as accordionItemTemplate,
+} from '@soxa-ui/angular'
