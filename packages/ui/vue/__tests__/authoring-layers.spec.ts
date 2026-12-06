@@ -6,10 +6,23 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { defineComponent, h, nextTick, type SetupContext } from 'vue'
-import { TButton } from '@soxa-ui/core'
-import { ButtonDescriptor } from '@soxa-ui/setup'
-import { Button } from '@soxa-ui/vue'
-import { createVueAdapterContext, useAdapter, type ButtonProps } from '../src/authoring'
+import { TButton, type TAccordionCollectionFacade } from '@soxa-ui/core'
+import {
+	ButtonDescriptor,
+	collectionAdapterExtension,
+	type ICollectionExtensionOptions,
+	TCollectionExtension,
+	TDragAndDropCollectionExtension,
+	type TInstanceContext,
+} from '@soxa-ui/setup'
+import { Accordion, Button } from '@soxa-ui/vue'
+import {
+	createVueAdapterContext,
+	useAdapter,
+	useSetupAccordion,
+	type AccordionProps,
+	type ButtonProps,
+} from '../src/authoring'
 import AuthoringButton from './AuthoringButton.test.vue'
 import AuthoringAccordion from './AuthoringAccordion.test.vue'
 import AuthoringAccordionItem from './AuthoringAccordionItem.test.vue'
@@ -94,4 +107,43 @@ describe('own Accordion templates over SetupAccordion and SetupAccordionItem', (
 
 		wrapper.unmount()
 	})
+})
+
+it('installs an author extension after the built-ins and before collection attachment', async () => {
+	const trace: string[] = []
+	const statusKey = { name: 'authoring-test' }
+
+	class ObserveCollection {
+		constructor(
+			context: TInstanceContext<TAccordionCollectionFacade>,
+			options: ICollectionExtensionOptions & { label: string },
+		) {
+			expect(context.get(TCollectionExtension)).toBeDefined()
+			expect(context.get(TDragAndDropCollectionExtension)).toBeDefined()
+			options.elevator(statusKey).down(options.label)
+			context.events.on('attach', () => trace.push(options.label))
+			context.events.on('destroy', () => trace.push('destroy'))
+		}
+	}
+
+	const OwnAccordion = defineComponent({
+		...Accordion,
+		setup(props: AccordionProps, context: SetupContext) {
+			return useSetupAccordion(props, context, {
+				extensions: [collectionAdapterExtension(ObserveCollection, { label: 'attach' })],
+			})
+		},
+	})
+	const wrapper = mount(OwnAccordion, { props: { items: [{ value: 'a', text: 'A' }] } })
+
+	try {
+		expect(trace).toEqual(['attach'])
+		const header = wrapper.get('button[aria-expanded]')
+		expect(header.text()).toBe('A')
+		await header.trigger('click')
+		expect(header.attributes('aria-expanded')).toBe('true')
+	} finally {
+		wrapper.unmount()
+	}
+	expect(trace).toEqual(['attach', 'destroy'])
 })

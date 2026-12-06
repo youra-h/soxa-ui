@@ -30,7 +30,10 @@ export {
 	emitsAccordion,
 	type AccordionProps,
 } from './components/accordion/base.component'
-export { default as SetupAccordion } from './components/accordion/setup.component'
+export {
+	default as SetupAccordion,
+	useSetupAccordion,
+} from './components/accordion/setup.component'
 export {
 	default as BaseAccordionItem,
 	propsAccordionItem,

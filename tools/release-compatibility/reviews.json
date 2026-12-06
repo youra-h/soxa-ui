@@ -100,5 +100,17 @@
       "239eff1b7d08ddea7810000d63e5abfb683b3a347594bca18806a4d8fcaf083b",
       "88ec0c47179ffdd605e35069fda4ee474f582414bfdfc69269c4e558d4d58588"
     ]
+  },
+  {
+    "id": "accordion-collection-adapter-setup-options",
+    "baseline": "a9f38b4769a1eeee7993add7d09556c1aa6527903c1a87d4b2260a7bccf121dd",
+    "impact": "compatible",
+    "reason": "Accordion setup adds a trailing optional parameter. Existing parameter and binding types are preserved; return declarations only reorder union and intersection constituents or spell the same core facade as an imported name.",
+    "guide": "docs/upgrade/authoring-layers.md",
+    "changes": [
+      "2a3f80377bce54531d5637d3de54e212439a8841b6cdc45d64e8046d05b98938",
+      "e5cb5d8916fd08147b46db94563ff0e3fcf46793ad46760b4c84521dd83bdfb9",
+      "e037da4fc811ea3d88133f7e35fcaf9f512b25049dacc60c7bdd9496dd59e24d"
+    ]
   }
 ]

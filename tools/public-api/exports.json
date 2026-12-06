@@ -199,7 +199,8 @@
           "useAdapter",
           "useEmits",
           "useExpose",
-          "useProps"
+          "useProps",
+          "useSetupAccordion"
         ],
         "types": [
           "AccordionItemProps",
