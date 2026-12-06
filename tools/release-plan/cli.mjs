@@ -6,10 +6,10 @@ const [command, scope, ...extra] = process.argv.slice(2)
 try {
 	if (
 		!['plan', 'prepare'].includes(command) ||
-		(extra.length && (extra.length !== 1 || extra[0] !== '--beta'))
+		(extra.length && (extra.length !== 1 || !['--alpha', '--beta'].includes(extra[0])))
 	)
 		throw new Error(
-			`Usage: release:plan|release:prepare -- ${[...SCOPES, 'all'].join('|')} [--beta]`,
+			`Usage: release:plan|release:prepare -- ${[...SCOPES, 'all'].join('|')} [--alpha|--beta]`,
 		)
 	const root = process.cwd()
 	if (
@@ -17,7 +17,8 @@ try {
 		execFileSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' }).trim()
 	)
 		throw new Error('Prepare a release from a clean worktree')
-	const release = await loadRelease(root, scope, { beta: extra[0] === '--beta' })
+	const channel = extra[0]?.slice(2)
+	const release = await loadRelease(root, scope, { channel })
 	if (release.manifest.packages.length)
 		release.manifest.upgradeGuide = upgradeGuideFor(release.manifest)
 	console.log(JSON.stringify(release.manifest, null, 2))
