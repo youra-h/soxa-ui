@@ -16,7 +16,7 @@
     "url": "git+https://github.com/youra-h/soxa-ui.git",
     "directory": "packages/ui/vue"
   },
-  "homepage": "https://github.com/youra-h/soxa-ui",
+  "homepage": "https://soxa-ui.com/",
   "bugs": {
     "url": "https://github.com/youra-h/soxa-ui/issues"
   },
