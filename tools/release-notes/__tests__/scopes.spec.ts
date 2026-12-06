@@ -105,13 +105,16 @@ describe('release publication scope', () => {
 	})
 })
 
-it('keeps beta off latest and rejects mixed or unknown channels', () => {
+it('keeps prereleases off latest and rejects mixed or unknown channels', () => {
 	expect(publicationTag(packages)).toBe('latest')
 	expect(publicationTag([{ version: '0.4.0-beta.0' }, { version: '0.3.1-beta.0' }])).toBe('beta')
+	expect(publicationTag([{ version: '1.3.0-alpha.0' }, { version: '1.3.0-alpha.0' }])).toBe(
+		'alpha',
+	)
 	expect(() => publicationTag([{ version: '0.4.0-beta.0' }, { version: '0.3.0' }])).toThrow(
 		'Mixed',
 	)
-	expect(() => publicationTag([{ version: '0.4.0-alpha.0' }])).toThrow('unsupported')
+	expect(() => publicationTag([{ version: '0.4.0-rc.0' }])).toThrow('unsupported')
 	expect(() =>
 		packagesOfPlan(
 			{

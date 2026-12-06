@@ -23,8 +23,11 @@ export function packageScope(pkg, root, shared) {
 export function planRelease(
 	{ packages, config, changesets, preState },
 	scope,
-	{ beta = false } = {},
+	{ beta = false, channel: requestedChannel } = {},
 ) {
+	const prerelease = requestedChannel ?? (beta ? 'beta' : undefined)
+	if (prerelease && !['alpha', 'beta'].includes(prerelease))
+		throw new Error('Unsupported prerelease channel: ' + prerelease)
 	if (![...SCOPES, 'all'].includes(scope)) throw new Error(`Choose ${SCOPES.join(', ')} or all`)
 	if (preState && scope !== 'all')
 		throw new Error(
@@ -46,20 +49,20 @@ export function planRelease(
 			? [{ ...cs, releases }]
 			: []
 	})
-	// Keep new beta state local to this plan; legacy global state still graduates together.
-	const channel = beta
-		? { mode: 'pre', tag: 'beta' }
+	// Keep new prerelease state local to this plan; legacy global state still graduates together.
+	const channel = prerelease
+		? { mode: 'pre', tag: prerelease }
 		: preState
 			? { ...preState, mode: 'exit' }
 			: undefined
-	if (!beta && !preState) {
+	if (!prerelease && !preState) {
 		const graduating = publishable.filter(
 			(pkg) => included.has(pkg.packageJson.name) && pkg.packageJson.version.includes('-'),
 		)
 		if (graduating.length)
 			selected.push({
 				id: 'graduate-beta',
-				summary: 'Graduate the approved beta packages to stable versions.',
+				summary: 'Graduate the approved prerelease packages to stable versions.',
 				releases: graduating.map((pkg) => ({ name: pkg.packageJson.name, type: 'patch' })),
 			})
 	}
@@ -74,7 +77,7 @@ export function planRelease(
 				outside.map((r) => r.name).join(', ') +
 				'. Review an all-scope plan instead.',
 		)
-	if (!beta && bumped.some((r) => r.newVersion.includes('-')))
+	if (!prerelease && bumped.some((r) => r.newVersion.includes('-')))
 		throw new Error(
 			'This command prepares stable releases; a new prerelease requires a separate owner decision',
 		)
@@ -86,7 +89,7 @@ export function planRelease(
 	const manifest = {
 		schemaVersion: 1,
 		scope,
-		...(beta ? { channel: 'beta' } : {}),
+		...(prerelease ? { channel: prerelease } : {}),
 		packages: bumped.map((r) => ({
 			name: r.name,
 			version: r.newVersion,
