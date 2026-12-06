@@ -280,6 +280,8 @@ async function generate(): Promise<void> {
 			const html = fs
 				.readFileSync(path.join(generatedDir, '../components', file), 'utf8')
 				.replace(/\r\n/g, '\n')
+				.replace(/<!--[\s\S]*?-->\s*/g, '')
+				.trimStart()
 			return `export const ${name} = ${JSON.stringify(html)}`
 		}),
 	].join('\n')

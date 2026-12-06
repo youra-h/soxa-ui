@@ -17,9 +17,11 @@ import {
 } from '@soxa-ui/setup'
 import { Accordion, Button } from '@soxa-ui/vue'
 import {
+	ButtonTemplate,
 	createVueAdapterContext,
 	useAdapter,
 	useSetupAccordion,
+	useSetupButton,
 	type AccordionProps,
 	type ButtonProps,
 } from '../src/authoring'
@@ -47,7 +49,7 @@ describe('own template over SetupButton', () => {
 describe('Soxa template over an own setup', () => {
 	// The ready component is the template: a copy with its own `setup` keeps the render
 	const OwnSetupButton = defineComponent({
-		...Button,
+		...ButtonTemplate,
 		setup(props: ButtonProps, { emit }: SetupContext) {
 			const ctrl = new TButton({ text: 'Own model' })
 
@@ -68,6 +70,18 @@ describe('Soxa template over an own setup', () => {
 		await wrapper.setProps({ text: 'From prop' })
 
 		expect(wrapper.find('.so-button__text').text()).toBe('From prop')
+	})
+
+	it('exposes useSetupButton for programmatic setup composition', async () => {
+		const Composed = defineComponent({
+			...Button,
+			setup(props: ButtonProps, context: SetupContext) {
+				return useSetupButton(props, context)
+			},
+		})
+		const wrapper = mount(Composed, { props: { text: 'Composed' } })
+
+		expect(wrapper.find('.so-button__text').text()).toBe('Composed')
 	})
 })
 
@@ -126,18 +140,31 @@ it('installs an author extension after the built-ins and before collection attac
 		}
 	}
 
+	class OptionlessObserve {
+		constructor(
+			context: TInstanceContext<TAccordionCollectionFacade>,
+			options: ICollectionExtensionOptions,
+		) {
+			expect(options.elevator).toBeTypeOf('function')
+			context.events.on('attach', () => trace.push('optionless'))
+		}
+	}
+
 	const OwnAccordion = defineComponent({
 		...Accordion,
 		setup(props: AccordionProps, context: SetupContext) {
 			return useSetupAccordion(props, context, {
-				extensions: [collectionAdapterExtension(ObserveCollection, { label: 'attach' })],
+				extensions: [
+					collectionAdapterExtension(ObserveCollection, { label: 'attach' }),
+					collectionAdapterExtension(OptionlessObserve),
+				],
 			})
 		},
 	})
 	const wrapper = mount(OwnAccordion, { props: { items: [{ value: 'a', text: 'A' }] } })
 
 	try {
-		expect(trace).toEqual(['attach'])
+		expect(trace).toEqual(['attach', 'optionless'])
 		const header = wrapper.get('button[aria-expanded]')
 		expect(header.text()).toBe('A')
 		await header.trigger('click')
@@ -145,5 +172,5 @@ it('installs an author extension after the built-ins and before collection attac
 	} finally {
 		wrapper.unmount()
 	}
-	expect(trace).toEqual(['attach', 'destroy'])
+	expect(trace).toEqual(['attach', 'optionless', 'destroy'])
 })

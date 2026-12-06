@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { Dynamic, toRootProps } from '../../adapter'
-	import type { setupButton } from './setup.component'
+	import type { TButtonBinding } from './setup.component'
 	import type { ButtonProps } from './base.component'
 
-	let { binding, props }: { binding: ReturnType<typeof setupButton>; props: ButtonProps } = $props()
+	let { binding, props }: { binding: TButtonBinding; props: ButtonProps } = $props()
 </script>
 
 <!--

@@ -183,9 +183,12 @@
     "subpaths": {
       "./authoring": {
         "values": [
+          "AccordionItemTemplate",
+          "AccordionTemplate",
           "BaseAccordion",
           "BaseAccordionItem",
           "BaseButton",
+          "ButtonTemplate",
           "SetupAccordion",
           "SetupAccordionItem",
           "SetupButton",
@@ -200,7 +203,9 @@
           "useEmits",
           "useExpose",
           "useProps",
-          "useSetupAccordion"
+          "useSetupAccordion",
+          "useSetupAccordionItem",
+          "useSetupButton"
         ],
         "types": [
           "AccordionItemProps",
@@ -1144,7 +1149,14 @@
           "toRootProps",
           "useAdapter"
         ],
-        "types": ["AccordionItemProps", "AccordionProps", "ButtonProps"]
+        "types": [
+          "AccordionItemProps",
+          "AccordionProps",
+          "ButtonProps",
+          "TAccordionBinding",
+          "TAccordionItemBinding",
+          "TButtonBinding"
+        ]
       }
     }
   },

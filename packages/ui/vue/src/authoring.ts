@@ -23,7 +23,8 @@ export {
 	emitsButton,
 	type ButtonProps,
 } from './components/button/base.component'
-export { default as SetupButton } from './components/button/setup.component'
+export { default as SetupButton, useSetupButton } from './components/button/setup.component'
+export { Button as ButtonTemplate } from './components/button'
 export {
 	default as BaseAccordion,
 	propsAccordion,
@@ -34,13 +35,18 @@ export {
 	default as SetupAccordion,
 	useSetupAccordion,
 } from './components/accordion/setup.component'
+export { Accordion as AccordionTemplate } from './components/accordion'
 export {
 	default as BaseAccordionItem,
 	propsAccordionItem,
 	emitsAccordionItem,
 	type AccordionItemProps,
 } from './components/accordion/item/base.component'
-export { default as SetupAccordionItem } from './components/accordion/item/setup.component'
+export {
+	default as SetupAccordionItem,
+	useSetupAccordionItem,
+} from './components/accordion/item/setup.component'
+export { AccordionItem as AccordionItemTemplate } from './components/accordion/item'
 
 // Keep declaration emit for existing components on the original adapter types.
 export type TBinding<C extends IComponentContract, TProps> = TAdapterBinding<C, TProps>
