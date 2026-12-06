@@ -1,5 +1,9 @@
 # @soxa-ui/core
 
+## 1.3.0-alpha.0
+
+No changes in this release.
+
 ## 1.2.1
 
 ### Patch Changes

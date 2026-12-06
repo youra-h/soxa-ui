@@ -293,3 +293,24 @@ describe('owner-requested beta releases', () => {
 		expect(release.manifest.packages.every((pkg) => pkg.version === '0.4.0-beta.1')).toBe(true)
 	})
 })
+
+describe('owner-requested alpha releases', () => {
+	it('plans the selected channel without creating global prerelease state', () => {
+		const input = fixture()
+		input.changesets = [cs('authoring', ['core'], 'minor')]
+		const release = planRelease(input, 'all', { channel: 'alpha' })
+
+		expect(release.manifest.channel).toBe('alpha')
+		expect(
+			release.manifest.packages
+				.filter((pkg) => pkg.scope === 'components')
+				.map((pkg) => pkg.version),
+		).toEqual(['0.4.0-alpha.0', '0.4.0-alpha.0'])
+	})
+
+	it('rejects unknown prerelease channels', () => {
+		expect(() => planRelease(fixture(), 'all', { channel: 'rc' })).toThrow(
+			'Unsupported prerelease channel',
+		)
+	})
+})

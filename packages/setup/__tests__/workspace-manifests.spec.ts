@@ -752,23 +752,29 @@ function checkPrerelease(
 	preState: TPreState | undefined,
 	library: readonly TWorkspacePackage[],
 	approved: ReadonlyMap<string, string> = new Map(),
+	approvedChannel?: 'alpha' | 'beta',
 ): string[] {
 	if (preState?.mode === 'exit') return []
 
-	if (preState?.mode === 'pre' && preState.tag !== 'beta') {
-		return ['.changeset/pre.json: разрешён только pre-канал beta']
-	}
+	const preChannel = preState?.mode === 'pre' ? preState.tag : undefined
+	const supported = new Set(['alpha', 'beta'])
+	if (preChannel && !supported.has(preChannel))
+		return ['.changeset/pre.json: разрешён только pre-канал alpha или beta']
 
 	return library.flatMap(({ dir, manifest }) => {
 		const { version } = manifest
 		if (typeof version !== 'string' || !version.includes('-')) return []
+		const channel = version.match(/^\d+\.\d+\.\d+-([a-z]+)\.\d+$/)?.[1]
 		if (
-			(preState?.mode === 'pre' || approved.get(String(manifest.name)) === version) &&
-			/^\d+\.\d+\.\d+-beta\.\d+$/.test(version)
+			channel &&
+			(preChannel === channel ||
+				(approvedChannel === channel && approved.get(String(manifest.name)) === version))
 		)
 			return []
 
-		return [`${dir}: версия ${version} с суффиксом требует активного pre-канала beta`]
+		return [
+			`${dir}: версия ${version} с суффиксом требует активного pre-канала alpha или beta и точного плана`,
+		]
 	})
 }
 
@@ -869,12 +875,13 @@ describe('манифесты пакетов воркспейса', () => {
 		).toEqual([])
 	})
 
-	it('суффиксы версий соответствуют разрешённому beta-каналу', () => {
-		const plan: { packages: { name: string; version: string }[] } = JSON.parse(
-			readFileSync(join(ROOT, '.release/plan.json'), 'utf8'),
-		)
+	it('суффиксы версий соответствуют разрешённому prerelease-каналу', () => {
+		const plan: {
+			channel?: 'alpha' | 'beta'
+			packages: { name: string; version: string }[]
+		} = JSON.parse(readFileSync(join(ROOT, '.release/plan.json'), 'utf8'))
 		const approved = new Map(plan.packages.map((pkg) => [pkg.name, pkg.version]))
-		const violations = checkPrerelease(readPreState(), library, approved)
+		const violations = checkPrerelease(readPreState(), library, approved, plan.channel)
 
 		expect(
 			violations,
@@ -1469,10 +1476,15 @@ describe('сторож манифестов', () => {
 		expect(checkChangesets([changeset('major')], [library({})])).toEqual([])
 	})
 
-	it('неразрешённый pre-канал — нарушение', () => {
+	it('неподдерживаемый pre-канал — нарушение', () => {
 		expect(
-			checkPrerelease({ mode: 'pre', tag: 'alpha' }, [library({ version: '0.3.0-alpha.7' })]),
-		).toEqual(['.changeset/pre.json: разрешён только pre-канал beta'])
+			checkPrerelease({ mode: 'pre', tag: 'rc' }, [library({ version: '0.3.0-rc.7' })]),
+		).toEqual(['.changeset/pre.json: разрешён только pre-канал alpha или beta'])
+	})
+
+	it('alpha соответствует активному каналу', () => {
+		const alpha = { mode: 'pre', tag: 'alpha' }
+		expect(checkPrerelease(alpha, [library({ version: '0.3.0-alpha.0' })])).toEqual([])
 	})
 
 	it('beta соответствует активному каналу', () => {
@@ -1490,27 +1502,32 @@ describe('сторож манифестов', () => {
 		const beta = { mode: 'pre', tag: 'beta' }
 		for (const version of ['0.3.0-alpha.7', '0.3.0-beta', '0.3.0-beta.x']) {
 			expect(checkPrerelease(beta, [library({ version })])).toEqual([
-				`packages/example: версия ${version} с суффиксом требует активного pre-канала beta`,
+				`packages/example: версия ${version} с суффиксом требует активного pre-канала alpha или beta и точного плана`,
 			])
 		}
 	})
 
-	it('accepts only exact beta versions from the approved package plan', () => {
+	it('accepts only exact prerelease versions from the approved package plan', () => {
 		const approved = new Map([['@soxa-ui/example', '0.4.0-beta.0']])
 		expect(
-			checkPrerelease(undefined, [library({ version: '0.4.0-beta.0' })], approved),
+			checkPrerelease(undefined, [library({ version: '0.4.0-beta.0' })], approved, 'beta'),
 		).toEqual([])
 		expect(
-			checkPrerelease(undefined, [library({ version: '0.4.0-beta.1' })], approved),
+			checkPrerelease(undefined, [library({ version: '0.4.0-beta.1' })], approved, 'beta'),
 		).toHaveLength(1)
 		expect(
-			checkPrerelease(undefined, [library({ version: '0.4.0-alpha.0' })], approved),
+			checkPrerelease(undefined, [library({ version: '0.4.0-alpha.0' })], approved, 'beta'),
 		).toHaveLength(1)
+
+		const alpha = new Map([['@soxa-ui/example', '0.4.0-alpha.0']])
+		expect(
+			checkPrerelease(undefined, [library({ version: '0.4.0-alpha.0' })], alpha, 'alpha'),
+		).toEqual([])
 	})
 
 	it('суффикс без pre.json — нарушение', () => {
 		expect(checkPrerelease(undefined, [library({ version: '0.3.0-beta.0' })])).toEqual([
-			'packages/example: версия 0.3.0-beta.0 с суффиксом требует активного pre-канала beta',
+			'packages/example: версия 0.3.0-beta.0 с суффиксом требует активного pre-канала alpha или beta и точного плана',
 		])
 	})
 

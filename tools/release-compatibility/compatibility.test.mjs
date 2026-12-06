@@ -240,6 +240,20 @@ test('prepared minor releases still enforce upgrade documentation', () => {
 	})
 })
 
+test('prerelease validation recognizes breaking notes from an earlier prepared bump', () => {
+	reviewFixture(({ packages, changesets, check, put }) => {
+		packages[0].version = '0.5.1-alpha.0'
+		packages[0].dir = '.'
+		changesets.length = 0
+		put(
+			'CHANGELOG.md',
+			'## 0.5.1-alpha.0\n\nNo changes in this release.\n\n' +
+				'## 0.5.0\n\n### Minor Changes\n\n- abcdef1: Upgrade: docs/upgrade/example.md\n',
+		)
+		assert.deepEqual(check(), [])
+	})
+})
+
 test('corrupted archive bytes never become a published baseline', () => {
 	assert.throws(
 		() => verifyIntegrity(Buffer.from('corrupt'), 'sha512-wrong'),
