@@ -77,15 +77,24 @@ export function validateReviews(changes, reviews, packages, changesets, root, ba
 				cs.summary.includes(review.guide),
 		)
 		const changelog = pkg.dir ? resolve(root, pkg.dir, 'CHANGELOG.md') : null
+		const changelogText =
+			changelog && existsSync(changelog) ? readFileSync(changelog, 'utf8') : ''
 		const released =
 			alreadyBumped &&
-			changelog &&
-			existsSync(changelog) &&
-			entriesOf(readFileSync(changelog, 'utf8'), pkg.version).some(
-				(entry) =>
-					entry.kind === (bump === 'minor' ? 'Minor Changes' : 'Major Changes') &&
-					entry.text.includes(review.guide),
-			)
+			[...changelogText.matchAll(/^## (\S+)$/gm)]
+				.map((match) => match[1])
+				.some(
+					(version) =>
+						semver.valid(version) &&
+						semver.gt(version, previous.version) &&
+						semver.lte(version, pkg.version) &&
+						entriesOf(changelogText, version).some(
+							(entry) =>
+								entry.kind ===
+									(bump === 'minor' ? 'Minor Changes' : 'Major Changes') &&
+								entry.text.includes(review.guide),
+						),
+				)
 		if (!released && !pending)
 			errors.push(
 				'Breaking change needs ' +
