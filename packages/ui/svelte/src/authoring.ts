@@ -14,11 +14,14 @@ export {
  * markup without creating another model or adapter.
  */
 export type { ButtonProps } from './components/button/base.component'
-export { setupButton } from './components/button/setup.component'
+export { setupButton, type TButtonBinding } from './components/button/setup.component'
 export type { AccordionProps } from './components/accordion/base.component'
-export { setupAccordion } from './components/accordion/setup.component'
+export { setupAccordion, type TAccordionBinding } from './components/accordion/setup.component'
 export type { AccordionItemProps } from './components/accordion/item/base.component'
-export { setupAccordionItem } from './components/accordion/item/setup.component'
+export {
+	setupAccordionItem,
+	type TAccordionItemBinding,
+} from './components/accordion/item/setup.component'
 
 export { default as ButtonTemplate } from './components/button/ButtonTemplate.svelte'
 

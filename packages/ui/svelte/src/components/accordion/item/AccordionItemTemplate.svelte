@@ -3,10 +3,10 @@
 	import { clickAction, Dynamic, roleIcon, toControlAttrs, toRootForward, toRootProps } from '../../../adapter'
 	import { Button } from '../../button'
 	import { Icon } from '../../icon'
-	import type { setupAccordionItem } from './setup.component'
+	import type { TAccordionItemBinding } from './setup.component'
 	import type { AccordionItemAttributes, AccordionItemProps } from './base.component'
 
-	let { binding, props }: { binding: ReturnType<typeof setupAccordionItem>; props: AccordionItemProps } = $props()
+	let { binding, props }: { binding: TAccordionItemBinding; props: AccordionItemProps } = $props()
 	const toggle = clickAction(() => binding.context?.adapters.selection.toggle())
 
 	const ARROW = roleIcon('arrowRight')

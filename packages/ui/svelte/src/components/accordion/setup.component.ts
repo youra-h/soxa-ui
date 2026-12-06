@@ -17,6 +17,11 @@ import {
 } from '../../adapter'
 import type { AccordionProps } from './base.component'
 
+export type TAccordionBinding = Pick<
+	ReturnType<typeof setupAccordion>,
+	'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupAccordion(
 	getProps: () => AccordionProps,
 	mountId: string,

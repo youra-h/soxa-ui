@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { Dynamic, toRootProps } from '../../adapter'
 	import { AccordionItem } from './item'
-	import type { setupAccordion } from './setup.component'
+	import type { TAccordionBinding } from './setup.component'
 	import type { AccordionProps } from './base.component'
 
-	let { binding, props }: { binding: ReturnType<typeof setupAccordion>; props: AccordionProps } = $props()
+	let { binding, props }: { binding: TAccordionBinding; props: AccordionProps } = $props()
 </script>
 
 <Dynamic
