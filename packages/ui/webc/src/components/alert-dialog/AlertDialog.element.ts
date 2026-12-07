@@ -3,7 +3,7 @@ import type { IAlertDialog } from '@soxa-ui/core'
 import { ElementBase, defineElement } from '../../adapter'
 import type { TElementClassOf, TElementType } from '../../adapter'
 import { alertDialogTemplate } from './alert-dialog.template'
-import { setupAlertDialog } from './setup.component'
+import { alertDialogRootSpec, setupAlertDialog } from './setup.component'
 
 export const TAlertDialogElement: TElementClassOf<
 	typeof HTMLDivElement,
@@ -12,7 +12,7 @@ export const TAlertDialogElement: TElementClassOf<
 > = ElementBase(HTMLDivElement, {
 	descriptor: AlertDialogDescriptor,
 	template: alertDialogTemplate,
-	root: { strategy: 'host', teleport: { target: 'target' } },
+	root: alertDialogRootSpec,
 	setup: setupAlertDialog,
 })
 

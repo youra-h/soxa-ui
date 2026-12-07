@@ -3,6 +3,8 @@ import {
 	TDragAndDropCollectionExtension,
 	TabsCollectionDescriptor,
 	TabsDescriptor,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
 import type { ITabs, ITabsProps, TTabsCollectionFacade } from '@soxa-ui/core'
 import {
@@ -19,6 +21,7 @@ export function setupTabs(
 	ctrl: ITabs | undefined,
 	props: object,
 	engine: ITabsProps['engine'],
+	options?: ICollectionAdapterSetupOptions<TTabsCollectionFacade>,
 ): TBinding<ITabs, TTabsCollectionFacade> {
 	const adapter = createAngularAdapterContext(TabsDescriptor(), { ctrl, props })
 	const owner = useAdapter(adapter)
@@ -30,6 +33,8 @@ export function setupTabs(
 	)
 		.use(TCollectionExtension, { elevator: AngularElevatorFactory })
 		.use(TDragAndDropCollectionExtension, { elevator: AngularElevatorFactory })
+
+	installCollectionAdapterExtensions(collectionAdapter, AngularElevatorFactory, options)
 
 	return joinBindings(owner, useCollectionAdapter(collectionAdapter))
 }

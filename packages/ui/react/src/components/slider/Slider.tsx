@@ -12,8 +12,18 @@ import type { SliderProps } from './base.component'
 
 /** Slider — ползунок, ручек одна или несколько: docs/agents/patterns.md, «Готовые паттерны». */
 export function Slider(props: SliderProps): ReactElement | null {
-	const { ref, forwardProps, state, layer } = useSetupSlider(props)
+	return renderSlider(useSetupSlider(props), props)
+}
 
+export type TSliderBinding = Pick<
+	ReturnType<typeof useSetupSlider>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderSlider(
+	{ ref, forwardProps, state, layer }: TSliderBinding,
+	props: SliderProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,

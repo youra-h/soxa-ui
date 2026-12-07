@@ -14,6 +14,11 @@ import {
 } from '../../../adapter'
 import type { MenuRadioItemProps } from './base.component'
 
+export type TMenuRadioItemBinding = Pick<
+	ReturnType<typeof setupMenuRadioItem>,
+	'state' | 'context' | 'forwardProps' | 'attachElement'
+>
+
 export function setupMenuRadioItem(
 	getProps: () => MenuRadioItemProps,
 	mountId: string,

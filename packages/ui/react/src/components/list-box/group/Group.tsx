@@ -8,8 +8,19 @@ import type { ListBoxGroupProps } from './base.component'
  * docs/agents/patterns.md, «Граница переиспользования между похожими компонентами (критично)».
  */
 export function ListBoxGroup(props: ListBoxGroupProps): ReactElement | null {
-	const { ref, forwardProps, state, layer } = useSetupListBoxGroup(props)
+	return renderListBoxGroup(useSetupListBoxGroup(props), props)
+}
 
+/** What the ListBoxGroup markup needs from its binding. */
+export type TListBoxGroupBinding = Pick<
+	ReturnType<typeof useSetupListBoxGroup>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderListBoxGroup(
+	{ ref, forwardProps, state, layer }: TListBoxGroupBinding,
+	props: ListBoxGroupProps,
+): ReactElement | null {
 	const { rendered, tag, label, labelAria, attrs, aria, dataset } = state
 
 	if (!rendered) return null

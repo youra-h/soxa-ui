@@ -10,7 +10,17 @@ import type { TagsProps } from './base.component'
  * петлю тегов: каждый тег рисуется один раз.
  */
 export function Tags(props: TagsProps): JSX.Element {
-	const binding = setupTags(props)
+	return renderTags(setupTags(props), props)
+}
+
+/** What the tags markup needs from its binding. */
+export type TTagsBinding = Pick<
+	ReturnType<typeof setupTags>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+/** Tags markup over its binding. */
+export function renderTags(binding: TTagsBinding, props: TagsProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

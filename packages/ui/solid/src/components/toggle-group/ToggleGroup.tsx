@@ -6,7 +6,18 @@ import { setupToggleGroup } from './setup.component'
 import type { ToggleGroupProps } from './base.component'
 
 export function ToggleGroup(props: ToggleGroupProps): JSX.Element {
-	const binding = setupToggleGroup(props)
+	return renderToggleGroup(setupToggleGroup(props), props)
+}
+
+export type TToggleGroupBinding = Pick<
+	ReturnType<typeof setupToggleGroup>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderToggleGroup(
+	binding: TToggleGroupBinding,
+	props: ToggleGroupProps,
+): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

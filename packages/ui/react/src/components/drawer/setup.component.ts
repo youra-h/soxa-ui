@@ -1,7 +1,13 @@
 import { DrawerDescriptor } from '@soxa-ui/setup'
-import { useComponent } from '../../adapter'
+import { useClickAction, useComponent } from '../../adapter'
 import type { DrawerProps } from './base.component'
 
 export function useSetupDrawer(props: DrawerProps) {
-	return useComponent((create) => create(DrawerDescriptor(), { ctrl: props.ctrl, props }), props)
+	const binding = useComponent(
+		(create) => create(DrawerDescriptor(), { ctrl: props.ctrl, props }),
+		props,
+	)
+	const close = useClickAction(() => binding.ctrl.requestClose('button'))
+
+	return { ...binding, close }
 }

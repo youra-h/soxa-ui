@@ -6,7 +6,17 @@ import type { MenuGroupProps } from './base.component'
 
 /** Пункты меню под общей подписью `label`; без подписи нет и её узла. */
 export function MenuGroup(props: MenuGroupProps): JSX.Element {
-	const binding = setupMenuGroup(props)
+	return renderMenuGroup(setupMenuGroup(props), props)
+}
+
+/** What the menu group markup needs from its binding. */
+export type TMenuGroupBinding = Pick<
+	ReturnType<typeof setupMenuGroup>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+/** Menu group markup over its binding. */
+export function renderMenuGroup(binding: TMenuGroupBinding, props: MenuGroupProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

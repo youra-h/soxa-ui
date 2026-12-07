@@ -7,6 +7,11 @@ import {
 } from '../../adapter'
 import type { TextareaProps } from './base.component'
 
+export type TTextareaBinding = Pick<
+	ReturnType<typeof setupTextarea>,
+	'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupTextarea(
 	getProps: () => TextareaProps,
 	mountId: string,

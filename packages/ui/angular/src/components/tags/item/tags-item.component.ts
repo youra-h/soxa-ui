@@ -35,10 +35,4 @@ export class TTagsItemComponent extends TTagsItemSurface<ITagsItem> {
 			order: 'order',
 		})
 	}
-
-	/** Закрыть тег; клик не всплывает: иначе `press` корней дал бы выбор и открыл панель Select. */
-	protected close(event: Event): void {
-		event.stopPropagation()
-		this.facade()?.context?.adapters.tags.close()
-	}
 }

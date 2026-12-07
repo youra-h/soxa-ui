@@ -26,10 +26,18 @@ const Arrow = roleIcon('arrowRight')
  * docs/agents/patterns.md, «Готовые паттерны» (Pagination).
  */
 export function Pagination(props: PaginationProps): ReactElement | null {
-	const { ctrl, ref, forwardProps, state, layer } = useSetupPagination(props)
-	const prev = useClickAction(() => ctrl.prev())
-	const next = useClickAction(() => ctrl.next())
+	return renderPagination(useSetupPagination(props), props)
+}
 
+export type TPaginationBinding = Pick<
+	ReturnType<typeof useSetupPagination>,
+	'ref' | 'forwardProps' | 'state' | 'layer' | 'prev' | 'next'
+>
+
+export function renderPagination(
+	{ ref, forwardProps, state, layer, prev, next }: TPaginationBinding,
+	props: PaginationProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,

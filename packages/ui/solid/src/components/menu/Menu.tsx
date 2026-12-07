@@ -20,7 +20,17 @@ import type { MenuProps } from './base.component'
  * панель, и узел с ролью и фокусом должен быть один.
  */
 export function Menu(props: MenuProps): JSX.Element {
-	const binding = setupMenu(props)
+	return renderMenu(setupMenu(props), props)
+}
+
+/** What the menu markup needs from its binding. */
+export type TMenuBinding = Pick<
+	ReturnType<typeof setupMenu>,
+	'ref' | 'rootElement' | 'forwardProps' | 'state' | 'layer'
+>
+
+/** Menu markup over its binding. */
+export function renderMenu(binding: TMenuBinding, props: MenuProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

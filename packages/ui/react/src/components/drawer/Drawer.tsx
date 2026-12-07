@@ -1,12 +1,5 @@
 import type { ElementType, ReactElement } from 'react'
-import {
-	Teleport,
-	renderSlot,
-	roleIcon,
-	toAriaProps,
-	toRootProps,
-	useClickAction,
-} from '../../adapter'
+import { Teleport, renderSlot, roleIcon, toAriaProps, toRootProps } from '../../adapter'
 import { Backdrop } from '../../adapter/backdrop/Backdrop'
 import { Button } from '../button'
 import { Icon } from '../icon'
@@ -20,9 +13,20 @@ const CloseIcon = roleIcon('close')
  * выключает телепорт (AGENTS.md (React), «Teleport»).
  */
 export function Drawer(props: DrawerProps): ReactElement | null {
-	const { ctrl, ref, forwardProps, state } = useSetupDrawer(props)
-	const close = useClickAction(() => ctrl.requestClose('button'))
+	return renderDrawer(useSetupDrawer(props), props)
+}
 
+/** What the Drawer markup needs from its binding. */
+export type TDrawerBinding = Pick<
+	ReturnType<typeof useSetupDrawer>,
+	'ref' | 'forwardProps' | 'state' | 'close'
+>
+
+/** Render Drawer over its setup binding. */
+export function renderDrawer(
+	{ ref, forwardProps, state, close }: TDrawerBinding,
+	props: DrawerProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,

@@ -34,10 +34,4 @@ export class TInputComponent extends TInputSurface<IInput> {
 	constructor() {
 		super(setupInput, { strategy: 'host', sets: ['attrs', 'dataset'], control: true })
 	}
-
-	/** Всплытие гасится: select-only Select открывает панель по клику поля. */
-	protected clearClick(event: Event): void {
-		event.stopPropagation()
-		this.instance()?.clear()
-	}
 }

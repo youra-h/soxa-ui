@@ -18,8 +18,18 @@ const IndeterminateMark = roleIcon('checkIndeterminate')
 
 /** CheckBox — флажок на нативном `<input type="checkbox">`: AGENTS.md (React), «Поля ввода». */
 export function CheckBox(props: CheckBoxProps): ReactElement | null {
-	const { ref, forwardProps, state, layer } = useSetupCheckBox(props)
+	return renderCheckBox(useSetupCheckBox(props), props)
+}
 
+export type TCheckBoxBinding = Pick<
+	ReturnType<typeof useSetupCheckBox>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderCheckBox(
+	{ ref, forwardProps, state, layer }: TCheckBoxBinding,
+	props: CheckBoxProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,

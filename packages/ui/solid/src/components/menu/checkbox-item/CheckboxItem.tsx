@@ -23,7 +23,20 @@ const CHECK = roleIcon('check')
  * неотмеченного: по ней тема видит у меню колонку отметок.
  */
 export function MenuCheckboxItem(props: MenuCheckboxItemProps): JSX.Element {
-	const binding = setupMenuCheckboxItem(props)
+	return renderMenuCheckboxItem(setupMenuCheckboxItem(props), props)
+}
+
+/** What the menu checkbox item markup needs from its binding. */
+export type TMenuCheckboxItemBinding = Pick<
+	ReturnType<typeof setupMenuCheckboxItem>,
+	'ref' | 'forwardProps' | 'state' | 'context'
+>
+
+/** Menu checkbox item markup over its binding. */
+export function renderMenuCheckboxItem(
+	binding: TMenuCheckboxItemBinding,
+	props: MenuCheckboxItemProps,
+): JSX.Element {
 	const state = binding.state
 	const context = binding.context
 	const root = createRootProps(() => ({

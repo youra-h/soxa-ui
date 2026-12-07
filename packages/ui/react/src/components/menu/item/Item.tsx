@@ -5,7 +5,6 @@ import {
 	toControlAttrs,
 	toRootForward,
 	toRootProps,
-	useClickAction,
 	withRenderBoundary,
 } from '../../../adapter'
 import { ItemRow } from '../../item-row'
@@ -16,9 +15,19 @@ import type { MenuItemAttributes, MenuItemProps } from './base.component'
 export const MenuItem = withRenderBoundary(function MenuItem(
 	props: MenuItemProps,
 ): ReactElement | null {
-	const { ref, forwardProps, state, context } = useSetupMenuItem(props)
-	const choose = useClickAction(() => context?.adapters.menu.choose())
+	return renderMenuItem(useSetupMenuItem(props), props)
+})
 
+/** What the MenuItem markup needs from its binding. */
+export type TMenuItemBinding = Pick<
+	ReturnType<typeof useSetupMenuItem>,
+	'ref' | 'forwardProps' | 'state' | 'choose'
+>
+
+export function renderMenuItem(
+	{ ref, forwardProps, state, choose }: TMenuItemBinding,
+	props: MenuItemProps,
+): ReactElement | null {
 	const { rendered, tag, text, size, disabled, aria, dataset, attrs } = state
 
 	if (!rendered) return null
@@ -45,4 +54,4 @@ export const MenuItem = withRenderBoundary(function MenuItem(
 			</ItemRow>
 		</Tag>
 	)
-})
+}

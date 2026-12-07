@@ -85,6 +85,10 @@ export abstract class TAlertSurface<TInstance extends IEntity> extends TViewSurf
 	protected override slotTemplates(): readonly SlotDirective[] {
 		return this._slots()
 	}
+	protected close(): void {
+		const alert = this.instance()
+		if (alert && 'hide' in alert && typeof alert.hide === 'function') alert.hide()
+	}
 	declare embedded: TInputValue<typeof descriptor, 'embedded'>
 	declare pluginProps: TInputValue<typeof descriptor, 'pluginProps'>
 	declare rendered: TInputValue<typeof descriptor, 'rendered'>

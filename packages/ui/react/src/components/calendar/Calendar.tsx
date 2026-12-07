@@ -102,8 +102,18 @@ function drawCard(picker: TCalendarPicker, size: TSize): ReactNode {
  * The popover is keyed by its instance: AGENTS.md (React), «Пересобранный инстанс и `key`».
  */
 export function Calendar(props: CalendarProps): ReactElement | null {
-	const { ref, forwardProps, state, layer } = useSetupCalendar(props)
+	return renderCalendar(useSetupCalendar(props), props)
+}
 
+export type TCalendarBinding = Pick<
+	ReturnType<typeof useSetupCalendar>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderCalendar(
+	{ ref, forwardProps, state, layer }: TCalendarBinding,
+	props: CalendarProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,

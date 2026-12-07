@@ -24,7 +24,17 @@ const CLOSE = roleIcon('close')
  * тело выполняется сразу, и скрытая кнопка собирала бы у каждого таба свой контекст.
  */
 export function TabsItem(props: TabsItemProps): JSX.Element {
-	const binding = setupTabsItem(props)
+	return renderTabsItem(setupTabsItem(props), props)
+}
+
+/** What the tabs item markup needs from its binding. */
+export type TTabsItemBinding = Pick<
+	ReturnType<typeof setupTabsItem>,
+	'ref' | 'forwardProps' | 'state' | 'context'
+>
+
+/** Tabs item markup over its binding. */
+export function renderTabsItem(binding: TTabsItemBinding, props: TabsItemProps): JSX.Element {
 	const state = binding.state
 	const context = binding.context
 	const root = createRootProps(() => ({

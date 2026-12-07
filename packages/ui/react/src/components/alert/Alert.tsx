@@ -1,5 +1,5 @@
 import type { ElementType, ReactElement } from 'react'
-import { renderSlot, roleIcon, toAriaProps, toRootProps, useClickAction } from '../../adapter'
+import { renderSlot, roleIcon, toAriaProps, toRootProps } from '../../adapter'
 import { Button } from '../button'
 import { Icon } from '../icon'
 import { useSetupAlert } from './setup.component'
@@ -8,9 +8,18 @@ import type { AlertProps } from './base.component'
 const CLOSE = roleIcon('close')
 
 export function Alert(props: AlertProps): ReactElement | null {
-	const { ctrl, ref, forwardProps, state } = useSetupAlert(props)
-	const close = useClickAction(() => ctrl.hide())
+	return renderAlert(useSetupAlert(props), props)
+}
 
+export type TAlertBinding = Pick<
+	ReturnType<typeof useSetupAlert>,
+	'ref' | 'forwardProps' | 'state' | 'close'
+>
+
+export function renderAlert(
+	{ ref, forwardProps, state, close }: TAlertBinding,
+	props: AlertProps,
+): ReactElement | null {
 	if (!state.rendered) return null
 
 	const Tag = state.tag as ElementType

@@ -4,6 +4,8 @@ import {
 	TCollectionExtension,
 	TDragAndDropCollectionExtension,
 	TVirtualCollectionExtension,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
 import type { IListBox, IListBoxProps, TListBoxCollectionFacade } from '@soxa-ui/core'
 import {
@@ -20,6 +22,7 @@ export function setupListBox(
 	ctrl: IListBox | undefined,
 	props: object,
 	engine: IListBoxProps['engine'],
+	options?: ICollectionAdapterSetupOptions<TListBoxCollectionFacade>,
 ): TBinding<IListBox, TListBoxCollectionFacade> {
 	const adapter = createAngularAdapterContext(ListBoxDescriptor(), { ctrl, props })
 	const owner = useAdapter(adapter)
@@ -32,6 +35,8 @@ export function setupListBox(
 		.use(TCollectionExtension, { elevator: AngularElevatorFactory })
 		.use(TDragAndDropCollectionExtension, { elevator: AngularElevatorFactory })
 		.use(TVirtualCollectionExtension, { elevator: AngularElevatorFactory })
+
+	installCollectionAdapterExtensions(collectionAdapter, AngularElevatorFactory, options)
 
 	return joinBindings(owner, useCollectionAdapter(collectionAdapter))
 }

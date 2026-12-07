@@ -1,8 +1,11 @@
+import type { TTableCollectionFacade } from '@soxa-ui/core'
 import {
 	TCollectionExtension,
 	TVirtualCollectionExtension,
 	TableDescriptor,
 	TableCollectionDescriptor,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
 import {
 	useAdapter,
@@ -33,45 +36,47 @@ import BaseTable, { type TableProps } from './base.component'
  * Атрибуты потребителя делятся, как у поля (`useSplitAttrs`): класс и стиль —
  * окну, остальное — `table`, где роль и имя таблицы.
  */
+export function useSetupTable(
+	props: TableProps,
+	{ emit }: Pick<SetupContext, 'emit'>,
+	options?: ICollectionAdapterSetupOptions<TTableCollectionFacade>,
+) {
+	const adapter = createVueAdapterContext(TableDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	})
+
+	const collectionAdapter = createVueAdapterContext(
+		TableCollectionDescriptor(),
+		{
+			props,
+			// completeEngine fills in missing extensions on a supplied engine or creates an engine.
+			options: { owner: adapter.instance, engine: props.engine },
+		},
+		{ bundle: adapter.bundle },
+	)
+		.use(TCollectionExtension, { elevator: VueElevatorFactory })
+		// The Virtual wrapper supplies its window for the lifetime of the collection.
+		.use(TVirtualCollectionExtension, { elevator: VueElevatorFactory })
+
+	installCollectionAdapterExtensions(collectionAdapter, VueElevatorFactory, options)
+
+	const refsCollection = useCollectionAdapter(collectionAdapter, props, emit)
+	const refs = useAdapter(adapter, props, emit)
+
+	return extendBinding(joinBindings(refs, refsCollection), {
+		...useSplitAttrs(),
+		/** Table keeps this select-all model for its lifetime. CheckBox receives it via ctrl. */
+		selectAll: collectionAdapter.instance.selectAll,
+	})
+}
+
 export default {
 	name: '_Table',
 	inheritAttrs: false,
 	extends: BaseTable,
 	expose: useExpose(),
-	setup(props: TableProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(TableDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		})
-
-		const collectionAdapter = createVueAdapterContext(
-			TableCollectionDescriptor(),
-			{
-				props,
-				// Готовая коллекция снаружи. Дали — фасад работает на ней и своей
-				// не создаёт, лишь доложит недостающие расширения в неё же.
-				// Не дали — соберёт свою. Развилка в `completeEngine`
-				options: { owner: adapter.instance, engine: props.engine },
-			},
-			{ bundle: adapter.bundle },
-		)
-			.use(TCollectionExtension, { elevator: VueElevatorFactory })
-			// Окно обёртки `Virtual` над таблицей: подхват при сборке, снятие — с
-			// уничтожением
-			.use(TVirtualCollectionExtension, { elevator: VueElevatorFactory })
-
-		const refsCollection = useCollectionAdapter(collectionAdapter, props, emit)
-		const refs = useAdapter(adapter, props, emit)
-
-		return extendBinding(joinBindings(refs, refsCollection), {
-			...useSplitAttrs(),
-			/**
-			 * Чекбокс «выбрать все» — экземпляр, который держит таблица. Не проп
-			 * (не меняется за время жизни компонента), поэтому отдаём инстансом,
-			 * как `field` у Select, — `<CheckBox :ctrl="selectAll">` берёт его
-			 * целиком.
-			 */
-			selectAll: collectionAdapter.instance.selectAll,
-		})
+	setup(props: TableProps, context: SetupContext) {
+		return useSetupTable(props, context)
 	},
 }

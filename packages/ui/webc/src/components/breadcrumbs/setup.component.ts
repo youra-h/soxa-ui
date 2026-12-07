@@ -1,4 +1,6 @@
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	TCollectionExtension,
 	BreadcrumbsCollectionDescriptor,
 	BreadcrumbsDescriptor,
@@ -19,6 +21,7 @@ export function setupBreadcrumbs(
 	ctrl: IBreadcrumbs | undefined,
 	props: Record<string, unknown>,
 	onUpdate: TUpdateListener,
+	options?: ICollectionAdapterSetupOptions<TBreadcrumbsCollectionFacade>,
 ): TBinding<IBreadcrumbs, TBreadcrumbsCollectionFacade> {
 	const adapter = createWebcAdapterContext(host, BreadcrumbsDescriptor(), { ctrl, props })
 	const elevator = createWebcElevator(host)
@@ -32,6 +35,8 @@ export function setupBreadcrumbs(
 		},
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator })
+
+	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 	const facade = useCollectionAdapter(collectionAdapter, host, onUpdate)
 	const owner = useAdapter(adapter, host, onUpdate)

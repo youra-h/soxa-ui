@@ -22,18 +22,22 @@ import BaseRating, { type RatingProps } from './base.component'
  * корню, имя полю даёт подпись `Label`, подпись поля формы `Field` или проп
  * `aria_label`.
  */
+export function useSetupRating(props: RatingProps, { emit }: Pick<SetupContext, 'emit'>) {
+	const adapter = createVueAdapterContext(RatingDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	}).use(TFieldControlExtension, { elevator: VueElevatorFactory })
+
+	return extendBinding(useAdapter(adapter, props, emit), {
+		defaultIconTag: roleIcon('star'),
+	})
+}
+
 export default {
 	name: '_Rating',
 	extends: BaseRating,
 	expose: useExpose(),
-	setup(props: RatingProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(RatingDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		}).use(TFieldControlExtension, { elevator: VueElevatorFactory })
-
-		return extendBinding(useAdapter(adapter, props, emit), {
-			defaultIconTag: roleIcon('star'),
-		})
+	setup(props: RatingProps, context: SetupContext) {
+		return useSetupRating(props, context)
 	},
 }

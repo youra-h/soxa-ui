@@ -26,7 +26,17 @@ const RESTORE = roleIcon('arrowsInward')
  * Кнопки шапки — после подвала: в строку заголовка их переносит тема.
  */
 export function Dialog(props: DialogProps): JSX.Element {
-	const binding = setupDialog(props)
+	return renderDialog(setupDialog(props), props)
+}
+
+/** What the dialog markup needs from its binding. */
+export type TDialogBinding = Pick<
+	ReturnType<typeof setupDialog>,
+	'ctrl' | 'ref' | 'forwardProps' | 'state'
+>
+
+/** Dialog markup over its binding. */
+export function renderDialog(binding: TDialogBinding, props: DialogProps): JSX.Element {
 	const state = binding.state
 	const ctrl = binding.ctrl
 	const toggleMaximized = clickAction(() => ctrl.toggleMaximized())

@@ -9,8 +9,18 @@ import type { ToastsProps } from './base.component'
  * тостов — телепортом. AGENTS.md (React), «Teleport» и «Локаль и тосты».
  */
 export function Toasts(props: ToastsProps): ReactElement {
-	const { ref, forwardProps, state, layer } = useSetupToasts(props)
+	return renderToasts(useSetupToasts(props), props)
+}
 
+export type TToastsBinding = Pick<
+	ReturnType<typeof useSetupToasts>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderToasts(
+	{ ref, forwardProps, state, layer }: TToastsBinding,
+	props: ToastsProps,
+): ReactElement {
 	const { rendered, tag, target, attrs, aria, dataset, shown } = state
 
 	const Tag = tag as ElementType

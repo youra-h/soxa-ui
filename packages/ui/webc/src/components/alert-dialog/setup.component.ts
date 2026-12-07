@@ -1,3 +1,4 @@
+import type { TRootSpec } from '../../adapter'
 import { AlertDialogDescriptor, type DescriptorPluginOutputs } from '@soxa-ui/setup'
 import type { IAlertDialog } from '@soxa-ui/core'
 import { createWebcAdapterContext, useAdapter } from '../../adapter'
@@ -15,3 +16,5 @@ export function setupAlertDialog(
 
 	return useAdapter(adapter, host, onUpdate)
 }
+
+export const alertDialogRootSpec: TRootSpec = { strategy: 'host', teleport: { target: 'target' } }

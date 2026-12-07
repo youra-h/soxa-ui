@@ -179,6 +179,16 @@ export abstract class TDatePickerSurface<TInstance extends IEntity> extends TVie
 	protected override slotTemplates(): readonly SlotDirective[] {
 		return this._slots()
 	}
+	protected clearClick(event: Event): void {
+		event.stopPropagation()
+		const instance = this.instance()
+		if (instance && 'clear' in instance && typeof instance.clear === 'function')
+			instance.clear()
+	}
+	protected close(): void {
+		const panel = this.instance()
+		if (panel && 'open' in panel) panel.open = false
+	}
 	declare embedded: TInputValue<typeof descriptor, 'embedded'>
 	declare pluginProps: TInputValue<typeof descriptor, 'pluginProps'>
 	declare rendered: TInputValue<typeof descriptor, 'rendered'>

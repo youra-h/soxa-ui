@@ -16,7 +16,18 @@ import { setupStepperItem } from './setup.component'
 import type { StepperItemAttributes, StepperItemProps } from './base.component'
 
 export function StepperItem(props: StepperItemProps): JSX.Element {
-	const binding = setupStepperItem(props)
+	return renderStepperItem(setupStepperItem(props), props)
+}
+
+export type TStepperItemBinding = Pick<
+	ReturnType<typeof setupStepperItem>,
+	'ref' | 'forwardProps' | 'state' | 'activate'
+>
+
+export function renderStepperItem(
+	binding: TStepperItemBinding,
+	props: StepperItemProps,
+): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

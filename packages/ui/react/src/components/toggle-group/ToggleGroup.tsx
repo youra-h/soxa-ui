@@ -5,8 +5,18 @@ import { useSetupToggleGroup } from './setup.component'
 import type { ToggleGroupProps } from './base.component'
 
 export function ToggleGroup(props: ToggleGroupProps): ReactElement | null {
-	const { ref, forwardProps, state, layer } = useSetupToggleGroup(props)
+	return renderToggleGroup(useSetupToggleGroup(props), props)
+}
 
+export type TToggleGroupBinding = Pick<
+	ReturnType<typeof useSetupToggleGroup>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderToggleGroup(
+	{ ref, forwardProps, state, layer }: TToggleGroupBinding,
+	props: ToggleGroupProps,
+): ReactElement | null {
 	const { rendered, tag, shown, attrs, aria, dataset } = state
 
 	if (!rendered) return null

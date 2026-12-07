@@ -17,7 +17,20 @@ import type { RadioGroupItemAttributes, RadioGroupItemProps } from './base.compo
  * Поле стоит перед кольцом: кольцо фокуса тема рисует соседним селектором от него.
  */
 export function RadioGroupItem(props: RadioGroupItemProps): JSX.Element {
-	const binding = setupRadioGroupItem(props)
+	return renderRadioGroupItem(setupRadioGroupItem(props), props)
+}
+
+/** What the radio group item markup needs from its binding. */
+export type TRadioGroupItemBinding = Pick<
+	ReturnType<typeof setupRadioGroupItem>,
+	'ref' | 'forwardProps' | 'state' | 'context'
+>
+
+/** Radio group item markup over its binding. */
+export function renderRadioGroupItem(
+	binding: TRadioGroupItemBinding,
+	props: RadioGroupItemProps,
+): JSX.Element {
 	const state = binding.state
 	const context = binding.context
 	// Без `order` — AGENTS.md (Solid), «Раскладка корня»

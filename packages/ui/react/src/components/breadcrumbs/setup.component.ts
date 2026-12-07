@@ -1,4 +1,7 @@
+import type { TBreadcrumbsCollectionFacade } from '@soxa-ui/core'
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	TCollectionExtension,
 	BreadcrumbsCollectionDescriptor,
 	BreadcrumbsDescriptor,
@@ -7,7 +10,10 @@ import { useAdapter, useAdapterContext, useCollectionAdapter } from '../../adapt
 import type { BreadcrumbsProps } from './base.component'
 
 /** Share one bundle between the landmark model and the standard collection facade. */
-export function useSetupBreadcrumbs(props: BreadcrumbsProps) {
+export function useSetupBreadcrumbs(
+	props: BreadcrumbsProps,
+	options?: ICollectionAdapterSetupOptions<TBreadcrumbsCollectionFacade>,
+) {
 	const {
 		contexts: [adapter, collectionAdapter],
 		layer,
@@ -22,6 +28,8 @@ export function useSetupBreadcrumbs(props: BreadcrumbsProps) {
 			},
 			{ bundle: adapter.bundle },
 		).use(TCollectionExtension, { elevator })
+
+		installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 		return [adapter, collectionAdapter] as const
 	})

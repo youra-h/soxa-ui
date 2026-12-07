@@ -32,7 +32,15 @@ type TTriggerScope = DescriptorSlots<typeof PopoverDescriptor>['trigger']
  * paging as the same node. The picker panel is the place's Popover, `contained` on a `div`.
  */
 export function Calendar(props: CalendarProps): JSX.Element {
-	const binding = setupCalendar(props)
+	return renderCalendar(setupCalendar(props), props)
+}
+
+export type TCalendarBinding = Pick<
+	ReturnType<typeof setupCalendar>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderCalendar(binding: TCalendarBinding, props: CalendarProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

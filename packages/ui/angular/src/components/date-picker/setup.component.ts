@@ -1,3 +1,4 @@
+import type { TRootSpec } from '../../adapter'
 import { DatePickerDescriptor, TFieldControlExtension } from '@soxa-ui/setup'
 import type { IDatePicker } from '@soxa-ui/core'
 import { AngularElevatorFactory, createAngularAdapterContext, useAdapter } from '../../adapter'
@@ -15,3 +16,5 @@ export function setupDatePicker(
 
 	return useAdapter(adapter)
 }
+
+export const datePickerRootSpec: TRootSpec = { strategy: 'host', aria: 'rootAria', id: 'id' }

@@ -16,8 +16,18 @@ const arrowAttributes = { autoComplete: 'off' }
  * `viewportAria` — после `tabIndex`: ряд с roving tabindex сам решает, кому быть остановкой.
  */
 export function Scroller(props: ScrollerProps): ReactElement | null {
-	const { ref, forwardProps, state } = useSetupScroller(props)
+	return renderScroller(useSetupScroller(props), props)
+}
 
+export type TScrollerBinding = Pick<
+	ReturnType<typeof useSetupScroller>,
+	'ref' | 'forwardProps' | 'state'
+>
+
+export function renderScroller(
+	{ ref, forwardProps, state }: TScrollerBinding,
+	props: ScrollerProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,

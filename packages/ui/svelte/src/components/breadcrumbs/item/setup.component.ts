@@ -13,6 +13,11 @@ import {
 } from '../../../adapter'
 import type { BreadcrumbsItemProps } from './base.component'
 
+export type TBreadcrumbsItemBinding = Pick<
+	ReturnType<typeof setupBreadcrumbsItem>,
+	'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupBreadcrumbsItem(
 	getProps: () => BreadcrumbsItemProps,
 	mountId: string,

@@ -40,10 +40,4 @@ export class TNumberInputComponent extends TNumberInputSurface<INumberInput> {
 			control: true,
 		})
 	}
-
-	/** Всплытие клика гасится, как `@click.stop` у Vue. */
-	protected clearClick(event: Event): void {
-		event.stopPropagation()
-		this.instance()?.clear()
-	}
 }

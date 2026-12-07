@@ -6,7 +6,20 @@ import type { MenuSeparatorProps } from './base.component'
 
 /** Разделитель меню: корень без содержимого. */
 export function MenuSeparator(props: MenuSeparatorProps): JSX.Element {
-	const binding = setupMenuSeparator(props)
+	return renderMenuSeparator(setupMenuSeparator(props), props)
+}
+
+/** What the menu separator markup needs from its binding. */
+export type TMenuSeparatorBinding = Pick<
+	ReturnType<typeof setupMenuSeparator>,
+	'ref' | 'forwardProps' | 'state'
+>
+
+/** Menu separator markup over its binding. */
+export function renderMenuSeparator(
+	binding: TMenuSeparatorBinding,
+	_props: MenuSeparatorProps,
+): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

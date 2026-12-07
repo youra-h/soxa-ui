@@ -13,6 +13,11 @@ import {
 } from '../../../adapter'
 import type { TableRowProps } from './base.component'
 
+export type TTableRowBinding = Pick<
+	ReturnType<typeof setupTableRow>,
+	'state' | 'context' | 'ctrl' | 'forwardProps' | 'attachElement'
+>
+
 export function setupTableRow(
 	getProps: () => TableRowProps,
 	mountId: string,

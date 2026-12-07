@@ -21,7 +21,15 @@ const STAR = roleIcon('star')
  * Значок — `svg` роли, а не Icon: иконок по две на звезду, а оценок в списке отзывов десятки.
  */
 export function Rating(props: RatingProps): JSX.Element {
-	const binding = setupRating(props)
+	return renderRating(setupRating(props), props)
+}
+
+export type TRatingBinding = Pick<
+	ReturnType<typeof setupRating>,
+	'state' | 'forwardProps' | 'ref' | 'layer'
+>
+
+export function renderRating(binding: TRatingBinding, props: RatingProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

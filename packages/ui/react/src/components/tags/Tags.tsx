@@ -9,8 +9,19 @@ import type { TagsProps } from './base.component'
  * docs/agents/patterns.md, «Готовые паттерны» (Tags).
  */
 export function Tags(props: TagsProps): ReactElement | null {
-	const { ref, forwardProps, state, layer } = useSetupTags(props)
+	return renderTags(useSetupTags(props), props)
+}
 
+/** What the Tags markup needs from its binding. */
+export type TTagsBinding = Pick<
+	ReturnType<typeof useSetupTags>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderTags(
+	{ ref, forwardProps, state, layer }: TTagsBinding,
+	props: TagsProps,
+): ReactElement | null {
 	const { rendered, shown, attrs, aria, dataset } = state
 
 	if (!rendered) return null

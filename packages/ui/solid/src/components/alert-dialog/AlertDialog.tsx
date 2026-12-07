@@ -18,7 +18,18 @@ import type { AlertDialogProps } from './base.component'
 
 const CLOSE = roleIcon('close')
 export function AlertDialog(props: AlertDialogProps): JSX.Element {
-	const binding = setupAlertDialog(props)
+	return renderAlertDialog(setupAlertDialog(props), props)
+}
+
+export type TAlertDialogBinding = Pick<
+	ReturnType<typeof setupAlertDialog>,
+	'ref' | 'forwardProps' | 'state' | 'ctrl'
+>
+
+export function renderAlertDialog(
+	binding: TAlertDialogBinding,
+	props: AlertDialogProps,
+): JSX.Element {
 	const state = binding.state
 	const ctrl = binding.ctrl
 	const confirm = clickAction(ctrl.confirm)
