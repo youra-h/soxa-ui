@@ -24,11 +24,4 @@ export class TRadioGroupItemComponent extends TRadioGroupItemSurface<IRadioGroup
 			control: true,
 		})
 	}
-
-	/** `change` поля: браузер отметил радио, коллекция делает его активным. */
-	protected activate(): void {
-		const context = this.facade()?.context
-
-		if (context) context.adapters.activation.active = true
-	}
 }

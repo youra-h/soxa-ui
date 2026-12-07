@@ -13,16 +13,23 @@ import BaseListBoxGroup, { type ListBoxGroupProps } from './base.component'
  * элементам внутри, подпись — группировке. Отдаёт их проводка
  * (`TItemGroupExtension`).
  */
+export function useSetupListBoxGroup(
+	props: ListBoxGroupProps,
+	{ emit }: Pick<SetupContext, 'emit'>,
+) {
+	const adapter = createVueAdapterContext(ListBoxGroupDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	}).use(TItemGroupExtension, { elevator: VueElevatorFactory })
+
+	return useAdapter(adapter, props, emit)
+}
+
 export default {
 	name: '_ListBoxGroup',
 	extends: BaseListBoxGroup,
 	expose: useExpose(),
-	setup(props: ListBoxGroupProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(ListBoxGroupDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		}).use(TItemGroupExtension, { elevator: VueElevatorFactory })
-
-		return useAdapter(adapter, props, emit)
+	setup(props: ListBoxGroupProps, context: SetupContext) {
+		return useSetupListBoxGroup(props, context)
 	},
 }

@@ -5,7 +5,20 @@ import { setupListBoxSeparator } from './setup.component'
 import type { ListBoxSeparatorProps } from './base.component'
 
 export function ListBoxSeparator(props: ListBoxSeparatorProps): JSX.Element {
-	const binding = setupListBoxSeparator(props)
+	return renderListBoxSeparator(setupListBoxSeparator(props), props)
+}
+
+/** What the list box separator markup needs from its binding. */
+export type TListBoxSeparatorBinding = Pick<
+	ReturnType<typeof setupListBoxSeparator>,
+	'ref' | 'forwardProps' | 'state'
+>
+
+/** List box separator markup over its binding. */
+export function renderListBoxSeparator(
+	binding: TListBoxSeparatorBinding,
+	_props: ListBoxSeparatorProps,
+): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

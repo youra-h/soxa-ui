@@ -7,7 +7,17 @@ import type { RadioGroupProps } from './base.component'
 
 /** Группа радио: радио — содержимое или `shown`. */
 export function RadioGroup(props: RadioGroupProps): JSX.Element {
-	const binding = setupRadioGroup(props)
+	return renderRadioGroup(setupRadioGroup(props), props)
+}
+
+/** What the radio group markup needs from its binding. */
+export type TRadioGroupBinding = Pick<
+	ReturnType<typeof setupRadioGroup>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+/** Radio group markup over its binding. */
+export function renderRadioGroup(binding: TRadioGroupBinding, props: RadioGroupProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

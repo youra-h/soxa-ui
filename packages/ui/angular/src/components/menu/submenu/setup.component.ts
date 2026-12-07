@@ -4,6 +4,8 @@ import {
 	MenuSubmenuDescriptor,
 	TCollectionExtension,
 	TCollectionItemExtension,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	type DescriptorPluginOutputs,
 } from '@soxa-ui/setup'
 import type {
@@ -29,6 +31,7 @@ export function setupMenuSubmenu(
 	ctrl: IMenuSubmenu | undefined,
 	props: object,
 	engine: IMenuSubmenuProps['engine'],
+	options?: ICollectionAdapterSetupOptions<TMenuCollectionFacade>,
 ): TBinding<IMenuSubmenu, TMenuItemCollectionFacade, TMenuSubmenuOutputs, TMenuCollectionFacade> {
 	const adapter = createAngularAdapterContext(MenuSubmenuDescriptor(), { ctrl, props })
 	// Выход `dismiss_ownerAttribute` шаблон раскладывает на панель
@@ -47,6 +50,8 @@ export function setupMenuSubmenu(
 		{ props, options: { owner: adapter.instance, engine } },
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator: AngularElevatorFactory })
+
+	installCollectionAdapterExtensions(menu, AngularElevatorFactory, options)
 
 	return joinBindings(owner, useCollectionAdapter(item), useCollectionAdapter(menu))
 }

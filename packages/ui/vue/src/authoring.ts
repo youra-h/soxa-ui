@@ -1,4 +1,4 @@
-﻿import type { IComponentContract } from '@soxa-ui/setup'
+import type { IComponentContract } from '@soxa-ui/setup'
 import type { ComponentPublicInstance } from 'vue'
 import type { TBinding as TAdapterBinding } from './adapter/runtime/useAdapter'
 import type { TClosedComponent as TAdapterClosedComponent } from './adapter/static/useExpose'
@@ -26,6 +26,65 @@ export {
 export { default as SetupButton, useSetupButton } from './components/button/setup.component'
 export { Button as ButtonTemplate } from './components/button'
 export {
+	default as BaseInput,
+	propsInput,
+	emitsInput,
+	type InputProps,
+} from './components/input/base.component'
+export { default as SetupInput, useSetupInput } from './components/input/setup.component'
+export { Input as InputTemplate } from './components/input'
+export {
+	default as BaseTextarea,
+	propsTextarea,
+	emitsTextarea,
+	type TextareaProps,
+} from './components/textarea/base.component'
+export { default as SetupTextarea, useSetupTextarea } from './components/textarea/setup.component'
+export { Textarea as TextareaTemplate } from './components/textarea'
+export {
+	default as BaseCheckBox,
+	propsCheckBox,
+	emitsCheckBox,
+	type CheckBoxProps,
+} from './components/check-box/base.component'
+export { default as SetupCheckBox, useSetupCheckBox } from './components/check-box/setup.component'
+export { CheckBox as CheckBoxTemplate } from './components/check-box'
+export {
+	default as BaseSwitch,
+	propsSwitch,
+	emitsSwitch,
+	type SwitchProps,
+} from './components/switch/base.component'
+export { default as SetupSwitch, useSetupSwitch } from './components/switch/setup.component'
+export { Switch as SwitchTemplate } from './components/switch'
+export {
+	default as BaseToggleButton,
+	propsToggleButton,
+	emitsToggleButton,
+	type ToggleButtonProps,
+} from './components/toggle-button/base.component'
+export {
+	default as SetupToggleButton,
+	useSetupToggleButton,
+} from './components/toggle-button/setup.component'
+export { ToggleButton as ToggleButtonTemplate } from './components/toggle-button'
+export {
+	default as BaseBadge,
+	propsBadge,
+	emitsBadge,
+	type BadgeProps,
+} from './components/badge/base.component'
+export { default as SetupBadge, useSetupBadge } from './components/badge/setup.component'
+export { Badge as BadgeTemplate } from './components/badge'
+export {
+	default as BaseIcon,
+	propsIcon,
+	emitsIcon,
+	type IconProps,
+} from './components/icon/base.component'
+export { default as SetupIcon, useSetupIcon } from './components/icon/setup.component'
+export { Icon as IconTemplate } from './components/icon'
+export {
 	default as BaseAccordion,
 	propsAccordion,
 	emitsAccordion,
@@ -47,6 +106,313 @@ export {
 	useSetupAccordionItem,
 } from './components/accordion/item/setup.component'
 export { AccordionItem as AccordionItemTemplate } from './components/accordion/item'
+export {
+	default as BaseTabs,
+	propsTabs,
+	emitsTabs,
+	type TabsProps,
+} from './components/tabs/base.component'
+export { default as SetupTabs, useSetupTabs } from './components/tabs/setup.component'
+export { Tabs as TabsTemplate } from './components/tabs'
+export {
+	default as BaseTabsItem,
+	propsTabsItem,
+	emitsTabsItem,
+	type TabsItemProps,
+} from './components/tabs/item/base.component'
+export { default as SetupTabsItem, useSetupTabsItem } from './components/tabs/item/setup.component'
+export { TabsItem as TabsItemTemplate } from './components/tabs/item'
+export {
+	default as BaseTabsContent,
+	propsTabsContent,
+	emitsTabsContent,
+	type TabsContentProps,
+} from './components/tabs/content/base.component'
+export {
+	default as SetupTabsContent,
+	useSetupTabsContent,
+} from './components/tabs/content/setup.component'
+export { TabsContent as TabsContentTemplate } from './components/tabs/content'
+export {
+	default as BaseListBox,
+	propsListBox,
+	emitsListBox,
+	type ListBoxProps,
+} from './components/list-box/base.component'
+export { default as SetupListBox, useSetupListBox } from './components/list-box/setup.component'
+export { ListBox as ListBoxTemplate } from './components/list-box'
+export {
+	default as BaseListBoxItem,
+	propsListBoxItem,
+	emitsListBoxItem,
+	type ListBoxItemProps,
+} from './components/list-box/item/base.component'
+export {
+	default as SetupListBoxItem,
+	useSetupListBoxItem,
+} from './components/list-box/item/setup.component'
+export { ListBoxItem as ListBoxItemTemplate } from './components/list-box/item'
+export {
+	default as BaseListBoxGroup,
+	propsListBoxGroup,
+	emitsListBoxGroup,
+	type ListBoxGroupProps,
+} from './components/list-box/group/base.component'
+export {
+	default as SetupListBoxGroup,
+	useSetupListBoxGroup,
+} from './components/list-box/group/setup.component'
+export { ListBoxGroup as ListBoxGroupTemplate } from './components/list-box/group'
+export {
+	default as BaseListBoxSeparator,
+	propsListBoxSeparator,
+	emitsListBoxSeparator,
+	type ListBoxSeparatorProps,
+} from './components/list-box/separator/base.component'
+export {
+	default as SetupListBoxSeparator,
+	useSetupListBoxSeparator,
+} from './components/list-box/separator/setup.component'
+export { ListBoxSeparator as ListBoxSeparatorTemplate } from './components/list-box/separator'
+export {
+	default as BaseMenu,
+	propsMenu,
+	emitsMenu,
+	type MenuProps,
+} from './components/menu/base.component'
+export { default as SetupMenu, useSetupMenu } from './components/menu/setup.component'
+export { Menu as MenuTemplate } from './components/menu'
+export {
+	default as BaseMenuItem,
+	propsMenuItem,
+	emitsMenuItem,
+	type MenuItemProps,
+} from './components/menu/item/base.component'
+export { default as SetupMenuItem, useSetupMenuItem } from './components/menu/item/setup.component'
+export { MenuItem as MenuItemTemplate } from './components/menu/item'
+export {
+	default as BaseMenuCheckboxItem,
+	propsMenuCheckboxItem,
+	emitsMenuCheckboxItem,
+	type MenuCheckboxItemProps,
+} from './components/menu/checkbox-item/base.component'
+export {
+	default as SetupMenuCheckboxItem,
+	useSetupMenuCheckboxItem,
+} from './components/menu/checkbox-item/setup.component'
+export { MenuCheckboxItem as MenuCheckboxItemTemplate } from './components/menu/checkbox-item'
+export {
+	default as BaseMenuRadioItem,
+	propsMenuRadioItem,
+	emitsMenuRadioItem,
+	type MenuRadioItemProps,
+} from './components/menu/radio-item/base.component'
+export {
+	default as SetupMenuRadioItem,
+	useSetupMenuRadioItem,
+} from './components/menu/radio-item/setup.component'
+export { MenuRadioItem as MenuRadioItemTemplate } from './components/menu/radio-item'
+export {
+	default as BaseMenuSubmenu,
+	propsMenuSubmenu,
+	emitsMenuSubmenu,
+	type MenuSubmenuProps,
+} from './components/menu/submenu/base.component'
+export {
+	default as SetupMenuSubmenu,
+	useSetupMenuSubmenu,
+} from './components/menu/submenu/setup.component'
+export { MenuSubmenu as MenuSubmenuTemplate } from './components/menu/submenu'
+export {
+	default as BaseMenuPopoverItem,
+	propsMenuPopoverItem,
+	emitsMenuPopoverItem,
+	type MenuPopoverItemProps,
+} from './components/menu/popover-item/base.component'
+export {
+	default as SetupMenuPopoverItem,
+	useSetupMenuPopoverItem,
+} from './components/menu/popover-item/setup.component'
+export { MenuPopoverItem as MenuPopoverItemTemplate } from './components/menu/popover-item'
+export {
+	default as BaseMenuGroup,
+	propsMenuGroup,
+	emitsMenuGroup,
+	type MenuGroupProps,
+} from './components/menu/group/base.component'
+export {
+	default as SetupMenuGroup,
+	useSetupMenuGroup,
+} from './components/menu/group/setup.component'
+export { MenuGroup as MenuGroupTemplate } from './components/menu/group'
+export {
+	default as BaseMenuRadioGroup,
+	propsMenuRadioGroup,
+	emitsMenuRadioGroup,
+	type MenuRadioGroupProps,
+} from './components/menu/radio-group/base.component'
+export {
+	default as SetupMenuRadioGroup,
+	useSetupMenuRadioGroup,
+} from './components/menu/radio-group/setup.component'
+export { MenuRadioGroup as MenuRadioGroupTemplate } from './components/menu/radio-group'
+export {
+	default as BaseMenuSeparator,
+	propsMenuSeparator,
+	emitsMenuSeparator,
+	type MenuSeparatorProps,
+} from './components/menu/separator/base.component'
+export {
+	default as SetupMenuSeparator,
+	useSetupMenuSeparator,
+} from './components/menu/separator/setup.component'
+export { MenuSeparator as MenuSeparatorTemplate } from './components/menu/separator'
+export {
+	default as BaseTags,
+	propsTags,
+	emitsTags,
+	type TagsProps,
+} from './components/tags/base.component'
+export { default as SetupTags, useSetupTags } from './components/tags/setup.component'
+export { Tags as TagsTemplate } from './components/tags'
+export {
+	default as BaseTagsItem,
+	propsTagsItem,
+	emitsTagsItem,
+	type TagsItemProps,
+} from './components/tags/item/base.component'
+export { default as SetupTagsItem, useSetupTagsItem } from './components/tags/item/setup.component'
+export { TagsItem as TagsItemTemplate } from './components/tags/item'
+export {
+	default as BaseRadioGroup,
+	propsRadioGroup,
+	emitsRadioGroup,
+	type RadioGroupProps,
+} from './components/radio-group/base.component'
+export {
+	default as SetupRadioGroup,
+	useSetupRadioGroup,
+} from './components/radio-group/setup.component'
+export { RadioGroup as RadioGroupTemplate } from './components/radio-group'
+export {
+	default as BaseRadioGroupItem,
+	propsRadioGroupItem,
+	emitsRadioGroupItem,
+	type RadioGroupItemProps,
+} from './components/radio-group/item/base.component'
+export {
+	default as SetupRadioGroupItem,
+	useSetupRadioGroupItem,
+} from './components/radio-group/item/setup.component'
+export { RadioGroupItem as RadioGroupItemTemplate } from './components/radio-group/item'
+export {
+	default as BaseSelect,
+	propsSelect,
+	emitsSelect,
+	type SelectProps,
+} from './components/select/base.component'
+export { default as SetupSelect, useSetupSelect } from './components/select/setup.component'
+export { Select as SelectTemplate } from './components/select'
+export {
+	default as BaseSelectItem,
+	propsSelectItem,
+	emitsSelectItem,
+	type SelectItemProps,
+} from './components/select/item/base.component'
+export {
+	default as SetupSelectItem,
+	useSetupSelectItem,
+} from './components/select/item/setup.component'
+export { SelectItem as SelectItemTemplate } from './components/select/item'
+export {
+	default as BaseSelectGroup,
+	propsSelectGroup,
+	emitsSelectGroup,
+	type SelectGroupProps,
+} from './components/select/group/base.component'
+export {
+	default as SetupSelectGroup,
+	useSetupSelectGroup,
+} from './components/select/group/setup.component'
+export { SelectGroup as SelectGroupTemplate } from './components/select/group'
+export {
+	default as BaseSelectSeparator,
+	propsSelectSeparator,
+	emitsSelectSeparator,
+	type SelectSeparatorProps,
+} from './components/select/separator/base.component'
+export {
+	default as SetupSelectSeparator,
+	useSetupSelectSeparator,
+} from './components/select/separator/setup.component'
+export { SelectSeparator as SelectSeparatorTemplate } from './components/select/separator'
+export {
+	default as BaseTable,
+	propsTable,
+	emitsTable,
+	type TableProps,
+} from './components/table/base.component'
+export { default as SetupTable, useSetupTable } from './components/table/setup.component'
+export { Table as TableTemplate } from './components/table'
+export {
+	default as BaseTableColumn,
+	propsTableColumn,
+	emitsTableColumn,
+	type TableColumnProps,
+} from './components/table/column/base.component'
+export {
+	default as SetupTableColumn,
+	useSetupTableColumn,
+} from './components/table/column/setup.component'
+export { TableColumn as TableColumnTemplate } from './components/table/column'
+export {
+	default as BaseTableRow,
+	propsTableRow,
+	emitsTableRow,
+	type TableRowProps,
+} from './components/table/row/base.component'
+export { default as SetupTableRow, useSetupTableRow } from './components/table/row/setup.component'
+export { TableRow as TableRowTemplate } from './components/table/row'
+export {
+	default as BaseFrame,
+	propsFrame,
+	emitsFrame,
+	type FrameProps,
+} from './components/frame/base.component'
+export { default as SetupFrame, useSetupFrame } from './components/frame/setup.component'
+export { Frame as FrameTemplate } from './components/frame'
+export {
+	default as BasePopover,
+	propsPopover,
+	emitsPopover,
+	type PopoverProps,
+} from './components/popover/base.component'
+export { default as SetupPopover, useSetupPopover } from './components/popover/setup.component'
+export { Popover as PopoverTemplate } from './components/popover'
+export {
+	default as BaseTooltip,
+	propsTooltip,
+	emitsTooltip,
+	type TooltipProps,
+} from './components/tooltip/base.component'
+export { default as SetupTooltip, useSetupTooltip } from './components/tooltip/setup.component'
+export { Tooltip as TooltipTemplate } from './components/tooltip'
+export {
+	default as BaseDialog,
+	propsDialog,
+	emitsDialog,
+	type DialogProps,
+} from './components/dialog/base.component'
+export { default as SetupDialog, useSetupDialog } from './components/dialog/setup.component'
+export { Dialog as DialogTemplate } from './components/dialog'
+export {
+	default as BaseDrawer,
+	propsDrawer,
+	emitsDrawer,
+	type DrawerProps,
+} from './components/drawer/base.component'
+export { default as SetupDrawer, useSetupDrawer } from './components/drawer/setup.component'
+export { Drawer as DrawerTemplate } from './components/drawer'
 
 // Keep declaration emit for existing components on the original adapter types.
 export type TBinding<C extends IComponentContract, TProps> = TAdapterBinding<C, TProps>

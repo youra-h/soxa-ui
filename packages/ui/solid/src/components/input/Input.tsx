@@ -26,7 +26,15 @@ const CloseGlyph = roleIcon('close')
  * on a click on the root.
  */
 export function Input(props: InputProps): JSX.Element {
-	const binding = setupInput(props)
+	return renderInput(setupInput(props), props)
+}
+
+export type TInputBinding = Pick<
+	ReturnType<typeof setupInput>,
+	'ctrl' | 'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderInput(binding: TInputBinding, props: InputProps): JSX.Element {
 	const state = binding.state
 	const ctrl = binding.ctrl
 	const root = createRootProps(() => ({

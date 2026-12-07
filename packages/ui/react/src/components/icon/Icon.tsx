@@ -8,8 +8,15 @@ import type { IconProps } from './base.component'
  * React в `tag` обязан положить на свой корень `ref`, `className`, `style` и ARIA.
  */
 export function Icon(props: IconProps): ReactElement | null {
-	const { ref, forwardProps, state } = useSetupIcon(props)
+	return renderIcon(useSetupIcon(props), props)
+}
 
+export type TIconBinding = Pick<ReturnType<typeof useSetupIcon>, 'ref' | 'forwardProps' | 'state'>
+
+export function renderIcon(
+	{ ref, forwardProps, state }: TIconBinding,
+	_props: IconProps,
+): ReactElement | null {
 	const { rendered, tag, aria, attrs } = state
 
 	if (!rendered) return null

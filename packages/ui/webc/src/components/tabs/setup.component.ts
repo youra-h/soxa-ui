@@ -3,6 +3,8 @@ import {
 	TDragAndDropCollectionExtension,
 	TabsCollectionDescriptor,
 	TabsDescriptor,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
 import type { ITabs, TTabsCollectionFacade } from '@soxa-ui/core'
 import {
@@ -19,6 +21,7 @@ export function setupTabs(
 	ctrl: ITabs | undefined,
 	props: Record<string, unknown>,
 	onUpdate: TUpdateListener,
+	options?: ICollectionAdapterSetupOptions<TTabsCollectionFacade>,
 ): TBinding<ITabs, TTabsCollectionFacade> {
 	const adapter = createWebcAdapterContext(host, TabsDescriptor(), { ctrl, props })
 	const elevator = createWebcElevator(host)
@@ -31,6 +34,8 @@ export function setupTabs(
 	)
 		.use(TCollectionExtension, { elevator })
 		.use(TDragAndDropCollectionExtension, { elevator })
+
+	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 	const facade = useCollectionAdapter(collectionAdapter, host, onUpdate)
 	const owner = useAdapter(adapter, host, onUpdate)

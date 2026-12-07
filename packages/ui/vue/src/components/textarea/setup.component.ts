@@ -10,6 +10,16 @@ import {
 } from '../../adapter'
 import BaseTextarea, { type TextareaProps } from './base.component'
 
+export function useSetupTextarea(props: TextareaProps, { emit }: Pick<SetupContext, 'emit'>) {
+	// The Field owner supplies the error, id and part references through the elevator.
+	const adapter = createVueAdapterContext(TextareaDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	}).use(TFieldControlExtension, { elevator: VueElevatorFactory })
+
+	return extendBinding(useAdapter(adapter, props, emit), useSplitAttrs())
+}
+
 /**
  * Логики здесь нет: набранное в значение переносит `TInputPlugin`, высоту по
  * тексту — `TTextareaAutoresizePlugin`, текст счётчика пишет
@@ -24,13 +34,7 @@ export default {
 	inheritAttrs: false,
 	extends: BaseTextarea,
 	expose: useExpose(),
-	setup(props: TextareaProps, { emit }: SetupContext) {
-		// Поле формы `Field` над полем: ошибка, `id` и ссылки на части — от него
-		const adapter = createVueAdapterContext(TextareaDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		}).use(TFieldControlExtension, { elevator: VueElevatorFactory })
-
-		return extendBinding(useAdapter(adapter, props, emit), useSplitAttrs())
+	setup(props: TextareaProps, context: SetupContext) {
+		return useSetupTextarea(props, context)
 	},
 }

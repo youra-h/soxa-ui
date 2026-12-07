@@ -3,7 +3,12 @@ import {
 	SelectItemDescriptor,
 	TCollectionItemExtension,
 } from '@soxa-ui/setup'
-import { useAdapter, useAdapterContext, useCollectionAdapter } from '../../../adapter'
+import {
+	useAdapter,
+	useAdapterContext,
+	useClickAction,
+	useCollectionAdapter,
+} from '../../../adapter'
 import type { SelectItemProps } from './base.component'
 
 export function useSetupSelectItem(props: SelectItemProps) {
@@ -21,8 +26,11 @@ export function useSetupSelectItem(props: SelectItemProps) {
 		return [adapter, item] as const
 	})
 
-	return {
+	const binding = {
 		...useCollectionAdapter(useAdapter(adapter, props), item, props),
 		context: item.instance.context,
 	}
+	const choose = useClickAction(() => binding.context?.adapters.select.choose())
+
+	return { ...binding, choose }
 }

@@ -2,8 +2,11 @@
 
 ## Who is affected
 
-Authors reusing Button, Accordion and AccordionItem through adapter `/authoring`
-entries. Existing applications using ready components need no migration.
+Authors reusing Button, Input, Textarea, CheckBox, Switch, ToggleButton, Badge,
+Icon, Tabs, ListBox, Menu, Tags, RadioGroup, Select, Table, Frame, Popover,
+Tooltip, Dialog, Drawer, Accordion and their public compound parts through
+adapter `/authoring` entries. Existing applications using ready components need
+no migration.
 
 ## Before
 
@@ -13,31 +16,30 @@ not consistently available from the authoring entry.
 ## After
 
 Vue exports base contracts, setup objects, `useSetup*` functions and `*Template`
-components (`ButtonTemplate`, `AccordionTemplate`, `AccordionItemTemplate`);
-spread a template into an own definition with a replacement setup to reuse the
-Soxa markup.
+components; spread a template into an own definition with a replacement setup
+to reuse the Soxa markup.
 React and Solid export setup functions, render functions and binding types.
 Web Components exports setup functions and templates for `ElementBase`.
-Svelte exports setup functions and presentation components (`ButtonTemplate`,
-`AccordionTemplate`, `AccordionItemTemplate`) accepting `binding` and `props`.
-They do not assemble another model. Angular exports generated surfaces, setup
-functions and literal HTML constants (`buttonTemplate`, `accordionTemplate`,
-`accordionItemTemplate`) for the author's `@Component({ template })`. Import
-the directives used by that template and keep its root spec and collection
-elevator provider, as in the original component. The generator derives the
-constants from the existing HTML files; there is no second handwritten template.
+Svelte exports setup functions and presentation components accepting `binding`
+and `props`. They do not assemble another model. Angular exports generated
+surfaces, setup functions and literal HTML constants for the author's
+`@Component({ template })`. Import the directives used by that template and keep
+its root spec and collection elevator provider, as in the original component.
+The generator derives the constants from the existing HTML files; there is no
+second handwritten template.
 
 Import from `@soxa-ui/<adapter>/authoring`, not `/authoring/button`.
 
-Each Accordion setup accepts a final `ICollectionAdapterSetupOptions` argument.
-Supply `extensions: [collectionAdapterExtension(MyExtension, myOptions)]` (or
+Each collection owner setup accepts a final
+`ICollectionAdapterSetupOptions` argument. Supply
+`extensions: [collectionAdapterExtension(MyExtension, myOptions)]` (or
 `collectionAdapterExtension(MyExtension)` when the extension needs no extra
 options beyond `elevator`), where `collectionAdapterExtension` is imported from
 `@soxa-ui/setup`. It checks the
 constructor's options and supplies the adapter's elevator. The shared installer
 runs after the normal collection and drag-and-drop extensions and before the
 facade attaches. Extensions are built per context, in the order supplied.
-The ready Accordion uses the same setup and omits the optional argument.
+Ready collection components use the same setup and omit the optional argument.
 
 Collection engine extensions continue to use `engine.use`, `engine:create`,
 `useExtensions` or `defineTheme`; these are distinct from adapter context wiring.

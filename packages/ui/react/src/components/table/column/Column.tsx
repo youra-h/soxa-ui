@@ -12,8 +12,19 @@ const SortIcon = roleIcon('arrowUpward')
  * ширины; поле ручки — `NativeInput` (AGENTS.md (React), «Поля ввода»).
  */
 export function TableColumn(props: TableColumnProps): ReactElement | null {
-	const { ref, forwardProps, state, column } = useSetupTableColumn(props)
+	return renderTableColumn(useSetupTableColumn(props), props)
+}
 
+/** What the TableColumn markup needs from its binding. */
+export type TTableColumnBinding = Pick<
+	ReturnType<typeof useSetupTableColumn>,
+	'ref' | 'forwardProps' | 'state' | 'column'
+>
+
+export function renderTableColumn(
+	{ ref, forwardProps, state, column }: TTableColumnBinding,
+	props: TableColumnProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,

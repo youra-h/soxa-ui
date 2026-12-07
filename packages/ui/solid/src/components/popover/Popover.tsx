@@ -23,7 +23,17 @@ const CLOSE = roleIcon('close')
  * Связку триггер получает живым scope слота `trigger`.
  */
 export function Popover(props: PopoverProps): JSX.Element {
-	const binding = setupPopover(props)
+	return renderPopover(setupPopover(props), props)
+}
+
+/** What the popover markup needs from its binding. */
+export type TPopoverBinding = Pick<
+	ReturnType<typeof setupPopover>,
+	'ctrl' | 'ref' | 'rootElement' | 'forwardProps' | 'state'
+>
+
+/** Popover markup over its binding. */
+export function renderPopover(binding: TPopoverBinding, props: PopoverProps): JSX.Element {
 	const state = binding.state
 	const ctrl = binding.ctrl
 	const root = createRootProps(() => ({

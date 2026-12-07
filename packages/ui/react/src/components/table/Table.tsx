@@ -20,8 +20,19 @@ import type { TableProps } from './base.component'
  * AGENTS.md, «Адаптер обязан адаптировать».
  */
 export function Table(props: TableProps): ReactElement | null {
-	const { bindRef, forwardProps, state, layer, facade } = useSetupTable(props)
+	return renderTable(useSetupTable(props), props)
+}
 
+/** What the Table markup needs from its binding. */
+export type TTableBinding = Pick<
+	ReturnType<typeof useSetupTable>,
+	'bindRef' | 'forwardProps' | 'state' | 'layer' | 'facade'
+>
+
+export function renderTable(
+	{ bindRef, forwardProps, state, layer, facade }: TTableBinding,
+	props: TableProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,

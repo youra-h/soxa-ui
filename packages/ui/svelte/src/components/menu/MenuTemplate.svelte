@@ -1,0 +1,55 @@
+<script lang="ts">
+	import { Dynamic, toRootProps } from '../../adapter'
+	import { Frame } from '../frame'
+	import { drawItems } from './submenu/MenuSubmenuTemplate.svelte'
+
+	import type { MenuProps } from './base.component'
+	import type { TMenuBinding } from './setup.component'
+
+	let { binding, props }: { binding: TMenuBinding; props: MenuProps } = $props()
+</script>
+
+<!--
+	The trigger stays inside the root: clicking it while open is a click inside the owner, so the
+	panel does not flicker. Openness uses the panel's `visible`, not `rendered`: closing must not
+	clear the collection. The `menu` role belongs to the panel, not the list, because the role and
+	focus must share one node. Parts are adjacent: Svelte whitespace would become text in the
+	root and list.
+-->
+<Dynamic
+	rendered={binding.state.rendered}
+	tag={binding.state.tag}
+	attributes={toRootProps(binding.state, [binding.state.attrs, binding.state.dataset], binding.forwardProps)}
+	attach={binding.attachElement}
+>
+	{@render props.trigger?.({
+		triggerAria:
+			!binding.rootElement && binding.state.triggerAria?.['aria-controls']
+				? { ...binding.state.triggerAria, 'aria-controls': null }
+				: (binding.state.triggerAria ?? {}),
+		triggerDataset: binding.state.triggerDataset ?? {},
+	})}<Frame
+		embedded="menu.frame"
+		class={binding.state.panelClasses}
+		tabindex={-1}
+		visible={binding.state.visible && binding.state.open}
+		strategy="fixed"
+		anchor_anchor={binding.rootElement}
+		anchor_point={binding.state.point}
+		anchor_placement={binding.state.placement}
+		anchor_offset={4}
+		{...binding.state.aria}
+		{...binding.state.dismiss_ownerAttribute}
+	>
+		<!-- Items from the panel's first opening on (`contentRendered`) -->
+		<div class="so-menu__list">
+			{#if binding.state.contentRendered}
+				{#if props.children}
+					{@render props.children()}
+				{:else}
+					{@render drawItems(binding.state, props)}
+				{/if}
+			{/if}
+		</div>
+	</Frame>
+</Dynamic>

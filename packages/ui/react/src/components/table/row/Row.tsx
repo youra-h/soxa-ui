@@ -12,8 +12,19 @@ import type { TableRowProps } from './base.component'
 export const TableRow = withRenderBoundary(function TableRow(
 	props: TableRowProps,
 ): ReactElement | null {
-	const { ctrl, ref, forwardProps, state, context } = useSetupTableRow(props)
+	return renderTableRow(useSetupTableRow(props), props)
+})
 
+/** What the TableRow markup needs from its binding. */
+export type TTableRowBinding = Pick<
+	ReturnType<typeof useSetupTableRow>,
+	'ctrl' | 'ref' | 'forwardProps' | 'state' | 'context'
+>
+
+export function renderTableRow(
+	{ ctrl, ref, forwardProps, state, context }: TTableRowBinding,
+	props: TableRowProps,
+): ReactElement | null {
 	const { rendered, tag, selecting, cells, cellAria, rowHeaderId, attrs, aria, dataset } = state
 
 	if (!rendered) return null
@@ -37,4 +48,4 @@ export const TableRow = withRenderBoundary(function TableRow(
 			<TableRowCells row={ctrl} cells={cells} cellAria={cellAria} cell={props.cell} />
 		</Tag>
 	)
-})
+}

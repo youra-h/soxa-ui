@@ -7,6 +7,11 @@ import {
 } from '../../../adapter'
 import type { ListBoxGroupProps } from './base.component'
 
+export type TListBoxGroupBinding = Pick<
+	ReturnType<typeof setupListBoxGroup>,
+	'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupListBoxGroup(
 	getProps: () => ListBoxGroupProps,
 	mountId: string,

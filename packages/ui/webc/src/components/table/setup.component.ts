@@ -3,6 +3,8 @@ import {
 	TVirtualCollectionExtension,
 	TableCollectionDescriptor,
 	TableDescriptor,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
 import type { ITable, TTableCollectionFacade } from '@soxa-ui/core'
 import {
@@ -19,6 +21,7 @@ export function setupTable(
 	ctrl: ITable | undefined,
 	props: Record<string, unknown>,
 	onUpdate: TUpdateListener,
+	options?: ICollectionAdapterSetupOptions<TTableCollectionFacade>,
 ): TBinding<ITable, TTableCollectionFacade> {
 	const adapter = createWebcAdapterContext(host, TableDescriptor(), { ctrl, props })
 	const elevator = createWebcElevator(host)
@@ -32,6 +35,8 @@ export function setupTable(
 		.use(TCollectionExtension, { elevator })
 		// Окно обёртки `Virtual` над таблицей
 		.use(TVirtualCollectionExtension, { elevator })
+
+	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 	const facade = useCollectionAdapter(collectionAdapter, host, onUpdate)
 	const owner = useAdapter(adapter, host, onUpdate)

@@ -15,8 +15,19 @@ import type { RadioGroupItemAttributes, RadioGroupItemProps } from './base.compo
 export const RadioGroupItem = withRenderBoundary(function RadioGroupItem(
 	props: RadioGroupItemProps,
 ): ReactElement | null {
-	const { ref, forwardProps, state, context } = useSetupRadioGroupItem(props)
+	return renderRadioGroupItem(useSetupRadioGroupItem(props), props)
+})
 
+/** What the RadioGroupItem markup needs from its binding. */
+export type TRadioGroupItemBinding = Pick<
+	ReturnType<typeof useSetupRadioGroupItem>,
+	'ref' | 'forwardProps' | 'state' | 'context'
+>
+
+export function renderRadioGroupItem(
+	{ ref, forwardProps, state, context }: TRadioGroupItemBinding,
+	props: RadioGroupItemProps,
+): ReactElement | null {
 	const { rendered, tag, name, value, disabled, active, aria, dataset, attrs } = state
 
 	if (!rendered) return null
@@ -49,4 +60,4 @@ export const RadioGroupItem = withRenderBoundary(function RadioGroupItem(
 			</span>
 		</Tag>
 	)
-})
+}

@@ -1,8 +1,11 @@
+import type { TTabsCollectionFacade } from '@soxa-ui/core'
 import {
 	TCollectionExtension,
 	TDragAndDropCollectionExtension,
 	TabsCollectionDescriptor,
 	TabsDescriptor,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
 import {
 	createSolidAdapterContext,
@@ -13,7 +16,10 @@ import {
 } from '../../adapter'
 import type { TabsProps } from './base.component'
 
-export function setupTabs(props: TabsProps) {
+export function setupTabs(
+	props: TabsProps,
+	options?: ICollectionAdapterSetupOptions<TTabsCollectionFacade>,
+) {
 	const { elevator, layer } = useElevator()
 	const adapter = createSolidAdapterContext(TabsDescriptor(), { ctrl: props.ctrl, props })
 
@@ -27,6 +33,8 @@ export function setupTabs(props: TabsProps) {
 	)
 		.use(TCollectionExtension, { elevator })
 		.use(TDragAndDropCollectionExtension, { elevator })
+
+	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 	const collectionBinding = useCollectionAdapter(collectionAdapter, props)
 	const owner = useAdapter(adapter, props)

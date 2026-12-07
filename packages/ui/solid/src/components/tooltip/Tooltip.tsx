@@ -7,7 +7,17 @@ import type { TooltipProps } from './base.component'
 
 /** Подсказка у триггера: корень — обёртка триггера, якорь панели и цель наведения. */
 export function Tooltip(props: TooltipProps): JSX.Element {
-	const binding = setupTooltip(props)
+	return renderTooltip(setupTooltip(props), props)
+}
+
+/** What the tooltip markup needs from its binding. */
+export type TTooltipBinding = Pick<
+	ReturnType<typeof setupTooltip>,
+	'ref' | 'rootElement' | 'forwardProps' | 'state'
+>
+
+/** Tooltip markup over its binding. */
+export function renderTooltip(binding: TTooltipBinding, props: TooltipProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

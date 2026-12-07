@@ -6,6 +6,7 @@ import {
 import {
 	useAdapter,
 	useAdapterContext,
+	useClickAction,
 	useCollectionAdapter,
 	useRootElement,
 } from '../../../adapter'
@@ -27,10 +28,13 @@ export function useSetupMenuPopoverItem(props: MenuPopoverItemProps) {
 	})
 
 	const binding = useCollectionAdapter(useAdapter(adapter, props), item, props)
+	const rootElement = useRootElement(binding.root)
+	const expand = useClickAction(() => item.instance.context?.adapters.menu.open())
 
 	return {
 		...binding,
 		context: item.instance.context,
-		rootElement: useRootElement(binding.root),
+		rootElement,
+		expand,
 	}
 }

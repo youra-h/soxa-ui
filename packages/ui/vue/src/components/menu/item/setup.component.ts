@@ -23,29 +23,33 @@ import BaseMenuItem, { type MenuItemProps } from './base.component'
  * `context` goes to the template explicitly: the press is a method of the
  * item adapter, and the state carries no methods.
  */
+export function useSetupMenuItem(props: MenuItemProps, { emit }: Pick<SetupContext, 'emit'>) {
+	const adapter = createVueAdapterContext(MenuItemDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	})
+
+	const itemAdapter = createVueAdapterContext(
+		MenuCollectionItemDescriptor(),
+		{ props },
+		{ bundle: adapter.bundle },
+	).use(TCollectionItemExtension, { adapter, elevator: VueElevatorFactory })
+
+	const itemBinding = useCollectionAdapter(itemAdapter, props, emit)
+	const ownerBinding = useAdapter(adapter, props, emit)
+
+	return extendBinding(joinBindings(ownerBinding, itemBinding), {
+		context: itemAdapter.instance.context,
+		...useSplitAttrs(),
+	})
+}
+
 export default {
 	name: '_MenuItem',
 	inheritAttrs: false,
 	extends: BaseMenuItem,
 	expose: useExpose(),
-	setup(props: MenuItemProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(MenuItemDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		})
-
-		const itemAdapter = createVueAdapterContext(
-			MenuCollectionItemDescriptor(),
-			{ props },
-			{ bundle: adapter.bundle },
-		).use(TCollectionItemExtension, { adapter, elevator: VueElevatorFactory })
-
-		const itemBinding = useCollectionAdapter(itemAdapter, props, emit)
-		const ownerBinding = useAdapter(adapter, props, emit)
-
-		return extendBinding(joinBindings(ownerBinding, itemBinding), {
-			context: itemAdapter.instance.context,
-			...useSplitAttrs(),
-		})
+	setup(props: MenuItemProps, context: SetupContext) {
+		return useSetupMenuItem(props, context)
 	},
 }

@@ -1,9 +1,12 @@
+import type { TSelectCollectionFacade } from '@soxa-ui/core'
 import {
 	TCollectionExtension,
 	TFieldControlExtension,
 	TVirtualCollectionExtension,
 	SelectDescriptor,
 	SelectCollectionDescriptor,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
 import {
 	useAdapter,
@@ -35,48 +38,58 @@ import BaseSelect, { type SelectProps } from './base.component'
  * Поле формы `Field` над Select связывается с ним, а не с его полем: поле —
  * деталь его разметки (`embedded`), и `aria` Select разметка кладёт на него.
  */
+export function useSetupSelect(
+	props: SelectProps,
+	{ emit }: Pick<SetupContext, 'emit'>,
+	options?: ICollectionAdapterSetupOptions<TSelectCollectionFacade>,
+) {
+	const adapter = createVueAdapterContext(SelectDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	}).use(TFieldControlExtension, { elevator: VueElevatorFactory })
+
+	// Выходы плагинов — третьим аргументом: шаблон раскладывает
+	// `dismiss_ownerAttribute` спредом на телепортированную панель
+
+	const collectionAdapter = createVueAdapterContext(
+		SelectCollectionDescriptor(),
+		{
+			props,
+			// Готовая коллекция снаружи. Дали — фасад работает на ней и своей
+			// не создаёт, лишь доложит недостающие расширения в неё же.
+			// Не дали — соберёт свою. Развилка в `completeEngine`
+			options: { owner: adapter.instance, engine: props.engine },
+		},
+		{ bundle: adapter.bundle },
+	)
+		.use(TCollectionExtension, { elevator: VueElevatorFactory })
+		// Окно обёртки `Virtual` над Select: список панели рисует только
+		// видимые опции. Подхват при сборке, снятие — с уничтожением
+		.use(TVirtualCollectionExtension, { elevator: VueElevatorFactory })
+
+	installCollectionAdapterExtensions(collectionAdapter, VueElevatorFactory, options)
+
+	const refsCollection = useCollectionAdapter(collectionAdapter, props, emit)
+	const refs = useAdapter(adapter, props, emit)
+
+	return extendBinding(joinBindings(refs, refsCollection), {
+		/**
+		 * Экземпляр `TInput`, которым владеет Select. Не проп (не меняется
+		 * за время жизни компонента), поэтому отдаём инстансом —
+		 * `<Input :ctrl="field">` берёт его целиком.
+		 */
+		field: adapter.instance.field,
+		arrowIconTag: roleIcon('arrowDown'),
+		...useSplitAttrs(),
+	})
+}
+
 export default {
 	name: '_Select',
 	inheritAttrs: false,
 	extends: BaseSelect,
 	expose: useExpose(),
-	setup(props: SelectProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(SelectDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		}).use(TFieldControlExtension, { elevator: VueElevatorFactory })
-
-		// Выходы плагинов — третьим аргументом: шаблон раскладывает
-		// `dismiss_ownerAttribute` спредом на телепортированную панель
-
-		const collectionAdapter = createVueAdapterContext(
-			SelectCollectionDescriptor(),
-			{
-				props,
-				// Готовая коллекция снаружи. Дали — фасад работает на ней и своей
-				// не создаёт, лишь доложит недостающие расширения в неё же.
-				// Не дали — соберёт свою. Развилка в `completeEngine`
-				options: { owner: adapter.instance, engine: props.engine },
-			},
-			{ bundle: adapter.bundle },
-		)
-			.use(TCollectionExtension, { elevator: VueElevatorFactory })
-			// Окно обёртки `Virtual` над Select: список панели рисует только
-			// видимые опции. Подхват при сборке, снятие — с уничтожением
-			.use(TVirtualCollectionExtension, { elevator: VueElevatorFactory })
-
-		const refsCollection = useCollectionAdapter(collectionAdapter, props, emit)
-		const refs = useAdapter(adapter, props, emit)
-
-		return extendBinding(joinBindings(refs, refsCollection), {
-			/**
-			 * Экземпляр `TInput`, которым владеет Select. Не проп (не меняется
-			 * за время жизни компонента), поэтому отдаём инстансом —
-			 * `<Input :ctrl="field">` берёт его целиком.
-			 */
-			field: adapter.instance.field,
-			arrowIconTag: roleIcon('arrowDown'),
-			...useSplitAttrs(),
-		})
+	setup(props: SelectProps, context: SetupContext) {
+		return useSetupSelect(props, context)
 	},
 }

@@ -4,7 +4,12 @@ import {
 	TCollectionItemExtension,
 	TMenuRadioItemExtension,
 } from '@soxa-ui/setup'
-import { useAdapter, useAdapterContext, useCollectionAdapter } from '../../../adapter'
+import {
+	useAdapter,
+	useAdapterContext,
+	useClickAction,
+	useCollectionAdapter,
+} from '../../../adapter'
 import type { MenuRadioItemProps } from './base.component'
 
 export function useSetupMenuRadioItem(props: MenuRadioItemProps) {
@@ -25,8 +30,11 @@ export function useSetupMenuRadioItem(props: MenuRadioItemProps) {
 		return [adapter, item] as const
 	})
 
-	return {
+	const binding = {
 		...useCollectionAdapter(useAdapter(adapter, props), item, props),
 		context: item.instance.context,
 	}
+	const check = useClickAction(() => binding.context?.adapters.menu.check())
+
+	return { ...binding, check }
 }

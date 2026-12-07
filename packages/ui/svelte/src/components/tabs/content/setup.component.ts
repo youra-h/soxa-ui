@@ -13,6 +13,11 @@ import {
 } from '../../../adapter'
 import type { TabsContentProps } from './base.component'
 
+export type TTabsContentBinding = Pick<
+	ReturnType<typeof setupTabsContent>,
+	'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupTabsContent(
 	getProps: () => TabsContentProps,
 	mountId: string,

@@ -24,27 +24,31 @@ import BaseTableRow, { type TableRowProps } from './base.component'
  * его у контекста строки (`context.adapters.table`) и только в ячейке выбора,
  * поэтому у таблицы без выбора чекбоксов строк нет вовсе.
  */
+export function useSetupTableRow(props: TableRowProps, { emit }: Pick<SetupContext, 'emit'>) {
+	const adapter = createVueAdapterContext(TableRowDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	})
+
+	const itemAdapter = createVueAdapterContext(
+		TableCollectionRowDescriptor(),
+		{ props },
+		{ bundle: adapter.bundle },
+	).use(TCollectionItemExtension, { adapter, elevator: VueElevatorFactory })
+
+	const itemBinding = useCollectionAdapter(itemAdapter, props, emit)
+	const ownerBinding = useAdapter(adapter, props, emit)
+
+	return extendBinding(joinBindings(ownerBinding, itemBinding), {
+		context: itemAdapter.instance.context,
+	})
+}
+
 export default {
 	name: '_TableRow',
 	extends: BaseTableRow,
 	expose: useExpose(),
-	setup(props: TableRowProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(TableRowDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		})
-
-		const itemAdapter = createVueAdapterContext(
-			TableCollectionRowDescriptor(),
-			{ props },
-			{ bundle: adapter.bundle },
-		).use(TCollectionItemExtension, { adapter, elevator: VueElevatorFactory })
-
-		const itemBinding = useCollectionAdapter(itemAdapter, props, emit)
-		const ownerBinding = useAdapter(adapter, props, emit)
-
-		return extendBinding(joinBindings(ownerBinding, itemBinding), {
-			context: itemAdapter.instance.context,
-		})
+	setup(props: TableRowProps, context: SetupContext) {
+		return useSetupTableRow(props, context)
 	},
 }

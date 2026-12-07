@@ -5,7 +5,6 @@ import {
 	toControlAttrs,
 	toRootForward,
 	toRootProps,
-	useClickAction,
 	withRenderBoundary,
 } from '../../../adapter'
 import { ItemRow } from '../../item-row'
@@ -16,9 +15,19 @@ import type { MenuRadioItemAttributes, MenuRadioItemProps } from './base.compone
 export const MenuRadioItem = withRenderBoundary(function MenuRadioItem(
 	props: MenuRadioItemProps,
 ): ReactElement | null {
-	const { ref, forwardProps, state, context } = useSetupMenuRadioItem(props)
-	const check = useClickAction(() => context?.adapters.menu.check())
+	return renderMenuRadioItem(useSetupMenuRadioItem(props), props)
+})
 
+/** What the MenuRadioItem markup needs from its binding. */
+export type TMenuRadioItemBinding = Pick<
+	ReturnType<typeof useSetupMenuRadioItem>,
+	'ref' | 'forwardProps' | 'state' | 'check'
+>
+
+export function renderMenuRadioItem(
+	{ ref, forwardProps, state, check }: TMenuRadioItemBinding,
+	props: MenuRadioItemProps,
+): ReactElement | null {
 	const { rendered, tag, text, size, disabled, selected, aria, dataset, attrs } = state
 
 	if (!rendered) return null
@@ -54,4 +63,4 @@ export const MenuRadioItem = withRenderBoundary(function MenuRadioItem(
 			</ItemRow>
 		</Tag>
 	)
-})
+}

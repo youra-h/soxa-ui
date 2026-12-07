@@ -7,6 +7,11 @@ import {
 } from '../../adapter'
 import type { SwitchProps } from './base.component'
 
+export type TSwitchBinding = Pick<
+	ReturnType<typeof setupSwitch>,
+	'ctrl' | 'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupSwitch(getProps: () => SwitchProps, mountId: string, receive: TRootReceiver) {
 	const elevator = useElevator()
 	const adapter = createSvelteAdapterContext(SwitchDescriptor(), {

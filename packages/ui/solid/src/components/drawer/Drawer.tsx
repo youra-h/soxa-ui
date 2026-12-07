@@ -21,7 +21,17 @@ const CLOSE = roleIcon('close')
 
 /** Выезжающая панель: подложка и панель — соседи в телепорте, подложка раньше; корень — панель. */
 export function Drawer(props: DrawerProps): JSX.Element {
-	const binding = setupDrawer(props)
+	return renderDrawer(setupDrawer(props), props)
+}
+
+/** What the drawer markup needs from its binding. */
+export type TDrawerBinding = Pick<
+	ReturnType<typeof setupDrawer>,
+	'ctrl' | 'ref' | 'forwardProps' | 'state'
+>
+
+/** Drawer markup over its binding. */
+export function renderDrawer(binding: TDrawerBinding, props: DrawerProps): JSX.Element {
 	const state = binding.state
 	const ctrl = binding.ctrl
 	const close = clickAction(() => ctrl.requestClose('button'))

@@ -13,6 +13,11 @@ import {
 } from '../../../adapter'
 import type { SelectItemProps } from './base.component'
 
+export type TSelectItemBinding = Pick<
+	ReturnType<typeof setupSelectItem>,
+	'state' | 'context' | 'forwardProps' | 'attachElement'
+>
+
 export function setupSelectItem(
 	getProps: () => SelectItemProps,
 	mountId: string,

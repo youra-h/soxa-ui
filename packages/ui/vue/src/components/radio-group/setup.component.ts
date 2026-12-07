@@ -1,8 +1,11 @@
+import type { TRadioGroupCollectionFacade } from '@soxa-ui/core'
 import {
 	TCollectionExtension,
 	TFieldControlExtension,
 	RadioGroupDescriptor,
 	RadioGroupCollectionDescriptor,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
 import {
 	useAdapter,
@@ -23,31 +26,41 @@ import BaseRadioGroup, { type RadioGroupProps } from './base.component'
  * Поле формы `Field` связывается с группой, а не с радио: подпись поля
  * называет группу ссылкой, ошибка — группы.
  */
+export function useSetupRadioGroup(
+	props: RadioGroupProps,
+	{ emit }: Pick<SetupContext, 'emit'>,
+	options?: ICollectionAdapterSetupOptions<TRadioGroupCollectionFacade>,
+) {
+	const adapter = createVueAdapterContext(RadioGroupDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	}).use(TFieldControlExtension, { elevator: VueElevatorFactory })
+
+	const collectionAdapter = createVueAdapterContext(
+		RadioGroupCollectionDescriptor(),
+		{
+			props,
+			// Готовая коллекция снаружи. Дали — фасад работает на ней и своей
+			// не создаёт, лишь доложит недостающие расширения в неё же.
+			// Не дали — соберёт свою. Развилка в `completeEngine`
+			options: { owner: adapter.instance, engine: props.engine },
+		},
+		{ bundle: adapter.bundle },
+	).use(TCollectionExtension, { elevator: VueElevatorFactory })
+
+	installCollectionAdapterExtensions(collectionAdapter, VueElevatorFactory, options)
+
+	const refsCollection = useCollectionAdapter(collectionAdapter, props, emit)
+	const refs = useAdapter(adapter, props, emit)
+
+	return joinBindings(refs, refsCollection)
+}
+
 export default {
 	name: '_RadioGroup',
 	extends: BaseRadioGroup,
 	expose: useExpose(),
-	setup(props: RadioGroupProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(RadioGroupDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		}).use(TFieldControlExtension, { elevator: VueElevatorFactory })
-
-		const collectionAdapter = createVueAdapterContext(
-			RadioGroupCollectionDescriptor(),
-			{
-				props,
-				// Готовая коллекция снаружи. Дали — фасад работает на ней и своей
-				// не создаёт, лишь доложит недостающие расширения в неё же.
-				// Не дали — соберёт свою. Развилка в `completeEngine`
-				options: { owner: adapter.instance, engine: props.engine },
-			},
-			{ bundle: adapter.bundle },
-		).use(TCollectionExtension, { elevator: VueElevatorFactory })
-
-		const refsCollection = useCollectionAdapter(collectionAdapter, props, emit)
-		const refs = useAdapter(adapter, props, emit)
-
-		return joinBindings(refs, refsCollection)
+	setup(props: RadioGroupProps, context: SetupContext) {
+		return useSetupRadioGroup(props, context)
 	},
 }

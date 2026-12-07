@@ -4,7 +4,10 @@ import {
 	MenuSubmenuDescriptor,
 	TCollectionExtension,
 	TCollectionItemExtension,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
+import type { TMenuCollectionFacade } from '@soxa-ui/core'
 import {
 	createSolidAdapterContext,
 	useAdapter,
@@ -15,7 +18,10 @@ import {
 import type { MenuSubmenuProps } from './base.component'
 
 /** Три контекста: свой, пункт в меню над ним (`up()`) и меню своих пунктов (`down()`). */
-export function setupMenuSubmenu(props: MenuSubmenuProps) {
+export function setupMenuSubmenu(
+	props: MenuSubmenuProps,
+	options?: ICollectionAdapterSetupOptions<TMenuCollectionFacade>,
+) {
 	const { elevator, layer } = useElevator()
 	const adapter = createSolidAdapterContext(MenuSubmenuDescriptor(), {
 		ctrl: props.ctrl,
@@ -35,6 +41,8 @@ export function setupMenuSubmenu(props: MenuSubmenuProps) {
 		{ props, options: { owner: adapter.instance, engine: props.engine } },
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator })
+
+	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 	const menuBinding = useCollectionAdapter(collectionAdapter, props)
 	const owner = useAdapter(adapter, props)
