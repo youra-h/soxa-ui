@@ -1,5 +1,14 @@
 # @soxa-ui/setup
 
+## 1.3.0-beta.1
+
+### Patch Changes
+
+- e5ecb7c: Point package homepages to the Soxa UI website.
+- Updated dependencies [e5ecb7c]
+  - @soxa-ui/core@1.3.0-beta.1
+  - @soxa-ui/plugins@1.3.0-beta.1
+
 ## 1.3.0-alpha.0
 
 ### Minor Changes
