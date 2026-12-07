@@ -43,12 +43,9 @@ For Angular `Breadcrumbs.Item` and `Pagination`, spread
 component `imports` alongside the public directives used by the template.
 These arrays supply the internal children through Angular compiler bridges.
 The authored `Toasts` and `Tree` templates use `toastsTemplateImports` and
-`treeTemplateImports` in the same way. Copy the ready component root spec and
-template members when composing these Angular surfaces. Longer templates such
-as `Stepper` also use class members to relay navigation and item scope.
-When reusing `paginationTemplate`, bind `requestPaginationPage` and
-`submitPaginationPage` from `@soxa-ui/plugins` as readonly members of the
-component class, as in the ready component.
+`treeTemplateImports` in the same way. The generated surfaces supply the
+template members for actions, navigation and slot scopes. Keep the ready
+component root spec and elevator when composing these surfaces.
 
 Angular `Virtual` uses `TVirtualSurface` and `setupVirtual` in a directive with
 `provideElevator()`. Its empty template represents the rootless directive.
@@ -79,6 +76,7 @@ Pagination delta also retains its separately reviewed optional page-picker API.
 
 Adapter authoring tests cover custom markup, a custom setup, live input changes
 and collection interaction. Public API guards compare source, declarations and
-runtime exports. SOXA-PRO's `check:authoring` installs local npm archives in
-isolated consumers and checks all six adapters, including Angular AOT against
-the installed literal template declarations.
+runtime exports. Angular install smoke also compiles authored templates from the
+installed package with strict template checking. SOXA-PRO's `check:authoring`
+installs local npm archives in isolated consumers and checks all six adapters,
+including Angular AOT against the installed literal template declarations.

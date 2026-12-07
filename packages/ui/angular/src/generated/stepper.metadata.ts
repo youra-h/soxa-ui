@@ -144,6 +144,8 @@ export abstract class TStepperSurface<TInstance extends IEntity> extends TViewSu
 	protected override slotTemplates(): readonly SlotDirective[] {
 		return this._slots()
 	}
+	protected readonly next = () => this.facade()?.next() ?? false
+	protected readonly previous = () => this.facade()?.previous() ?? false
 	declare embedded: TInputValue<typeof descriptor, 'embedded'>
 	declare pluginProps: TInputValue<typeof descriptor, 'pluginProps'>
 	declare rendered: TInputValue<typeof descriptor, 'rendered'>

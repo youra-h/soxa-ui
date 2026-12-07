@@ -1,7 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import type { IPagination } from '@soxa-ui/core'
-import { requestPaginationPage, submitPaginationPage } from '@soxa-ui/plugins'
 import {
 	AttributesDirective,
 	RoleIconDirective,
@@ -40,9 +39,6 @@ export const paginationTemplateImports = [TPaginationItemComponent] as const
 	templateUrl: './pagination.component.html',
 })
 export class TPaginationComponent extends TPaginationSurface<IPagination> {
-	protected readonly requestPaginationPage = requestPaginationPage
-	protected readonly submitPaginationPage = submitPaginationPage
-
 	constructor() {
 		super((ctrl, inputs) => setupPagination(ctrl, inputs, this.engine), { strategy: 'host' })
 	}
