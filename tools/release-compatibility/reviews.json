@@ -17,8 +17,6 @@
     "changes": [
       "e4f76c17874ae2413c931c4af1575b4e28e13f1353744b61a8bc4b4ab4ac7d2d",
       "0b92bd352eeed8e74f0bff67d36a2ca636788b85b510bdd4aee34cafd8865b4a",
-      "7343cd47399d04ec4fdbd39d587d13d518555c6cd6ed657e2794488162c7e871",
-      "86959388119e8aa6c71384322c404e031a3fbf071274747157cbbc8d8453f755",
       "1728d82217faece23e1cb1911c2a2e4fef2d425b7d62354cfe348c4bff4df3f0",
       "ff5cc95b0d37bf2be99ea2b25daab39405158ec010864ce40cb39e691b67b76a",
       "4d177c631e0fa012fccc96716f88d4196bedb2b08fc1d70fd8cfb030b517c1b2",
@@ -27,7 +25,8 @@
       "24ee8187db3bc425243356ee6f795c76b198814ec400112d4f2cdef21f666ca7",
       "71086e899601de11d3de429c343e14268326caee8068af92e6626b3ead935250",
       "c2d11db8da37cb5eedbeb7982aa6e891f9800410827c9793b54de338b5658601",
-      "288a689e3cf8122be38c34b9d7a49b5a2dbb3993b8f4ae86dfc01d437cbb5cbd"
+      "288a689e3cf8122be38c34b9d7a49b5a2dbb3993b8f4ae86dfc01d437cbb5cbd",
+      "013888fe631a21b6d3442e1532e1e2dee6ebab5222f28ba01460c203a362b6ff"
     ]
   },
   {
@@ -202,14 +201,6 @@
     ]
   },
   {
-    "id": "authoring-tree-surface-descriptor",
-    "baseline": "a9f38b4769a1eeee7993add7d09556c1aa6527903c1a87d4b2260a7bccf121dd",
-    "impact": "compatible",
-    "reason": "Angular now refers to the same Tree descriptor by its original exported name in the rolled-up surface declaration.",
-    "guide": "docs/upgrade/authoring-layers.md",
-    "changes": ["96d592f461f8feadb33f4048f1b03e1126d931518a1d5fc469a370c6a318c4b0"]
-  },
-  {
     "id": "authoring-vue-stepper-declarations",
     "baseline": "a9f38b4769a1eeee7993add7d09556c1aa6527903c1a87d4b2260a7bccf121dd",
     "impact": "compatible",
@@ -223,6 +214,32 @@
       "638c6c7d89c447bde87f8056043864eb662767f63f33a54b83c383262cae9bbd",
       "a79e67b648e259227dcc1e36eebefe73bdc5f0d1708cabb1061815d95df7f557",
       "a83c5f35233335e472c88f440e25935891665fd8ef05daa2a2da0370bfc8e0ff"
+    ]
+  },
+  {
+    "id": "authoring-angular-template-members",
+    "baseline": "a9f38b4769a1eeee7993add7d09556c1aa6527903c1a87d4b2260a7bccf121dd",
+    "impact": "compatible",
+    "reason": "Angular surfaces supply the members used by their exported templates. Existing components inherit the same signatures, including the public Tree link helper. The Tree surface refers to its descriptor by the original exported name.",
+    "guide": "docs/upgrade/authoring-layers.md",
+    "changes": [
+      "522f2627e1f19c89891a9b7d34642f712b35d76501ea5c09496844462bc48c9b",
+      "e28d6883d886c3e892856c067c63f33d5ab424401c68fef05f06bc19b85b0964",
+      "401ac90e979343d752b6e163da717169ddf5cf01d9757a2900d3b8a85932c2c3",
+      "32f8a69b65095b7995fda48f5ae877a41f80107ae78cc4223f17c59119a3f6a9",
+      "0f460fde6a53df1d57bb75cd15fd3246b8263027e31d98189f05b4edeb0f9213",
+      "3f44b378de15fae3b86af054fe1591c538f071e95e8cf1e24435449d47ffb654",
+      "ef9f0d460c72999554a92fb6224abeaef8978e44d978a2c171a159b3f5abe9c8",
+      "bd830430cdadf8aca0042ad3a88bdc2317d440ba418c700abdaab73aa63233d0",
+      "7892d64b25b3b58a7b813d49991f58ec9cdcc2ed5476737796b9fb781f38717b",
+      "d9c46a116fd639d19934584762ebcd70560b719f4478197c05d902828c8e2d4b",
+      "7f4df6fd6b874d3e76487fa94ae92ff34ccc2eaef9ec5e5b5f5e083a4fa854fd",
+      "0436f7d1dc1dad6dc21dec6b2dc3df3b8a1c127e0bff73854687be16b285118a",
+      "3c4073626d8673e1dd3bd3d0ae94739199e00f99e586133b7cb2283300d4c69e",
+      "0ca487a669fa8fa4563e55ef4d1a471f537d2d87a290ca6fc5c022ac6ae15e0b",
+      "cccc5c41e284f61100de80dcab7c3d38840307ae782d3c6d6baffd45d1db20c3",
+      "38f3e876829df1db8c7821053064e94cf4b9d5bacdcf040c0f21fb795e2f7213",
+      "35b89e1dbcabfbb094d98404adc55545d9fe655264c33544d6da57e9df808827"
     ]
   }
 ]

@@ -7,4 +7,4 @@
 '@soxa-ui/webc': patch
 ---
 
-Export reusable setup, presentation and binding layers for controls, collections and overlays from all adapter authoring entries.
+Complete the authoring API across all six adapters with reusable setup, presentation and binding layers for 79 components and parts. Angular surfaces include the members required by their published templates.

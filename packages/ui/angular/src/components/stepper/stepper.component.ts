@@ -17,7 +17,4 @@ export class TStepperComponent extends TStepperSurface<IStepper> {
 	constructor() {
 		super((ctrl, inputs) => setupStepper(ctrl, inputs, this.engine), { strategy: 'host' })
 	}
-
-	protected readonly next = () => this.facade()?.next() ?? false
-	protected readonly previous = () => this.facade()?.previous() ?? false
 }

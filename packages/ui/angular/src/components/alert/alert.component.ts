@@ -23,8 +23,4 @@ export class TAlertComponent extends TAlertSurface<IAlert> {
 	constructor() {
 		super(setupAlert, { strategy: 'host' })
 	}
-
-	protected close(): void {
-		this.instance()?.hide()
-	}
 }
