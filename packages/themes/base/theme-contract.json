@@ -589,7 +589,7 @@
         "packages/ui/angular/src/components/alert-dialog/alert-dialog.component.html",
         "packages/ui/react/src/components/alert-dialog/AlertDialog.tsx",
         "packages/ui/solid/src/components/alert-dialog/AlertDialog.tsx",
-        "packages/ui/svelte/src/components/alert-dialog/AlertDialog.svelte",
+        "packages/ui/svelte/src/components/alert-dialog/AlertDialogTemplate.svelte",
         "packages/ui/vue/src/components/alert-dialog/AlertDialog.vue"
       ],
       "description": "AlertDialog action emission.",
@@ -601,7 +601,7 @@
         "packages/ui/angular/src/components/alert-dialog/alert-dialog.component.html",
         "packages/ui/react/src/components/alert-dialog/AlertDialog.tsx",
         "packages/ui/solid/src/components/alert-dialog/AlertDialog.tsx",
-        "packages/ui/svelte/src/components/alert-dialog/AlertDialog.svelte",
+        "packages/ui/svelte/src/components/alert-dialog/AlertDialogTemplate.svelte",
         "packages/ui/vue/src/components/alert-dialog/AlertDialog.vue",
         "packages/ui/webc/src/components/alert-dialog/alert-dialog.template.ts"
       ],
@@ -614,7 +614,7 @@
         "packages/ui/angular/src/components/alert-dialog/alert-dialog.component.html",
         "packages/ui/react/src/components/alert-dialog/AlertDialog.tsx",
         "packages/ui/solid/src/components/alert-dialog/AlertDialog.tsx",
-        "packages/ui/svelte/src/components/alert-dialog/AlertDialog.svelte",
+        "packages/ui/svelte/src/components/alert-dialog/AlertDialogTemplate.svelte",
         "packages/ui/vue/src/components/alert-dialog/AlertDialog.vue"
       ],
       "description": "AlertDialog cancel emission.",
@@ -626,7 +626,7 @@
         "packages/ui/angular/src/components/alert-dialog/alert-dialog.component.html",
         "packages/ui/react/src/components/alert-dialog/AlertDialog.tsx",
         "packages/ui/solid/src/components/alert-dialog/AlertDialog.tsx",
-        "packages/ui/svelte/src/components/alert-dialog/AlertDialog.svelte",
+        "packages/ui/svelte/src/components/alert-dialog/AlertDialogTemplate.svelte",
         "packages/ui/vue/src/components/alert-dialog/AlertDialog.vue"
       ],
       "description": "AlertDialog close emission.",
@@ -638,7 +638,7 @@
         "packages/ui/angular/src/components/alert-dialog/alert-dialog.component.html",
         "packages/ui/react/src/components/alert-dialog/AlertDialog.tsx",
         "packages/ui/solid/src/components/alert-dialog/AlertDialog.tsx",
-        "packages/ui/svelte/src/components/alert-dialog/AlertDialog.svelte",
+        "packages/ui/svelte/src/components/alert-dialog/AlertDialogTemplate.svelte",
         "packages/ui/vue/src/components/alert-dialog/AlertDialog.vue",
         "packages/ui/webc/src/components/alert-dialog/alert-dialog.template.ts"
       ],
@@ -651,7 +651,7 @@
         "packages/ui/angular/src/components/alert-dialog/alert-dialog.component.html",
         "packages/ui/react/src/components/alert-dialog/AlertDialog.tsx",
         "packages/ui/solid/src/components/alert-dialog/AlertDialog.tsx",
-        "packages/ui/svelte/src/components/alert-dialog/AlertDialog.svelte",
+        "packages/ui/svelte/src/components/alert-dialog/AlertDialogTemplate.svelte",
         "packages/ui/vue/src/components/alert-dialog/AlertDialog.vue",
         "packages/ui/webc/src/components/alert-dialog/alert-dialog.template.ts"
       ],
@@ -1339,7 +1339,7 @@
         "packages/ui/angular/src/components/date-picker/date-picker.component.html",
         "packages/ui/react/src/components/date-picker/DatePicker.tsx",
         "packages/ui/solid/src/components/date-picker/DatePicker.tsx",
-        "packages/ui/svelte/src/components/date-picker/DatePicker.svelte",
+        "packages/ui/svelte/src/components/date-picker/DatePickerTemplate.svelte",
         "packages/ui/vue/src/components/date-picker/DatePicker.vue",
         "packages/ui/webc/src/components/date-picker/date-picker.template.ts"
       ],
@@ -1352,7 +1352,7 @@
         "packages/ui/angular/src/components/date-picker/date-picker.component.html",
         "packages/ui/react/src/components/date-picker/DatePicker.tsx",
         "packages/ui/solid/src/components/date-picker/DatePicker.tsx",
-        "packages/ui/svelte/src/components/date-picker/DatePicker.svelte",
+        "packages/ui/svelte/src/components/date-picker/DatePickerTemplate.svelte",
         "packages/ui/vue/src/components/date-picker/DatePicker.vue",
         "packages/ui/webc/src/components/date-picker/date-picker.template.ts"
       ],
@@ -1365,7 +1365,7 @@
         "packages/ui/angular/src/components/date-picker/date-picker.component.html",
         "packages/ui/react/src/components/date-picker/DatePicker.tsx",
         "packages/ui/solid/src/components/date-picker/DatePicker.tsx",
-        "packages/ui/svelte/src/components/date-picker/DatePicker.svelte",
+        "packages/ui/svelte/src/components/date-picker/DatePickerTemplate.svelte",
         "packages/ui/vue/src/components/date-picker/DatePicker.vue"
       ],
       "description": "clear part of date picker. Availability follows the rendered component structure.",
@@ -1377,7 +1377,7 @@
         "packages/ui/angular/src/components/date-picker/date-picker.component.html",
         "packages/ui/react/src/components/date-picker/DatePicker.tsx",
         "packages/ui/solid/src/components/date-picker/DatePicker.tsx",
-        "packages/ui/svelte/src/components/date-picker/DatePicker.svelte",
+        "packages/ui/svelte/src/components/date-picker/DatePickerTemplate.svelte",
         "packages/ui/vue/src/components/date-picker/DatePicker.vue",
         "packages/ui/webc/src/components/date-picker/date-picker.template.ts"
       ],
@@ -1390,7 +1390,7 @@
         "packages/ui/angular/src/components/date-picker/date-picker.component.html",
         "packages/ui/react/src/components/date-picker/DatePicker.tsx",
         "packages/ui/solid/src/components/date-picker/DatePicker.tsx",
-        "packages/ui/svelte/src/components/date-picker/DatePicker.svelte",
+        "packages/ui/svelte/src/components/date-picker/DatePickerTemplate.svelte",
         "packages/ui/vue/src/components/date-picker/DatePicker.vue",
         "packages/ui/webc/src/components/date-picker/date-picker.template.ts"
       ],
@@ -1403,7 +1403,7 @@
         "packages/ui/angular/src/components/date-picker/date-picker.component.html",
         "packages/ui/react/src/components/date-picker/DatePicker.tsx",
         "packages/ui/solid/src/components/date-picker/DatePicker.tsx",
-        "packages/ui/svelte/src/components/date-picker/DatePicker.svelte",
+        "packages/ui/svelte/src/components/date-picker/DatePickerTemplate.svelte",
         "packages/ui/vue/src/components/date-picker/DatePicker.vue",
         "packages/ui/webc/src/components/date-picker/date-picker.template.ts"
       ],
@@ -1416,7 +1416,7 @@
         "packages/ui/angular/src/components/date-picker/date-picker.component.html",
         "packages/ui/react/src/components/date-picker/DatePicker.tsx",
         "packages/ui/solid/src/components/date-picker/DatePicker.tsx",
-        "packages/ui/svelte/src/components/date-picker/DatePicker.svelte",
+        "packages/ui/svelte/src/components/date-picker/DatePickerTemplate.svelte",
         "packages/ui/vue/src/components/date-picker/DatePicker.vue",
         "packages/ui/webc/src/components/date-picker/date-picker.template.ts"
       ],
@@ -1429,7 +1429,7 @@
         "packages/ui/angular/src/components/date-picker/date-picker.component.html",
         "packages/ui/react/src/components/date-picker/DatePicker.tsx",
         "packages/ui/solid/src/components/date-picker/DatePicker.tsx",
-        "packages/ui/svelte/src/components/date-picker/DatePicker.svelte",
+        "packages/ui/svelte/src/components/date-picker/DatePickerTemplate.svelte",
         "packages/ui/vue/src/components/date-picker/DatePicker.vue",
         "packages/ui/webc/src/components/date-picker/date-picker.template.ts"
       ],
@@ -1442,7 +1442,7 @@
         "packages/ui/angular/src/components/date-picker/date-picker.component.html",
         "packages/ui/react/src/components/date-picker/DatePicker.tsx",
         "packages/ui/solid/src/components/date-picker/DatePicker.tsx",
-        "packages/ui/svelte/src/components/date-picker/DatePicker.svelte",
+        "packages/ui/svelte/src/components/date-picker/DatePickerTemplate.svelte",
         "packages/ui/vue/src/components/date-picker/DatePicker.vue",
         "packages/ui/webc/src/components/date-picker/date-picker.template.ts"
       ],
@@ -1455,7 +1455,7 @@
         "packages/ui/angular/src/components/date-picker/date-picker.component.html",
         "packages/ui/react/src/components/date-picker/DatePicker.tsx",
         "packages/ui/solid/src/components/date-picker/DatePicker.tsx",
-        "packages/ui/svelte/src/components/date-picker/DatePicker.svelte",
+        "packages/ui/svelte/src/components/date-picker/DatePickerTemplate.svelte",
         "packages/ui/vue/src/components/date-picker/DatePicker.vue",
         "packages/ui/webc/src/components/date-picker/date-picker.template.ts"
       ],
@@ -1468,7 +1468,7 @@
         "packages/ui/angular/src/components/date-picker/date-picker.component.html",
         "packages/ui/react/src/components/date-picker/DatePicker.tsx",
         "packages/ui/solid/src/components/date-picker/DatePicker.tsx",
-        "packages/ui/svelte/src/components/date-picker/DatePicker.svelte",
+        "packages/ui/svelte/src/components/date-picker/DatePickerTemplate.svelte",
         "packages/ui/vue/src/components/date-picker/DatePicker.vue",
         "packages/ui/webc/src/components/date-picker/date-picker.template.ts"
       ],
@@ -1481,7 +1481,7 @@
         "packages/ui/angular/src/components/date-picker/date-picker.component.html",
         "packages/ui/react/src/components/date-picker/DatePicker.tsx",
         "packages/ui/solid/src/components/date-picker/DatePicker.tsx",
-        "packages/ui/svelte/src/components/date-picker/DatePicker.svelte",
+        "packages/ui/svelte/src/components/date-picker/DatePickerTemplate.svelte",
         "packages/ui/vue/src/components/date-picker/DatePicker.vue",
         "packages/ui/webc/src/components/date-picker/date-picker.template.ts"
       ],
@@ -1903,7 +1903,7 @@
         "packages/ui/angular/src/components/guide/guide.component.html",
         "packages/ui/react/src/components/guide/Guide.tsx",
         "packages/ui/solid/src/components/guide/Guide.tsx",
-        "packages/ui/svelte/src/components/guide/Guide.svelte",
+        "packages/ui/svelte/src/components/guide/GuideTemplate.svelte",
         "packages/ui/vue/src/components/guide/Guide.vue",
         "packages/ui/webc/src/components/guide/guide.template.ts"
       ],
@@ -1916,7 +1916,7 @@
         "packages/ui/angular/src/components/guide/guide.component.html",
         "packages/ui/react/src/components/guide/Guide.tsx",
         "packages/ui/solid/src/components/guide/Guide.tsx",
-        "packages/ui/svelte/src/components/guide/Guide.svelte",
+        "packages/ui/svelte/src/components/guide/GuideTemplate.svelte",
         "packages/ui/vue/src/components/guide/Guide.vue",
         "packages/ui/webc/src/components/guide/guide.template.ts"
       ],
@@ -1929,7 +1929,7 @@
         "packages/ui/angular/src/components/guide/guide.component.html",
         "packages/ui/react/src/components/guide/Guide.tsx",
         "packages/ui/solid/src/components/guide/Guide.tsx",
-        "packages/ui/svelte/src/components/guide/Guide.svelte",
+        "packages/ui/svelte/src/components/guide/GuideTemplate.svelte",
         "packages/ui/vue/src/components/guide/Guide.vue",
         "packages/ui/webc/src/components/guide/guide.template.ts"
       ],
@@ -1942,7 +1942,7 @@
         "packages/ui/angular/src/components/guide/guide.component.html",
         "packages/ui/react/src/components/guide/Guide.tsx",
         "packages/ui/solid/src/components/guide/Guide.tsx",
-        "packages/ui/svelte/src/components/guide/Guide.svelte",
+        "packages/ui/svelte/src/components/guide/GuideTemplate.svelte",
         "packages/ui/vue/src/components/guide/Guide.vue",
         "packages/ui/webc/src/components/guide/guide.template.ts"
       ],
@@ -1955,7 +1955,7 @@
         "packages/ui/angular/src/components/guide/guide.component.html",
         "packages/ui/react/src/components/guide/Guide.tsx",
         "packages/ui/solid/src/components/guide/Guide.tsx",
-        "packages/ui/svelte/src/components/guide/Guide.svelte",
+        "packages/ui/svelte/src/components/guide/GuideTemplate.svelte",
         "packages/ui/vue/src/components/guide/Guide.vue",
         "packages/ui/webc/src/components/guide/guide.template.ts"
       ],
@@ -1968,7 +1968,7 @@
         "packages/ui/angular/src/components/guide/guide.component.html",
         "packages/ui/react/src/components/guide/Guide.tsx",
         "packages/ui/solid/src/components/guide/Guide.tsx",
-        "packages/ui/svelte/src/components/guide/Guide.svelte",
+        "packages/ui/svelte/src/components/guide/GuideTemplate.svelte",
         "packages/ui/vue/src/components/guide/Guide.vue",
         "packages/ui/webc/src/components/guide/guide.template.ts"
       ],
@@ -1981,7 +1981,7 @@
         "packages/ui/angular/src/components/guide/guide.component.html",
         "packages/ui/react/src/components/guide/Guide.tsx",
         "packages/ui/solid/src/components/guide/Guide.tsx",
-        "packages/ui/svelte/src/components/guide/Guide.svelte",
+        "packages/ui/svelte/src/components/guide/GuideTemplate.svelte",
         "packages/ui/vue/src/components/guide/Guide.vue",
         "packages/ui/webc/src/components/guide/guide.template.ts"
       ],
@@ -1994,7 +1994,7 @@
         "packages/ui/angular/src/components/guide/guide.component.html",
         "packages/ui/react/src/components/guide/Guide.tsx",
         "packages/ui/solid/src/components/guide/Guide.tsx",
-        "packages/ui/svelte/src/components/guide/Guide.svelte",
+        "packages/ui/svelte/src/components/guide/GuideTemplate.svelte",
         "packages/ui/vue/src/components/guide/Guide.vue",
         "packages/ui/webc/src/components/guide/guide.template.ts"
       ],

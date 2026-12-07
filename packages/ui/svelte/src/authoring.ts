@@ -281,3 +281,16 @@ export { default as ToastsTemplate } from './components/toasts/ToastsTemplate.sv
 export type { TreeProps } from './components/tree/base.component'
 export { setupTree, type TTreeBinding } from './components/tree/setup.component'
 export { default as TreeTemplate } from './components/tree/TreeTemplate.svelte'
+
+export type { AlertDialogProps } from './components/alert-dialog/base.component'
+export {
+	setupAlertDialog,
+	type TAlertDialogBinding,
+} from './components/alert-dialog/setup.component'
+export { default as AlertDialogTemplate } from './components/alert-dialog/AlertDialogTemplate.svelte'
+export type { DatePickerProps } from './components/date-picker/base.component'
+export { setupDatePicker, type TDatePickerBinding } from './components/date-picker/setup.component'
+export { default as DatePickerTemplate } from './components/date-picker/DatePickerTemplate.svelte'
+export type { GuideProps } from './components/guide/base.component'
+export { setupGuide, type TGuideBinding } from './components/guide/setup.component'
+export { default as GuideTemplate } from './components/guide/GuideTemplate.svelte'

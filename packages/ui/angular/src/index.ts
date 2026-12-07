@@ -233,6 +233,12 @@ export { TToastsSurface as ɵTToastsSurface } from './generated/toasts.metadata'
 export { setupToasts as ɵsetupToasts } from './components/toasts/setup.component'
 export { TTreeSurface as ɵTTreeSurface } from './generated/tree.metadata'
 export { setupTree as ɵsetupTree } from './components/tree/setup.component'
+export { TAlertDialogSurface as ɵTAlertDialogSurface } from './generated/alert-dialog.metadata'
+export { setupAlertDialog as ɵsetupAlertDialog } from './components/alert-dialog/setup.component'
+export { TDatePickerSurface as ɵTDatePickerSurface } from './generated/date-picker.metadata'
+export { setupDatePicker as ɵsetupDatePicker } from './components/date-picker/setup.component'
+export { TGuideSurface as ɵTGuideSurface } from './generated/guide.metadata'
+export { setupGuide as ɵsetupGuide } from './components/guide/setup.component'
 export { setupRadioGroup as ɵsetupRadioGroup } from './components/radio-group/setup.component'
 export { setupRadioGroupItem as ɵsetupRadioGroupItem } from './components/radio-group/item/setup.component'
 export { setupSelect as ɵsetupSelect } from './components/select/setup.component'
@@ -278,6 +284,9 @@ export {
 	tagsTemplate as ɵtagsTemplate,
 	tagsItemTemplate as ɵtagsItemTemplate,
 	radioGroupTemplate as ɵradioGroupTemplate,
+	alertDialogTemplate as ɵalertDialogTemplate,
+	datePickerTemplate as ɵdatePickerTemplate,
+	guideTemplate as ɵguideTemplate,
 	stepperTemplate as ɵstepperTemplate,
 	stepperItemTemplate as ɵstepperItemTemplate,
 	stepperContentTemplate as ɵstepperContentTemplate,
@@ -311,3 +320,8 @@ export { TToastsItemComponent as ɵTToastsItemComponent } from './components/toa
 export { toastsTemplateImports as ɵtoastsTemplateImports } from './components/toasts/toasts.component'
 export { TTreeItemComponent as ɵTTreeItemComponent } from './components/tree/item'
 export { treeTemplateImports as ɵtreeTemplateImports } from './components/tree/tree.component'
+export { alertDialogRootSpec as ɵalertDialogRootSpec } from './components/alert-dialog/setup.component'
+export { datePickerRootSpec as ɵdatePickerRootSpec } from './components/date-picker/setup.component'
+export { guideRootSpec as ɵguideRootSpec } from './components/guide/setup.component'
+
+export { BackdropDirective as ɵBackdropDirective } from './adapter/backdrop/backdrop.directive'

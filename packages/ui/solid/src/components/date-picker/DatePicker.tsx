@@ -18,7 +18,15 @@ const CalendarGlyph = roleIcon('calendar')
  * значением только при `confirmable`: `Show` в слоте оставил бы пустую строку подвала.
  */
 export function DatePicker(props: DatePickerProps): JSX.Element {
-	const binding = setupDatePicker(props)
+	return renderDatePicker(setupDatePicker(props), props)
+}
+
+export type TDatePickerBinding = Pick<
+	ReturnType<typeof setupDatePicker>,
+	'ref' | 'forwardProps' | 'state' | 'ctrl' | 'layer' | 'calendar' | 'engine' | 'rootElement'
+>
+
+export function renderDatePicker(binding: TDatePickerBinding, props: DatePickerProps): JSX.Element {
 	const state = binding.state
 	const ctrl = binding.ctrl
 	const root = createRootProps(() => ({

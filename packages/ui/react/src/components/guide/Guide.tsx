@@ -1,5 +1,5 @@
 import type { ElementType, ReactElement } from 'react'
-import { Teleport, toReactStyle, toRootProps, useClickAction, roleIcon } from '../../adapter'
+import { Teleport, toReactStyle, toRootProps, roleIcon } from '../../adapter'
 import { Backdrop } from '../../adapter/backdrop/Backdrop'
 import { Button } from '../button'
 import { Icon } from '../icon'
@@ -9,10 +9,22 @@ import type { GuideProps } from './base.component'
 const CloseIcon = roleIcon('close')
 
 export function Guide(props: GuideProps): ReactElement | null {
-	const { ctrl, ref, forwardProps, state } = useSetupGuide(props)
-	const previous = useClickAction(() => ctrl.previous())
-	const next = useClickAction(() => ctrl.next())
-	const close = useClickAction(() => ctrl.requestClose('button'))
+	return renderGuide(useSetupGuide(props))
+}
+
+export type TGuideBinding = Pick<
+	ReturnType<typeof useSetupGuide>,
+	'ref' | 'forwardProps' | 'state' | 'previous' | 'next' | 'close'
+>
+
+export function renderGuide({
+	ref,
+	forwardProps,
+	state,
+	previous,
+	next,
+	close,
+}: TGuideBinding): ReactElement | null {
 	const {
 		tag,
 		rendered,

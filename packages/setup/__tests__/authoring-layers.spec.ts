@@ -59,6 +59,9 @@ const COMPONENTS = [
 	'StepperContent',
 	'Toasts',
 	'Tree',
+	'AlertDialog',
+	'DatePicker',
+	'Guide',
 ]
 const COLLECTION_OWNERS = [
 	'Accordion',
