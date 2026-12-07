@@ -8,7 +8,6 @@ import { describe, it, expect } from 'vitest'
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { TButton } from '@soxa-ui/core'
-import { requestPaginationPage, submitPaginationPage } from '@soxa-ui/plugins'
 import { ButtonDescriptor } from '@soxa-ui/setup'
 import type { IAccordion, IAccordionItem, IButton, IPagination } from '@soxa-ui/core'
 import {
@@ -221,9 +220,6 @@ describe('own Accordion template over setupAccordion and setupAccordionItem', ()
 	template: paginationTemplate,
 })
 class OwnPagination extends TPaginationSurface<IPagination> {
-	protected readonly requestPaginationPage = requestPaginationPage
-	protected readonly submitPaginationPage = submitPaginationPage
-
 	constructor() {
 		super((ctrl, props) => setupPagination(ctrl, props, this.engine), { strategy: 'host' })
 	}

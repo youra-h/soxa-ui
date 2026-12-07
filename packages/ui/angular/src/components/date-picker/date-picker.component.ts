@@ -40,17 +40,4 @@ export class TDatePickerComponent extends TDatePickerSurface<IDatePicker> {
 	constructor() {
 		super(setupDatePicker, datePickerRootSpec)
 	}
-
-	/** Очистка — командой DatePicker'а; клик не всплывает, как `@click.stop` у Vue. */
-	protected clearClick(event: Event): void {
-		event.stopPropagation()
-		this.instance()?.clear()
-	}
-
-	/** «Отмена» подвала: закрыть панель; черновик выбора сбрасывает само закрытие. */
-	protected close(): void {
-		const picker = this.instance()
-
-		if (picker) picker.open = false
-	}
 }
