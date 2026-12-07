@@ -288,3 +288,27 @@ export {
 } from '@soxa-ui/angular'
 
 export { ɵFieldTextDirective as FieldTextDirective } from '@soxa-ui/angular'
+
+export {
+	ɵTAlertSurface as TAlertSurface,
+	ɵsetupAlert as setupAlert,
+	ɵalertTemplate as alertTemplate,
+} from '@soxa-ui/angular'
+
+export {
+	ɵTAvatarSurface as TAvatarSurface,
+	ɵsetupAvatar as setupAvatar,
+	ɵavatarTemplate as avatarTemplate,
+} from '@soxa-ui/angular'
+
+export {
+	ɵTAvatarGroupSurface as TAvatarGroupSurface,
+	ɵsetupAvatarGroup as setupAvatarGroup,
+	ɵavatarGroupTemplate as avatarGroupTemplate,
+} from '@soxa-ui/angular'
+
+export {
+	ɵTCodeBlockSurface as TCodeBlockSurface,
+	ɵsetupCodeBlock as setupCodeBlock,
+	ɵcodeBlockTemplate as codeBlockTemplate,
+} from '@soxa-ui/angular'

@@ -347,3 +347,22 @@ export { default as SkeletonTemplate } from './components/skeleton/SkeletonTempl
 export type { SeparatorProps } from './components/separator/base.component'
 export { setupSeparator, type TSeparatorBinding } from './components/separator/setup.component'
 export { default as SeparatorTemplate } from './components/separator/SeparatorTemplate.svelte'
+
+export type { AlertProps } from './components/alert/base.component'
+export { setupAlert, type TAlertBinding } from './components/alert/setup.component'
+export { default as AlertTemplate } from './components/alert/AlertTemplate.svelte'
+
+export type { AvatarProps } from './components/avatar/base.component'
+export { setupAvatar, type TAvatarBinding } from './components/avatar/setup.component'
+export { default as AvatarTemplate } from './components/avatar/AvatarTemplate.svelte'
+
+export type { AvatarGroupProps } from './components/avatar/group/base.component'
+export {
+	setupAvatarGroup,
+	type TAvatarGroupBinding,
+} from './components/avatar/group/setup.component'
+export { default as AvatarGroupTemplate } from './components/avatar/group/AvatarGroupTemplate.svelte'
+
+export type { CodeBlockProps } from './components/code-block/base.component'
+export { setupCodeBlock, type TCodeBlockBinding } from './components/code-block/setup.component'
+export { default as CodeBlockTemplate } from './components/code-block/CodeBlockTemplate.svelte'

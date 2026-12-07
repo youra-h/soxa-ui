@@ -156,3 +156,15 @@ export { skeletonTemplate } from './components/skeleton/skeleton.template'
 
 export { setupSeparator } from './components/separator/setup.component'
 export { separatorTemplate } from './components/separator/separator.template'
+
+export { setupAlert } from './components/alert/setup.component'
+export { alertTemplate } from './components/alert/alert.template'
+
+export { setupAvatar } from './components/avatar/setup.component'
+export { avatarTemplate } from './components/avatar/avatar.template'
+
+export { setupAvatarGroup } from './components/avatar/group/setup.component'
+export { avatarGroupTemplate } from './components/avatar/group/avatar-group.template'
+
+export { setupCodeBlock } from './components/code-block/setup.component'
+export { codeBlockTemplate } from './components/code-block/code-block.template'

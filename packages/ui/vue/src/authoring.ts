@@ -688,3 +688,45 @@ export {
 	useSetupSeparator,
 } from './components/separator/setup.component'
 export { Separator as SeparatorTemplate } from './components/separator'
+
+export {
+	default as BaseAlert,
+	propsAlert,
+	emitsAlert,
+	type AlertProps,
+} from './components/alert/base.component'
+export { default as SetupAlert, useSetupAlert } from './components/alert/setup.component'
+export { Alert as AlertTemplate } from './components/alert'
+
+export {
+	default as BaseAvatar,
+	propsAvatar,
+	emitsAvatar,
+	type AvatarProps,
+} from './components/avatar/base.component'
+export { default as SetupAvatar, useSetupAvatar } from './components/avatar/setup.component'
+export { Avatar as AvatarTemplate } from './components/avatar'
+
+export {
+	default as BaseAvatarGroup,
+	propsAvatarGroup,
+	emitsAvatarGroup,
+	type AvatarGroupProps,
+} from './components/avatar/group/base.component'
+export {
+	default as SetupAvatarGroup,
+	useSetupAvatarGroup,
+} from './components/avatar/group/setup.component'
+export { AvatarGroup as AvatarGroupTemplate } from './components/avatar'
+
+export {
+	default as BaseCodeBlock,
+	propsCodeBlock,
+	emitsCodeBlock,
+	type CodeBlockProps,
+} from './components/code-block/base.component'
+export {
+	default as SetupCodeBlock,
+	useSetupCodeBlock,
+} from './components/code-block/setup.component'
+export { CodeBlock as CodeBlockTemplate } from './components/code-block'

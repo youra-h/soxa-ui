@@ -371,3 +371,19 @@ export { setupSeparator as ɵsetupSeparator } from './components/separator/setup
 export { separatorTemplate as ɵseparatorTemplate } from './generated/authoring-templates'
 
 export { FieldTextDirective as ɵFieldTextDirective } from './adapter/runtime/field-text.directive'
+
+export { TAlertSurface as ɵTAlertSurface } from './generated/alert.metadata'
+export { setupAlert as ɵsetupAlert } from './components/alert/setup.component'
+export { alertTemplate as ɵalertTemplate } from './generated/authoring-templates'
+
+export { TAvatarSurface as ɵTAvatarSurface } from './generated/avatar.metadata'
+export { setupAvatar as ɵsetupAvatar } from './components/avatar/setup.component'
+export { avatarTemplate as ɵavatarTemplate } from './generated/authoring-templates'
+
+export { TAvatarGroupSurface as ɵTAvatarGroupSurface } from './generated/avatar-group.metadata'
+export { setupAvatarGroup as ɵsetupAvatarGroup } from './components/avatar/group/setup.component'
+export { avatarGroupTemplate as ɵavatarGroupTemplate } from './generated/authoring-templates'
+
+export { TCodeBlockSurface as ɵTCodeBlockSurface } from './generated/code-block.metadata'
+export { setupCodeBlock as ɵsetupCodeBlock } from './components/code-block/setup.component'
+export { codeBlockTemplate as ɵcodeBlockTemplate } from './generated/authoring-templates'
