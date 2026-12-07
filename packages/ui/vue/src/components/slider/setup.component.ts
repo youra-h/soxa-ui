@@ -21,16 +21,20 @@ import BaseSlider, { type SliderProps } from './base.component'
  * формы и `aria_label`, а имя каждой ручки, первой тоже, — `thumbLabels`,
  * полностью: в подписи `Label` значение второго поля вошло бы в имя первого.
  */
+export function useSetupSlider(props: SliderProps, { emit }: Pick<SetupContext, 'emit'>) {
+	const adapter = createVueAdapterContext(SliderDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	}).use(TFieldControlExtension, { elevator: VueElevatorFactory })
+
+	return useAdapter(adapter, props, emit)
+}
+
 export default {
 	name: '_Slider',
 	extends: BaseSlider,
 	expose: useExpose(),
-	setup(props: SliderProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(SliderDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		}).use(TFieldControlExtension, { elevator: VueElevatorFactory })
-
-		return useAdapter(adapter, props, emit)
+	setup(props: SliderProps, context: SetupContext) {
+		return useSetupSlider(props, context)
 	},
 }

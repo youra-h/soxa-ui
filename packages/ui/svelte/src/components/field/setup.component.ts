@@ -7,6 +7,11 @@ import {
 } from '../../adapter'
 import type { FieldProps } from './base.component'
 
+export type TFieldBinding = Pick<
+	ReturnType<typeof setupField>,
+	'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupField(getProps: () => FieldProps, mountId: string, receive: TRootReceiver) {
 	const elevator = useElevator()
 	const adapter = createSvelteAdapterContext(FieldDescriptor(), {

@@ -1262,7 +1262,7 @@
         "packages/ui/angular/src/components/date-input/date-input.component.html",
         "packages/ui/react/src/components/date-input/DateInput.tsx",
         "packages/ui/solid/src/components/date-input/DateInput.tsx",
-        "packages/ui/svelte/src/components/date-input/DateInput.svelte",
+        "packages/ui/svelte/src/components/date-input/DateInputTemplate.svelte",
         "packages/ui/vue/src/components/date-input/DateInput.vue"
       ],
       "description": "clear part of date input. Availability follows the rendered component structure.",
@@ -1274,7 +1274,7 @@
         "packages/ui/angular/src/components/date-input/date-input.component.html",
         "packages/ui/react/src/components/date-input/DateInput.tsx",
         "packages/ui/solid/src/components/date-input/DateInput.tsx",
-        "packages/ui/svelte/src/components/date-input/DateInput.svelte",
+        "packages/ui/svelte/src/components/date-input/DateInputTemplate.svelte",
         "packages/ui/vue/src/components/date-input/DateInput.vue",
         "packages/ui/webc/src/components/date-input/date-input.template.ts"
       ],
@@ -1287,7 +1287,7 @@
         "packages/ui/angular/src/components/date-input/date-input.component.html",
         "packages/ui/react/src/components/date-input/DateInput.tsx",
         "packages/ui/solid/src/components/date-input/DateInput.tsx",
-        "packages/ui/svelte/src/components/date-input/DateInput.svelte",
+        "packages/ui/svelte/src/components/date-input/DateInputTemplate.svelte",
         "packages/ui/vue/src/components/date-input/DateInput.vue",
         "packages/ui/webc/src/components/date-input/date-input.template.ts"
       ],
@@ -1300,7 +1300,7 @@
         "packages/ui/angular/src/components/date-input/date-input.component.html",
         "packages/ui/react/src/components/date-input/DateInput.tsx",
         "packages/ui/solid/src/components/date-input/DateInput.tsx",
-        "packages/ui/svelte/src/components/date-input/DateInput.svelte",
+        "packages/ui/svelte/src/components/date-input/DateInputTemplate.svelte",
         "packages/ui/vue/src/components/date-input/DateInput.vue",
         "packages/ui/webc/src/components/date-input/date-input.template.ts"
       ],
@@ -1313,7 +1313,7 @@
         "packages/ui/angular/src/components/date-input/date-input.component.html",
         "packages/ui/react/src/components/date-input/DateInput.tsx",
         "packages/ui/solid/src/components/date-input/DateInput.tsx",
-        "packages/ui/svelte/src/components/date-input/DateInput.svelte",
+        "packages/ui/svelte/src/components/date-input/DateInputTemplate.svelte",
         "packages/ui/vue/src/components/date-input/DateInput.vue",
         "packages/ui/webc/src/components/date-input/date-input.template.ts"
       ],
@@ -1326,7 +1326,7 @@
         "packages/ui/angular/src/components/date-input/date-input.component.html",
         "packages/ui/react/src/components/date-input/DateInput.tsx",
         "packages/ui/solid/src/components/date-input/DateInput.tsx",
-        "packages/ui/svelte/src/components/date-input/DateInput.svelte",
+        "packages/ui/svelte/src/components/date-input/DateInputTemplate.svelte",
         "packages/ui/vue/src/components/date-input/DateInput.vue",
         "packages/ui/webc/src/components/date-input/date-input.template.ts"
       ],
@@ -1630,7 +1630,7 @@
         "packages/ui/angular/src/components/field/field.component.html",
         "packages/ui/react/src/components/field/Field.tsx",
         "packages/ui/solid/src/components/field/Field.tsx",
-        "packages/ui/svelte/src/components/field/Field.svelte",
+        "packages/ui/svelte/src/components/field/FieldTemplate.svelte",
         "packages/ui/vue/src/components/field/Field.vue",
         "packages/ui/webc/src/components/field/field.template.ts"
       ],
@@ -1643,7 +1643,7 @@
         "packages/ui/angular/src/components/field/field.component.html",
         "packages/ui/react/src/components/field/Field.tsx",
         "packages/ui/solid/src/components/field/Field.tsx",
-        "packages/ui/svelte/src/components/field/Field.svelte",
+        "packages/ui/svelte/src/components/field/FieldTemplate.svelte",
         "packages/ui/vue/src/components/field/Field.vue",
         "packages/ui/webc/src/components/field/field.template.ts"
       ],
@@ -1656,7 +1656,7 @@
         "packages/ui/angular/src/components/field/field.component.html",
         "packages/ui/react/src/components/field/Field.tsx",
         "packages/ui/solid/src/components/field/Field.tsx",
-        "packages/ui/svelte/src/components/field/Field.svelte",
+        "packages/ui/svelte/src/components/field/FieldTemplate.svelte",
         "packages/ui/vue/src/components/field/Field.vue",
         "packages/ui/webc/src/components/field/field.template.ts"
       ],
@@ -1669,7 +1669,7 @@
         "packages/ui/angular/src/components/field/field.component.html",
         "packages/ui/react/src/components/field/Field.tsx",
         "packages/ui/solid/src/components/field/Field.tsx",
-        "packages/ui/svelte/src/components/field/Field.svelte",
+        "packages/ui/svelte/src/components/field/FieldTemplate.svelte",
         "packages/ui/vue/src/components/field/Field.vue",
         "packages/ui/webc/src/components/field/field.template.ts"
       ],
@@ -1682,7 +1682,7 @@
         "packages/ui/angular/src/components/field/field.component.html",
         "packages/ui/react/src/components/field/Field.tsx",
         "packages/ui/solid/src/components/field/Field.tsx",
-        "packages/ui/svelte/src/components/field/Field.svelte",
+        "packages/ui/svelte/src/components/field/FieldTemplate.svelte",
         "packages/ui/vue/src/components/field/Field.vue",
         "packages/ui/webc/src/components/field/field.template.ts"
       ],
@@ -1695,7 +1695,7 @@
         "packages/ui/angular/src/components/field/field.component.html",
         "packages/ui/react/src/components/field/Field.tsx",
         "packages/ui/solid/src/components/field/Field.tsx",
-        "packages/ui/svelte/src/components/field/Field.svelte",
+        "packages/ui/svelte/src/components/field/FieldTemplate.svelte",
         "packages/ui/vue/src/components/field/Field.vue",
         "packages/ui/webc/src/components/field/field.template.ts"
       ],
@@ -1708,7 +1708,7 @@
         "packages/ui/angular/src/components/file-upload/file-upload.component.html",
         "packages/ui/react/src/components/file-upload/FileUpload.tsx",
         "packages/ui/solid/src/components/file-upload/FileUpload.tsx",
-        "packages/ui/svelte/src/components/file-upload/FileUpload.svelte",
+        "packages/ui/svelte/src/components/file-upload/FileUploadTemplate.svelte",
         "packages/ui/vue/src/components/file-upload/FileUpload.vue",
         "packages/ui/webc/src/components/file-upload/file-upload.template.ts"
       ],
@@ -1721,7 +1721,7 @@
         "packages/ui/angular/src/components/file-upload/file-upload.component.html",
         "packages/ui/react/src/components/file-upload/FileUpload.tsx",
         "packages/ui/solid/src/components/file-upload/FileUpload.tsx",
-        "packages/ui/svelte/src/components/file-upload/FileUpload.svelte",
+        "packages/ui/svelte/src/components/file-upload/FileUploadTemplate.svelte",
         "packages/ui/vue/src/components/file-upload/FileUpload.vue",
         "packages/ui/webc/src/components/file-upload/file-upload.template.ts"
       ],
@@ -1734,7 +1734,7 @@
         "packages/ui/angular/src/components/file-upload/file-upload.component.html",
         "packages/ui/react/src/components/file-upload/FileUpload.tsx",
         "packages/ui/solid/src/components/file-upload/FileUpload.tsx",
-        "packages/ui/svelte/src/components/file-upload/FileUpload.svelte",
+        "packages/ui/svelte/src/components/file-upload/FileUploadTemplate.svelte",
         "packages/ui/vue/src/components/file-upload/FileUpload.vue",
         "packages/ui/webc/src/components/file-upload/file-upload.template.ts"
       ],
@@ -1747,7 +1747,7 @@
         "packages/ui/angular/src/components/file-upload/file-upload.component.html",
         "packages/ui/react/src/components/file-upload/FileUpload.tsx",
         "packages/ui/solid/src/components/file-upload/FileUpload.tsx",
-        "packages/ui/svelte/src/components/file-upload/FileUpload.svelte",
+        "packages/ui/svelte/src/components/file-upload/FileUploadTemplate.svelte",
         "packages/ui/vue/src/components/file-upload/FileUpload.vue",
         "packages/ui/webc/src/components/file-upload/file-upload.template.ts"
       ],
@@ -1760,7 +1760,7 @@
         "packages/ui/angular/src/components/file-upload/file-upload.component.html",
         "packages/ui/react/src/components/file-upload/FileUpload.tsx",
         "packages/ui/solid/src/components/file-upload/FileUpload.tsx",
-        "packages/ui/svelte/src/components/file-upload/FileUpload.svelte",
+        "packages/ui/svelte/src/components/file-upload/FileUploadTemplate.svelte",
         "packages/ui/vue/src/components/file-upload/FileUpload.vue",
         "packages/ui/webc/src/components/file-upload/file-upload.template.ts"
       ],
@@ -1773,7 +1773,7 @@
         "packages/ui/angular/src/components/file-upload/file-upload.component.html",
         "packages/ui/react/src/components/file-upload/FileUpload.tsx",
         "packages/ui/solid/src/components/file-upload/FileUpload.tsx",
-        "packages/ui/svelte/src/components/file-upload/FileUpload.svelte",
+        "packages/ui/svelte/src/components/file-upload/FileUploadTemplate.svelte",
         "packages/ui/vue/src/components/file-upload/FileUpload.vue",
         "packages/ui/webc/src/components/file-upload/file-upload.template.ts"
       ],
@@ -1786,7 +1786,7 @@
         "packages/ui/angular/src/components/file-upload/file-upload.component.html",
         "packages/ui/react/src/components/file-upload/FileUpload.tsx",
         "packages/ui/solid/src/components/file-upload/FileUpload.tsx",
-        "packages/ui/svelte/src/components/file-upload/FileUpload.svelte",
+        "packages/ui/svelte/src/components/file-upload/FileUploadTemplate.svelte",
         "packages/ui/vue/src/components/file-upload/FileUpload.vue",
         "packages/ui/webc/src/components/file-upload/file-upload.template.ts"
       ],
@@ -1799,7 +1799,7 @@
         "packages/ui/angular/src/components/file-upload/file-upload.component.html",
         "packages/ui/react/src/components/file-upload/FileUpload.tsx",
         "packages/ui/solid/src/components/file-upload/FileUpload.tsx",
-        "packages/ui/svelte/src/components/file-upload/FileUpload.svelte",
+        "packages/ui/svelte/src/components/file-upload/FileUploadTemplate.svelte",
         "packages/ui/vue/src/components/file-upload/FileUpload.vue",
         "packages/ui/webc/src/components/file-upload/file-upload.template.ts"
       ],
@@ -1812,7 +1812,7 @@
         "packages/ui/angular/src/components/file-upload/file-upload.component.html",
         "packages/ui/react/src/components/file-upload/FileUpload.tsx",
         "packages/ui/solid/src/components/file-upload/FileUpload.tsx",
-        "packages/ui/svelte/src/components/file-upload/FileUpload.svelte",
+        "packages/ui/svelte/src/components/file-upload/FileUploadTemplate.svelte",
         "packages/ui/vue/src/components/file-upload/FileUpload.vue",
         "packages/ui/webc/src/components/file-upload/file-upload.template.ts"
       ],
@@ -1825,7 +1825,7 @@
         "packages/ui/angular/src/components/file-upload/file-upload.component.html",
         "packages/ui/react/src/components/file-upload/FileUpload.tsx",
         "packages/ui/solid/src/components/file-upload/FileUpload.tsx",
-        "packages/ui/svelte/src/components/file-upload/FileUpload.svelte",
+        "packages/ui/svelte/src/components/file-upload/FileUploadTemplate.svelte",
         "packages/ui/vue/src/components/file-upload/FileUpload.vue",
         "packages/ui/webc/src/components/file-upload/file-upload.template.ts"
       ],
@@ -1838,7 +1838,7 @@
         "packages/ui/angular/src/components/file-upload/file-upload.component.html",
         "packages/ui/react/src/components/file-upload/FileUpload.tsx",
         "packages/ui/solid/src/components/file-upload/FileUpload.tsx",
-        "packages/ui/svelte/src/components/file-upload/FileUpload.svelte",
+        "packages/ui/svelte/src/components/file-upload/FileUploadTemplate.svelte",
         "packages/ui/vue/src/components/file-upload/FileUpload.vue",
         "packages/ui/webc/src/components/file-upload/file-upload.template.ts"
       ],
@@ -1851,7 +1851,7 @@
         "packages/ui/angular/src/components/file-upload/file-upload.component.html",
         "packages/ui/react/src/components/file-upload/FileUpload.tsx",
         "packages/ui/solid/src/components/file-upload/FileUpload.tsx",
-        "packages/ui/svelte/src/components/file-upload/FileUpload.svelte",
+        "packages/ui/svelte/src/components/file-upload/FileUploadTemplate.svelte",
         "packages/ui/vue/src/components/file-upload/FileUpload.vue",
         "packages/ui/webc/src/components/file-upload/file-upload.template.ts"
       ],
@@ -1864,7 +1864,7 @@
         "packages/ui/angular/src/components/file-upload/file-upload.component.html",
         "packages/ui/react/src/components/file-upload/FileUpload.tsx",
         "packages/ui/solid/src/components/file-upload/FileUpload.tsx",
-        "packages/ui/svelte/src/components/file-upload/FileUpload.svelte",
+        "packages/ui/svelte/src/components/file-upload/FileUploadTemplate.svelte",
         "packages/ui/vue/src/components/file-upload/FileUpload.vue",
         "packages/ui/webc/src/components/file-upload/file-upload.template.ts"
       ],
@@ -1877,7 +1877,7 @@
         "packages/ui/angular/src/components/file-upload/file-upload.component.html",
         "packages/ui/react/src/components/file-upload/FileUpload.tsx",
         "packages/ui/solid/src/components/file-upload/FileUpload.tsx",
-        "packages/ui/svelte/src/components/file-upload/FileUpload.svelte",
+        "packages/ui/svelte/src/components/file-upload/FileUploadTemplate.svelte",
         "packages/ui/vue/src/components/file-upload/FileUpload.vue",
         "packages/ui/webc/src/components/file-upload/file-upload.template.ts"
       ],
@@ -1890,7 +1890,7 @@
         "packages/ui/angular/src/components/file-upload/file-upload.component.html",
         "packages/ui/react/src/components/file-upload/FileUpload.tsx",
         "packages/ui/solid/src/components/file-upload/FileUpload.tsx",
-        "packages/ui/svelte/src/components/file-upload/FileUpload.svelte",
+        "packages/ui/svelte/src/components/file-upload/FileUploadTemplate.svelte",
         "packages/ui/vue/src/components/file-upload/FileUpload.vue",
         "packages/ui/webc/src/components/file-upload/file-upload.template.ts"
       ],
@@ -2045,7 +2045,7 @@
         "packages/ui/angular/src/components/label/label.component.html",
         "packages/ui/react/src/components/label/Label.tsx",
         "packages/ui/solid/src/components/label/Label.tsx",
-        "packages/ui/svelte/src/components/label/Label.svelte",
+        "packages/ui/svelte/src/components/label/LabelTemplate.svelte",
         "packages/ui/vue/src/components/label/Label.vue",
         "packages/ui/webc/src/components/label/label.template.ts"
       ],
@@ -2058,7 +2058,7 @@
         "packages/ui/angular/src/components/label/label.component.html",
         "packages/ui/react/src/components/label/Label.tsx",
         "packages/ui/solid/src/components/label/Label.tsx",
-        "packages/ui/svelte/src/components/label/Label.svelte",
+        "packages/ui/svelte/src/components/label/LabelTemplate.svelte",
         "packages/ui/vue/src/components/label/Label.vue",
         "packages/ui/webc/src/components/label/label.template.ts"
       ],
@@ -2319,7 +2319,7 @@
         "packages/ui/angular/src/components/number-input/number-input.component.html",
         "packages/ui/react/src/components/number-input/NumberInput.tsx",
         "packages/ui/solid/src/components/number-input/NumberInput.tsx",
-        "packages/ui/svelte/src/components/number-input/NumberInput.svelte",
+        "packages/ui/svelte/src/components/number-input/NumberInputTemplate.svelte",
         "packages/ui/vue/src/components/number-input/NumberInput.vue"
       ],
       "description": "clear part of number input. Availability follows the rendered component structure.",
@@ -2331,7 +2331,7 @@
         "packages/ui/angular/src/components/number-input/number-input.component.html",
         "packages/ui/react/src/components/number-input/NumberInput.tsx",
         "packages/ui/solid/src/components/number-input/NumberInput.tsx",
-        "packages/ui/svelte/src/components/number-input/NumberInput.svelte",
+        "packages/ui/svelte/src/components/number-input/NumberInputTemplate.svelte",
         "packages/ui/vue/src/components/number-input/NumberInput.vue",
         "packages/ui/webc/src/components/number-input/number-input.template.ts"
       ],
@@ -2344,7 +2344,7 @@
         "packages/ui/angular/src/components/number-input/number-input.component.html",
         "packages/ui/react/src/components/number-input/NumberInput.tsx",
         "packages/ui/solid/src/components/number-input/NumberInput.tsx",
-        "packages/ui/svelte/src/components/number-input/NumberInput.svelte",
+        "packages/ui/svelte/src/components/number-input/NumberInputTemplate.svelte",
         "packages/ui/vue/src/components/number-input/NumberInput.vue",
         "packages/ui/webc/src/components/number-input/number-input.template.ts"
       ],
@@ -2357,7 +2357,7 @@
         "packages/ui/angular/src/components/number-input/number-input.component.html",
         "packages/ui/react/src/components/number-input/NumberInput.tsx",
         "packages/ui/solid/src/components/number-input/NumberInput.tsx",
-        "packages/ui/svelte/src/components/number-input/NumberInput.svelte",
+        "packages/ui/svelte/src/components/number-input/NumberInputTemplate.svelte",
         "packages/ui/vue/src/components/number-input/NumberInput.vue",
         "packages/ui/webc/src/components/number-input/number-input.template.ts"
       ],
@@ -2370,7 +2370,7 @@
         "packages/ui/angular/src/components/number-input/number-input.component.html",
         "packages/ui/react/src/components/number-input/NumberInput.tsx",
         "packages/ui/solid/src/components/number-input/NumberInput.tsx",
-        "packages/ui/svelte/src/components/number-input/NumberInput.svelte",
+        "packages/ui/svelte/src/components/number-input/NumberInputTemplate.svelte",
         "packages/ui/vue/src/components/number-input/NumberInput.vue",
         "packages/ui/webc/src/components/number-input/number-input.template.ts"
       ],
@@ -2383,7 +2383,7 @@
         "packages/ui/angular/src/components/number-input/number-input.component.html",
         "packages/ui/react/src/components/number-input/NumberInput.tsx",
         "packages/ui/solid/src/components/number-input/NumberInput.tsx",
-        "packages/ui/svelte/src/components/number-input/NumberInput.svelte",
+        "packages/ui/svelte/src/components/number-input/NumberInputTemplate.svelte",
         "packages/ui/vue/src/components/number-input/NumberInput.vue",
         "packages/ui/webc/src/components/number-input/number-input.template.ts"
       ],
@@ -2396,7 +2396,7 @@
         "packages/ui/angular/src/components/number-input/number-input.component.html",
         "packages/ui/react/src/components/number-input/NumberInput.tsx",
         "packages/ui/solid/src/components/number-input/NumberInput.tsx",
-        "packages/ui/svelte/src/components/number-input/NumberInput.svelte",
+        "packages/ui/svelte/src/components/number-input/NumberInputTemplate.svelte",
         "packages/ui/vue/src/components/number-input/NumberInput.vue",
         "packages/ui/webc/src/components/number-input/number-input.template.ts"
       ],
@@ -2669,7 +2669,7 @@
         "packages/ui/angular/src/components/progress-linear/progress-linear.component.html",
         "packages/ui/react/src/components/progress-linear/ProgressLinear.tsx",
         "packages/ui/solid/src/components/progress-linear/ProgressLinear.tsx",
-        "packages/ui/svelte/src/components/progress-linear/ProgressLinear.svelte",
+        "packages/ui/svelte/src/components/progress-linear/ProgressLinearTemplate.svelte",
         "packages/ui/vue/src/components/progress-linear/ProgressLinear.vue",
         "packages/ui/webc/src/components/progress-linear/progress-linear.template.ts"
       ],
@@ -2682,7 +2682,7 @@
         "packages/ui/angular/src/components/progress-spinner/progress-spinner.component.html",
         "packages/ui/react/src/components/progress-spinner/ProgressSpinner.tsx",
         "packages/ui/solid/src/components/progress-spinner/ProgressSpinner.tsx",
-        "packages/ui/svelte/src/components/progress-spinner/ProgressSpinner.svelte",
+        "packages/ui/svelte/src/components/progress-spinner/ProgressSpinnerTemplate.svelte",
         "packages/ui/vue/src/components/progress-spinner/ProgressSpinner.vue"
       ],
       "description": "range part of progress spinner. Availability follows the rendered component structure.",
@@ -2694,7 +2694,7 @@
         "packages/ui/angular/src/components/progress-spinner/progress-spinner.component.html",
         "packages/ui/react/src/components/progress-spinner/ProgressSpinner.tsx",
         "packages/ui/solid/src/components/progress-spinner/ProgressSpinner.tsx",
-        "packages/ui/svelte/src/components/progress-spinner/ProgressSpinner.svelte",
+        "packages/ui/svelte/src/components/progress-spinner/ProgressSpinnerTemplate.svelte",
         "packages/ui/vue/src/components/progress-spinner/ProgressSpinner.vue",
         "packages/ui/webc/src/components/progress-spinner/progress-spinner.template.ts"
       ],
@@ -2707,7 +2707,7 @@
         "packages/ui/angular/src/components/progress-spinner/progress-spinner.component.html",
         "packages/ui/react/src/components/progress-spinner/ProgressSpinner.tsx",
         "packages/ui/solid/src/components/progress-spinner/ProgressSpinner.tsx",
-        "packages/ui/svelte/src/components/progress-spinner/ProgressSpinner.svelte",
+        "packages/ui/svelte/src/components/progress-spinner/ProgressSpinnerTemplate.svelte",
         "packages/ui/vue/src/components/progress-spinner/ProgressSpinner.vue"
       ],
       "description": "runner part of progress spinner. Availability follows the rendered component structure.",
@@ -2719,7 +2719,7 @@
         "packages/ui/angular/src/components/progress-spinner/progress-spinner.component.html",
         "packages/ui/react/src/components/progress-spinner/ProgressSpinner.tsx",
         "packages/ui/solid/src/components/progress-spinner/ProgressSpinner.tsx",
-        "packages/ui/svelte/src/components/progress-spinner/ProgressSpinner.svelte",
+        "packages/ui/svelte/src/components/progress-spinner/ProgressSpinnerTemplate.svelte",
         "packages/ui/vue/src/components/progress-spinner/ProgressSpinner.vue"
       ],
       "description": "track part of progress spinner. Availability follows the rendered component structure.",
@@ -2795,7 +2795,7 @@
         "packages/ui/angular/src/components/rating/rating.component.html",
         "packages/ui/react/src/components/rating/Rating.tsx",
         "packages/ui/solid/src/components/rating/Rating.tsx",
-        "packages/ui/svelte/src/components/rating/Rating.svelte",
+        "packages/ui/svelte/src/components/rating/RatingTemplate.svelte",
         "packages/ui/vue/src/components/rating/Rating.vue",
         "packages/ui/webc/src/components/rating/rating.template.ts"
       ],
@@ -2808,7 +2808,7 @@
         "packages/ui/angular/src/components/rating/rating.component.html",
         "packages/ui/react/src/components/rating/Rating.tsx",
         "packages/ui/solid/src/components/rating/Rating.tsx",
-        "packages/ui/svelte/src/components/rating/Rating.svelte",
+        "packages/ui/svelte/src/components/rating/RatingTemplate.svelte",
         "packages/ui/vue/src/components/rating/Rating.vue",
         "packages/ui/webc/src/components/rating/rating.template.ts"
       ],
@@ -2821,7 +2821,7 @@
         "packages/ui/angular/src/components/rating/rating.component.html",
         "packages/ui/react/src/components/rating/Rating.tsx",
         "packages/ui/solid/src/components/rating/Rating.tsx",
-        "packages/ui/svelte/src/components/rating/Rating.svelte",
+        "packages/ui/svelte/src/components/rating/RatingTemplate.svelte",
         "packages/ui/vue/src/components/rating/Rating.vue",
         "packages/ui/webc/src/components/rating/rating.template.ts"
       ],
@@ -2834,7 +2834,7 @@
         "packages/ui/angular/src/components/rating/rating.component.html",
         "packages/ui/react/src/components/rating/Rating.tsx",
         "packages/ui/solid/src/components/rating/Rating.tsx",
-        "packages/ui/svelte/src/components/rating/Rating.svelte",
+        "packages/ui/svelte/src/components/rating/RatingTemplate.svelte",
         "packages/ui/vue/src/components/rating/Rating.vue",
         "packages/ui/webc/src/components/rating/rating.template.ts"
       ],
@@ -2847,7 +2847,7 @@
         "packages/ui/angular/src/components/rating/rating.component.html",
         "packages/ui/react/src/components/rating/Rating.tsx",
         "packages/ui/solid/src/components/rating/Rating.tsx",
-        "packages/ui/svelte/src/components/rating/Rating.svelte",
+        "packages/ui/svelte/src/components/rating/RatingTemplate.svelte",
         "packages/ui/vue/src/components/rating/Rating.vue",
         "packages/ui/webc/src/components/rating/rating.template.ts"
       ],
@@ -3067,7 +3067,7 @@
         "packages/ui/angular/src/components/skeleton/skeleton.component.html",
         "packages/ui/react/src/components/skeleton/Skeleton.tsx",
         "packages/ui/solid/src/components/skeleton/Skeleton.tsx",
-        "packages/ui/svelte/src/components/skeleton/Skeleton.svelte",
+        "packages/ui/svelte/src/components/skeleton/SkeletonTemplate.svelte",
         "packages/ui/vue/src/components/skeleton/Skeleton.vue",
         "packages/ui/webc/src/components/skeleton/skeleton.template.ts"
       ],
@@ -3080,7 +3080,7 @@
         "packages/ui/angular/src/components/slider/slider.component.html",
         "packages/ui/react/src/components/slider/Slider.tsx",
         "packages/ui/solid/src/components/slider/Slider.tsx",
-        "packages/ui/svelte/src/components/slider/Slider.svelte",
+        "packages/ui/svelte/src/components/slider/SliderTemplate.svelte",
         "packages/ui/vue/src/components/slider/Slider.vue",
         "packages/ui/webc/src/components/slider/slider.template.ts"
       ],
@@ -3093,7 +3093,7 @@
         "packages/ui/angular/src/components/slider/slider.component.html",
         "packages/ui/react/src/components/slider/Slider.tsx",
         "packages/ui/solid/src/components/slider/Slider.tsx",
-        "packages/ui/svelte/src/components/slider/Slider.svelte",
+        "packages/ui/svelte/src/components/slider/SliderTemplate.svelte",
         "packages/ui/vue/src/components/slider/Slider.vue",
         "packages/ui/webc/src/components/slider/slider.template.ts"
       ],
@@ -3106,7 +3106,7 @@
         "packages/ui/angular/src/components/slider/slider.component.html",
         "packages/ui/react/src/components/slider/Slider.tsx",
         "packages/ui/solid/src/components/slider/Slider.tsx",
-        "packages/ui/svelte/src/components/slider/Slider.svelte",
+        "packages/ui/svelte/src/components/slider/SliderTemplate.svelte",
         "packages/ui/vue/src/components/slider/Slider.vue",
         "packages/ui/webc/src/components/slider/slider.template.ts"
       ],
@@ -3119,7 +3119,7 @@
         "packages/ui/angular/src/components/slider/slider.component.html",
         "packages/ui/react/src/components/slider/Slider.tsx",
         "packages/ui/solid/src/components/slider/Slider.tsx",
-        "packages/ui/svelte/src/components/slider/Slider.svelte",
+        "packages/ui/svelte/src/components/slider/SliderTemplate.svelte",
         "packages/ui/vue/src/components/slider/Slider.vue",
         "packages/ui/webc/src/components/slider/slider.template.ts"
       ],
@@ -3132,7 +3132,7 @@
         "packages/ui/angular/src/components/slider/slider.component.html",
         "packages/ui/react/src/components/slider/Slider.tsx",
         "packages/ui/solid/src/components/slider/Slider.tsx",
-        "packages/ui/svelte/src/components/slider/Slider.svelte",
+        "packages/ui/svelte/src/components/slider/SliderTemplate.svelte",
         "packages/ui/vue/src/components/slider/Slider.vue",
         "packages/ui/webc/src/components/slider/slider.template.ts"
       ],
@@ -3145,7 +3145,7 @@
         "packages/ui/angular/src/components/slider/slider.component.html",
         "packages/ui/react/src/components/slider/Slider.tsx",
         "packages/ui/solid/src/components/slider/Slider.tsx",
-        "packages/ui/svelte/src/components/slider/Slider.svelte",
+        "packages/ui/svelte/src/components/slider/SliderTemplate.svelte",
         "packages/ui/vue/src/components/slider/Slider.vue",
         "packages/ui/webc/src/components/slider/slider.template.ts"
       ],
@@ -3158,7 +3158,7 @@
         "packages/ui/angular/src/components/slider/slider.component.html",
         "packages/ui/react/src/components/slider/Slider.tsx",
         "packages/ui/solid/src/components/slider/Slider.tsx",
-        "packages/ui/svelte/src/components/slider/Slider.svelte",
+        "packages/ui/svelte/src/components/slider/SliderTemplate.svelte",
         "packages/ui/vue/src/components/slider/Slider.vue",
         "packages/ui/webc/src/components/slider/slider.template.ts"
       ],
@@ -3171,7 +3171,7 @@
         "packages/ui/angular/src/components/slider/slider.component.html",
         "packages/ui/react/src/components/slider/Slider.tsx",
         "packages/ui/solid/src/components/slider/Slider.tsx",
-        "packages/ui/svelte/src/components/slider/Slider.svelte",
+        "packages/ui/svelte/src/components/slider/SliderTemplate.svelte",
         "packages/ui/vue/src/components/slider/Slider.vue",
         "packages/ui/webc/src/components/slider/slider.template.ts"
       ],
@@ -4265,7 +4265,7 @@
         "packages/ui/angular/src/components/file-upload/file-upload.component.html",
         "packages/ui/react/src/components/file-upload/FileUpload.tsx",
         "packages/ui/solid/src/components/file-upload/FileUpload.tsx",
-        "packages/ui/svelte/src/components/file-upload/FileUpload.svelte",
+        "packages/ui/svelte/src/components/file-upload/FileUploadTemplate.svelte",
         "packages/ui/vue/src/components/file-upload/FileUpload.vue",
         "packages/ui/webc/src/components/file-upload/file-upload.template.ts"
       ],

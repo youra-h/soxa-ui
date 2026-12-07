@@ -5,8 +5,18 @@ import type { SkeletonProps } from './base.component'
 
 /** Skeleton — заглушка поверх будущего содержимого; корень с содержимым есть всегда. */
 export function Skeleton(props: SkeletonProps): ReactElement {
-	const { ref, forwardProps, state } = useSetupSkeleton(props)
+	return renderSkeleton(useSetupSkeleton(props), props)
+}
 
+export type TSkeletonBinding = Pick<
+	ReturnType<typeof useSetupSkeleton>,
+	'ref' | 'forwardProps' | 'state'
+>
+
+export function renderSkeleton(
+	{ ref, forwardProps, state }: TSkeletonBinding,
+	props: SkeletonProps,
+): ReactElement {
 	const { tag, classes, layout_styles, present, aria, attrs } = state
 
 	const Tag = tag as ElementType

@@ -7,16 +7,23 @@ import BaseProgressLinear, { type ProgressLinearProps } from './base.component'
  * оси считает ядро, бег рисует тема. Выход `percentStyle` шаблон кладёт в
  * `:style` корня.
  */
+export function useSetupProgressLinear(
+	props: ProgressLinearProps,
+	{ emit }: Pick<SetupContext, 'emit'>,
+) {
+	const adapter = createVueAdapterContext(ProgressLinearDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	})
+
+	return useAdapter(adapter, props, emit)
+}
+
 export default {
 	name: '_ProgressLinear',
 	extends: BaseProgressLinear,
 	expose: useExpose(),
-	setup(props: ProgressLinearProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(ProgressLinearDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		})
-
-		return useAdapter(adapter, props, emit)
+	setup(props: ProgressLinearProps, context: SetupContext) {
+		return useSetupProgressLinear(props, context)
 	},
 }

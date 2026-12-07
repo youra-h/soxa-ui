@@ -10,7 +10,15 @@ import type { FileUploadProps } from './base.component'
 const CLOSE = roleIcon('close')
 
 export function FileUpload(props: FileUploadProps): JSX.Element {
-	const binding = setupFileUpload(props)
+	return renderFileUpload(setupFileUpload(props), props)
+}
+
+export type TFileUploadBinding = Pick<
+	ReturnType<typeof setupFileUpload>,
+	'state' | 'forwardProps' | 'ref'
+>
+
+export function renderFileUpload(binding: TFileUploadBinding, props: FileUploadProps): JSX.Element {
 	const state = binding.state
 
 	const root = createRootProps(() => ({

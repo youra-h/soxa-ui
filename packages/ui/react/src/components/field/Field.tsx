@@ -9,8 +9,18 @@ const ErrorGlyph = roleIcon('error')
 
 /** Field — поле формы вокруг контрола: docs/agents/patterns.md, «Готовые паттерны». */
 export function Field(props: FieldProps): ReactElement | null {
-	const { ref, forwardProps, state, layer } = useSetupField(props)
+	return renderField(useSetupField(props), props)
+}
 
+export type TFieldBinding = Pick<
+	ReturnType<typeof useSetupField>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderField(
+	{ ref, forwardProps, state, layer }: TFieldBinding,
+	props: FieldProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,
