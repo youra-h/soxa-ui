@@ -2860,7 +2860,7 @@
         "packages/ui/angular/src/components/scroller/scroller.component.html",
         "packages/ui/react/src/components/scroller/Scroller.tsx",
         "packages/ui/solid/src/components/scroller/Scroller.tsx",
-        "packages/ui/svelte/src/components/scroller/Scroller.svelte",
+        "packages/ui/svelte/src/components/scroller/ScrollerTemplate.svelte",
         "packages/ui/vue/src/components/scroller/Scroller.vue",
         "packages/ui/webc/src/components/scroller/scroller.template.ts"
       ],
@@ -2873,7 +2873,7 @@
         "packages/ui/angular/src/components/scroller/scroller.component.html",
         "packages/ui/react/src/components/scroller/Scroller.tsx",
         "packages/ui/solid/src/components/scroller/Scroller.tsx",
-        "packages/ui/svelte/src/components/scroller/Scroller.svelte",
+        "packages/ui/svelte/src/components/scroller/ScrollerTemplate.svelte",
         "packages/ui/vue/src/components/scroller/Scroller.vue",
         "packages/ui/webc/src/components/scroller/scroller.template.ts"
       ],
@@ -2886,7 +2886,7 @@
         "packages/ui/angular/src/components/scroller/scroller.component.html",
         "packages/ui/react/src/components/scroller/Scroller.tsx",
         "packages/ui/solid/src/components/scroller/Scroller.tsx",
-        "packages/ui/svelte/src/components/scroller/Scroller.svelte",
+        "packages/ui/svelte/src/components/scroller/ScrollerTemplate.svelte",
         "packages/ui/vue/src/components/scroller/Scroller.vue",
         "packages/ui/webc/src/components/scroller/scroller.template.ts"
       ],
@@ -3028,9 +3028,9 @@
         "packages/ui/angular/src/components/sidebar/sidebar.component.html",
         "packages/ui/react/src/components/sidebar/Sidebar.tsx",
         "packages/ui/solid/src/components/sidebar/Sidebar.tsx",
-        "packages/ui/svelte/src/components/sidebar/Sidebar.svelte",
+        "packages/ui/svelte/src/components/sidebar/SidebarTemplate.svelte",
         "packages/ui/vue/src/components/sidebar/Sidebar.vue",
-        "packages/ui/webc/src/components/sidebar/Sidebar.element.ts"
+        "packages/ui/webc/src/components/sidebar/sidebar.template.ts"
       ],
       "description": "Scrollable content that slides with the panel.",
       "scope": "so-sidebar"
@@ -3041,9 +3041,9 @@
         "packages/ui/angular/src/components/sidebar/item/sidebar-item.component.html",
         "packages/ui/react/src/components/sidebar/item/Item.tsx",
         "packages/ui/solid/src/components/sidebar/item/Item.tsx",
-        "packages/ui/svelte/src/components/sidebar/item/Item.svelte",
+        "packages/ui/svelte/src/components/sidebar/item/SidebarItemTemplate.svelte",
         "packages/ui/vue/src/components/sidebar/item/Item.vue",
-        "packages/ui/webc/src/components/sidebar/item/SidebarItem.element.ts"
+        "packages/ui/webc/src/components/sidebar/item/sidebar-item.template.ts"
       ],
       "description": "Decorative icon retained in the compact sidebar.",
       "scope": "so-sidebar-item"
@@ -3054,9 +3054,9 @@
         "packages/ui/angular/src/components/sidebar/item/sidebar-item.component.html",
         "packages/ui/react/src/components/sidebar/item/Item.tsx",
         "packages/ui/solid/src/components/sidebar/item/Item.tsx",
-        "packages/ui/svelte/src/components/sidebar/item/Item.svelte",
+        "packages/ui/svelte/src/components/sidebar/item/SidebarItemTemplate.svelte",
         "packages/ui/vue/src/components/sidebar/item/Item.vue",
-        "packages/ui/webc/src/components/sidebar/item/SidebarItem.element.ts"
+        "packages/ui/webc/src/components/sidebar/item/sidebar-item.template.ts"
       ],
       "description": "Visible label that remains accessible in the compact sidebar.",
       "scope": "so-sidebar-item"
@@ -3181,12 +3181,12 @@
     {
       "name": "so-splitter__grip",
       "sources": [
-        "packages/ui/angular/src/components/splitter/handle/splitter-handle.component.ts",
+        "packages/ui/angular/src/components/splitter/handle/splitter-handle.component.html",
         "packages/ui/react/src/components/splitter/handle/SplitterHandle.tsx",
         "packages/ui/solid/src/components/splitter/handle/SplitterHandle.tsx",
-        "packages/ui/svelte/src/components/splitter/handle/SplitterHandle.svelte",
+        "packages/ui/svelte/src/components/splitter/handle/SplitterHandleTemplate.svelte",
         "packages/ui/vue/src/components/splitter/handle/SplitterHandle.vue",
-        "packages/ui/webc/src/components/splitter/handle/SplitterHandle.element.ts"
+        "packages/ui/webc/src/components/splitter/handle/splitter-handle.template.ts"
       ],
       "description": "Optional grip centered on a handle with a decorative icon slot.",
       "scope": "so-splitter"

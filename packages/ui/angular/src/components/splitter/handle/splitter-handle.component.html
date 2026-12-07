@@ -1,0 +1,5 @@
+@if (state()['thumbShown']) {
+	<span class="so-splitter__grip" aria-hidden="true">
+		<ng-container [ngTemplateOutlet]="slot('icon')" />
+	</span>
+}

@@ -387,3 +387,31 @@ export { avatarGroupTemplate as ɵavatarGroupTemplate } from './generated/author
 export { TCodeBlockSurface as ɵTCodeBlockSurface } from './generated/code-block.metadata'
 export { setupCodeBlock as ɵsetupCodeBlock } from './components/code-block/setup.component'
 export { codeBlockTemplate as ɵcodeBlockTemplate } from './generated/authoring-templates'
+
+export { TScrollerSurface as ɵTScrollerSurface } from './generated/scroller.metadata'
+export { setupScroller as ɵsetupScroller } from './components/scroller/setup.component'
+export { scrollerTemplate as ɵscrollerTemplate } from './generated/authoring-templates'
+
+export { TSidebarSurface as ɵTSidebarSurface } from './generated/sidebar.metadata'
+export { setupSidebar as ɵsetupSidebar } from './components/sidebar/setup.component'
+export { sidebarTemplate as ɵsidebarTemplate } from './generated/authoring-templates'
+
+export { TSidebarItemSurface as ɵTSidebarItemSurface } from './generated/sidebar-item.metadata'
+export { setupSidebarItem as ɵsetupSidebarItem } from './components/sidebar/item/setup.component'
+export { sidebarItemTemplate as ɵsidebarItemTemplate } from './generated/authoring-templates'
+
+export { TSplitterSurface as ɵTSplitterSurface } from './generated/splitter.metadata'
+export { setupSplitter as ɵsetupSplitter } from './components/splitter/setup.component'
+export { splitterTemplate as ɵsplitterTemplate } from './generated/authoring-templates'
+
+export { TSplitterPanelSurface as ɵTSplitterPanelSurface } from './generated/splitter-panel.metadata'
+export { setupSplitterPanel as ɵsetupSplitterPanel } from './components/splitter/panel/setup.component'
+export { splitterPanelTemplate as ɵsplitterPanelTemplate } from './generated/authoring-templates'
+
+export { TSplitterHandleSurface as ɵTSplitterHandleSurface } from './generated/splitter-handle.metadata'
+export { setupSplitterHandle as ɵsetupSplitterHandle } from './components/splitter/handle/setup.component'
+export { splitterHandleTemplate as ɵsplitterHandleTemplate } from './generated/authoring-templates'
+
+export { TVirtualSurface as ɵTVirtualSurface } from './generated/virtual.metadata'
+export { setupVirtual as ɵsetupVirtual } from './components/virtual/setup.component'
+export { virtualTemplate as ɵvirtualTemplate } from './generated/authoring-templates'

@@ -6,6 +6,7 @@
 import { describe, it, expect, vi } from 'vitest'
 import { act, type ElementType, type ReactElement } from 'react'
 import { TAlertDialog, TButton } from '@soxa-ui/core'
+import { ListBox } from '@soxa-ui/react'
 import { ButtonDescriptor } from '@soxa-ui/setup'
 import {
 	Elevate,
@@ -14,6 +15,7 @@ import {
 	renderCodeBlock,
 	renderNumberInput,
 	renderSlot,
+	renderVirtual,
 	toAriaProps,
 	toRootProps,
 	useComponent,
@@ -23,12 +25,14 @@ import {
 	useSetupButton,
 	useSetupCodeBlock,
 	useSetupNumberInput,
+	useSetupVirtual,
 	type AccordionItemProps,
 	type AccordionProps,
 	type AlertDialogProps,
 	type ButtonProps,
 	type CodeBlockProps,
 	type NumberInputProps,
+	type VirtualProps,
 } from '../src/authoring'
 import { find, mount, nextFrame } from './mount'
 
@@ -251,4 +255,28 @@ it('copies the current code from an authored CodeBlock', async () => {
 		if (clipboard) Object.defineProperty(navigator, 'clipboard', clipboard)
 		else Reflect.deleteProperty(navigator, 'clipboard')
 	}
+})
+
+function AuthoredVirtual(props: VirtualProps): ReactElement {
+	return renderVirtual(useSetupVirtual(props), props)
+}
+
+it('keeps the authored Virtual window active for its projected collection', () => {
+	const items = Array.from({ length: 60 }, (_, index) => ({
+		value: String(index),
+		text: 'Option ' + index,
+	}))
+	const view = (enabled: boolean) => (
+		<AuthoredVirtual enabled={enabled}>
+			<ListBox items={items} />
+		</AuthoredVirtual>
+	)
+	const { root, render } = mount(view(true))
+	const list = root()
+	expect(list.classList.contains('so-list-box')).toBe(true)
+	expect(list.querySelectorAll('.so-list-box-item')).toHaveLength(50)
+
+	render(view(false))
+	expect(root()).toBe(list)
+	expect(list.querySelectorAll('.so-list-box-item')).toHaveLength(60)
 })
