@@ -10,7 +10,18 @@ import type { CalendarItemProps } from './base.component'
  * псевдоэлементом ячейки — своего узла у неё нет.
  */
 export function CalendarItem(props: CalendarItemProps): JSX.Element {
-	const binding = setupCalendarItem(props)
+	return renderCalendarItem(setupCalendarItem(props), props)
+}
+
+export type TCalendarItemBinding = Pick<
+	ReturnType<typeof setupCalendarItem>,
+	'ref' | 'forwardProps' | 'state'
+>
+
+export function renderCalendarItem(
+	binding: TCalendarItemBinding,
+	props: CalendarItemProps,
+): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

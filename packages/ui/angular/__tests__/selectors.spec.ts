@@ -91,7 +91,9 @@ describe('селекторы компонентов и директив', () => 
 	 * сам, а голый атрибут даёт потребителю писать компонент на любом теге.
 	 */
 	it('у компонента с тегом в селекторе — и голый атрибут того же имени', () => {
-		for (const { selector } of components) {
+		for (const { name, selector } of components) {
+			// Angular compiler bridges retain the selectors of their internal templates.
+			if (name.startsWith('ɵ')) continue
 			const parts = partsOf(selector)
 			const tagged = /^[a-z]+\[(so-[a-z-]+)\]$/.exec(parts[0])
 

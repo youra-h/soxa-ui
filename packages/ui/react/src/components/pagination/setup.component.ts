@@ -1,12 +1,18 @@
+import type { TPaginationCollectionFacade } from '@soxa-ui/core'
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	PaginationCollectionDescriptor,
 	PaginationDescriptor,
 	TCollectionExtension,
 } from '@soxa-ui/setup'
-import { useAdapter, useAdapterContext, useCollectionAdapter } from '../../adapter'
+import { useAdapter, useAdapterContext, useClickAction, useCollectionAdapter } from '../../adapter'
 import type { PaginationProps } from './base.component'
 
-export function useSetupPagination(props: PaginationProps) {
+export function useSetupPagination(
+	props: PaginationProps,
+	options?: ICollectionAdapterSetupOptions<TPaginationCollectionFacade>,
+) {
 	const {
 		contexts: [adapter, collectionAdapter],
 		layer,
@@ -22,11 +28,15 @@ export function useSetupPagination(props: PaginationProps) {
 			{ bundle: adapter.bundle },
 		).use(TCollectionExtension, { elevator })
 
+		installCollectionAdapterExtensions(collectionAdapter, elevator, options)
+
 		return [adapter, collectionAdapter] as const
 	})
 
-	return {
-		...useCollectionAdapter(useAdapter(adapter, props), collectionAdapter, props),
-		layer,
-	}
+	const owner = useAdapter(adapter, props)
+	const binding = useCollectionAdapter(owner, collectionAdapter, props)
+	const prev = useClickAction(() => owner.ctrl.prev())
+	const next = useClickAction(() => owner.ctrl.next())
+
+	return { ...binding, layer, prev, next }
 }

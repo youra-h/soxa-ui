@@ -1,4 +1,6 @@
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	CalendarCollectionDescriptor,
 	CalendarDescriptor,
 	TCollectionExtension,
@@ -18,6 +20,7 @@ export function setupCalendar(
 	ctrl: ICalendar | undefined,
 	props: object,
 	engine: ICalendarProps['engine'],
+	options?: ICollectionAdapterSetupOptions<TCalendarCollectionFacade>,
 ): TBinding<ICalendar, TCalendarCollectionFacade> {
 	const adapter = createAngularAdapterContext(CalendarDescriptor(), { ctrl, props })
 	const owner = useAdapter(adapter)
@@ -27,6 +30,8 @@ export function setupCalendar(
 		{ props, options: { owner: adapter.instance, engine } },
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator: AngularElevatorFactory })
+
+	installCollectionAdapterExtensions(collectionAdapter, AngularElevatorFactory, options)
 
 	return joinBindings(owner, useCollectionAdapter(collectionAdapter))
 }

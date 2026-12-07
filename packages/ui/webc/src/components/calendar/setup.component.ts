@@ -1,4 +1,6 @@
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	CalendarCollectionDescriptor,
 	CalendarDescriptor,
 	TCollectionExtension,
@@ -18,15 +20,19 @@ export function setupCalendar(
 	ctrl: ICalendar | undefined,
 	props: Record<string, unknown>,
 	onUpdate: TUpdateListener,
+	options?: ICollectionAdapterSetupOptions<TCalendarCollectionFacade>,
 ): TBinding<ICalendar, TCalendarCollectionFacade> {
 	const adapter = createWebcAdapterContext(host, CalendarDescriptor(), { ctrl, props })
 
+	const elevator = createWebcElevator(host)
 	const collectionAdapter = createWebcAdapterContext(
 		host,
 		CalendarCollectionDescriptor(),
 		{ props, options: { owner: adapter.instance, engine: props['engine'] } },
 		{ bundle: adapter.bundle },
-	).use(TCollectionExtension, { elevator: createWebcElevator(host) })
+	).use(TCollectionExtension, { elevator })
+
+	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 	const facade = useCollectionAdapter(collectionAdapter, host, onUpdate)
 	const owner = useAdapter(adapter, host, onUpdate)

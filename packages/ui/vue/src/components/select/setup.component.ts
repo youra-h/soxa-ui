@@ -48,23 +48,19 @@ export function useSetupSelect(
 		props,
 	}).use(TFieldControlExtension, { elevator: VueElevatorFactory })
 
-	// Выходы плагинов — третьим аргументом: шаблон раскладывает
-	// `dismiss_ownerAttribute` спредом на телепортированную панель
+	// Pass plugin outputs so the template can mark the teleported panel for dismissal.
 
 	const collectionAdapter = createVueAdapterContext(
 		SelectCollectionDescriptor(),
 		{
 			props,
-			// Готовая коллекция снаружи. Дали — фасад работает на ней и своей
-			// не создаёт, лишь доложит недостающие расширения в неё же.
-			// Не дали — соберёт свою. Развилка в `completeEngine`
+			// completeEngine fills in missing extensions on a supplied engine or creates an engine.
 			options: { owner: adapter.instance, engine: props.engine },
 		},
 		{ bundle: adapter.bundle },
 	)
 		.use(TCollectionExtension, { elevator: VueElevatorFactory })
-		// Окно обёртки `Virtual` над Select: список панели рисует только
-		// видимые опции. Подхват при сборке, снятие — с уничтожением
+		// The Virtual wrapper supplies its window for the lifetime of the collection.
 		.use(TVirtualCollectionExtension, { elevator: VueElevatorFactory })
 
 	installCollectionAdapterExtensions(collectionAdapter, VueElevatorFactory, options)
@@ -73,11 +69,7 @@ export function useSetupSelect(
 	const refs = useAdapter(adapter, props, emit)
 
 	return extendBinding(joinBindings(refs, refsCollection), {
-		/**
-		 * Экземпляр `TInput`, которым владеет Select. Не проп (не меняется
-		 * за время жизни компонента), поэтому отдаём инстансом —
-		 * `<Input :ctrl="field">` берёт его целиком.
-		 */
+		/** The Select owns this input model for its lifetime. Input receives it via ctrl. */
 		field: adapter.instance.field,
 		arrowIconTag: roleIcon('arrowDown'),
 		...useSplitAttrs(),

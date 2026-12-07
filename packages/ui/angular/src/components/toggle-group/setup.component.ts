@@ -1,4 +1,6 @@
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	ToggleGroupCollectionDescriptor,
 	ToggleGroupDescriptor,
 	TCollectionExtension,
@@ -17,6 +19,7 @@ export function setupToggleGroup(
 	ctrl: IToggleGroup | undefined,
 	props: object,
 	engine: IToggleGroupProps['engine'],
+	options?: ICollectionAdapterSetupOptions<TToggleGroupCollectionFacade>,
 ): TBinding<IToggleGroup, TToggleGroupCollectionFacade> {
 	const adapter = createAngularAdapterContext(ToggleGroupDescriptor(), { ctrl, props })
 	const owner = useAdapter(adapter)
@@ -26,6 +29,8 @@ export function setupToggleGroup(
 		{ props, options: { owner: adapter.instance, engine } },
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator: AngularElevatorFactory })
+
+	installCollectionAdapterExtensions(collectionAdapter, AngularElevatorFactory, options)
 
 	return joinBindings(owner, useCollectionAdapter(collectionAdapter))
 }

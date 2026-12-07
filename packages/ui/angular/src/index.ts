@@ -209,6 +209,20 @@ export { setupMenuRadioGroup as ɵsetupMenuRadioGroup } from './components/menu/
 export { setupMenuSeparator as ɵsetupMenuSeparator } from './components/menu/separator/setup.component'
 export { setupTags as ɵsetupTags } from './components/tags/setup.component'
 export { setupTagsItem as ɵsetupTagsItem } from './components/tags/item/setup.component'
+export { TBreadcrumbsSurface as ɵTBreadcrumbsSurface } from './generated/breadcrumbs.metadata'
+export { setupBreadcrumbs as ɵsetupBreadcrumbs } from './components/breadcrumbs/setup.component'
+export { TBreadcrumbsItemSurface as ɵTBreadcrumbsItemSurface } from './generated/breadcrumbs-item.metadata'
+export { setupBreadcrumbsItem as ɵsetupBreadcrumbsItem } from './components/breadcrumbs/item/setup.component'
+export { TCalendarSurface as ɵTCalendarSurface } from './generated/calendar.metadata'
+export { setupCalendar as ɵsetupCalendar } from './components/calendar/setup.component'
+export { TCalendarItemSurface as ɵTCalendarItemSurface } from './generated/calendar-item.metadata'
+export { setupCalendarItem as ɵsetupCalendarItem } from './components/calendar/item/setup.component'
+export { TPaginationSurface as ɵTPaginationSurface } from './generated/pagination.metadata'
+export { setupPagination as ɵsetupPagination } from './components/pagination/setup.component'
+export { TToggleGroupSurface as ɵTToggleGroupSurface } from './generated/toggle-group.metadata'
+export { setupToggleGroup as ɵsetupToggleGroup } from './components/toggle-group/setup.component'
+export { TToggleGroupItemSurface as ɵTToggleGroupItemSurface } from './generated/toggle-group-item.metadata'
+export { setupToggleGroupItem as ɵsetupToggleGroupItem } from './components/toggle-group/item/setup.component'
 export { setupRadioGroup as ɵsetupRadioGroup } from './components/radio-group/setup.component'
 export { setupRadioGroupItem as ɵsetupRadioGroupItem } from './components/radio-group/item/setup.component'
 export { setupSelect as ɵsetupSelect } from './components/select/setup.component'
@@ -254,6 +268,13 @@ export {
 	tagsTemplate as ɵtagsTemplate,
 	tagsItemTemplate as ɵtagsItemTemplate,
 	radioGroupTemplate as ɵradioGroupTemplate,
+	breadcrumbsTemplate as ɵbreadcrumbsTemplate,
+	breadcrumbsItemTemplate as ɵbreadcrumbsItemTemplate,
+	calendarTemplate as ɵcalendarTemplate,
+	calendarItemTemplate as ɵcalendarItemTemplate,
+	paginationTemplate as ɵpaginationTemplate,
+	toggleGroupTemplate as ɵtoggleGroupTemplate,
+	toggleGroupItemTemplate as ɵtoggleGroupItemTemplate,
 	radioGroupItemTemplate as ɵradioGroupItemTemplate,
 	selectTemplate as ɵselectTemplate,
 	selectItemTemplate as ɵselectItemTemplate,
@@ -265,3 +286,9 @@ export {
 	accordionTemplate as ɵaccordionTemplate,
 	accordionItemTemplate as ɵaccordionItemTemplate,
 } from './generated/authoring-templates'
+
+export { breadcrumbsItemTemplateImports as ɵbreadcrumbsItemTemplateImports } from './components/breadcrumbs/item/breadcrumbs-item.component'
+
+export { paginationTemplateImports as ɵpaginationTemplateImports } from './components/pagination/pagination.component'
+export { TBreadcrumbsOverflowItemComponent as ɵTBreadcrumbsOverflowItemComponent } from './components/breadcrumbs/overflow-item'
+export { TPaginationItemComponent as ɵTPaginationItemComponent } from './components/pagination/item'

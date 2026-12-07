@@ -13,6 +13,11 @@ import {
 } from '../../../adapter'
 import type { ToggleGroupItemProps } from './base.component'
 
+export type TToggleGroupItemBinding = Pick<
+	ReturnType<typeof setupToggleGroupItem>,
+	'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupToggleGroupItem(
 	getProps: () => ToggleGroupItemProps,
 	mountId: string,
