@@ -5,8 +5,18 @@ import { useSetupBreadcrumbs } from './setup.component'
 import type { BreadcrumbsProps } from './base.component'
 
 export function Breadcrumbs(props: BreadcrumbsProps): ReactElement | null {
-	const { ref, forwardProps, state, layer } = useSetupBreadcrumbs(props)
+	return renderBreadcrumbs(useSetupBreadcrumbs(props), props)
+}
 
+export type TBreadcrumbsBinding = Pick<
+	ReturnType<typeof useSetupBreadcrumbs>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderBreadcrumbs(
+	{ ref, forwardProps, state, layer }: TBreadcrumbsBinding,
+	props: BreadcrumbsProps,
+): ReactElement | null {
 	if (!state.rendered) return null
 
 	const Tag = state.tag as ElementType

@@ -158,5 +158,34 @@
       "0789539d1d256ce955dc1d88c1c9568cc92fd798b2f100d94ce7c7b7f5dff58c",
       "ca78ec6b6ccdc71f2cc42f41c12fcad3f9a6d40eff14d60c90aaa05a911a840f"
     ]
+  },
+  {
+    "id": "authoring-additional-collection-options",
+    "baseline": "a9f38b4769a1eeee7993add7d09556c1aa6527903c1a87d4b2260a7bccf121dd",
+    "impact": "compatible",
+    "reason": "Calendar, Pagination and ToggleGroup add an optional final adapter-extension options argument. The existing parameters and return types are unchanged. Where the facade is imported by name, it resolves to the same core type.",
+    "guide": "docs/upgrade/authoring-layers.md",
+    "changes": [
+      "a4b77476c9e3676d6a389c795f5c16ed609f28b38757ded7cfd90100a746683f",
+      "43fcf142cfe9cdaf5071bc0c893c90560694ecaa2877a8cda17b5bdb39d10958",
+      "4eff5da6d9d53f5d8c1f92430d12bce6f381488e7ac12a86804f51fb10ecae77",
+      "33ceb579b02c821f05861d5a038c3db7d3e2b4c2e71a2bd5a8e4fd1ff8e0b49c",
+      "121de063d5fe18b2363cd5849a425383d9381c5adb3e2fd3f18759a196109ea9",
+      "29b24b700bc2e6d7ec828299be6548f0109d816e06e8a1a618041dcf7f46cc8f",
+      "7e70547456c298460c20dc0ac5f665f085930e0014b78b723ca52f5047573f65",
+      "822092c3bc4c41b3a37c7b9b485db4ca235bfbeb85bf7b2c5ef3b81d702d3526",
+      "a384fbc554e42c2d7cb2767ab84b115909d0246b332443c398b9d5b59cd7db64"
+    ]
+  },
+  {
+    "id": "authoring-angular-internal-template-dependencies",
+    "baseline": "a9f38b4769a1eeee7993add7d09556c1aa6527903c1a87d4b2260a7bccf121dd",
+    "impact": "compatible",
+    "reason": "The internal Breadcrumbs overflow dependency adds one declaration import apiece for MenuCollectionItemDescriptor and MenuItemDescriptor. Their import source and type-only status are unchanged.",
+    "guide": "docs/upgrade/authoring-layers.md",
+    "changes": [
+      "9d949e7823f93bc8418cc61405ef3708ee6566fa3472927a467174d914650489",
+      "fcf13ec179c34d289c24a58ee99c111efa5ab5b44619dfc9010fbaa2c63f7941"
+    ]
   }
 ]

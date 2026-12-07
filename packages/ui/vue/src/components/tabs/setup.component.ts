@@ -31,9 +31,7 @@ export function useSetupTabs(
 		TabsCollectionDescriptor(),
 		{
 			props,
-			// Готовая коллекция снаружи. Дали — фасад работает на ней и своей
-			// не создаёт, лишь доложит недостающие расширения в неё же.
-			// Не дали — соберёт свою. Развилка в `completeEngine`
+			// completeEngine fills in missing extensions on a supplied engine or creates an engine.
 			options: { owner: adapter.instance, engine: props.engine },
 		},
 		{ bundle: adapter.bundle },

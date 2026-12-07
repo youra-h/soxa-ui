@@ -1,4 +1,6 @@
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	TCollectionExtension,
 	BreadcrumbsCollectionDescriptor,
 	BreadcrumbsDescriptor,
@@ -18,6 +20,7 @@ export function setupBreadcrumbs(
 	ctrl: IBreadcrumbs | undefined,
 	props: object,
 	engine: IBreadcrumbsProps['engine'],
+	options?: ICollectionAdapterSetupOptions<TBreadcrumbsCollectionFacade>,
 ): TBinding<IBreadcrumbs, TBreadcrumbsCollectionFacade> {
 	const adapter = createAngularAdapterContext(BreadcrumbsDescriptor(), { ctrl, props })
 	const owner = useAdapter(adapter)
@@ -30,6 +33,8 @@ export function setupBreadcrumbs(
 		},
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator: AngularElevatorFactory })
+
+	installCollectionAdapterExtensions(collectionAdapter, AngularElevatorFactory, options)
 
 	const collectionBinding = useCollectionAdapter(collectionAdapter)
 

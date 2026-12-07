@@ -418,3 +418,78 @@ export { Drawer as DrawerTemplate } from './components/drawer'
 export type TBinding<C extends IComponentContract, TProps> = TAdapterBinding<C, TProps>
 export type TClosedComponent<TComponent extends new (...args: any[]) => ComponentPublicInstance> =
 	TAdapterClosedComponent<TComponent>
+
+export {
+	default as BaseBreadcrumbs,
+	propsBreadcrumbs,
+	emitsBreadcrumbs,
+	type BreadcrumbsProps,
+} from './components/breadcrumbs/base.component'
+export {
+	default as SetupBreadcrumbs,
+	useSetupBreadcrumbs,
+} from './components/breadcrumbs/setup.component'
+export { Breadcrumbs as BreadcrumbsTemplate } from './components/breadcrumbs'
+export {
+	default as BaseBreadcrumbsItem,
+	propsBreadcrumbsItem,
+	emitsBreadcrumbsItem,
+	type BreadcrumbsItemProps,
+} from './components/breadcrumbs/item/base.component'
+export {
+	default as SetupBreadcrumbsItem,
+	useSetupBreadcrumbsItem,
+} from './components/breadcrumbs/item/setup.component'
+export { BreadcrumbsItem as BreadcrumbsItemTemplate } from './components/breadcrumbs/item'
+export {
+	default as BaseCalendar,
+	propsCalendar,
+	emitsCalendar,
+	type CalendarProps,
+} from './components/calendar/base.component'
+export { default as SetupCalendar, useSetupCalendar } from './components/calendar/setup.component'
+export { Calendar as CalendarTemplate } from './components/calendar'
+export {
+	default as BaseCalendarItem,
+	propsCalendarItem,
+	emitsCalendarItem,
+	type CalendarItemProps,
+} from './components/calendar/item/base.component'
+export {
+	default as SetupCalendarItem,
+	useSetupCalendarItem,
+} from './components/calendar/item/setup.component'
+export { CalendarItem as CalendarItemTemplate } from './components/calendar/item'
+export {
+	default as BasePagination,
+	propsPagination,
+	emitsPagination,
+	type PaginationProps,
+} from './components/pagination/base.component'
+export {
+	default as SetupPagination,
+	useSetupPagination,
+} from './components/pagination/setup.component'
+export { Pagination as PaginationTemplate } from './components/pagination'
+export {
+	default as BaseToggleGroup,
+	propsToggleGroup,
+	emitsToggleGroup,
+	type ToggleGroupProps,
+} from './components/toggle-group/base.component'
+export {
+	default as SetupToggleGroup,
+	useSetupToggleGroup,
+} from './components/toggle-group/setup.component'
+export { ToggleGroup as ToggleGroupTemplate } from './components/toggle-group'
+export {
+	default as BaseToggleGroupItem,
+	propsToggleGroupItem,
+	emitsToggleGroupItem,
+	type ToggleGroupItemProps,
+} from './components/toggle-group/item/base.component'
+export {
+	default as SetupToggleGroupItem,
+	useSetupToggleGroupItem,
+} from './components/toggle-group/item/setup.component'
+export { ToggleGroupItem as ToggleGroupItemTemplate } from './components/toggle-group/item'

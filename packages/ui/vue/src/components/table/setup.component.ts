@@ -50,16 +50,13 @@ export function useSetupTable(
 		TableCollectionDescriptor(),
 		{
 			props,
-			// Готовая коллекция снаружи. Дали — фасад работает на ней и своей
-			// не создаёт, лишь доложит недостающие расширения в неё же.
-			// Не дали — соберёт свою. Развилка в `completeEngine`
+			// completeEngine fills in missing extensions on a supplied engine or creates an engine.
 			options: { owner: adapter.instance, engine: props.engine },
 		},
 		{ bundle: adapter.bundle },
 	)
 		.use(TCollectionExtension, { elevator: VueElevatorFactory })
-		// Окно обёртки `Virtual` над таблицей: подхват при сборке, снятие — с
-		// уничтожением
+		// The Virtual wrapper supplies its window for the lifetime of the collection.
 		.use(TVirtualCollectionExtension, { elevator: VueElevatorFactory })
 
 	installCollectionAdapterExtensions(collectionAdapter, VueElevatorFactory, options)
@@ -69,12 +66,7 @@ export function useSetupTable(
 
 	return extendBinding(joinBindings(refs, refsCollection), {
 		...useSplitAttrs(),
-		/**
-		 * Чекбокс «выбрать все» — экземпляр, который держит таблица. Не проп
-		 * (не меняется за время жизни компонента), поэтому отдаём инстансом,
-		 * как `field` у Select, — `<CheckBox :ctrl="selectAll">` берёт его
-		 * целиком.
-		 */
+		/** Table keeps this select-all model for its lifetime. CheckBox receives it via ctrl. */
 		selectAll: collectionAdapter.instance.selectAll,
 	})
 }
