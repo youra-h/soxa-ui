@@ -7,6 +7,11 @@ import {
 } from '../../adapter'
 import type { DatePickerProps } from './base.component'
 
+export type TDatePickerBinding = Pick<
+	ReturnType<typeof setupDatePicker>,
+	'state' | 'forwardProps' | 'attachElement' | 'ctrl' | 'rootElement'
+>
+
 export function setupDatePicker(
 	getProps: () => DatePickerProps,
 	mountId: string,

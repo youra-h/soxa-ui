@@ -1,12 +1,5 @@
 import type { ReactElement, ReactNode } from 'react'
-import {
-	Elevate,
-	renderSlot,
-	roleIcon,
-	toAriaProps,
-	toRootProps,
-	useClickAction,
-} from '../../adapter'
+import { Elevate, renderSlot, roleIcon, toAriaProps, toRootProps } from '../../adapter'
 import { Button } from '../button'
 import { Calendar } from '../calendar'
 import { DateInput } from '../date-input'
@@ -25,18 +18,40 @@ const CalendarMark = roleIcon('calendar')
  * инстанс и `key`».
  */
 export function DatePicker(props: DatePickerProps): ReactElement | null {
-	const { ctrl, ref, forwardProps, state, layer, rootElement, calendar, engine } =
-		useSetupDatePicker(props)
-	const clearValue = useClickAction((event) => {
-		// Stopped at the button: the root of a select-only Select would open the panel
-		event.stopPropagation()
-		ctrl.clear()
-	})
-	const cancel = useClickAction(() => {
-		ctrl.open = false
-	})
-	const confirm = useClickAction(() => ctrl.confirm())
+	return renderDatePicker(useSetupDatePicker(props), props)
+}
 
+export type TDatePickerBinding = Pick<
+	ReturnType<typeof useSetupDatePicker>,
+	| 'ctrl'
+	| 'ref'
+	| 'forwardProps'
+	| 'state'
+	| 'layer'
+	| 'rootElement'
+	| 'calendar'
+	| 'engine'
+	| 'clearValue'
+	| 'cancel'
+	| 'confirm'
+>
+
+export function renderDatePicker(
+	{
+		ctrl,
+		ref,
+		forwardProps,
+		state,
+		layer,
+		rootElement,
+		calendar,
+		engine,
+		clearValue,
+		cancel,
+		confirm,
+	}: TDatePickerBinding,
+	props: DatePickerProps,
+): ReactElement | null {
 	const {
 		rendered,
 		id,

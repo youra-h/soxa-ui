@@ -13,7 +13,7 @@ import { TDateInputComponent } from '../date-input'
 import { TFrameComponent } from '../frame'
 import { TIconComponent } from '../icon'
 import { TDatePickerSurface } from '../../generated/date-picker.metadata'
-import { setupDatePicker } from './setup.component'
+import { datePickerRootSpec, setupDatePicker } from './setup.component'
 
 /**
  * Поле даты и календарь в панели, как Select — поле и список (APG, Date Picker Dialog).
@@ -38,7 +38,7 @@ import { setupDatePicker } from './setup.component'
 })
 export class TDatePickerComponent extends TDatePickerSurface<IDatePicker> {
 	constructor() {
-		super(setupDatePicker, { strategy: 'host', aria: 'rootAria', id: 'id' })
+		super(setupDatePicker, datePickerRootSpec)
 	}
 
 	/** Очистка — командой DatePicker'а; клик не всплывает, как `@click.stop` у Vue. */

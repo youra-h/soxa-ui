@@ -113,6 +113,12 @@ export {
 	ɵsetupAccordion as setupAccordion,
 	ɵTAccordionItemSurface as TAccordionItemSurface,
 	ɵsetupAccordionItem as setupAccordionItem,
+	ɵTAlertDialogSurface as TAlertDialogSurface,
+	ɵsetupAlertDialog as setupAlertDialog,
+	ɵTDatePickerSurface as TDatePickerSurface,
+	ɵsetupDatePicker as setupDatePicker,
+	ɵTGuideSurface as TGuideSurface,
+	ɵsetupGuide as setupGuide,
 	ɵTStepperSurface as TStepperSurface,
 	ɵsetupStepper as setupStepper,
 	ɵTStepperItemSurface as TStepperItemSurface,
@@ -182,6 +188,9 @@ export {
 	ɵtableRowTemplate as tableRowTemplate,
 	ɵaccordionTemplate as accordionTemplate,
 	ɵaccordionItemTemplate as accordionItemTemplate,
+	ɵalertDialogTemplate as alertDialogTemplate,
+	ɵdatePickerTemplate as datePickerTemplate,
+	ɵguideTemplate as guideTemplate,
 	ɵstepperTemplate as stepperTemplate,
 	ɵstepperItemTemplate as stepperItemTemplate,
 	ɵstepperContentTemplate as stepperContentTemplate,
@@ -206,3 +215,8 @@ export {
 	ɵtoastsTemplateImports as toastsTemplateImports,
 } from '@soxa-ui/angular'
 export { ɵTTreeItemComponent, ɵtreeTemplateImports as treeTemplateImports } from '@soxa-ui/angular'
+export { ɵalertDialogRootSpec as alertDialogRootSpec } from '@soxa-ui/angular'
+export { ɵdatePickerRootSpec as datePickerRootSpec } from '@soxa-ui/angular'
+export { ɵguideRootSpec as guideRootSpec } from '@soxa-ui/angular'
+
+export { ɵBackdropDirective as BackdropDirective } from '@soxa-ui/angular'

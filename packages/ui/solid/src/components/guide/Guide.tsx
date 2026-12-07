@@ -10,7 +10,15 @@ import type { GuideProps } from './base.component'
 const CLOSE = roleIcon('close')
 
 export function Guide(props: GuideProps): JSX.Element {
-	const binding = setupGuide(props)
+	return renderGuide(setupGuide(props))
+}
+
+export type TGuideBinding = Pick<
+	ReturnType<typeof setupGuide>,
+	'ref' | 'forwardProps' | 'state' | 'ctrl'
+>
+
+export function renderGuide(binding: TGuideBinding): JSX.Element {
 	const { state, ctrl } = binding
 	const root = createRootProps(() => ({
 		state,

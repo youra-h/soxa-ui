@@ -5,7 +5,7 @@ import { BackdropDirective } from '../../adapter/backdrop/backdrop.directive'
 import { TGuideSurface } from '../../generated/guide.metadata'
 import { TButtonComponent } from '../button'
 import { TIconComponent } from '../icon'
-import { setupGuide } from './setup.component'
+import { guideRootSpec, setupGuide } from './setup.component'
 
 @Component({
 	selector: 'div[so-guide], [so-guide]',
@@ -16,6 +16,6 @@ import { setupGuide } from './setup.component'
 })
 export class TGuideComponent extends TGuideSurface<IGuide> {
 	constructor() {
-		super(setupGuide, { strategy: 'host', teleport: { target: 'target', companion: true } })
+		super(setupGuide, guideRootSpec)
 	}
 }

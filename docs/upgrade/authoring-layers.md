@@ -5,7 +5,7 @@
 Authors reusing Button, Input, Textarea, CheckBox, Switch, ToggleButton, Badge,
 Icon, Tabs, ListBox, Menu, Tags, RadioGroup, Select, Table, Frame, Popover,
 Tooltip, Dialog, Drawer, Accordion, Breadcrumbs, Calendar, Pagination, ToggleGroup,
-Stepper, Toasts, Tree and their public compound parts through
+Stepper, Toasts, Tree, AlertDialog, DatePicker, Guide and their public compound parts through
 adapter `/authoring` entries. Existing applications using ready components need
 no migration.
 
@@ -28,6 +28,11 @@ surfaces, setup functions and literal HTML constants for the author's
 its root spec and collection elevator provider, as in the original component.
 The generator derives the constants from the existing HTML files; there is no
 second handwritten template.
+
+Angular and Web Components provide `alertDialogRootSpec`,
+`datePickerRootSpec` and `guideRootSpec` so authored overlays can keep the
+ready component host, teleport and companion configuration. Angular authors
+can import `BackdropDirective` from the same authoring entry.
 
 For Angular `Breadcrumbs.Item` and `Pagination`, spread
 `breadcrumbsItemTemplateImports` or `paginationTemplateImports` into the
