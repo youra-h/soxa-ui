@@ -5,11 +5,17 @@ import type { TEmits, TProps, UseProps } from '../../types/common'
 
 export type TreeProps = UseProps<typeof TreeDescriptor, TTree>
 
+export const emitsTree = [
+	...useEmits(TreeDescriptor()),
+	...useEmits(TreeCollectionDescriptor()),
+] as TEmits
+export const propsTree = {
+	...(useProps(TreeDescriptor()) as TProps),
+	...(useProps(TreeCollectionDescriptor()) as TProps),
+}
+
 export default {
 	name: 'BaseTree',
-	emits: [...useEmits(TreeDescriptor()), ...useEmits(TreeCollectionDescriptor())] as TEmits,
-	props: {
-		...(useProps(TreeDescriptor()) as TProps),
-		...(useProps(TreeCollectionDescriptor()) as TProps),
-	},
+	emits: emitsTree,
+	props: propsTree,
 }

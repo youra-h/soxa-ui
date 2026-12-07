@@ -6,13 +6,15 @@ import { TToastsItemComponent } from './item'
 import { TToastsSurface } from '../../generated/toasts.metadata'
 import { setupToasts } from './setup.component'
 
+export const toastsTemplateImports = [TToastsItemComponent] as const
+
 /**
  * Менеджер тостов вокруг приложения: хост — обёртка без коробки, корень — регион в слое.
  * AGENTS.md (Angular), «Корень внутри обёртки в слое — регион тостов».
  */
 @Component({
 	selector: 'div[so-toasts], [so-toasts]',
-	imports: [NgTemplateOutlet, SlotDirective, TToastsItemComponent],
+	imports: [NgTemplateOutlet, SlotDirective, ...toastsTemplateImports],
 	providers: [provideElevator()],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	templateUrl: './toasts.component.html',

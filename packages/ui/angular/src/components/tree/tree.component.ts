@@ -6,9 +6,11 @@ import { TTreeSurface } from '../../generated/tree.metadata'
 import { TTreeItemComponent } from './item'
 import { setupTree } from './setup.component'
 
+export const treeTemplateImports = [TTreeItemComponent] as const
+
 @Component({
 	selector: '[so-tree]',
-	imports: [NgTemplateOutlet, TTreeItemComponent],
+	imports: [NgTemplateOutlet, ...treeTemplateImports],
 	providers: [provideElevator()],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	templateUrl: './tree.component.html',

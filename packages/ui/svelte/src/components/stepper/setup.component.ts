@@ -1,4 +1,7 @@
+import type { TStepperCollectionFacade } from '@soxa-ui/core'
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	TCollectionExtension,
 	StepperCollectionDescriptor,
 	StepperDescriptor,
@@ -13,10 +16,16 @@ import {
 } from '../../adapter'
 import type { StepperProps } from './base.component'
 
+export type TStepperBinding = Pick<
+	ReturnType<typeof setupStepper>,
+	'state' | 'forwardProps' | 'attachElement' | 'next' | 'previous'
+>
+
 export function setupStepper(
 	getProps: () => StepperProps,
 	mountId: string,
 	receive: TRootReceiver,
+	options?: ICollectionAdapterSetupOptions<TStepperCollectionFacade>,
 ) {
 	const elevator = useElevator()
 	const props = getProps()
@@ -36,6 +45,8 @@ export function setupStepper(
 		},
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator })
+
+	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 	const collectionBinding = useCollectionAdapter(collectionAdapter, getProps)
 	const owner = useAdapter(adapter, getProps, receive)

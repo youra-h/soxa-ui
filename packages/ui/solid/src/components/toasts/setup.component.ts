@@ -1,4 +1,7 @@
+import type { TToastsCollectionFacade } from '@soxa-ui/core'
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	TCollectionExtension,
 	TToastsApiExtension,
 	ToastsCollectionDescriptor,
@@ -13,7 +16,10 @@ import {
 } from '../../adapter'
 import type { ToastsProps } from './base.component'
 
-export function setupToasts(props: ToastsProps) {
+export function setupToasts(
+	props: ToastsProps,
+	options?: ICollectionAdapterSetupOptions<TToastsCollectionFacade>,
+) {
 	const { elevator, layer } = useElevator()
 	const adapter = createSolidAdapterContext(ToastsDescriptor(), { ctrl: props.ctrl, props })
 
@@ -27,6 +33,8 @@ export function setupToasts(props: ToastsProps) {
 	)
 		.use(TCollectionExtension, { elevator })
 		.use(TToastsApiExtension, { elevator })
+
+	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 	const collectionBinding = useCollectionAdapter(collectionAdapter, props)
 	const owner = useAdapter(adapter, props)
