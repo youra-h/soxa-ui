@@ -16,8 +16,18 @@ const Star = roleIcon('star')
 
 /** Rating — оценка звёздами: docs/agents/patterns.md, «Готовые паттерны». */
 export function Rating(props: RatingProps): ReactElement | null {
-	const { ref, forwardProps, state, layer } = useSetupRating(props)
+	return renderRating(useSetupRating(props), props)
+}
 
+export type TRatingBinding = Pick<
+	ReturnType<typeof useSetupRating>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderRating(
+	{ ref, forwardProps, state, layer }: TRatingBinding,
+	props: RatingProps,
+): ReactElement | null {
 	const { rendered, tag, attrs, aria, dataset, stars, max, step, value, id, name, disabled } =
 		state
 

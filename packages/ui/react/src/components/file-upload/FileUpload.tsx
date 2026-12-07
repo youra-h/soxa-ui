@@ -9,8 +9,18 @@ import type { FileUploadProps } from './base.component'
 const CLOSE = roleIcon('close')
 
 export function FileUpload(props: FileUploadProps): ReactElement | null {
-	const { ref, forwardProps, state } = useSetupFileUpload(props)
+	return renderFileUpload(useSetupFileUpload(props), props)
+}
 
+export type TFileUploadBinding = Pick<
+	ReturnType<typeof useSetupFileUpload>,
+	'ref' | 'forwardProps' | 'state'
+>
+
+export function renderFileUpload(
+	{ ref, forwardProps, state }: TFileUploadBinding,
+	props: FileUploadProps,
+): ReactElement | null {
 	if (!state.rendered) return null
 
 	const Tag = state.tag as ElementType

@@ -11,6 +11,7 @@ import {
 	Elevate,
 	renderAlertDialog,
 	renderButton,
+	renderNumberInput,
 	renderSlot,
 	toAriaProps,
 	toRootProps,
@@ -19,10 +20,12 @@ import {
 	useSetupAccordionItem,
 	useSetupAlertDialog,
 	useSetupButton,
+	useSetupNumberInput,
 	type AccordionItemProps,
 	type AccordionProps,
 	type AlertDialogProps,
 	type ButtonProps,
+	type NumberInputProps,
 } from '../src/authoring'
 import { find, mount, nextFrame } from './mount'
 
@@ -186,4 +189,40 @@ it('reuses the AlertDialog presentation with live props, focus and a confirm act
 	expect(ctrl.visible).toBe(false)
 	await nextFrame()
 	expect(document.activeElement).toBe(origin)
+})
+
+function AuthoredNumberInput(props: NumberInputProps): ReactElement | null {
+	return renderNumberInput(useSetupNumberInput(props), props)
+}
+
+it('keeps the form value and native control attributes in an authored NumberInput', async () => {
+	const view = (value: number, disabled = false) => (
+		<form>
+			<AuthoredNumberInput
+				value={value}
+				name="quantity"
+				placeholder="Quantity"
+				disabled={disabled}
+			/>
+		</form>
+	)
+	const { root, render } = mount(view(12))
+	await nextFrame()
+	const form = root()
+	if (!(form instanceof HTMLFormElement)) throw new Error('Expected the form root')
+	const field = find(form, 'input.so-number-input__input', HTMLInputElement)
+
+	expect(field.placeholder).toBe('Quantity')
+	expect(field.name).toBe('')
+	expect(field.value).toBe('12')
+	expect(new FormData(form).get('quantity')).toBe('12')
+
+	render(view(8))
+	expect(find(form, 'input.so-number-input__input', HTMLInputElement)).toBe(field)
+	expect(field.value).toBe('8')
+	expect(new FormData(form).get('quantity')).toBe('8')
+
+	render(view(8, true))
+	expect(field.disabled).toBe(true)
+	expect(new FormData(form).has('quantity')).toBe(false)
 })

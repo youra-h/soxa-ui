@@ -5,7 +5,9 @@
 Authors reusing Button, Input, Textarea, CheckBox, Switch, ToggleButton, Badge,
 Icon, Tabs, ListBox, Menu, Tags, RadioGroup, Select, Table, Frame, Popover,
 Tooltip, Dialog, Drawer, Accordion, Breadcrumbs, Calendar, Pagination, ToggleGroup,
-Stepper, Toasts, Tree, AlertDialog, DatePicker, Guide and their public compound parts through
+Stepper, Toasts, Tree, AlertDialog, DatePicker, Guide,
+Field, Label, DateInput, NumberInput, Slider, Rating, FileUpload, ProgressLinear,
+ProgressSpinner, Skeleton, Separator and their public compound parts through
 adapter `/authoring` entries. Existing applications using ready components need
 no migration.
 

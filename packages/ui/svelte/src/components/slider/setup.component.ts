@@ -7,6 +7,11 @@ import {
 } from '../../adapter'
 import type { SliderProps } from './base.component'
 
+export type TSliderBinding = Pick<
+	ReturnType<typeof setupSlider>,
+	'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupSlider(getProps: () => SliderProps, mountId: string, receive: TRootReceiver) {
 	const elevator = useElevator()
 	const adapter = createSvelteAdapterContext(SliderDescriptor(), {

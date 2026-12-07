@@ -325,3 +325,49 @@ export { datePickerRootSpec as ɵdatePickerRootSpec } from './components/date-pi
 export { guideRootSpec as ɵguideRootSpec } from './components/guide/setup.component'
 
 export { BackdropDirective as ɵBackdropDirective } from './adapter/backdrop/backdrop.directive'
+
+export { TFieldSurface as ɵTFieldSurface } from './generated/field.metadata'
+export { setupField as ɵsetupField } from './components/field/setup.component'
+export { fieldTemplate as ɵfieldTemplate } from './generated/authoring-templates'
+
+export { TLabelSurface as ɵTLabelSurface } from './generated/label.metadata'
+export { setupLabel as ɵsetupLabel } from './components/label/setup.component'
+export { labelTemplate as ɵlabelTemplate } from './generated/authoring-templates'
+
+export { TDateInputSurface as ɵTDateInputSurface } from './generated/date-input.metadata'
+export { setupDateInput as ɵsetupDateInput } from './components/date-input/setup.component'
+export { dateInputTemplate as ɵdateInputTemplate } from './generated/authoring-templates'
+
+export { TNumberInputSurface as ɵTNumberInputSurface } from './generated/number-input.metadata'
+export { setupNumberInput as ɵsetupNumberInput } from './components/number-input/setup.component'
+export { numberInputTemplate as ɵnumberInputTemplate } from './generated/authoring-templates'
+
+export { TSliderSurface as ɵTSliderSurface } from './generated/slider.metadata'
+export { setupSlider as ɵsetupSlider } from './components/slider/setup.component'
+export { sliderTemplate as ɵsliderTemplate } from './generated/authoring-templates'
+
+export { TRatingSurface as ɵTRatingSurface } from './generated/rating.metadata'
+export { setupRating as ɵsetupRating } from './components/rating/setup.component'
+export { ratingTemplate as ɵratingTemplate } from './generated/authoring-templates'
+
+export { TFileUploadSurface as ɵTFileUploadSurface } from './generated/file-upload.metadata'
+export { setupFileUpload as ɵsetupFileUpload } from './components/file-upload/setup.component'
+export { fileUploadTemplate as ɵfileUploadTemplate } from './generated/authoring-templates'
+
+export { TProgressLinearSurface as ɵTProgressLinearSurface } from './generated/progress-linear.metadata'
+export { setupProgressLinear as ɵsetupProgressLinear } from './components/progress-linear/setup.component'
+export { progressLinearTemplate as ɵprogressLinearTemplate } from './generated/authoring-templates'
+
+export { TProgressSpinnerSurface as ɵTProgressSpinnerSurface } from './generated/progress-spinner.metadata'
+export { setupProgressSpinner as ɵsetupProgressSpinner } from './components/progress-spinner/setup.component'
+export { progressSpinnerTemplate as ɵprogressSpinnerTemplate } from './generated/authoring-templates'
+
+export { TSkeletonSurface as ɵTSkeletonSurface } from './generated/skeleton.metadata'
+export { setupSkeleton as ɵsetupSkeleton } from './components/skeleton/setup.component'
+export { skeletonTemplate as ɵskeletonTemplate } from './generated/authoring-templates'
+
+export { TSeparatorSurface as ɵTSeparatorSurface } from './generated/separator.metadata'
+export { setupSeparator as ɵsetupSeparator } from './components/separator/setup.component'
+export { separatorTemplate as ɵseparatorTemplate } from './generated/authoring-templates'
+
+export { FieldTextDirective as ɵFieldTextDirective } from './adapter/runtime/field-text.directive'

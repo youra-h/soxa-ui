@@ -294,3 +294,56 @@ export { default as DatePickerTemplate } from './components/date-picker/DatePick
 export type { GuideProps } from './components/guide/base.component'
 export { setupGuide, type TGuideBinding } from './components/guide/setup.component'
 export { default as GuideTemplate } from './components/guide/GuideTemplate.svelte'
+
+export type { FieldProps } from './components/field/base.component'
+export { setupField, type TFieldBinding } from './components/field/setup.component'
+export { default as FieldTemplate } from './components/field/FieldTemplate.svelte'
+
+export type { LabelProps } from './components/label/base.component'
+export { setupLabel, type TLabelBinding } from './components/label/setup.component'
+export { default as LabelTemplate } from './components/label/LabelTemplate.svelte'
+
+export type { DateInputProps } from './components/date-input/base.component'
+export { setupDateInput, type TDateInputBinding } from './components/date-input/setup.component'
+export { default as DateInputTemplate } from './components/date-input/DateInputTemplate.svelte'
+
+export type { NumberInputProps } from './components/number-input/base.component'
+export {
+	setupNumberInput,
+	type TNumberInputBinding,
+} from './components/number-input/setup.component'
+export { default as NumberInputTemplate } from './components/number-input/NumberInputTemplate.svelte'
+
+export type { SliderProps } from './components/slider/base.component'
+export { setupSlider, type TSliderBinding } from './components/slider/setup.component'
+export { default as SliderTemplate } from './components/slider/SliderTemplate.svelte'
+
+export type { RatingProps } from './components/rating/base.component'
+export { setupRating, type TRatingBinding } from './components/rating/setup.component'
+export { default as RatingTemplate } from './components/rating/RatingTemplate.svelte'
+
+export type { FileUploadProps } from './components/file-upload/base.component'
+export { setupFileUpload, type TFileUploadBinding } from './components/file-upload/setup.component'
+export { default as FileUploadTemplate } from './components/file-upload/FileUploadTemplate.svelte'
+
+export type { ProgressLinearProps } from './components/progress-linear/base.component'
+export {
+	setupProgressLinear,
+	type TProgressLinearBinding,
+} from './components/progress-linear/setup.component'
+export { default as ProgressLinearTemplate } from './components/progress-linear/ProgressLinearTemplate.svelte'
+
+export type { ProgressSpinnerProps } from './components/progress-spinner/base.component'
+export {
+	setupProgressSpinner,
+	type TProgressSpinnerBinding,
+} from './components/progress-spinner/setup.component'
+export { default as ProgressSpinnerTemplate } from './components/progress-spinner/ProgressSpinnerTemplate.svelte'
+
+export type { SkeletonProps } from './components/skeleton/base.component'
+export { setupSkeleton, type TSkeletonBinding } from './components/skeleton/setup.component'
+export { default as SkeletonTemplate } from './components/skeleton/SkeletonTemplate.svelte'
+
+export type { SeparatorProps } from './components/separator/base.component'
+export { setupSeparator, type TSeparatorBinding } from './components/separator/setup.component'
+export { default as SeparatorTemplate } from './components/separator/SeparatorTemplate.svelte'

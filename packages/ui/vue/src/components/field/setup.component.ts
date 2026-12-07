@@ -16,16 +16,20 @@ import BaseField, { type FieldProps } from './base.component'
  * связывает проводка: поле опускает связку по лифту, контрол её берёт своим
  * расширением.
  */
+export function useSetupField(props: FieldProps, { emit }: Pick<SetupContext, 'emit'>) {
+	const adapter = createVueAdapterContext(FieldDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	}).use(TFieldExtension, { elevator: VueElevatorFactory })
+
+	return extendBinding(useAdapter(adapter, props, emit), { errorIconTag: roleIcon('error') })
+}
+
 export default {
 	name: '_Field',
 	extends: BaseField,
 	expose: useExpose(),
-	setup(props: FieldProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(FieldDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		}).use(TFieldExtension, { elevator: VueElevatorFactory })
-
-		return extendBinding(useAdapter(adapter, props, emit), { errorIconTag: roleIcon('error') })
+	setup(props: FieldProps, context: SetupContext) {
+		return useSetupField(props, context)
 	},
 }

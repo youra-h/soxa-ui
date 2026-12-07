@@ -571,3 +571,120 @@ export {
 } from './components/guide/base.component'
 export { default as SetupGuide, useSetupGuide } from './components/guide/setup.component'
 export { Guide as GuideTemplate } from './components/guide'
+
+export {
+	default as BaseField,
+	propsField,
+	emitsField,
+	type FieldProps,
+} from './components/field/base.component'
+export { default as SetupField, useSetupField } from './components/field/setup.component'
+export { Field as FieldTemplate } from './components/field'
+
+export {
+	default as BaseLabel,
+	propsLabel,
+	emitsLabel,
+	type LabelProps,
+} from './components/label/base.component'
+export { default as SetupLabel, useSetupLabel } from './components/label/setup.component'
+export { Label as LabelTemplate } from './components/label'
+
+export {
+	default as BaseDateInput,
+	propsDateInput,
+	emitsDateInput,
+	type DateInputProps,
+} from './components/date-input/base.component'
+export {
+	default as SetupDateInput,
+	useSetupDateInput,
+} from './components/date-input/setup.component'
+export { DateInput as DateInputTemplate } from './components/date-input'
+
+export {
+	default as BaseNumberInput,
+	propsNumberInput,
+	emitsNumberInput,
+	type NumberInputProps,
+} from './components/number-input/base.component'
+export {
+	default as SetupNumberInput,
+	useSetupNumberInput,
+} from './components/number-input/setup.component'
+export { NumberInput as NumberInputTemplate } from './components/number-input'
+
+export {
+	default as BaseSlider,
+	propsSlider,
+	emitsSlider,
+	type SliderProps,
+} from './components/slider/base.component'
+export { default as SetupSlider, useSetupSlider } from './components/slider/setup.component'
+export { Slider as SliderTemplate } from './components/slider'
+
+export {
+	default as BaseRating,
+	propsRating,
+	emitsRating,
+	type RatingProps,
+} from './components/rating/base.component'
+export { default as SetupRating, useSetupRating } from './components/rating/setup.component'
+export { Rating as RatingTemplate } from './components/rating'
+
+export {
+	default as BaseFileUpload,
+	propsFileUpload,
+	emitsFileUpload,
+	type FileUploadProps,
+} from './components/file-upload/base.component'
+export {
+	default as SetupFileUpload,
+	useSetupFileUpload,
+} from './components/file-upload/setup.component'
+export { FileUpload as FileUploadTemplate } from './components/file-upload'
+
+export {
+	default as BaseProgressLinear,
+	propsProgressLinear,
+	emitsProgressLinear,
+	type ProgressLinearProps,
+} from './components/progress-linear/base.component'
+export {
+	default as SetupProgressLinear,
+	useSetupProgressLinear,
+} from './components/progress-linear/setup.component'
+export { ProgressLinear as ProgressLinearTemplate } from './components/progress-linear'
+
+export {
+	default as BaseProgressSpinner,
+	propsProgressSpinner,
+	emitsProgressSpinner,
+	type ProgressSpinnerProps,
+} from './components/progress-spinner/base.component'
+export {
+	default as SetupProgressSpinner,
+	useSetupProgressSpinner,
+} from './components/progress-spinner/setup.component'
+export { ProgressSpinner as ProgressSpinnerTemplate } from './components/progress-spinner'
+
+export {
+	default as BaseSkeleton,
+	propsSkeleton,
+	emitsSkeleton,
+	type SkeletonProps,
+} from './components/skeleton/base.component'
+export { default as SetupSkeleton, useSetupSkeleton } from './components/skeleton/setup.component'
+export { Skeleton as SkeletonTemplate } from './components/skeleton'
+
+export {
+	default as BaseSeparator,
+	propsSeparator,
+	emitsSeparator,
+	type SeparatorProps,
+} from './components/separator/base.component'
+export {
+	default as SetupSeparator,
+	useSetupSeparator,
+} from './components/separator/setup.component'
+export { Separator as SeparatorTemplate } from './components/separator'

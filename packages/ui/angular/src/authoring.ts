@@ -220,3 +220,71 @@ export { ɵdatePickerRootSpec as datePickerRootSpec } from '@soxa-ui/angular'
 export { ɵguideRootSpec as guideRootSpec } from '@soxa-ui/angular'
 
 export { ɵBackdropDirective as BackdropDirective } from '@soxa-ui/angular'
+
+export {
+	ɵTFieldSurface as TFieldSurface,
+	ɵsetupField as setupField,
+	ɵfieldTemplate as fieldTemplate,
+} from '@soxa-ui/angular'
+
+export {
+	ɵTLabelSurface as TLabelSurface,
+	ɵsetupLabel as setupLabel,
+	ɵlabelTemplate as labelTemplate,
+} from '@soxa-ui/angular'
+
+export {
+	ɵTDateInputSurface as TDateInputSurface,
+	ɵsetupDateInput as setupDateInput,
+	ɵdateInputTemplate as dateInputTemplate,
+} from '@soxa-ui/angular'
+
+export {
+	ɵTNumberInputSurface as TNumberInputSurface,
+	ɵsetupNumberInput as setupNumberInput,
+	ɵnumberInputTemplate as numberInputTemplate,
+} from '@soxa-ui/angular'
+
+export {
+	ɵTSliderSurface as TSliderSurface,
+	ɵsetupSlider as setupSlider,
+	ɵsliderTemplate as sliderTemplate,
+} from '@soxa-ui/angular'
+
+export {
+	ɵTRatingSurface as TRatingSurface,
+	ɵsetupRating as setupRating,
+	ɵratingTemplate as ratingTemplate,
+} from '@soxa-ui/angular'
+
+export {
+	ɵTFileUploadSurface as TFileUploadSurface,
+	ɵsetupFileUpload as setupFileUpload,
+	ɵfileUploadTemplate as fileUploadTemplate,
+} from '@soxa-ui/angular'
+
+export {
+	ɵTProgressLinearSurface as TProgressLinearSurface,
+	ɵsetupProgressLinear as setupProgressLinear,
+	ɵprogressLinearTemplate as progressLinearTemplate,
+} from '@soxa-ui/angular'
+
+export {
+	ɵTProgressSpinnerSurface as TProgressSpinnerSurface,
+	ɵsetupProgressSpinner as setupProgressSpinner,
+	ɵprogressSpinnerTemplate as progressSpinnerTemplate,
+} from '@soxa-ui/angular'
+
+export {
+	ɵTSkeletonSurface as TSkeletonSurface,
+	ɵsetupSkeleton as setupSkeleton,
+	ɵskeletonTemplate as skeletonTemplate,
+} from '@soxa-ui/angular'
+
+export {
+	ɵTSeparatorSurface as TSeparatorSurface,
+	ɵsetupSeparator as setupSeparator,
+	ɵseparatorTemplate as separatorTemplate,
+} from '@soxa-ui/angular'
+
+export { ɵFieldTextDirective as FieldTextDirective } from '@soxa-ui/angular'

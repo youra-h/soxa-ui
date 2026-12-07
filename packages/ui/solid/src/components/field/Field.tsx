@@ -18,7 +18,15 @@ const ErrorGlyph = roleIcon('error')
 
 /** Поле формы: подпись, контрол, подсказка и ошибка — один порядок на все стороны. */
 export function Field(props: FieldProps): JSX.Element {
-	const binding = setupField(props)
+	return renderField(setupField(props), props)
+}
+
+export type TFieldBinding = Pick<
+	ReturnType<typeof setupField>,
+	'state' | 'forwardProps' | 'ref' | 'layer'
+>
+
+export function renderField(binding: TFieldBinding, props: FieldProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

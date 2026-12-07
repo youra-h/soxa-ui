@@ -7,6 +7,11 @@ import {
 } from '../../adapter'
 import type { NumberInputProps } from './base.component'
 
+export type TNumberInputBinding = Pick<
+	ReturnType<typeof setupNumberInput>,
+	'state' | 'ctrl' | 'forwardProps' | 'attachElement'
+>
+
 export function setupNumberInput(
 	getProps: () => NumberInputProps,
 	mountId: string,

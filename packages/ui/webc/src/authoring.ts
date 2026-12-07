@@ -123,3 +123,36 @@ export { datePickerRootSpec, setupDatePicker } from './components/date-picker/se
 export { datePickerTemplate } from './components/date-picker/date-picker.template'
 export { guideRootSpec, setupGuide } from './components/guide/setup.component'
 export { guideTemplate } from './components/guide/guide.template'
+
+export { setupField } from './components/field/setup.component'
+export { fieldTemplate } from './components/field/field.template'
+
+export { setupLabel } from './components/label/setup.component'
+export { labelTemplate } from './components/label/label.template'
+
+export { setupDateInput } from './components/date-input/setup.component'
+export { dateInputTemplate } from './components/date-input/date-input.template'
+
+export { setupNumberInput } from './components/number-input/setup.component'
+export { numberInputTemplate } from './components/number-input/number-input.template'
+
+export { setupSlider } from './components/slider/setup.component'
+export { sliderTemplate } from './components/slider/slider.template'
+
+export { setupRating } from './components/rating/setup.component'
+export { ratingTemplate } from './components/rating/rating.template'
+
+export { setupFileUpload } from './components/file-upload/setup.component'
+export { fileUploadTemplate } from './components/file-upload/file-upload.template'
+
+export { setupProgressLinear } from './components/progress-linear/setup.component'
+export { progressLinearTemplate } from './components/progress-linear/progress-linear.template'
+
+export { setupProgressSpinner } from './components/progress-spinner/setup.component'
+export { progressSpinnerTemplate } from './components/progress-spinner/progress-spinner.template'
+
+export { setupSkeleton } from './components/skeleton/setup.component'
+export { skeletonTemplate } from './components/skeleton/skeleton.template'
+
+export { setupSeparator } from './components/separator/setup.component'
+export { separatorTemplate } from './components/separator/separator.template'
