@@ -19,7 +19,15 @@ import type { CodeBlockProps } from './base.component'
 const COPY_ICON = roleIcon('copy')
 
 export function CodeBlock(props: CodeBlockProps): JSX.Element {
-	const binding = setupCodeBlock(props)
+	return renderCodeBlock(setupCodeBlock(props), props)
+}
+
+export type TCodeBlockBinding = Pick<
+	ReturnType<typeof setupCodeBlock>,
+	'state' | 'forwardProps' | 'ctrl' | 'ref'
+>
+
+export function renderCodeBlock(binding: TCodeBlockBinding, props: CodeBlockProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

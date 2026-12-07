@@ -3,7 +3,7 @@
  * Soxa setup hook, and the Soxa markup over an own setup.
  */
 
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { act, type ElementType, type ReactElement } from 'react'
 import { TAlertDialog, TButton } from '@soxa-ui/core'
 import { ButtonDescriptor } from '@soxa-ui/setup'
@@ -11,6 +11,7 @@ import {
 	Elevate,
 	renderAlertDialog,
 	renderButton,
+	renderCodeBlock,
 	renderNumberInput,
 	renderSlot,
 	toAriaProps,
@@ -20,11 +21,13 @@ import {
 	useSetupAccordionItem,
 	useSetupAlertDialog,
 	useSetupButton,
+	useSetupCodeBlock,
 	useSetupNumberInput,
 	type AccordionItemProps,
 	type AccordionProps,
 	type AlertDialogProps,
 	type ButtonProps,
+	type CodeBlockProps,
 	type NumberInputProps,
 } from '../src/authoring'
 import { find, mount, nextFrame } from './mount'
@@ -225,4 +228,27 @@ it('keeps the form value and native control attributes in an authored NumberInpu
 	render(view(8, true))
 	expect(field.disabled).toBe(true)
 	expect(new FormData(form).has('quantity')).toBe(false)
+})
+
+function AuthoredCodeBlock(props: CodeBlockProps): ReactElement | null {
+	return renderCodeBlock(useSetupCodeBlock(props), props)
+}
+
+it('copies the current code from an authored CodeBlock', async () => {
+	const clipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard')
+	const writeText = vi.fn().mockResolvedValue(undefined)
+	Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } })
+
+	try {
+		const { root, render } = mount(<AuthoredCodeBlock code="Initial code" />)
+		await nextFrame()
+		render(<AuthoredCodeBlock code="Updated code" />)
+		expect(find(root(), 'code', HTMLElement).textContent).toBe('Updated code')
+
+		await act(async () => find(root(), '.so-code-block__copy', HTMLButtonElement).click())
+		expect(writeText).toHaveBeenCalledExactlyOnceWith('Updated code')
+	} finally {
+		if (clipboard) Object.defineProperty(navigator, 'clipboard', clipboard)
+		else Reflect.deleteProperty(navigator, 'clipboard')
+	}
 })

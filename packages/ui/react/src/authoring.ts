@@ -274,3 +274,19 @@ export { renderSkeleton, type TSkeletonBinding } from './components/skeleton/Ske
 export type { SeparatorProps } from './components/separator/base.component'
 export { useSetupSeparator } from './components/separator/setup.component'
 export { renderSeparator, type TSeparatorBinding } from './components/separator/Separator'
+
+export type { AlertProps } from './components/alert/base.component'
+export { useSetupAlert } from './components/alert/setup.component'
+export { renderAlert, type TAlertBinding } from './components/alert/Alert'
+
+export type { AvatarProps } from './components/avatar/base.component'
+export { useSetupAvatar } from './components/avatar/setup.component'
+export { renderAvatar, type TAvatarBinding } from './components/avatar/Avatar'
+
+export type { AvatarGroupProps } from './components/avatar/group/base.component'
+export { useSetupAvatarGroup } from './components/avatar/group/setup.component'
+export { renderAvatarGroup, type TAvatarGroupBinding } from './components/avatar/group/AvatarGroup'
+
+export type { CodeBlockProps } from './components/code-block/base.component'
+export { useSetupCodeBlock } from './components/code-block/setup.component'
+export { renderCodeBlock, type TCodeBlockBinding } from './components/code-block/CodeBlock'

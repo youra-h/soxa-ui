@@ -4,7 +4,18 @@ import { useSetupAvatarGroup } from './setup.component'
 import type { AvatarGroupProps } from './base.component'
 
 export function AvatarGroup(props: AvatarGroupProps): ReactElement | null {
-	const { ref, forwardProps, state } = useSetupAvatarGroup(props)
+	return renderAvatarGroup(useSetupAvatarGroup(props), props)
+}
+
+export type TAvatarGroupBinding = Pick<
+	ReturnType<typeof useSetupAvatarGroup>,
+	'ref' | 'forwardProps' | 'state'
+>
+
+export function renderAvatarGroup(
+	{ ref, forwardProps, state }: TAvatarGroupBinding,
+	props: AvatarGroupProps,
+): ReactElement | null {
 	if (!state.rendered) return null
 	const Tag = state.tag as ElementType
 	return (

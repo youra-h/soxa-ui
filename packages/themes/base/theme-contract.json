@@ -511,7 +511,7 @@
         "packages/ui/angular/src/components/alert/alert.component.html",
         "packages/ui/react/src/components/alert/Alert.tsx",
         "packages/ui/solid/src/components/alert/Alert.tsx",
-        "packages/ui/svelte/src/components/alert/Alert.svelte",
+        "packages/ui/svelte/src/components/alert/AlertTemplate.svelte",
         "packages/ui/vue/src/components/alert/Alert.vue",
         "packages/ui/webc/src/components/alert/alert.template.ts"
       ],
@@ -524,7 +524,7 @@
         "packages/ui/angular/src/components/alert/alert.component.html",
         "packages/ui/react/src/components/alert/Alert.tsx",
         "packages/ui/solid/src/components/alert/Alert.tsx",
-        "packages/ui/svelte/src/components/alert/Alert.svelte",
+        "packages/ui/svelte/src/components/alert/AlertTemplate.svelte",
         "packages/ui/vue/src/components/alert/Alert.vue",
         "packages/ui/webc/src/components/alert/alert.template.ts"
       ],
@@ -537,7 +537,7 @@
         "packages/ui/angular/src/components/alert/alert.component.html",
         "packages/ui/react/src/components/alert/Alert.tsx",
         "packages/ui/solid/src/components/alert/Alert.tsx",
-        "packages/ui/svelte/src/components/alert/Alert.svelte",
+        "packages/ui/svelte/src/components/alert/AlertTemplate.svelte",
         "packages/ui/vue/src/components/alert/Alert.vue",
         "packages/ui/webc/src/components/alert/alert.template.ts"
       ],
@@ -550,7 +550,7 @@
         "packages/ui/angular/src/components/alert/alert.component.html",
         "packages/ui/react/src/components/alert/Alert.tsx",
         "packages/ui/solid/src/components/alert/Alert.tsx",
-        "packages/ui/svelte/src/components/alert/Alert.svelte",
+        "packages/ui/svelte/src/components/alert/AlertTemplate.svelte",
         "packages/ui/vue/src/components/alert/Alert.vue",
         "packages/ui/webc/src/components/alert/alert.template.ts"
       ],
@@ -563,7 +563,7 @@
         "packages/ui/angular/src/components/alert/alert.component.html",
         "packages/ui/react/src/components/alert/Alert.tsx",
         "packages/ui/solid/src/components/alert/Alert.tsx",
-        "packages/ui/svelte/src/components/alert/Alert.svelte",
+        "packages/ui/svelte/src/components/alert/AlertTemplate.svelte",
         "packages/ui/vue/src/components/alert/Alert.vue",
         "packages/ui/webc/src/components/alert/alert.template.ts"
       ],
@@ -576,7 +576,7 @@
         "packages/ui/angular/src/components/alert/alert.component.html",
         "packages/ui/react/src/components/alert/Alert.tsx",
         "packages/ui/solid/src/components/alert/Alert.tsx",
-        "packages/ui/svelte/src/components/alert/Alert.svelte",
+        "packages/ui/svelte/src/components/alert/AlertTemplate.svelte",
         "packages/ui/vue/src/components/alert/Alert.vue",
         "packages/ui/webc/src/components/alert/alert.template.ts"
       ],
@@ -664,7 +664,7 @@
         "packages/ui/angular/src/components/avatar/avatar.component.html",
         "packages/ui/react/src/components/avatar/Avatar.tsx",
         "packages/ui/solid/src/components/avatar/Avatar.tsx",
-        "packages/ui/svelte/src/components/avatar/Avatar.svelte",
+        "packages/ui/svelte/src/components/avatar/AvatarTemplate.svelte",
         "packages/ui/vue/src/components/avatar/Avatar.vue",
         "packages/ui/webc/src/components/avatar/avatar.template.ts"
       ],
@@ -677,7 +677,7 @@
         "packages/ui/angular/src/components/avatar/avatar.component.html",
         "packages/ui/react/src/components/avatar/Avatar.tsx",
         "packages/ui/solid/src/components/avatar/Avatar.tsx",
-        "packages/ui/svelte/src/components/avatar/Avatar.svelte",
+        "packages/ui/svelte/src/components/avatar/AvatarTemplate.svelte",
         "packages/ui/vue/src/components/avatar/Avatar.vue",
         "packages/ui/webc/src/components/avatar/avatar.template.ts"
       ],
@@ -690,7 +690,7 @@
         "packages/ui/angular/src/components/avatar/group/avatar-group.component.html",
         "packages/ui/react/src/components/avatar/group/AvatarGroup.tsx",
         "packages/ui/solid/src/components/avatar/group/AvatarGroup.tsx",
-        "packages/ui/svelte/src/components/avatar/group/AvatarGroup.svelte",
+        "packages/ui/svelte/src/components/avatar/group/AvatarGroupTemplate.svelte",
         "packages/ui/vue/src/components/avatar/group/AvatarGroup.vue",
         "packages/ui/webc/src/components/avatar/group/avatar-group.template.ts"
       ],
@@ -703,7 +703,7 @@
         "packages/ui/angular/src/components/avatar/group/avatar-group.component.html",
         "packages/ui/react/src/components/avatar/group/AvatarGroup.tsx",
         "packages/ui/solid/src/components/avatar/group/AvatarGroup.tsx",
-        "packages/ui/svelte/src/components/avatar/group/AvatarGroup.svelte",
+        "packages/ui/svelte/src/components/avatar/group/AvatarGroupTemplate.svelte",
         "packages/ui/vue/src/components/avatar/group/AvatarGroup.vue",
         "packages/ui/webc/src/components/avatar/group/avatar-group.template.ts"
       ],
@@ -1119,7 +1119,7 @@
         "packages/ui/angular/src/components/code-block/code-block.component.html",
         "packages/ui/react/src/components/code-block/CodeBlock.tsx",
         "packages/ui/solid/src/components/code-block/CodeBlock.tsx",
-        "packages/ui/svelte/src/components/code-block/CodeBlock.svelte",
+        "packages/ui/svelte/src/components/code-block/CodeBlockTemplate.svelte",
         "packages/ui/vue/src/components/code-block/CodeBlock.vue",
         "packages/ui/webc/src/components/code-block/code-block.template.ts"
       ],
@@ -1132,7 +1132,7 @@
         "packages/ui/angular/src/components/code-block/code-block.component.html",
         "packages/ui/react/src/components/code-block/CodeBlock.tsx",
         "packages/ui/solid/src/components/code-block/CodeBlock.tsx",
-        "packages/ui/svelte/src/components/code-block/CodeBlock.svelte",
+        "packages/ui/svelte/src/components/code-block/CodeBlockTemplate.svelte",
         "packages/ui/vue/src/components/code-block/CodeBlock.vue",
         "packages/ui/webc/src/components/code-block/code-block.template.ts"
       ],
@@ -1145,7 +1145,7 @@
         "packages/ui/angular/src/components/code-block/code-block.component.html",
         "packages/ui/react/src/components/code-block/CodeBlock.tsx",
         "packages/ui/solid/src/components/code-block/CodeBlock.tsx",
-        "packages/ui/svelte/src/components/code-block/CodeBlock.svelte",
+        "packages/ui/svelte/src/components/code-block/CodeBlockTemplate.svelte",
         "packages/ui/vue/src/components/code-block/CodeBlock.vue",
         "packages/ui/webc/src/components/code-block/code-block.template.ts"
       ],
@@ -1158,7 +1158,7 @@
         "packages/ui/angular/src/components/code-block/code-block.component.html",
         "packages/ui/react/src/components/code-block/CodeBlock.tsx",
         "packages/ui/solid/src/components/code-block/CodeBlock.tsx",
-        "packages/ui/svelte/src/components/code-block/CodeBlock.svelte",
+        "packages/ui/svelte/src/components/code-block/CodeBlockTemplate.svelte",
         "packages/ui/vue/src/components/code-block/CodeBlock.vue",
         "packages/ui/webc/src/components/code-block/code-block.template.ts"
       ],
@@ -1171,7 +1171,7 @@
         "packages/ui/angular/src/components/code-block/code-block.component.html",
         "packages/ui/react/src/components/code-block/CodeBlock.tsx",
         "packages/ui/solid/src/components/code-block/CodeBlock.tsx",
-        "packages/ui/svelte/src/components/code-block/CodeBlock.svelte",
+        "packages/ui/svelte/src/components/code-block/CodeBlockTemplate.svelte",
         "packages/ui/vue/src/components/code-block/CodeBlock.vue",
         "packages/ui/webc/src/components/code-block/code-block.template.ts"
       ],
@@ -1184,7 +1184,7 @@
         "packages/ui/angular/src/components/code-block/code-block.component.html",
         "packages/ui/react/src/components/code-block/CodeBlock.tsx",
         "packages/ui/solid/src/components/code-block/CodeBlock.tsx",
-        "packages/ui/svelte/src/components/code-block/CodeBlock.svelte",
+        "packages/ui/svelte/src/components/code-block/CodeBlockTemplate.svelte",
         "packages/ui/vue/src/components/code-block/CodeBlock.vue",
         "packages/ui/webc/src/components/code-block/code-block.template.ts"
       ],
@@ -1197,7 +1197,7 @@
         "packages/ui/angular/src/components/code-block/code-block.component.html",
         "packages/ui/react/src/components/code-block/CodeBlock.tsx",
         "packages/ui/solid/src/components/code-block/CodeBlock.tsx",
-        "packages/ui/svelte/src/components/code-block/CodeBlock.svelte",
+        "packages/ui/svelte/src/components/code-block/CodeBlockTemplate.svelte",
         "packages/ui/vue/src/components/code-block/CodeBlock.vue",
         "packages/ui/webc/src/components/code-block/code-block.template.ts"
       ],
@@ -1210,7 +1210,7 @@
         "packages/ui/angular/src/components/code-block/code-block.component.html",
         "packages/ui/react/src/components/code-block/CodeBlock.tsx",
         "packages/ui/solid/src/components/code-block/CodeBlock.tsx",
-        "packages/ui/svelte/src/components/code-block/CodeBlock.svelte",
+        "packages/ui/svelte/src/components/code-block/CodeBlockTemplate.svelte",
         "packages/ui/vue/src/components/code-block/CodeBlock.vue",
         "packages/ui/webc/src/components/code-block/code-block.template.ts"
       ],
@@ -1223,7 +1223,7 @@
         "packages/ui/angular/src/components/code-block/code-block.component.html",
         "packages/ui/react/src/components/code-block/CodeBlock.tsx",
         "packages/ui/solid/src/components/code-block/CodeBlock.tsx",
-        "packages/ui/svelte/src/components/code-block/CodeBlock.svelte",
+        "packages/ui/svelte/src/components/code-block/CodeBlockTemplate.svelte",
         "packages/ui/vue/src/components/code-block/CodeBlock.vue",
         "packages/ui/webc/src/components/code-block/code-block.template.ts"
       ],
@@ -1236,7 +1236,7 @@
         "packages/ui/angular/src/components/code-block/code-block.component.html",
         "packages/ui/react/src/components/code-block/CodeBlock.tsx",
         "packages/ui/solid/src/components/code-block/CodeBlock.tsx",
-        "packages/ui/svelte/src/components/code-block/CodeBlock.svelte",
+        "packages/ui/svelte/src/components/code-block/CodeBlockTemplate.svelte",
         "packages/ui/vue/src/components/code-block/CodeBlock.vue",
         "packages/ui/webc/src/components/code-block/code-block.template.ts"
       ],
@@ -1249,7 +1249,7 @@
         "packages/ui/angular/src/components/code-block/code-block.component.html",
         "packages/ui/react/src/components/code-block/CodeBlock.tsx",
         "packages/ui/solid/src/components/code-block/CodeBlock.tsx",
-        "packages/ui/svelte/src/components/code-block/CodeBlock.svelte",
+        "packages/ui/svelte/src/components/code-block/CodeBlockTemplate.svelte",
         "packages/ui/vue/src/components/code-block/CodeBlock.vue",
         "packages/ui/webc/src/components/code-block/code-block.template.ts"
       ],

@@ -5,7 +5,18 @@ import { setupAvatarGroup } from './setup.component'
 import type { AvatarGroupProps } from './base.component'
 
 export function AvatarGroup(props: AvatarGroupProps): JSX.Element {
-	const binding = setupAvatarGroup(props)
+	return renderAvatarGroup(setupAvatarGroup(props), props)
+}
+
+export type TAvatarGroupBinding = Pick<
+	ReturnType<typeof setupAvatarGroup>,
+	'state' | 'forwardProps' | 'ref'
+>
+
+export function renderAvatarGroup(
+	binding: TAvatarGroupBinding,
+	props: AvatarGroupProps,
+): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

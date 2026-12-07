@@ -6,7 +6,6 @@ import {
 	toRootProps,
 	toReactStyle,
 	toAriaProps,
-	useClickAction,
 	roleIcon,
 } from '../../adapter'
 import { Tabs, TabsContent } from '../tabs'
@@ -18,8 +17,18 @@ import type { CodeBlockProps } from './base.component'
 const COPY_ICON = roleIcon('copy')
 
 export function CodeBlock(props: CodeBlockProps): ReactElement | null {
-	const { ctrl, ref, forwardProps, state, layer } = useSetupCodeBlock(props)
-	const copy = useClickAction(() => ctrl.copy())
+	return renderCodeBlock(useSetupCodeBlock(props), props)
+}
+
+export type TCodeBlockBinding = Pick<
+	ReturnType<typeof useSetupCodeBlock>,
+	'ctrl' | 'ref' | 'forwardProps' | 'state' | 'layer' | 'copy'
+>
+
+export function renderCodeBlock(
+	{ ctrl, ref, forwardProps, state, layer, copy }: TCodeBlockBinding,
+	props: CodeBlockProps,
+): ReactElement | null {
 	const pre = (lines: readonly ICodeBlockLine[], dataset: TDatasetAttributes | undefined) => (
 		<pre
 			className="so-code-block__pre"
