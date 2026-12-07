@@ -1,5 +1,13 @@
 # @soxa-ui/icons-lucide
 
+## 0.3.6-beta.1
+
+### Patch Changes
+
+- e5ecb7c: Point package homepages to the Soxa UI website.
+- Updated dependencies [e5ecb7c]
+  - @soxa-ui/setup@1.3.0-beta.1
+
 ## 0.3.6-alpha.0
 
 ### Patch Changes
