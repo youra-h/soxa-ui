@@ -6,8 +6,19 @@ import { setupBreadcrumbs } from './setup.component'
 import type { BreadcrumbsProps } from './base.component'
 
 export function Breadcrumbs(props: BreadcrumbsProps): JSX.Element {
-	const binding = setupBreadcrumbs(props),
-		state = binding.state
+	return renderBreadcrumbs(setupBreadcrumbs(props), props)
+}
+
+export type TBreadcrumbsBinding = Pick<
+	ReturnType<typeof setupBreadcrumbs>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderBreadcrumbs(
+	binding: TBreadcrumbsBinding,
+	props: BreadcrumbsProps,
+): JSX.Element {
+	const state = binding.state
 
 	const root = createRootProps(() => ({
 		state,

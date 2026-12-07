@@ -47,7 +47,7 @@ export function useSetupMenuPopoverItem(
 	).use(TCollectionItemExtension, { adapter, elevator: VueElevatorFactory })
 
 	const itemBinding = useCollectionAdapter(itemAdapter, props, emit)
-	// Выход `dismiss_ownerAttribute` шаблон раскладывает на панель
+	// The template spreads dismiss_ownerAttribute on the panel.
 	const ownerBinding = useAdapter(adapter, props, emit)
 
 	return extendBinding(joinBindings(ownerBinding, itemBinding), {

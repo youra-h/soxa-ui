@@ -6,7 +6,12 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { defineComponent, h, nextTick, type SetupContext } from 'vue'
-import { TButton, type TAccordionCollectionFacade } from '@soxa-ui/core'
+import {
+	TButton,
+	createEngineBreadcrumbs,
+	type TAccordionCollectionFacade,
+	type TBreadcrumbsCollectionFacade,
+} from '@soxa-ui/core'
 import {
 	ButtonDescriptor,
 	collectionAdapterExtension,
@@ -17,12 +22,18 @@ import {
 } from '@soxa-ui/setup'
 import { Accordion, Button } from '@soxa-ui/vue'
 import {
+	BreadcrumbsItemTemplate,
+	BreadcrumbsTemplate,
 	ButtonTemplate,
 	createVueAdapterContext,
 	useAdapter,
 	useSetupAccordion,
+	useSetupBreadcrumbs,
+	useSetupBreadcrumbsItem,
 	useSetupButton,
 	type AccordionProps,
+	type BreadcrumbsItemProps,
+	type BreadcrumbsProps,
 	type ButtonProps,
 } from '../src/authoring'
 import AuthoringButton from './AuthoringButton.test.vue'
@@ -173,4 +184,58 @@ it('installs an author extension after the built-ins and before collection attac
 		wrapper.unmount()
 	}
 	expect(trace).toEqual(['attach', 'optionless', 'destroy'])
+})
+
+it('reuses Breadcrumbs owner and item markup with authored setup and mount cleanup', async () => {
+	const trace: string[] = []
+	const engine = createEngineBreadcrumbs()
+
+	class ObserveTrail {
+		constructor(context: TInstanceContext<TBreadcrumbsCollectionFacade>) {
+			expect(context.get(TCollectionExtension)).toBeDefined()
+			context.events.on('attach', () => trace.push('attach'))
+			context.events.on('destroy', () => trace.push('destroy'))
+		}
+	}
+
+	const Trail = defineComponent({
+		...BreadcrumbsTemplate,
+		setup(props: BreadcrumbsProps, context: SetupContext) {
+			return useSetupBreadcrumbs(props, context, {
+				extensions: [collectionAdapterExtension(ObserveTrail)],
+			})
+		},
+	})
+	const TrailItem = defineComponent({
+		...BreadcrumbsItemTemplate,
+		setup(props: BreadcrumbsItemProps, context: SetupContext) {
+			return useSetupBreadcrumbsItem(props, context)
+		},
+	})
+
+	const wrapper = mount(Trail, {
+		props: { engine },
+		slots: {
+			default: () =>
+				h(
+					TrailItem,
+					{ text: 'Current', active: true },
+					{
+						default: ({ text, active }: { text: string; active: boolean }) =>
+							h('strong', active ? text : ''),
+					},
+				),
+		},
+	})
+
+	try {
+		await nextTick()
+		expect(trace).toEqual(['attach'])
+		expect(engine.extensions.batch.items).toHaveLength(1)
+		expect(wrapper.get('[aria-current="page"] strong').text()).toBe('Current')
+	} finally {
+		wrapper.unmount()
+	}
+	expect(engine.extensions.batch.items).toHaveLength(0)
+	expect(trace).toEqual(['attach', 'destroy'])
 })

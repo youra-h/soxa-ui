@@ -222,3 +222,40 @@ export { default as DialogTemplate } from './components/dialog/DialogTemplate.sv
 export type { DrawerProps } from './components/drawer/base.component'
 export { setupDrawer, type TDrawerBinding } from './components/drawer/setup.component'
 export { default as DrawerTemplate } from './components/drawer/DrawerTemplate.svelte'
+
+export type { BreadcrumbsProps } from './components/breadcrumbs/base.component'
+export {
+	setupBreadcrumbs,
+	type TBreadcrumbsBinding,
+} from './components/breadcrumbs/setup.component'
+export { default as BreadcrumbsTemplate } from './components/breadcrumbs/BreadcrumbsTemplate.svelte'
+export type { BreadcrumbsItemProps } from './components/breadcrumbs/item/base.component'
+export {
+	setupBreadcrumbsItem,
+	type TBreadcrumbsItemBinding,
+} from './components/breadcrumbs/item/setup.component'
+export { default as BreadcrumbsItemTemplate } from './components/breadcrumbs/item/BreadcrumbsItemTemplate.svelte'
+export type { CalendarProps } from './components/calendar/base.component'
+export { setupCalendar, type TCalendarBinding } from './components/calendar/setup.component'
+export { default as CalendarTemplate } from './components/calendar/CalendarTemplate.svelte'
+export type { CalendarItemProps } from './components/calendar/item/base.component'
+export {
+	setupCalendarItem,
+	type TCalendarItemBinding,
+} from './components/calendar/item/setup.component'
+export { default as CalendarItemTemplate } from './components/calendar/item/CalendarItemTemplate.svelte'
+export type { PaginationProps } from './components/pagination/base.component'
+export { setupPagination, type TPaginationBinding } from './components/pagination/setup.component'
+export { default as PaginationTemplate } from './components/pagination/PaginationTemplate.svelte'
+export type { ToggleGroupProps } from './components/toggle-group/base.component'
+export {
+	setupToggleGroup,
+	type TToggleGroupBinding,
+} from './components/toggle-group/setup.component'
+export { default as ToggleGroupTemplate } from './components/toggle-group/ToggleGroupTemplate.svelte'
+export type { ToggleGroupItemProps } from './components/toggle-group/item/base.component'
+export {
+	setupToggleGroupItem,
+	type TToggleGroupItemBinding,
+} from './components/toggle-group/item/setup.component'
+export { default as ToggleGroupItemTemplate } from './components/toggle-group/item/ToggleGroupItemTemplate.svelte'

@@ -47,6 +47,13 @@ const COMPONENTS = [
 	'Table',
 	'TableColumn',
 	'TableRow',
+	'Breadcrumbs',
+	'BreadcrumbsItem',
+	'Calendar',
+	'CalendarItem',
+	'Pagination',
+	'ToggleGroup',
+	'ToggleGroupItem',
 ]
 const COLLECTION_OWNERS = [
 	'Accordion',
@@ -58,6 +65,10 @@ const COLLECTION_OWNERS = [
 	'RadioGroup',
 	'Select',
 	'Table',
+	'Breadcrumbs',
+	'Calendar',
+	'Pagination',
+	'ToggleGroup',
 ]
 const COLLECTION_PATHS: Readonly<Record<string, string>> = {
 	Accordion: 'accordion',
@@ -69,6 +80,10 @@ const COLLECTION_PATHS: Readonly<Record<string, string>> = {
 	RadioGroup: 'radio-group',
 	Select: 'select',
 	Table: 'table',
+	Breadcrumbs: 'breadcrumbs',
+	Calendar: 'calendar',
+	Pagination: 'pagination',
+	ToggleGroup: 'toggle-group',
 }
 
 type TAdapter = {

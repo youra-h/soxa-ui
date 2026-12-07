@@ -4,7 +4,8 @@
 
 Authors reusing Button, Input, Textarea, CheckBox, Switch, ToggleButton, Badge,
 Icon, Tabs, ListBox, Menu, Tags, RadioGroup, Select, Table, Frame, Popover,
-Tooltip, Dialog, Drawer, Accordion and their public compound parts through
+Tooltip, Dialog, Drawer, Accordion, Breadcrumbs, Calendar, Pagination, ToggleGroup
+and their public compound parts through
 adapter `/authoring` entries. Existing applications using ready components need
 no migration.
 
@@ -27,6 +28,14 @@ surfaces, setup functions and literal HTML constants for the author's
 its root spec and collection elevator provider, as in the original component.
 The generator derives the constants from the existing HTML files; there is no
 second handwritten template.
+
+For Angular `Breadcrumbs.Item` and `Pagination`, spread
+`breadcrumbsItemTemplateImports` or `paginationTemplateImports` into the
+component `imports` alongside the public directives used by the template.
+These arrays supply the internal children through Angular compiler bridges.
+When reusing `paginationTemplate`, bind `requestPaginationPage` and
+`submitPaginationPage` from `@soxa-ui/plugins` as readonly members of the
+component class, as in the ready component.
 
 Import from `@soxa-ui/<adapter>/authoring`, not `/authoring/button`.
 

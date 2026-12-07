@@ -16,6 +16,8 @@ import { TPaginationItemComponent } from './item'
 import { TPaginationSurface } from '../../generated/pagination.metadata'
 import { setupPagination } from './setup.component'
 
+export const paginationTemplateImports = [TPaginationItemComponent] as const
+
 /**
  * Постраничная навигация: стрелка «назад», список страниц, стрелка «вперёд».
  * Имя корню (`aria_label`) даёт приложение: что листают, знает только оно.
@@ -31,7 +33,7 @@ import { setupPagination } from './setup.component'
 		TIconComponent,
 		TInputComponent,
 		TPopoverComponent,
-		TPaginationItemComponent,
+		...paginationTemplateImports,
 	],
 	providers: [provideElevator()],
 	changeDetection: ChangeDetectionStrategy.OnPush,

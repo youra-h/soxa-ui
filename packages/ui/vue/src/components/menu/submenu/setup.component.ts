@@ -48,15 +48,14 @@ export function useSetupMenuSubmenu(
 		props,
 	})
 
-	// В меню над ним — пункт
+	// The parent menu sees the submenu as an item.
 	const itemAdapter = createVueAdapterContext(
 		MenuCollectionItemDescriptor(),
 		{ props },
 		{ bundle: adapter.bundle },
 	).use(TCollectionItemExtension, { adapter, elevator: VueElevatorFactory })
 
-	// Для своих пунктов — меню. Готовая коллекция снаружи — как у меню:
-	// дали — фасад работает на ней, не дали — соберёт свою
+	// The submenu facade completes the supplied engine or creates its own.
 	const collectionAdapter = createVueAdapterContext(
 		MenuSubmenuCollectionDescriptor(),
 		{
@@ -70,7 +69,7 @@ export function useSetupMenuSubmenu(
 
 	const itemBinding = useCollectionAdapter(itemAdapter, props, emit)
 	const collectionBinding = useCollectionAdapter(collectionAdapter, props, emit)
-	// Выход `dismiss_ownerAttribute` шаблон раскладывает на панель
+	// The template spreads dismiss_ownerAttribute on the panel.
 	const ownerBinding = useAdapter(adapter, props, emit)
 
 	return extendBinding(joinBindings(ownerBinding, itemBinding, collectionBinding), {

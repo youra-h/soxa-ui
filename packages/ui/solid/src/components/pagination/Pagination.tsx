@@ -31,7 +31,15 @@ function pageOf(cell: TPaginationCell): IPaginationItem | undefined {
 
 /** Пагинация: стрелка «назад», список страниц и пропусков, стрелка «вперёд». */
 export function Pagination(props: PaginationProps): JSX.Element {
-	const binding = setupPagination(props)
+	return renderPagination(setupPagination(props), props)
+}
+
+export type TPaginationBinding = Pick<
+	ReturnType<typeof setupPagination>,
+	'ref' | 'forwardProps' | 'state' | 'layer' | 'ctrl'
+>
+
+export function renderPagination(binding: TPaginationBinding, props: PaginationProps): JSX.Element {
 	const state = binding.state
 	const ctrl = binding.ctrl
 	const prev = clickAction(() => ctrl.prev())

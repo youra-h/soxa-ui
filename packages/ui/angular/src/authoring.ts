@@ -113,6 +113,20 @@ export {
 	ɵsetupAccordion as setupAccordion,
 	ɵTAccordionItemSurface as TAccordionItemSurface,
 	ɵsetupAccordionItem as setupAccordionItem,
+	ɵTBreadcrumbsSurface as TBreadcrumbsSurface,
+	ɵsetupBreadcrumbs as setupBreadcrumbs,
+	ɵTBreadcrumbsItemSurface as TBreadcrumbsItemSurface,
+	ɵsetupBreadcrumbsItem as setupBreadcrumbsItem,
+	ɵTCalendarSurface as TCalendarSurface,
+	ɵsetupCalendar as setupCalendar,
+	ɵTCalendarItemSurface as TCalendarItemSurface,
+	ɵsetupCalendarItem as setupCalendarItem,
+	ɵTPaginationSurface as TPaginationSurface,
+	ɵsetupPagination as setupPagination,
+	ɵTToggleGroupSurface as TToggleGroupSurface,
+	ɵsetupToggleGroup as setupToggleGroup,
+	ɵTToggleGroupItemSurface as TToggleGroupItemSurface,
+	ɵsetupToggleGroupItem as setupToggleGroupItem,
 } from '@soxa-ui/angular'
 
 export {
@@ -158,4 +172,17 @@ export {
 	ɵtableRowTemplate as tableRowTemplate,
 	ɵaccordionTemplate as accordionTemplate,
 	ɵaccordionItemTemplate as accordionItemTemplate,
+	ɵbreadcrumbsTemplate as breadcrumbsTemplate,
+	ɵbreadcrumbsItemTemplate as breadcrumbsItemTemplate,
+	ɵcalendarTemplate as calendarTemplate,
+	ɵcalendarItemTemplate as calendarItemTemplate,
+	ɵpaginationTemplate as paginationTemplate,
+	ɵtoggleGroupTemplate as toggleGroupTemplate,
+	ɵtoggleGroupItemTemplate as toggleGroupItemTemplate,
 } from '@soxa-ui/angular'
+
+export { ɵbreadcrumbsItemTemplateImports as breadcrumbsItemTemplateImports } from '@soxa-ui/angular'
+
+export { ɵpaginationTemplateImports as paginationTemplateImports } from '@soxa-ui/angular'
+export { ɵTBreadcrumbsOverflowItemComponent } from '@soxa-ui/angular'
+export { ɵTPaginationItemComponent } from '@soxa-ui/angular'
