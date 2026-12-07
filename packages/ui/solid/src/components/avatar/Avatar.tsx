@@ -5,7 +5,12 @@ import { setupAvatar } from './setup.component'
 import type { AvatarProps } from './base.component'
 
 export function Avatar(props: AvatarProps): JSX.Element {
-	const binding = setupAvatar(props)
+	return renderAvatar(setupAvatar(props), props)
+}
+
+export type TAvatarBinding = Pick<ReturnType<typeof setupAvatar>, 'state' | 'forwardProps' | 'ref'>
+
+export function renderAvatar(binding: TAvatarBinding, props: AvatarProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

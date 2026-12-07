@@ -310,6 +310,10 @@ async function generate(): Promise<void> {
 
 	const templates = [
 		['buttonTemplate', 'button/button.component.html'],
+		['codeBlockTemplate', 'code-block/code-block.component.html'],
+		['avatarGroupTemplate', 'avatar/group/avatar-group.component.html'],
+		['avatarTemplate', 'avatar/avatar.component.html'],
+		['alertTemplate', 'alert/alert.component.html'],
 		['separatorTemplate', null],
 		['skeletonTemplate', 'skeleton/skeleton.component.html'],
 		['progressSpinnerTemplate', 'progress-spinner/progress-spinner.component.html'],

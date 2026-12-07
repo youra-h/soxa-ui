@@ -5,6 +5,10 @@ import { describe, expect, it } from 'vitest'
 
 const ROOT = resolve(__dirname, '../../..')
 const COMPONENTS = [
+	'Alert',
+	'Avatar',
+	'AvatarGroup',
+	'CodeBlock',
 	'Field',
 	'Label',
 	'DateInput',

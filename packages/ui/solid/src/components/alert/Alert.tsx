@@ -17,7 +17,15 @@ import type { AlertProps } from './base.component'
 const CLOSE = roleIcon('close')
 
 export function Alert(props: AlertProps): JSX.Element {
-	const binding = setupAlert(props)
+	return renderAlert(setupAlert(props), props)
+}
+
+export type TAlertBinding = Pick<
+	ReturnType<typeof setupAlert>,
+	'state' | 'forwardProps' | 'ctrl' | 'ref'
+>
+
+export function renderAlert(binding: TAlertBinding, props: AlertProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,
