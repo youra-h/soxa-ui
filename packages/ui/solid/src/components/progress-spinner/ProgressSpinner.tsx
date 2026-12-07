@@ -6,7 +6,15 @@ import type { ProgressSpinnerProps } from './base.component'
 
 /** Индикатор выполнения кольцом; корень — `span`: кольцо кладут в `Button` и `Label`. */
 export function ProgressSpinner(props: ProgressSpinnerProps): JSX.Element {
-	const binding = setupProgressSpinner(props)
+	return renderProgressSpinner(setupProgressSpinner(props))
+}
+
+export type TProgressSpinnerBinding = Pick<
+	ReturnType<typeof setupProgressSpinner>,
+	'state' | 'forwardProps' | 'ref'
+>
+
+export function renderProgressSpinner(binding: TProgressSpinnerBinding): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

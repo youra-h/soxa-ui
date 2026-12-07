@@ -1,4 +1,7 @@
+import type { TCalendarCollectionFacade } from '@soxa-ui/core'
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	TCollectionExtension,
 	CalendarDescriptor,
 	CalendarCollectionDescriptor,
@@ -17,45 +20,46 @@ import {
 import BaseCalendar, { type CalendarProps } from './base.component'
 
 /**
- * Логики здесь нет: состав дней, выбор, фокус, листание и панели выбора
- * месяца и года — расширения коллекции, клавиши и нажатия — плагины
- * календаря. Разметка раскладывает то, что они отдали.
- *
- * Движок снаружи — как у остальных коллекций: его держит тот, кто зовёт
- * команды расширений календаря (панель DatePicker). Состава и ключа сверки
- * снаружи нет — дни кладёт в движок вид по месяцам сеток, и ключ у них — дата.
+ * Bind the Calendar and its grid facade to one plugin bundle.
+ * DatePicker can supply an engine to issue calendar commands. The facade builds
+ * its day items from the displayed months and keys them by date.
  */
+export function useSetupCalendar(
+	props: CalendarProps,
+	{ emit }: Pick<SetupContext, 'emit'>,
+	options?: ICollectionAdapterSetupOptions<TCalendarCollectionFacade>,
+) {
+	const adapter = createVueAdapterContext(CalendarDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	})
+
+	const collectionAdapter = createVueAdapterContext(
+		CalendarCollectionDescriptor(),
+		{
+			props,
+			// completeEngine fills in missing extensions on a supplied engine or creates an engine.
+			options: { owner: adapter.instance, engine: props.engine },
+		},
+		{ bundle: adapter.bundle },
+	).use(TCollectionExtension, { elevator: VueElevatorFactory })
+
+	installCollectionAdapterExtensions(collectionAdapter, VueElevatorFactory, options)
+
+	const refsCollection = useCollectionAdapter(collectionAdapter, props, emit)
+	const refs = useAdapter(adapter, props, emit)
+
+	return extendBinding(joinBindings(refs, refsCollection), {
+		/** The theme mirrors the shared arrow icon toward the start of the row. */
+		arrowIconTag: roleIcon('arrowRight'),
+	})
+}
+
 export default {
 	name: '_Calendar',
 	extends: BaseCalendar,
 	expose: useExpose(),
-	setup(props: CalendarProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(CalendarDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		})
-
-		const collectionAdapter = createVueAdapterContext(
-			CalendarCollectionDescriptor(),
-			{
-				props,
-				// Готовая коллекция снаружи. Дали — фасад работает на ней и своей
-				// не создаёт, лишь доложит недостающие расширения в неё же.
-				// Не дали — соберёт свою. Развилка в `completeEngine`
-				options: { owner: adapter.instance, engine: props.engine },
-			},
-			{ bundle: adapter.bundle },
-		).use(TCollectionExtension, { elevator: VueElevatorFactory })
-
-		const refsCollection = useCollectionAdapter(collectionAdapter, props, emit)
-		const refs = useAdapter(adapter, props, emit)
-
-		return extendBinding(joinBindings(refs, refsCollection), {
-			/**
-			 * Одна иконка на все стрелки: роли «влево» в контракте иконок нет, и
-			 * ту стрелку, что смотрит в начало строки, зеркалит тема.
-			 */
-			arrowIconTag: roleIcon('arrowRight'),
-		})
+	setup(props: CalendarProps, context: SetupContext) {
+		return useSetupCalendar(props, context)
 	},
 }

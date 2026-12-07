@@ -6,7 +6,20 @@ import type { MenuRadioGroupProps } from './base.component'
 
 /** Переключатели меню под общей подписью: роль `group`, а не `radiogroup` (APG). */
 export function MenuRadioGroup(props: MenuRadioGroupProps): JSX.Element {
-	const binding = setupMenuRadioGroup(props)
+	return renderMenuRadioGroup(setupMenuRadioGroup(props), props)
+}
+
+/** What the menu radio group markup needs from its binding. */
+export type TMenuRadioGroupBinding = Pick<
+	ReturnType<typeof setupMenuRadioGroup>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+/** Menu radio group markup over its binding. */
+export function renderMenuRadioGroup(
+	binding: TMenuRadioGroupBinding,
+	props: MenuRadioGroupProps,
+): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

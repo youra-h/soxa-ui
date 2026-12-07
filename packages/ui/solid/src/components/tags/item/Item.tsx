@@ -26,7 +26,17 @@ const CLOSE = roleIcon('close')
  * кнопка собирала бы у каждого тега свой контекст.
  */
 export function TagsItem(props: TagsItemProps): JSX.Element {
-	const binding = setupTagsItem(props)
+	return renderTagsItem(setupTagsItem(props), props)
+}
+
+/** What the tags item markup needs from its binding. */
+export type TTagsItemBinding = Pick<
+	ReturnType<typeof setupTagsItem>,
+	'ref' | 'forwardProps' | 'state' | 'context'
+>
+
+/** Tags item markup over its binding. */
+export function renderTagsItem(binding: TTagsItemBinding, props: TagsItemProps): JSX.Element {
 	const state = binding.state
 	const context = binding.context
 	const root = createRootProps(() => ({

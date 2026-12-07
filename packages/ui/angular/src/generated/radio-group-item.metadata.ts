@@ -108,6 +108,10 @@ export abstract class TRadioGroupItemSurface<TInstance extends IEntity> extends 
 	protected override slotTemplates(): readonly SlotDirective[] {
 		return this._slots()
 	}
+	protected activate(): void {
+		const context = this.facade()?.context
+		if (context) context.adapters.activation.active = true
+	}
 	declare embedded: TInputValue<typeof descriptor, 'embedded'>
 	declare pluginProps: TInputValue<typeof descriptor, 'pluginProps'>
 	declare rendered: TInputValue<typeof descriptor, 'rendered'>

@@ -8,16 +8,20 @@ import {
 } from '../../adapter'
 import BaseSplitter, { type SplitterProps } from './base.component'
 
+export function useSetupSplitter(props: SplitterProps, { emit }: Pick<SetupContext, 'emit'>) {
+	const adapter = createVueAdapterContext(SplitterDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	}).use(TSplitterExtension, { elevator: VueElevatorFactory })
+
+	return useAdapter(adapter, props, emit)
+}
+
 export default {
 	name: '_Splitter',
 	extends: BaseSplitter,
 	expose: useExpose(),
-	setup(props: SplitterProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(SplitterDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		}).use(TSplitterExtension, { elevator: VueElevatorFactory })
-
-		return useAdapter(adapter, props, emit)
+	setup(props: SplitterProps, context: SetupContext) {
+		return useSetupSplitter(props, context)
 	},
 }

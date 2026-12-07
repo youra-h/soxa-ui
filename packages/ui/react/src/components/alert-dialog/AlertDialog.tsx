@@ -1,12 +1,5 @@
 import type { ElementType, ReactElement } from 'react'
-import {
-	Teleport,
-	renderSlot,
-	roleIcon,
-	toAriaProps,
-	toRootProps,
-	useClickAction,
-} from '../../adapter'
+import { Teleport, renderSlot, roleIcon, toAriaProps, toRootProps } from '../../adapter'
 import { Backdrop } from '../../adapter/backdrop/Backdrop'
 import { Button } from '../button'
 import { Icon } from '../icon'
@@ -16,10 +9,18 @@ import type { AlertDialogProps } from './base.component'
 const CloseIcon = roleIcon('close')
 
 export function AlertDialog(props: AlertDialogProps): ReactElement | null {
-	const { ctrl, ref, forwardProps, state } = useSetupAlertDialog(props)
-	const confirm = useClickAction(ctrl.confirm)
-	const cancel = useClickAction(ctrl.cancel)
-	const close = useClickAction(() => ctrl.requestClose('button'))
+	return renderAlertDialog(useSetupAlertDialog(props), props)
+}
+
+export type TAlertDialogBinding = Pick<
+	ReturnType<typeof useSetupAlertDialog>,
+	'ctrl' | 'ref' | 'forwardProps' | 'state' | 'confirm' | 'cancel' | 'close'
+>
+
+export function renderAlertDialog(
+	{ ctrl, ref, forwardProps, state, confirm, cancel, close }: TAlertDialogBinding,
+	props: AlertDialogProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,

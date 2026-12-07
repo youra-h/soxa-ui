@@ -1,12 +1,12 @@
 <script lang="ts">
+	import VirtualTemplate from './VirtualTemplate.svelte'
 	import { setupVirtual } from './setup.component'
 	import type { VirtualProps } from './base.component'
 
 	const props: VirtualProps = $props()
 	const mountId = $props.id()
 
-	setupVirtual(() => props, mountId)
+	const binding = setupVirtual(() => props, mountId)
 </script>
 
-<!-- Своего узла нет: подключение к окну коллекция в детях подхватывает лифтом. -->
-{@render props.children?.()}
+<VirtualTemplate {binding} {props} />

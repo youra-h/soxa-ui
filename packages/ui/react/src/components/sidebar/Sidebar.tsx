@@ -4,7 +4,18 @@ import type { SidebarProps } from './base.component'
 import { useSetupSidebar } from './setup.component'
 
 export function Sidebar(props: SidebarProps): ReactElement | null {
-	const { ref, state, forwardProps } = useSetupSidebar(props)
+	return renderSidebar(useSetupSidebar(props), props)
+}
+
+export type TSidebarBinding = Pick<
+	ReturnType<typeof useSetupSidebar>,
+	'ref' | 'state' | 'forwardProps'
+>
+
+export function renderSidebar(
+	{ ref, state, forwardProps }: TSidebarBinding,
+	props: SidebarProps,
+): ReactElement | null {
 	if (!state.rendered) return null
 
 	const Tag = state.tag as ElementType

@@ -6,8 +6,20 @@ import type { TooltipProps } from './base.component'
 
 /** Tooltip — подсказка у триггера; панель — Frame, якорь — корень значением, как у Popover. */
 export function Tooltip(props: TooltipProps): ReactElement | null {
-	const { ref, forwardProps, state, rootElement } = useSetupTooltip(props)
+	return renderTooltip(useSetupTooltip(props), props)
+}
 
+/** What the Tooltip markup needs from its binding. */
+export type TTooltipBinding = Pick<
+	ReturnType<typeof useSetupTooltip>,
+	'ref' | 'forwardProps' | 'state' | 'rootElement'
+>
+
+/** Render Tooltip over its setup binding. */
+export function renderTooltip(
+	{ ref, forwardProps, state, rootElement }: TTooltipBinding,
+	props: TooltipProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,

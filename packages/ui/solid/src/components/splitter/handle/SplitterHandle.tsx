@@ -5,7 +5,18 @@ import type { SplitterHandleProps } from './base.component'
 import { setupSplitterHandle } from './setup.component'
 
 export function SplitterHandle(props: SplitterHandleProps): JSX.Element {
-	const binding = setupSplitterHandle(props)
+	return renderSplitterHandle(setupSplitterHandle(props), props)
+}
+
+export type TSplitterHandleBinding = Pick<
+	ReturnType<typeof setupSplitterHandle>,
+	'state' | 'forwardProps' | 'ref'
+>
+
+export function renderSplitterHandle(
+	binding: TSplitterHandleBinding,
+	props: SplitterHandleProps,
+): JSX.Element {
 	const state = binding.state
 	const attributes = createRootProps(() => ({
 		state,

@@ -6,7 +6,15 @@ import type { ProgressLinearProps } from './base.component'
 
 /** Индикатор выполнения линией: корень — дорожка с заливкой; всё — `span` (кладут в `Label`). */
 export function ProgressLinear(props: ProgressLinearProps): JSX.Element {
-	const binding = setupProgressLinear(props)
+	return renderProgressLinear(setupProgressLinear(props))
+}
+
+export type TProgressLinearBinding = Pick<
+	ReturnType<typeof setupProgressLinear>,
+	'state' | 'forwardProps' | 'ref'
+>
+
+export function renderProgressLinear(binding: TProgressLinearBinding): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

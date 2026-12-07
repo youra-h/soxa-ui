@@ -1,13 +1,19 @@
+import type { TTableCollectionFacade } from '@soxa-ui/core'
 import {
 	TCollectionExtension,
 	TVirtualCollectionExtension,
 	TableCollectionDescriptor,
 	TableDescriptor,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
 import { useAdapter, useAdapterContext, useCollectionAdapter } from '../../adapter'
 import type { TableProps } from './base.component'
 
-export function useSetupTable(props: TableProps) {
+export function useSetupTable(
+	props: TableProps,
+	options?: ICollectionAdapterSetupOptions<TTableCollectionFacade>,
+) {
 	const {
 		contexts: [adapter, collectionAdapter],
 		layer,
@@ -25,6 +31,8 @@ export function useSetupTable(props: TableProps) {
 			.use(TCollectionExtension, { elevator })
 			// Окно обёртки `Virtual`: подхват при сборке, подписка на неё — при коммите
 			.use(TVirtualCollectionExtension, { elevator })
+
+		installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 		return [adapter, collectionAdapter] as const
 	})

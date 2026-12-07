@@ -10,7 +10,12 @@ import type { LabelProps } from './base.component'
  * текстовый узел, и тема не спрятала бы обёртку по `:empty`.
  */
 export function Label(props: LabelProps): JSX.Element {
-	const binding = setupLabel(props)
+	return renderLabel(setupLabel(props), props)
+}
+
+export type TLabelBinding = Pick<ReturnType<typeof setupLabel>, 'state' | 'forwardProps' | 'ref'>
+
+export function renderLabel(binding: TLabelBinding, props: LabelProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

@@ -1,12 +1,5 @@
 import type { ElementType, ReactElement } from 'react'
-import {
-	Teleport,
-	renderSlot,
-	roleIcon,
-	toAriaProps,
-	toRootProps,
-	useClickAction,
-} from '../../adapter'
+import { Teleport, renderSlot, roleIcon, toAriaProps, toRootProps } from '../../adapter'
 import { Backdrop } from '../../adapter/backdrop/Backdrop'
 import { Button } from '../button'
 import { Icon } from '../icon'
@@ -22,10 +15,20 @@ const RestoreIcon = roleIcon('arrowsInward')
  * «Слой оверлея»). `tabIndex={-1}` панели перекрывают набор ядра и атрибуты потребителя.
  */
 export function Dialog(props: DialogProps): ReactElement | null {
-	const { ctrl, ref, forwardProps, state } = useSetupDialog(props)
-	const toggleMaximized = useClickAction(() => ctrl.toggleMaximized())
-	const close = useClickAction(() => ctrl.requestClose('button'))
+	return renderDialog(useSetupDialog(props), props)
+}
 
+/** What the Dialog markup needs from its binding. */
+export type TDialogBinding = Pick<
+	ReturnType<typeof useSetupDialog>,
+	'ref' | 'forwardProps' | 'state' | 'toggleMaximized' | 'close'
+>
+
+/** Render Dialog over its setup binding. */
+export function renderDialog(
+	{ ref, forwardProps, state, toggleMaximized, close }: TDialogBinding,
+	props: DialogProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,

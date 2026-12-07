@@ -9,7 +9,7 @@ import type { IDatePicker } from '@soxa-ui/core'
 import { ElementBase, defineElement } from '../../adapter'
 import type { TElementClassOf, TElementType } from '../../adapter'
 import { datePickerTemplate } from './date-picker.template'
-import { setupDatePicker } from './setup.component'
+import { datePickerRootSpec, setupDatePicker } from './setup.component'
 
 export const TDatePickerElement: TElementClassOf<
 	typeof HTMLDivElement,
@@ -18,7 +18,7 @@ export const TDatePickerElement: TElementClassOf<
 > = ElementBase(HTMLDivElement, {
 	descriptor: DatePickerDescriptor,
 	template: datePickerTemplate,
-	root: { strategy: 'host', aria: 'rootAria' },
+	root: datePickerRootSpec,
 	setup: setupDatePicker,
 })
 

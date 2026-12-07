@@ -6,7 +6,20 @@ import type { SelectGroupProps } from './base.component'
 
 /** Опции списка панели под общей подписью `label`; без подписи нет и её узла. */
 export function SelectGroup(props: SelectGroupProps): JSX.Element {
-	const binding = setupSelectGroup(props)
+	return renderSelectGroup(setupSelectGroup(props), props)
+}
+
+/** What the select group markup needs from its binding. */
+export type TSelectGroupBinding = Pick<
+	ReturnType<typeof setupSelectGroup>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+/** Select group markup over its binding. */
+export function renderSelectGroup(
+	binding: TSelectGroupBinding,
+	props: SelectGroupProps,
+): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

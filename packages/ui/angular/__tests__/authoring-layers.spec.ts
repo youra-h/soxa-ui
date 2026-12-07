@@ -9,12 +9,24 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import { TButton } from '@soxa-ui/core'
 import { ButtonDescriptor } from '@soxa-ui/setup'
-import type { IAccordion, IAccordionItem, IButton } from '@soxa-ui/core'
-import { AttributesDirective } from '@soxa-ui/angular'
+import type { IAccordion, IAccordionItem, IButton, IPagination } from '@soxa-ui/core'
+import {
+	AttributesDirective,
+	RoleIconDirective,
+	SlotDirective,
+	TButtonComponent,
+	TIconComponent,
+	TInputComponent,
+	TPopoverComponent,
+} from '@soxa-ui/angular'
 import {
 	TAccordionItemSurface,
 	TAccordionSurface,
 	TButtonSurface,
+	TPaginationSurface,
+	paginationTemplate,
+	paginationTemplateImports,
+	setupPagination,
 	provideElevator,
 	setupAccordion,
 	setupAccordionItem,
@@ -189,4 +201,44 @@ describe('own Accordion template over setupAccordion and setupAccordionItem', ()
 		expect(headers()[0].getAttribute('aria-expanded')).toBe('false')
 		expect(headers()[1].getAttribute('aria-expanded')).toBe('true')
 	})
+})
+
+@Component({
+	selector: 'nav[own-pagination]',
+	imports: [
+		NgTemplateOutlet,
+		AttributesDirective,
+		RoleIconDirective,
+		SlotDirective,
+		TButtonComponent,
+		TIconComponent,
+		TInputComponent,
+		TPopoverComponent,
+		...paginationTemplateImports,
+	],
+	providers: [provideElevator()],
+	template: paginationTemplate,
+})
+class OwnPagination extends TPaginationSurface<IPagination> {
+	constructor() {
+		super((ctrl, props) => setupPagination(ctrl, props, this.engine), { strategy: 'host' })
+	}
+}
+
+@Component({
+	imports: [OwnPagination],
+	template: `<nav own-pagination [total]="40" [value]="page()"></nav>`,
+})
+class PaginationHost {
+	readonly page = signal(1)
+}
+
+it('renders internal page buttons in the published Pagination template', () => {
+	const fixture = mountHost(PaginationHost)
+	const root = findIn(fixture, 'nav', HTMLElement)
+
+	expect(find(root, '[aria-current="page"]', HTMLButtonElement).textContent?.trim()).toBe('1')
+	fixture.componentInstance.page.set(2)
+	fixture.detectChanges()
+	expect(find(root, '[aria-current="page"]', HTMLButtonElement).textContent?.trim()).toBe('2')
 })

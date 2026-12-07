@@ -3,6 +3,8 @@ import {
 	RadioGroupDescriptor,
 	TCollectionExtension,
 	TFieldControlExtension,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
 import type { IRadioGroup, IRadioGroupProps, TRadioGroupCollectionFacade } from '@soxa-ui/core'
 import {
@@ -19,6 +21,7 @@ export function setupRadioGroup(
 	ctrl: IRadioGroup | undefined,
 	props: object,
 	engine: IRadioGroupProps['engine'],
+	options?: ICollectionAdapterSetupOptions<TRadioGroupCollectionFacade>,
 ): TBinding<IRadioGroup, TRadioGroupCollectionFacade> {
 	const adapter = createAngularAdapterContext(RadioGroupDescriptor(), { ctrl, props }).use(
 		TFieldControlExtension,
@@ -31,6 +34,8 @@ export function setupRadioGroup(
 		{ props, options: { owner: adapter.instance, engine } },
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator: AngularElevatorFactory })
+
+	installCollectionAdapterExtensions(collectionAdapter, AngularElevatorFactory, options)
 
 	return joinBindings(owner, useCollectionAdapter(collectionAdapter))
 }

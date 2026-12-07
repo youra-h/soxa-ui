@@ -7,6 +7,11 @@ import {
 } from '../../../adapter'
 import type { StepperContentProps } from './base.component'
 
+export type TStepperContentBinding = Pick<
+	ReturnType<typeof setupStepperContent>,
+	'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupStepperContent(
 	getProps: () => StepperContentProps,
 	mountId: string,

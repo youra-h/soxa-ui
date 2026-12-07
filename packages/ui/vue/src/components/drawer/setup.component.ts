@@ -11,36 +11,43 @@ import {
 import BaseDrawer, { type DrawerProps } from './base.component'
 
 /**
- * Логики здесь нет: нажатие мимо — `TDismissPlugin`, фокус, Tab и Escape —
- * `TModalFocusPlugin`, немой фон — `THideOutsidePlugin`, запертая прокрутка —
- * `TScrollLockPlugin`, жест — `TSwipePlugin`, слой и размер в стилях —
- * `TDrawerLayoutPlugin`. Разметка раскладывает то, что отдали ядро и плагины.
+ * No logic lives here: outside presses are handled by `TDismissPlugin`, focus,
+ * Tab and Escape by `TModalFocusPlugin`, the inert background by
+ * `THideOutsidePlugin`, scroll locking by `TScrollLockPlugin`, gestures by
+ * `TSwipePlugin`, and the layer and size styles by `TDrawerLayoutPlugin`. The
+ * template only lays out what the core and plugins provide.
  */
+export function useSetupDrawer(
+	props: DrawerProps,
+	{ emit, expose }: Pick<SetupContext, 'emit' | 'expose'>,
+) {
+	const adapter = createVueAdapterContext(DrawerDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	})
+
+	// The template applies `layout_styles`, `layout_backdropStyles` and
+	// `dismiss_ownerAttribute` to the panel and backdrop.
+	const binding = useAdapter(adapter, props, emit)
+
+	// The template root is a teleport, so consumers receive the panel rather than its anchor.
+	exposeRoot(expose, binding.rootElement)
+
+	return extendBinding(binding, {
+		/**
+		 * The close button asks the instance to close. Focus restoration belongs
+		 * to the plugin, not to the markup.
+		 */
+		drawer: adapter.instance,
+		closeIconTag: roleIcon('close'),
+	})
+}
+
 export default {
 	name: '_Drawer',
 	extends: BaseDrawer,
 	expose: useExpose(),
-	setup(props: DrawerProps, { emit, expose }: SetupContext) {
-		const adapter = createVueAdapterContext(DrawerDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		})
-
-		// Выходы `layout_styles`, `layout_backdropStyles` и
-		// `dismiss_ownerAttribute` шаблон раскладывает на панель и подложку
-		const binding = useAdapter(adapter, props, emit)
-
-		// Корень шаблона — телепорт: `$el` потребителю — панель, а не его якорь
-		exposeRoot(expose, binding.rootElement)
-
-		return extendBinding(binding, {
-			/**
-			 * Инстанс — для кнопки закрытия: она просит панель закрыться
-			 * (`requestClose`). Возврат фокуса — забота плагина, разметка о нём
-			 * не знает.
-			 */
-			drawer: adapter.instance,
-			closeIconTag: roleIcon('close'),
-		})
+	setup(props: DrawerProps, context: SetupContext) {
+		return useSetupDrawer(props, context)
 	},
 }

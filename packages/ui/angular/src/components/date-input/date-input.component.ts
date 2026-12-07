@@ -28,10 +28,4 @@ export class TDateInputComponent extends TDateInputSurface<IDateInput> {
 	constructor() {
 		super(setupDateInput, { strategy: 'host', id: 'id' })
 	}
-
-	/** Всплытие гасится: клик очистки не доходит до предка, который слушает поле. */
-	protected clearClick(event: Event): void {
-		event.stopPropagation()
-		this.instance()?.clear()
-	}
 }

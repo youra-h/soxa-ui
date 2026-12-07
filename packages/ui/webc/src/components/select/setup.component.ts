@@ -4,6 +4,8 @@ import {
 	TCollectionExtension,
 	TFieldControlExtension,
 	TVirtualCollectionExtension,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	type DescriptorPluginOutputs,
 	type DescriptorPluginProps,
 } from '@soxa-ui/setup'
@@ -29,6 +31,7 @@ export function setupSelect(
 	ctrl: ISelect | undefined,
 	props: Record<string, unknown>,
 	onUpdate: TUpdateListener,
+	options?: ICollectionAdapterSetupOptions<TSelectCollectionFacade>,
 ): TBinding<ISelect, TSelectCollectionFacade, TSelectOutputs> {
 	const elevator = createWebcElevator(host)
 	// `Field` связывается с Select, а не с его полем: деталь связку не берёт
@@ -46,6 +49,8 @@ export function setupSelect(
 		.use(TCollectionExtension, { elevator })
 		// Окно обёртки `<so-virtual>` над Select
 		.use(TVirtualCollectionExtension, { elevator })
+
+	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 	const facade = useCollectionAdapter(collectionAdapter, host, onUpdate)
 	const owner = useAdapter(adapter, host, onUpdate)

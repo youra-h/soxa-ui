@@ -11,8 +11,18 @@ import type { TextareaAttributes, TextareaProps } from './base.component'
 
 /** Textarea — многострочное поле со счётчиком символов: AGENTS.md (React), «Поля ввода». */
 export function Textarea(props: TextareaProps): ReactElement | null {
-	const { ref, forwardProps, state } = useSetupTextarea(props)
+	return renderTextarea(useSetupTextarea(props), props)
+}
 
+export type TTextareaBinding = Pick<
+	ReturnType<typeof useSetupTextarea>,
+	'ref' | 'forwardProps' | 'state'
+>
+
+export function renderTextarea(
+	{ ref, forwardProps, state }: TTextareaBinding,
+	_props: TextareaProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,

@@ -7,6 +7,11 @@ import {
 } from '../../adapter'
 import type { DateInputProps } from './base.component'
 
+export type TDateInputBinding = Pick<
+	ReturnType<typeof setupDateInput>,
+	'ctrl' | 'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupDateInput(
 	getProps: () => DateInputProps,
 	mountId: string,

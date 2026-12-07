@@ -13,6 +13,11 @@ import {
 } from '../../../adapter'
 import type { ListBoxItemProps } from './base.component'
 
+export type TListBoxItemBinding = Pick<
+	ReturnType<typeof setupListBoxItem>,
+	'state' | 'context' | 'forwardProps' | 'attachElement'
+>
+
 export function setupListBoxItem(
 	getProps: () => ListBoxItemProps,
 	mountId: string,

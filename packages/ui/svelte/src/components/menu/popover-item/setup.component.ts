@@ -13,6 +13,11 @@ import {
 } from '../../../adapter'
 import type { MenuPopoverItemProps } from './base.component'
 
+export type TMenuPopoverItemBinding = Pick<
+	ReturnType<typeof setupMenuPopoverItem>,
+	'state' | 'context' | 'forwardProps' | 'attachElement' | 'rootElement'
+>
+
 export function setupMenuPopoverItem(
 	getProps: () => MenuPopoverItemProps,
 	mountId: string,

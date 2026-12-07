@@ -32,17 +32,4 @@ export class TTabsItemComponent extends TTabsItemSurface<ITabsItem> {
 			order: 'order',
 		})
 	}
-
-	/** Клик по строке: таб становится активным, если активация не отменена. */
-	protected activate(): void {
-		const context = this.facade()?.context
-
-		if (context) context.adapters.activation.active = true
-	}
-
-	/** Клик по крестику: закрыть таб; клик не всплывает, как `@click.stop` у Vue. */
-	protected close(event: Event): void {
-		event.stopPropagation()
-		this.facade()?.context?.adapters.tabs.close()
-	}
 }

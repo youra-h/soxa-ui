@@ -1,4 +1,7 @@
+import type { TCalendarCollectionFacade } from '@soxa-ui/core'
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	CalendarCollectionDescriptor,
 	CalendarDescriptor,
 	TCollectionExtension,
@@ -13,7 +16,10 @@ import {
 import type { CalendarProps } from './base.component'
 
 /** `engine` снаружи держит тот, кто зовёт команды расширений календаря, — панель DatePicker. */
-export function setupCalendar(props: CalendarProps) {
+export function setupCalendar(
+	props: CalendarProps,
+	options?: ICollectionAdapterSetupOptions<TCalendarCollectionFacade>,
+) {
 	const { elevator, layer } = useElevator()
 	const adapter = createSolidAdapterContext(CalendarDescriptor(), {
 		ctrl: props.ctrl,
@@ -28,6 +34,8 @@ export function setupCalendar(props: CalendarProps) {
 		},
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator })
+
+	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 	const collectionBinding = useCollectionAdapter(collectionAdapter, props)
 	const owner = useAdapter(adapter, props)

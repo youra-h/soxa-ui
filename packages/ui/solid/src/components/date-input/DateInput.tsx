@@ -29,7 +29,15 @@ function partOf(segment: TDateInputSegment): TDateInputPart | undefined {
  * `textContent`, а не ребёнок разметки: редактируемую часть браузер правит сам.
  */
 export function DateInput(props: DateInputProps): JSX.Element {
-	const binding = setupDateInput(props)
+	return renderDateInput(setupDateInput(props), props)
+}
+
+export type TDateInputBinding = Pick<
+	ReturnType<typeof setupDateInput>,
+	'state' | 'ctrl' | 'forwardProps' | 'ref' | 'layer'
+>
+
+export function renderDateInput(binding: TDateInputBinding, props: DateInputProps): JSX.Element {
 	const state = binding.state
 	const ctrl = binding.ctrl
 	const root = createRootProps(() => ({

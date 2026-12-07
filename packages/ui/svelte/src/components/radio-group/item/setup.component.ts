@@ -13,6 +13,11 @@ import {
 } from '../../../adapter'
 import type { RadioGroupItemProps } from './base.component'
 
+export type TRadioGroupItemBinding = Pick<
+	ReturnType<typeof setupRadioGroupItem>,
+	'state' | 'context' | 'forwardProps' | 'attachElement'
+>
+
 export function setupRadioGroupItem(
 	getProps: () => RadioGroupItemProps,
 	mountId: string,

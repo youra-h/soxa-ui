@@ -1,4 +1,6 @@
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	TCollectionExtension,
 	StepperCollectionDescriptor,
 	StepperDescriptor,
@@ -18,6 +20,7 @@ export function setupStepper(
 	ctrl: IStepper | undefined,
 	props: Record<string, unknown>,
 	onUpdate: TUpdateListener,
+	options?: ICollectionAdapterSetupOptions<TStepperCollectionFacade>,
 ): TBinding<IStepper, TStepperCollectionFacade> {
 	const adapter = createWebcAdapterContext(host, StepperDescriptor(), { ctrl, props })
 	const elevator = createWebcElevator(host)
@@ -28,6 +31,8 @@ export function setupStepper(
 		{ props, options: { owner: adapter.instance, engine: props['engine'] } },
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator })
+
+	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 	const facade = useCollectionAdapter(collectionAdapter, host, onUpdate)
 	const owner = useAdapter(adapter, host, onUpdate)

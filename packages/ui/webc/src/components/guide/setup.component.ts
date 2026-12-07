@@ -1,3 +1,4 @@
+import type { TRootSpec } from '../../adapter'
 import { GuideDescriptor, type DescriptorPluginOutputs } from '@soxa-ui/setup'
 import type { IGuide } from '@soxa-ui/core'
 import { createWebcAdapterContext, useAdapter } from '../../adapter'
@@ -15,3 +16,5 @@ export function setupGuide(
 
 	return useAdapter(adapter, host, onUpdate)
 }
+
+export const guideRootSpec: TRootSpec = { strategy: 'host', teleport: { target: 'target' } }

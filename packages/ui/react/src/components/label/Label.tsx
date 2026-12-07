@@ -8,8 +8,15 @@ import type { LabelProps } from './base.component'
  * «Видимое имя контрола — подпись `Label`, вложением».
  */
 export function Label(props: LabelProps): ReactElement | null {
-	const { ref, forwardProps, state } = useSetupLabel(props)
+	return renderLabel(useSetupLabel(props), props)
+}
 
+export type TLabelBinding = Pick<ReturnType<typeof useSetupLabel>, 'ref' | 'forwardProps' | 'state'>
+
+export function renderLabel(
+	{ ref, forwardProps, state }: TLabelBinding,
+	props: LabelProps,
+): ReactElement | null {
 	const { rendered, tag, text, aria, dataset, attrs } = state
 
 	if (!rendered) return null

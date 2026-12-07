@@ -5,7 +5,15 @@ import { setupSeparator } from './setup.component'
 import type { SeparatorProps } from './base.component'
 
 export function Separator(props: SeparatorProps): JSX.Element {
-	const binding = setupSeparator(props)
+	return renderSeparator(setupSeparator(props))
+}
+
+export type TSeparatorBinding = Pick<
+	ReturnType<typeof setupSeparator>,
+	'state' | 'forwardProps' | 'ref'
+>
+
+export function renderSeparator(binding: TSeparatorBinding): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

@@ -18,7 +18,17 @@ import type { MenuItemAttributes, MenuItemProps } from './base.component'
  * сочетания — у каждого пункта и без пробелов: пустую тема прячет по `:empty`.
  */
 export function MenuItem(props: MenuItemProps): JSX.Element {
-	const binding = setupMenuItem(props)
+	return renderMenuItem(setupMenuItem(props), props)
+}
+
+/** What the menu item markup needs from its binding. */
+export type TMenuItemBinding = Pick<
+	ReturnType<typeof setupMenuItem>,
+	'ref' | 'forwardProps' | 'state' | 'context'
+>
+
+/** Menu item markup over its binding. */
+export function renderMenuItem(binding: TMenuItemBinding, props: MenuItemProps): JSX.Element {
 	const state = binding.state
 	const context = binding.context
 	const root = createRootProps(() => ({

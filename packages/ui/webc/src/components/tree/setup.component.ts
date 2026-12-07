@@ -1,4 +1,6 @@
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	TCollectionExtension,
 	TVirtualCollectionExtension,
 	TreeCollectionDescriptor,
@@ -19,6 +21,7 @@ export function setupTree(
 	ctrl: TTree | undefined,
 	props: Record<string, unknown>,
 	onUpdate: TUpdateListener,
+	options?: ICollectionAdapterSetupOptions<TTreeCollectionFacade>,
 ): TBinding<TTree, TTreeCollectionFacade> {
 	const adapter = createWebcAdapterContext(host, TreeDescriptor(), { ctrl, props })
 	const elevator = createWebcElevator(host)
@@ -30,6 +33,8 @@ export function setupTree(
 	)
 		.use(TCollectionExtension, { elevator })
 		.use(TVirtualCollectionExtension, { elevator })
+
+	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 	const facade = useCollectionAdapter(collectionAdapter, host, onUpdate)
 
 	return joinBindings(useAdapter(adapter, host, onUpdate), facade)

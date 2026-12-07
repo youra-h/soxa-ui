@@ -7,6 +7,11 @@ import {
 } from '../../../adapter'
 import type { SelectSeparatorProps } from './base.component'
 
+export type TSelectSeparatorBinding = Pick<
+	ReturnType<typeof setupSelectSeparator>,
+	'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupSelectSeparator(
 	getProps: () => SelectSeparatorProps,
 	mountId: string,

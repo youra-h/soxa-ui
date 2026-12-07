@@ -41,7 +41,17 @@ function fillerStyleOf(entry: TDrawnEntry<ISelectItem>): JSX.CSSProperties | und
  * фокус всегда на нём.
  */
 export function Select(props: SelectProps): JSX.Element {
-	const binding = setupSelect(props)
+	return renderSelect(setupSelect(props), props)
+}
+
+/** What the select markup needs from its binding. */
+export type TSelectBinding = Pick<
+	ReturnType<typeof setupSelect>,
+	'ref' | 'rootElement' | 'forwardProps' | 'state' | 'field' | 'layer'
+>
+
+/** Select markup over its binding. */
+export function renderSelect(binding: TSelectBinding, props: SelectProps): JSX.Element {
 	const state = binding.state
 	const field = binding.field
 	const root = createRootProps(() => ({

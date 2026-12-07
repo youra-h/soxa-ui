@@ -3,7 +3,12 @@ import {
 	ListBoxItemDescriptor,
 	TCollectionItemExtension,
 } from '@soxa-ui/setup'
-import { useAdapter, useAdapterContext, useCollectionAdapter } from '../../../adapter'
+import {
+	useAdapter,
+	useAdapterContext,
+	useClickAction,
+	useCollectionAdapter,
+} from '../../../adapter'
 import type { ListBoxItemProps } from './base.component'
 
 export function useSetupListBoxItem(props: ListBoxItemProps) {
@@ -21,8 +26,11 @@ export function useSetupListBoxItem(props: ListBoxItemProps) {
 		return [adapter, item] as const
 	})
 
-	return {
+	const binding = {
 		...useCollectionAdapter(useAdapter(adapter, props), item, props),
 		context: item.instance.context,
 	}
+	const choose = useClickAction(() => binding.context?.adapters.list.choose())
+
+	return { ...binding, choose }
 }

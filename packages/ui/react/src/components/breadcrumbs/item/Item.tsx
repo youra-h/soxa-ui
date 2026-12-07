@@ -17,8 +17,18 @@ import type { BreadcrumbsItemAttributes, BreadcrumbsItemProps } from './base.com
 export const BreadcrumbsItem = withRenderBoundary(function BreadcrumbsItem(
 	props: BreadcrumbsItemProps,
 ): ReactElement | null {
-	const { ref, forwardProps, state } = useSetupBreadcrumbsItem(props)
+	return renderBreadcrumbsItem(useSetupBreadcrumbsItem(props), props)
+})
 
+export type TBreadcrumbsItemBinding = Pick<
+	ReturnType<typeof useSetupBreadcrumbsItem>,
+	'ref' | 'forwardProps' | 'state'
+>
+
+export function renderBreadcrumbsItem(
+	{ ref, forwardProps, state }: TBreadcrumbsItemBinding,
+	props: BreadcrumbsItemProps,
+): ReactElement | null {
 	if (!state.rendered) return null
 
 	const Tag = state.tag as ElementType
@@ -92,4 +102,4 @@ export const BreadcrumbsItem = withRenderBoundary(function BreadcrumbsItem(
 			) : null}
 		</Tag>
 	)
-})
+}

@@ -8,8 +8,19 @@ import type { ProgressSpinnerProps } from './base.component'
  * Модель и рисунок — docs/agents/patterns.md, «Готовые паттерны».
  */
 export function ProgressSpinner(props: ProgressSpinnerProps): ReactElement | null {
-	const { ref, forwardProps, state } = useSetupProgressSpinner(props)
+	return renderProgressSpinner(useSetupProgressSpinner(props))
+}
 
+export type TProgressSpinnerBinding = Pick<
+	ReturnType<typeof useSetupProgressSpinner>,
+	'ref' | 'forwardProps' | 'state'
+>
+
+export function renderProgressSpinner({
+	ref,
+	forwardProps,
+	state,
+}: TProgressSpinnerBinding): ReactElement | null {
 	const { rendered, tag, aria, dataset, attrs, fractionStyle } = state
 
 	if (!rendered) return null

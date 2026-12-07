@@ -4,7 +4,18 @@ import type { SplitterPanelProps } from './base.component'
 import { useSetupSplitterPanel } from './setup.component'
 
 export function SplitterPanel(props: SplitterPanelProps): ReactElement | null {
-	const { ref, state, forwardProps } = useSetupSplitterPanel(props)
+	return renderSplitterPanel(useSetupSplitterPanel(props), props)
+}
+
+export type TSplitterPanelBinding = Pick<
+	ReturnType<typeof useSetupSplitterPanel>,
+	'ref' | 'state' | 'forwardProps'
+>
+
+export function renderSplitterPanel(
+	{ ref, state, forwardProps }: TSplitterPanelBinding,
+	props: SplitterPanelProps,
+): ReactElement | null {
 	const { rendered, tag, attrs, aria, dataset, panelStyle } = state
 
 	if (!rendered) return null

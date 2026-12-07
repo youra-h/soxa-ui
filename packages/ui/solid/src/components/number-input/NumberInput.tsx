@@ -28,7 +28,18 @@ const PlusGlyph = roleIcon('plus')
  * on the root.
  */
 export function NumberInput(props: NumberInputProps): JSX.Element {
-	const binding = setupNumberInput(props)
+	return renderNumberInput(setupNumberInput(props), props)
+}
+
+export type TNumberInputBinding = Pick<
+	ReturnType<typeof setupNumberInput>,
+	'state' | 'ctrl' | 'forwardProps' | 'ref' | 'layer'
+>
+
+export function renderNumberInput(
+	binding: TNumberInputBinding,
+	props: NumberInputProps,
+): JSX.Element {
 	const state = binding.state
 	const ctrl = binding.ctrl
 	const root = createRootProps(() => ({

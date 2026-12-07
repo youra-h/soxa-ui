@@ -10,7 +10,15 @@ import type { ToastsProps } from './base.component'
  * Оба — в слое лифта менеджера: API тостов и движок берут из него.
  */
 export function Toasts(props: ToastsProps): JSX.Element {
-	const binding = setupToasts(props)
+	return renderToasts(setupToasts(props), props)
+}
+
+export type TToastsBinding = Pick<
+	ReturnType<typeof setupToasts>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderToasts(binding: TToastsBinding, props: ToastsProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

@@ -1,4 +1,10 @@
-import { MenuCollectionDescriptor, MenuDescriptor, TCollectionExtension } from '@soxa-ui/setup'
+import {
+	MenuCollectionDescriptor,
+	MenuDescriptor,
+	TCollectionExtension,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
+} from '@soxa-ui/setup'
 import type { IMenu, IMenuProps, TMenuCollectionFacade } from '@soxa-ui/core'
 import {
 	AngularElevatorFactory,
@@ -14,6 +20,7 @@ export function setupMenu(
 	ctrl: IMenu | undefined,
 	props: object,
 	engine: IMenuProps['engine'],
+	options?: ICollectionAdapterSetupOptions<TMenuCollectionFacade>,
 ): TBinding<IMenu, TMenuCollectionFacade> {
 	const adapter = createAngularAdapterContext(MenuDescriptor(), { ctrl, props })
 	const owner = useAdapter(adapter)
@@ -23,6 +30,8 @@ export function setupMenu(
 		{ props, options: { owner: adapter.instance, engine } },
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator: AngularElevatorFactory })
+
+	installCollectionAdapterExtensions(collectionAdapter, AngularElevatorFactory, options)
 
 	return joinBindings(owner, useCollectionAdapter(collectionAdapter))
 }
