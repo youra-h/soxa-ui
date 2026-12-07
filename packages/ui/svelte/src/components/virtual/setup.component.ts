@@ -2,6 +2,8 @@ import { TVirtualExtension, VirtualDescriptor } from '@soxa-ui/setup'
 import { createSvelteAdapterContext, useAdapter, useElevator } from '../../adapter'
 import type { VirtualProps } from './base.component'
 
+export type TVirtualBinding = ReturnType<typeof setupVirtual>
+
 export function setupVirtual(getProps: () => VirtualProps, mountId: string) {
 	const elevator = useElevator()
 	const adapter = createSvelteAdapterContext(VirtualDescriptor(), {

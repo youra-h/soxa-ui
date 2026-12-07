@@ -1,22 +1,10 @@
 import type { ISplitter } from '@soxa-ui/core'
 import { SplitterDescriptor } from '@soxa-ui/setup'
-import {
-	ElementBase,
-	defineElement,
-	type ITemplate,
-	type TElementClassOf,
-	type TElementType,
-} from '../../adapter'
+import { ElementBase, defineElement, type TElementClassOf, type TElementType } from '../../adapter'
 import { setupSplitter } from './setup.component'
+import { splitterTemplate } from './splitter.template'
 import { TSplitterPanelElement } from './panel'
 import { TSplitterHandleElement } from './handle'
-
-const template: ITemplate<ISplitter> = {
-	create: (root) => {
-		return { slots: { default: { mode: 'append', node: root } } }
-	},
-	bindings: [],
-}
 
 export const TSplitterElement: TElementClassOf<
 	typeof HTMLDivElement,
@@ -24,7 +12,7 @@ export const TSplitterElement: TElementClassOf<
 	ISplitter
 > = ElementBase(HTMLDivElement, {
 	descriptor: SplitterDescriptor,
-	template,
+	template: splitterTemplate,
 	root: { strategy: 'host', style: 'splitterStyle' },
 	setup: setupSplitter,
 })

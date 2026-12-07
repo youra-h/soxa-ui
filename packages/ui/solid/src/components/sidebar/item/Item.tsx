@@ -5,7 +5,18 @@ import type { SidebarItemProps } from './base.component'
 import { setupSidebarItem } from './setup.component'
 
 export function SidebarItem(props: SidebarItemProps): JSX.Element {
-	const binding = setupSidebarItem(props)
+	return renderSidebarItem(setupSidebarItem(props), props)
+}
+
+export type TSidebarItemBinding = Pick<
+	ReturnType<typeof setupSidebarItem>,
+	'state' | 'forwardProps' | 'ref'
+>
+
+export function renderSidebarItem(
+	binding: TSidebarItemBinding,
+	props: SidebarItemProps,
+): JSX.Element {
 	const state = binding.state
 	const attributes = createRootProps(() => ({
 		state,

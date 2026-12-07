@@ -4,7 +4,18 @@ import type { SplitterProps } from './base.component'
 import { useSetupSplitter } from './setup.component'
 
 export function SplitterComponent(props: SplitterProps): ReactElement | null {
-	const { ref, state, forwardProps, layer } = useSetupSplitter(props)
+	return renderSplitter(useSetupSplitter(props), props)
+}
+
+export type TSplitterBinding = Pick<
+	ReturnType<typeof useSetupSplitter>,
+	'ref' | 'state' | 'forwardProps' | 'layer'
+>
+
+export function renderSplitter(
+	{ ref, state, forwardProps, layer }: TSplitterBinding,
+	props: SplitterProps,
+): ReactElement | null {
 	const { rendered, tag, attrs, aria, dataset, splitterStyle } = state
 
 	if (!rendered) return null

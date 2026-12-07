@@ -5,6 +5,13 @@ import { describe, expect, it } from 'vitest'
 
 const ROOT = resolve(__dirname, '../../..')
 const COMPONENTS = [
+	'Scroller',
+	'Sidebar',
+	'SidebarItem',
+	'Splitter',
+	'SplitterPanel',
+	'SplitterHandle',
+	'Virtual',
 	'Alert',
 	'Avatar',
 	'AvatarGroup',

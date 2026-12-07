@@ -6,7 +6,7 @@ import { setupSplitterPanel } from './setup.component'
 @Component({
 	selector: '[so-splitter-panel]',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	template: '<ng-content />',
+	templateUrl: './splitter-panel.component.html',
 })
 export class TSplitterPanelComponent extends TSplitterPanelSurface<ISplitterPanel> {
 	constructor() {

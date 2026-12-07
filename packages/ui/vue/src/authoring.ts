@@ -730,3 +730,75 @@ export {
 	useSetupCodeBlock,
 } from './components/code-block/setup.component'
 export { CodeBlock as CodeBlockTemplate } from './components/code-block'
+
+export {
+	default as BaseScroller,
+	propsScroller,
+	emitsScroller,
+	type ScrollerProps,
+} from './components/scroller/base.component'
+export { default as SetupScroller, useSetupScroller } from './components/scroller/setup.component'
+export { Scroller as ScrollerTemplate } from './components/scroller'
+
+export {
+	default as BaseSidebar,
+	propsSidebar,
+	emitsSidebar,
+	type SidebarProps,
+} from './components/sidebar/base.component'
+export { default as SetupSidebar, useSetupSidebar } from './components/sidebar/setup.component'
+export { Sidebar as SidebarTemplate } from './components/sidebar'
+
+export {
+	default as BaseSidebarItem,
+	propsSidebarItem,
+	emitsSidebarItem,
+	type SidebarItemProps,
+} from './components/sidebar/item/base.component'
+export {
+	default as SetupSidebarItem,
+	useSetupSidebarItem,
+} from './components/sidebar/item/setup.component'
+export { SidebarItem as SidebarItemTemplate } from './components/sidebar'
+
+export {
+	default as BaseSplitter,
+	propsSplitter,
+	emitsSplitter,
+	type SplitterProps,
+} from './components/splitter/base.component'
+export { default as SetupSplitter, useSetupSplitter } from './components/splitter/setup.component'
+export { Splitter as SplitterTemplate } from './components/splitter'
+
+export {
+	default as BaseSplitterPanel,
+	propsSplitterPanel,
+	emitsSplitterPanel,
+	type SplitterPanelProps,
+} from './components/splitter/panel/base.component'
+export {
+	default as SetupSplitterPanel,
+	useSetupSplitterPanel,
+} from './components/splitter/panel/setup.component'
+export { SplitterPanel as SplitterPanelTemplate } from './components/splitter'
+
+export {
+	default as BaseSplitterHandle,
+	propsSplitterHandle,
+	emitsSplitterHandle,
+	type SplitterHandleProps,
+} from './components/splitter/handle/base.component'
+export {
+	default as SetupSplitterHandle,
+	useSetupSplitterHandle,
+} from './components/splitter/handle/setup.component'
+export { SplitterHandle as SplitterHandleTemplate } from './components/splitter'
+
+export {
+	default as BaseVirtual,
+	propsVirtual,
+	emitsVirtual,
+	type VirtualProps,
+} from './components/virtual/base.component'
+export { default as SetupVirtual, useSetupVirtual } from './components/virtual/setup.component'
+export { Virtual as VirtualTemplate } from './components/virtual'
