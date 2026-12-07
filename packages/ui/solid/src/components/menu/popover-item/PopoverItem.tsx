@@ -24,7 +24,20 @@ const ARROW = roleIcon('arrowRight')
  * строки — слот `header`: `default` — содержимое панели.
  */
 export function MenuPopoverItem(props: MenuPopoverItemProps): JSX.Element {
-	const binding = setupMenuPopoverItem(props)
+	return renderMenuPopoverItem(setupMenuPopoverItem(props), props)
+}
+
+/** What the menu popover item markup needs from its binding. */
+export type TMenuPopoverItemBinding = Pick<
+	ReturnType<typeof setupMenuPopoverItem>,
+	'ref' | 'rootElement' | 'forwardProps' | 'state' | 'context'
+>
+
+/** Menu popover item markup over its binding. */
+export function renderMenuPopoverItem(
+	binding: TMenuPopoverItemBinding,
+	props: MenuPopoverItemProps,
+): JSX.Element {
 	const state = binding.state
 	const context = binding.context
 	const root = createRootProps(() => ({

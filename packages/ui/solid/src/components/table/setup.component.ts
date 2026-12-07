@@ -1,8 +1,11 @@
+import type { TTableCollectionFacade } from '@soxa-ui/core'
 import {
 	TCollectionExtension,
 	TVirtualCollectionExtension,
 	TableCollectionDescriptor,
 	TableDescriptor,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
 import {
 	createSolidAdapterContext,
@@ -14,7 +17,10 @@ import {
 import type { TableProps } from './base.component'
 
 /** Разметке уходит и фасад: чекбокс «выбрать все» (`selectAll`) состоянием не отдаётся. */
-export function setupTable(props: TableProps) {
+export function setupTable(
+	props: TableProps,
+	options?: ICollectionAdapterSetupOptions<TTableCollectionFacade>,
+) {
 	const { elevator, layer } = useElevator()
 	const adapter = createSolidAdapterContext(TableDescriptor(), { ctrl: props.ctrl, props })
 
@@ -28,6 +34,8 @@ export function setupTable(props: TableProps) {
 	)
 		.use(TCollectionExtension, { elevator })
 		.use(TVirtualCollectionExtension, { elevator })
+
+	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 	const collectionBinding = useCollectionAdapter(collectionAdapter, props)
 	const owner = useAdapter(adapter, props)

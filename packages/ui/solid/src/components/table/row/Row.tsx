@@ -11,7 +11,17 @@ import type { TableRowProps } from './base.component'
  * таблица; берётся он только в ячейке выбора: геттер item-адаптера его создаёт.
  */
 export function TableRow(props: TableRowProps): JSX.Element {
-	const binding = setupTableRow(props)
+	return renderTableRow(setupTableRow(props), props)
+}
+
+/** What the table row markup needs from its binding. */
+export type TTableRowBinding = Pick<
+	ReturnType<typeof setupTableRow>,
+	'ref' | 'forwardProps' | 'state' | 'context' | 'ctrl'
+>
+
+/** Table row markup over its binding. */
+export function renderTableRow(binding: TTableRowBinding, props: TableRowProps): JSX.Element {
 	const state = binding.state
 	const context = binding.context
 	const root = createRootProps(() => ({

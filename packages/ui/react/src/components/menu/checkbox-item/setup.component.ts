@@ -3,7 +3,12 @@ import {
 	MenuCollectionCheckboxItemDescriptor,
 	TCollectionItemExtension,
 } from '@soxa-ui/setup'
-import { useAdapter, useAdapterContext, useCollectionAdapter } from '../../../adapter'
+import {
+	useAdapter,
+	useAdapterContext,
+	useClickAction,
+	useCollectionAdapter,
+} from '../../../adapter'
 import type { MenuCheckboxItemProps } from './base.component'
 
 export function useSetupMenuCheckboxItem(props: MenuCheckboxItemProps) {
@@ -21,8 +26,11 @@ export function useSetupMenuCheckboxItem(props: MenuCheckboxItemProps) {
 		return [adapter, item] as const
 	})
 
-	return {
+	const binding = {
 		...useCollectionAdapter(useAdapter(adapter, props), item, props),
 		context: item.instance.context,
 	}
+	const toggle = useClickAction(() => binding.context?.adapters.menu.toggle())
+
+	return { ...binding, toggle }
 }

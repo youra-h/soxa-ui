@@ -124,6 +124,14 @@ export abstract class TTabsItemSurface<TInstance extends IEntity> extends TViewS
 	protected override slotTemplates(): readonly SlotDirective[] {
 		return this._slots()
 	}
+	protected activate(): void {
+		const context = this.facade()?.context
+		if (context) context.adapters.activation.active = true
+	}
+	protected close(event: Event): void {
+		event.stopPropagation()
+		this.facade()?.context?.adapters.tabs.close()
+	}
 	declare embedded: TInputValue<typeof descriptor, 'embedded'>
 	declare pluginProps: TInputValue<typeof descriptor, 'pluginProps'>
 	declare rendered: TInputValue<typeof descriptor, 'rendered'>

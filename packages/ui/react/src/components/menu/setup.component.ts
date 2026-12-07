@@ -1,8 +1,18 @@
-import { MenuCollectionDescriptor, MenuDescriptor, TCollectionExtension } from '@soxa-ui/setup'
+import type { TMenuCollectionFacade } from '@soxa-ui/core'
+import {
+	MenuCollectionDescriptor,
+	MenuDescriptor,
+	TCollectionExtension,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
+} from '@soxa-ui/setup'
 import { useAdapter, useAdapterContext, useCollectionAdapter, useRootElement } from '../../adapter'
 import type { MenuProps } from './base.component'
 
-export function useSetupMenu(props: MenuProps) {
+export function useSetupMenu(
+	props: MenuProps,
+	options?: ICollectionAdapterSetupOptions<TMenuCollectionFacade>,
+) {
 	const {
 		contexts: [adapter, collectionAdapter],
 		layer,
@@ -17,6 +27,8 @@ export function useSetupMenu(props: MenuProps) {
 			},
 			{ bundle: adapter.bundle },
 		).use(TCollectionExtension, { elevator })
+
+		installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 		return [adapter, collectionAdapter] as const
 	})

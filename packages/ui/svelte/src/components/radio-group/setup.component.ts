@@ -1,8 +1,11 @@
+import type { TRadioGroupCollectionFacade } from '@soxa-ui/core'
 import {
 	RadioGroupCollectionDescriptor,
 	RadioGroupDescriptor,
 	TCollectionExtension,
 	TFieldControlExtension,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
 import {
 	createSvelteAdapterContext,
@@ -14,10 +17,16 @@ import {
 } from '../../adapter'
 import type { RadioGroupProps } from './base.component'
 
+export type TRadioGroupBinding = Pick<
+	ReturnType<typeof setupRadioGroup>,
+	'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupRadioGroup(
 	getProps: () => RadioGroupProps,
 	mountId: string,
 	receive: TRootReceiver,
+	options?: ICollectionAdapterSetupOptions<TRadioGroupCollectionFacade>,
 ) {
 	const elevator = useElevator()
 	const props = getProps()
@@ -36,6 +45,8 @@ export function setupRadioGroup(
 		},
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator })
+
+	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 	const collectionBinding = useCollectionAdapter(collectionAdapter, getProps)
 	const owner = useAdapter(adapter, getProps, receive)

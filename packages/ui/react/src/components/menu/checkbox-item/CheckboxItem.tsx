@@ -6,7 +6,6 @@ import {
 	toControlAttrs,
 	toRootForward,
 	toRootProps,
-	useClickAction,
 	withRenderBoundary,
 } from '../../../adapter'
 import { ItemRow } from '../../item-row'
@@ -24,9 +23,19 @@ const CheckIcon = roleIcon('check')
 export const MenuCheckboxItem = withRenderBoundary(function MenuCheckboxItem(
 	props: MenuCheckboxItemProps,
 ): ReactElement | null {
-	const { ref, forwardProps, state, context } = useSetupMenuCheckboxItem(props)
-	const toggle = useClickAction(() => context?.adapters.menu.toggle())
+	return renderMenuCheckboxItem(useSetupMenuCheckboxItem(props), props)
+})
 
+/** What the MenuCheckboxItem markup needs from its binding. */
+export type TMenuCheckboxItemBinding = Pick<
+	ReturnType<typeof useSetupMenuCheckboxItem>,
+	'ref' | 'forwardProps' | 'state' | 'toggle'
+>
+
+export function renderMenuCheckboxItem(
+	{ ref, forwardProps, state, toggle }: TMenuCheckboxItemBinding,
+	props: MenuCheckboxItemProps,
+): ReactElement | null {
 	const { rendered, tag, text, size, disabled, selected, aria, dataset, attrs } = state
 
 	if (!rendered) return null
@@ -64,4 +73,4 @@ export const MenuCheckboxItem = withRenderBoundary(function MenuCheckboxItem(
 			</ItemRow>
 		</Tag>
 	)
-})
+}

@@ -11,7 +11,6 @@ import {
 	toPartClass,
 	toRootForward,
 	toRootProps,
-	useClickAction,
 	withRenderBoundary,
 } from '../../../adapter'
 import { ItemRow } from '../../item-row'
@@ -113,9 +112,19 @@ export function drawItems(state: TItemsState, slots: TItemSlots): ReactElement[]
 export const MenuSubmenu = withRenderBoundary(function MenuSubmenu(
 	props: MenuSubmenuProps,
 ): ReactElement | null {
-	const { ref, forwardProps, state, context, rootElement, layer } = useSetupMenuSubmenu(props)
-	const expand = useClickAction(() => context?.adapters.menu.open())
+	return renderMenuSubmenu(useSetupMenuSubmenu(props), props)
+})
 
+/** What the MenuSubmenu markup needs from its binding. */
+export type TMenuSubmenuBinding = Pick<
+	ReturnType<typeof useSetupMenuSubmenu>,
+	'ref' | 'forwardProps' | 'state' | 'rootElement' | 'layer' | 'expand'
+>
+
+export function renderMenuSubmenu(
+	{ ref, forwardProps, state, rootElement, layer, expand }: TMenuSubmenuBinding,
+	props: MenuSubmenuProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,
@@ -182,4 +191,4 @@ export const MenuSubmenu = withRenderBoundary(function MenuSubmenu(
 			</Elevate>
 		</Tag>
 	)
-})
+}

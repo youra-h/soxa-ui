@@ -29,11 +29,4 @@ export class TPopoverComponent extends TPopoverSurface<IPopover> {
 	constructor() {
 		super(setupPopover, { strategy: 'host', sets: ['attrs', 'dataset'] })
 	}
-
-	/** Крестик: куда вернуть фокус, решает плагин фокуса. */
-	protected close(): void {
-		const popover = this.instance()
-
-		if (popover) popover.open = false
-	}
 }

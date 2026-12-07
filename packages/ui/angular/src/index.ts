@@ -137,14 +137,131 @@ export {
 } from './adapter'
 
 export { TButtonSurface as ɵTButtonSurface } from './generated/button.metadata'
+export { TInputSurface as ɵTInputSurface } from './generated/input.metadata'
+export { TTextareaSurface as ɵTTextareaSurface } from './generated/textarea.metadata'
+export { TCheckBoxSurface as ɵTCheckBoxSurface } from './generated/check-box.metadata'
+export { TSwitchSurface as ɵTSwitchSurface } from './generated/switch.metadata'
+export { TToggleButtonSurface as ɵTToggleButtonSurface } from './generated/toggle-button.metadata'
+export { TBadgeSurface as ɵTBadgeSurface } from './generated/badge.metadata'
+export { TIconSurface as ɵTIconSurface } from './generated/icon.metadata'
+export { TFrameSurface as ɵTFrameSurface } from './generated/frame.metadata'
+export { TPopoverSurface as ɵTPopoverSurface } from './generated/popover.metadata'
+export { TTooltipSurface as ɵTTooltipSurface } from './generated/tooltip.metadata'
+export { TDialogSurface as ɵTDialogSurface } from './generated/dialog.metadata'
+export { TDrawerSurface as ɵTDrawerSurface } from './generated/drawer.metadata'
+export { TTabsSurface as ɵTTabsSurface } from './generated/tabs.metadata'
+export { TTabsItemSurface as ɵTTabsItemSurface } from './generated/tabs-item.metadata'
+export { TTabsContentSurface as ɵTTabsContentSurface } from './generated/tabs-content.metadata'
+export { TListBoxSurface as ɵTListBoxSurface } from './generated/list-box.metadata'
+export { TListBoxItemSurface as ɵTListBoxItemSurface } from './generated/list-box-item.metadata'
+export { TListBoxGroupSurface as ɵTListBoxGroupSurface } from './generated/list-box-group.metadata'
+export { TListBoxSeparatorSurface as ɵTListBoxSeparatorSurface } from './generated/list-box-separator.metadata'
+export { TMenuSurface as ɵTMenuSurface } from './generated/menu.metadata'
+export { TMenuItemSurface as ɵTMenuItemSurface } from './generated/menu-item.metadata'
+export { TMenuCheckboxItemSurface as ɵTMenuCheckboxItemSurface } from './generated/menu-checkbox-item.metadata'
+export { TMenuRadioItemSurface as ɵTMenuRadioItemSurface } from './generated/menu-radio-item.metadata'
+export { TMenuSubmenuSurface as ɵTMenuSubmenuSurface } from './generated/menu-submenu.metadata'
+export { TMenuPopoverItemSurface as ɵTMenuPopoverItemSurface } from './generated/menu-popover-item.metadata'
+export { TMenuGroupSurface as ɵTMenuGroupSurface } from './generated/menu-group.metadata'
+export { TMenuRadioGroupSurface as ɵTMenuRadioGroupSurface } from './generated/menu-radio-group.metadata'
+export { TMenuSeparatorSurface as ɵTMenuSeparatorSurface } from './generated/menu-separator.metadata'
+export { TTagsSurface as ɵTTagsSurface } from './generated/tags.metadata'
+export { TTagsItemSurface as ɵTTagsItemSurface } from './generated/tags-item.metadata'
+export { TRadioGroupSurface as ɵTRadioGroupSurface } from './generated/radio-group.metadata'
+export { TRadioGroupItemSurface as ɵTRadioGroupItemSurface } from './generated/radio-group-item.metadata'
+export { TSelectSurface as ɵTSelectSurface } from './generated/select.metadata'
+export { TSelectItemSurface as ɵTSelectItemSurface } from './generated/select-item.metadata'
+export { TSelectGroupSurface as ɵTSelectGroupSurface } from './generated/select-group.metadata'
+export { TSelectSeparatorSurface as ɵTSelectSeparatorSurface } from './generated/select-separator.metadata'
+export { TTableSurface as ɵTTableSurface } from './generated/table.metadata'
+export { TTableColumnSurface as ɵTTableColumnSurface } from './generated/table-column.metadata'
+export { TTableRowSurface as ɵTTableRowSurface } from './generated/table-row.metadata'
 export { TAccordionSurface as ɵTAccordionSurface } from './generated/accordion.metadata'
 export { TAccordionItemSurface as ɵTAccordionItemSurface } from './generated/accordion-item.metadata'
 export { setupButton as ɵsetupButton } from './components/button/setup.component'
+export { setupInput as ɵsetupInput } from './components/input/setup.component'
+export { setupTextarea as ɵsetupTextarea } from './components/textarea/setup.component'
+export { setupCheckBox as ɵsetupCheckBox } from './components/check-box/setup.component'
+export { setupSwitch as ɵsetupSwitch } from './components/switch/setup.component'
+export { setupToggleButton as ɵsetupToggleButton } from './components/toggle-button/setup.component'
+export { setupBadge as ɵsetupBadge } from './components/badge/setup.component'
+export { setupIcon as ɵsetupIcon } from './components/icon/setup.component'
+export { setupFrame as ɵsetupFrame } from './components/frame/setup.component'
+export { setupPopover as ɵsetupPopover } from './components/popover/setup.component'
+export { setupTooltip as ɵsetupTooltip } from './components/tooltip/setup.component'
+export { setupDialog as ɵsetupDialog } from './components/dialog/setup.component'
+export { setupDrawer as ɵsetupDrawer } from './components/drawer/setup.component'
+export { setupTabs as ɵsetupTabs } from './components/tabs/setup.component'
+export { setupTabsItem as ɵsetupTabsItem } from './components/tabs/item/setup.component'
+export { setupTabsContent as ɵsetupTabsContent } from './components/tabs/content/setup.component'
+export { setupListBox as ɵsetupListBox } from './components/list-box/setup.component'
+export { setupListBoxItem as ɵsetupListBoxItem } from './components/list-box/item/setup.component'
+export { setupListBoxGroup as ɵsetupListBoxGroup } from './components/list-box/group/setup.component'
+export { setupListBoxSeparator as ɵsetupListBoxSeparator } from './components/list-box/separator/setup.component'
+export { setupMenu as ɵsetupMenu } from './components/menu/setup.component'
+export { setupMenuItem as ɵsetupMenuItem } from './components/menu/item/setup.component'
+export { setupMenuCheckboxItem as ɵsetupMenuCheckboxItem } from './components/menu/checkbox-item/setup.component'
+export { setupMenuRadioItem as ɵsetupMenuRadioItem } from './components/menu/radio-item/setup.component'
+export { setupMenuSubmenu as ɵsetupMenuSubmenu } from './components/menu/submenu/setup.component'
+export { setupMenuPopoverItem as ɵsetupMenuPopoverItem } from './components/menu/popover-item/setup.component'
+export { setupMenuGroup as ɵsetupMenuGroup } from './components/menu/group/setup.component'
+export { setupMenuRadioGroup as ɵsetupMenuRadioGroup } from './components/menu/radio-group/setup.component'
+export { setupMenuSeparator as ɵsetupMenuSeparator } from './components/menu/separator/setup.component'
+export { setupTags as ɵsetupTags } from './components/tags/setup.component'
+export { setupTagsItem as ɵsetupTagsItem } from './components/tags/item/setup.component'
+export { setupRadioGroup as ɵsetupRadioGroup } from './components/radio-group/setup.component'
+export { setupRadioGroupItem as ɵsetupRadioGroupItem } from './components/radio-group/item/setup.component'
+export { setupSelect as ɵsetupSelect } from './components/select/setup.component'
+export { setupSelectItem as ɵsetupSelectItem } from './components/select/item/setup.component'
+export { setupSelectGroup as ɵsetupSelectGroup } from './components/select/group/setup.component'
+export { setupSelectSeparator as ɵsetupSelectSeparator } from './components/select/separator/setup.component'
+export { setupTable as ɵsetupTable } from './components/table/setup.component'
+export { setupTableColumn as ɵsetupTableColumn } from './components/table/column/setup.component'
+export { setupTableRow as ɵsetupTableRow } from './components/table/row/setup.component'
 export { setupAccordion as ɵsetupAccordion } from './components/accordion/setup.component'
 export { setupAccordionItem as ɵsetupAccordionItem } from './components/accordion/item/setup.component'
 
 export {
 	buttonTemplate as ɵbuttonTemplate,
+	inputTemplate as ɵinputTemplate,
+	textareaTemplate as ɵtextareaTemplate,
+	checkBoxTemplate as ɵcheckBoxTemplate,
+	switchTemplate as ɵswitchTemplate,
+	toggleButtonTemplate as ɵtoggleButtonTemplate,
+	badgeTemplate as ɵbadgeTemplate,
+	iconTemplate as ɵiconTemplate,
+	frameTemplate as ɵframeTemplate,
+	popoverTemplate as ɵpopoverTemplate,
+	tooltipTemplate as ɵtooltipTemplate,
+	dialogTemplate as ɵdialogTemplate,
+	drawerTemplate as ɵdrawerTemplate,
+	tabsTemplate as ɵtabsTemplate,
+	tabsItemTemplate as ɵtabsItemTemplate,
+	tabsContentTemplate as ɵtabsContentTemplate,
+	listBoxTemplate as ɵlistBoxTemplate,
+	listBoxItemTemplate as ɵlistBoxItemTemplate,
+	listBoxGroupTemplate as ɵlistBoxGroupTemplate,
+	listBoxSeparatorTemplate as ɵlistBoxSeparatorTemplate,
+	menuTemplate as ɵmenuTemplate,
+	menuItemTemplate as ɵmenuItemTemplate,
+	menuCheckboxItemTemplate as ɵmenuCheckboxItemTemplate,
+	menuRadioItemTemplate as ɵmenuRadioItemTemplate,
+	menuSubmenuTemplate as ɵmenuSubmenuTemplate,
+	menuPopoverItemTemplate as ɵmenuPopoverItemTemplate,
+	menuGroupTemplate as ɵmenuGroupTemplate,
+	menuRadioGroupTemplate as ɵmenuRadioGroupTemplate,
+	menuSeparatorTemplate as ɵmenuSeparatorTemplate,
+	tagsTemplate as ɵtagsTemplate,
+	tagsItemTemplate as ɵtagsItemTemplate,
+	radioGroupTemplate as ɵradioGroupTemplate,
+	radioGroupItemTemplate as ɵradioGroupItemTemplate,
+	selectTemplate as ɵselectTemplate,
+	selectItemTemplate as ɵselectItemTemplate,
+	selectGroupTemplate as ɵselectGroupTemplate,
+	selectSeparatorTemplate as ɵselectSeparatorTemplate,
+	tableTemplate as ɵtableTemplate,
+	tableColumnTemplate as ɵtableColumnTemplate,
+	tableRowTemplate as ɵtableRowTemplate,
 	accordionTemplate as ɵaccordionTemplate,
 	accordionItemTemplate as ɵaccordionItemTemplate,
 } from './generated/authoring-templates'

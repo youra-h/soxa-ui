@@ -1,4 +1,11 @@
-import { TCollectionExtension, MenuDescriptor, MenuCollectionDescriptor } from '@soxa-ui/setup'
+import type { TMenuCollectionFacade } from '@soxa-ui/core'
+import {
+	TCollectionExtension,
+	MenuDescriptor,
+	MenuCollectionDescriptor,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
+} from '@soxa-ui/setup'
 import {
 	useAdapter,
 	joinBindings,
@@ -21,33 +28,43 @@ import BaseMenu, { type MenuProps } from './base.component'
  * координаты панели у корня или у точки — `TAnchorPlugin` её Frame. Разметка
  * раскладывает то, что отдали ядро и плагины.
  */
+export function useSetupMenu(
+	props: MenuProps,
+	{ emit }: Pick<SetupContext, 'emit'>,
+	options?: ICollectionAdapterSetupOptions<TMenuCollectionFacade>,
+) {
+	const adapter = createVueAdapterContext(MenuDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	})
+
+	// Выход `dismiss_ownerAttribute` шаблон раскладывает на панель
+
+	const collectionAdapter = createVueAdapterContext(
+		MenuCollectionDescriptor(),
+		{
+			props,
+			// Готовая коллекция снаружи. Дали — фасад работает на ней и своей
+			// не создаёт, лишь доложит недостающие расширения в неё же.
+			// Не дали — соберёт свою. Развилка в `completeEngine`
+			options: { owner: adapter.instance, engine: props.engine },
+		},
+		{ bundle: adapter.bundle },
+	).use(TCollectionExtension, { elevator: VueElevatorFactory })
+
+	installCollectionAdapterExtensions(collectionAdapter, VueElevatorFactory, options)
+
+	const refsCollection = useCollectionAdapter(collectionAdapter, props, emit)
+	const refs = useAdapter(adapter, props, emit)
+
+	return joinBindings(refs, refsCollection)
+}
+
 export default {
 	name: '_Menu',
 	extends: BaseMenu,
 	expose: useExpose(),
-	setup(props: MenuProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(MenuDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		})
-
-		// Выход `dismiss_ownerAttribute` шаблон раскладывает на панель
-
-		const collectionAdapter = createVueAdapterContext(
-			MenuCollectionDescriptor(),
-			{
-				props,
-				// Готовая коллекция снаружи. Дали — фасад работает на ней и своей
-				// не создаёт, лишь доложит недостающие расширения в неё же.
-				// Не дали — соберёт свою. Развилка в `completeEngine`
-				options: { owner: adapter.instance, engine: props.engine },
-			},
-			{ bundle: adapter.bundle },
-		).use(TCollectionExtension, { elevator: VueElevatorFactory })
-
-		const refsCollection = useCollectionAdapter(collectionAdapter, props, emit)
-		const refs = useAdapter(adapter, props, emit)
-
-		return joinBindings(refs, refsCollection)
+	setup(props: MenuProps, context: SetupContext) {
+		return useSetupMenu(props, context)
 	},
 }

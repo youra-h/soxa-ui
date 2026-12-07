@@ -10,8 +10,19 @@ import type { MenuProps } from './base.component'
  * docs/agents/patterns.md, «Готовые паттерны» (Menu).
  */
 export function Menu(props: MenuProps): ReactElement | null {
-	const { ref, forwardProps, state, rootElement, layer } = useSetupMenu(props)
+	return renderMenu(useSetupMenu(props), props)
+}
 
+/** What the Menu markup needs from its binding. */
+export type TMenuBinding = Pick<
+	ReturnType<typeof useSetupMenu>,
+	'ref' | 'forwardProps' | 'state' | 'rootElement' | 'layer'
+>
+
+export function renderMenu(
+	{ ref, forwardProps, state, rootElement, layer }: TMenuBinding,
+	props: MenuProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,

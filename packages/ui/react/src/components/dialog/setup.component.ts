@@ -1,7 +1,14 @@
 import { DialogDescriptor } from '@soxa-ui/setup'
-import { useComponent } from '../../adapter'
+import { useClickAction, useComponent } from '../../adapter'
 import type { DialogProps } from './base.component'
 
 export function useSetupDialog(props: DialogProps) {
-	return useComponent((create) => create(DialogDescriptor(), { ctrl: props.ctrl, props }), props)
+	const binding = useComponent(
+		(create) => create(DialogDescriptor(), { ctrl: props.ctrl, props }),
+		props,
+	)
+	const toggleMaximized = useClickAction(() => binding.ctrl.toggleMaximized())
+	const close = useClickAction(() => binding.ctrl.requestClose('button'))
+
+	return { ...binding, toggleMaximized, close }
 }

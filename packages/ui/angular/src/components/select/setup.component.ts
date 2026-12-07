@@ -4,6 +4,8 @@ import {
 	TCollectionExtension,
 	TFieldControlExtension,
 	TVirtualCollectionExtension,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
 import type { ISelect, ISelectProps, TSelectCollectionFacade } from '@soxa-ui/core'
 import {
@@ -20,6 +22,7 @@ export function setupSelect(
 	ctrl: ISelect | undefined,
 	props: object,
 	engine: ISelectProps['engine'],
+	options?: ICollectionAdapterSetupOptions<TSelectCollectionFacade>,
 ): TBinding<ISelect, TSelectCollectionFacade> {
 	// Поле формы `Field` связывается с Select, а не с его полем: поле — деталь разметки
 	const adapter = createAngularAdapterContext(SelectDescriptor(), { ctrl, props }).use(
@@ -35,6 +38,8 @@ export function setupSelect(
 	)
 		.use(TCollectionExtension, { elevator: AngularElevatorFactory })
 		.use(TVirtualCollectionExtension, { elevator: AngularElevatorFactory })
+
+	installCollectionAdapterExtensions(collectionAdapter, AngularElevatorFactory, options)
 
 	return joinBindings(owner, useCollectionAdapter(collectionAdapter))
 }

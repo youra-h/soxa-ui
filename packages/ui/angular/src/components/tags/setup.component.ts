@@ -1,4 +1,10 @@
-import { TCollectionExtension, TagsCollectionDescriptor, TagsDescriptor } from '@soxa-ui/setup'
+import {
+	TCollectionExtension,
+	TagsCollectionDescriptor,
+	TagsDescriptor,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
+} from '@soxa-ui/setup'
 import type { ITags, ITagsProps, TTagsCollectionFacade } from '@soxa-ui/core'
 import {
 	AngularElevatorFactory,
@@ -14,6 +20,7 @@ export function setupTags(
 	ctrl: ITags | undefined,
 	props: object,
 	engine: ITagsProps['engine'],
+	options?: ICollectionAdapterSetupOptions<TTagsCollectionFacade>,
 ): TBinding<ITags, TTagsCollectionFacade> {
 	const adapter = createAngularAdapterContext(TagsDescriptor(), { ctrl, props })
 	const owner = useAdapter(adapter)
@@ -23,6 +30,8 @@ export function setupTags(
 		{ props, options: { owner: adapter.instance, engine: engine } },
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator: AngularElevatorFactory })
+
+	installCollectionAdapterExtensions(collectionAdapter, AngularElevatorFactory, options)
 
 	return joinBindings(owner, useCollectionAdapter(collectionAdapter))
 }

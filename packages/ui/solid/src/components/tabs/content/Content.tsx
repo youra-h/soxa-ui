@@ -6,7 +6,20 @@ import type { TabsContentProps } from './base.component'
 
 /** Панель таба: рисуется, пока активен таб того же `value`; без такого таба пуста. */
 export function TabsContent(props: TabsContentProps): JSX.Element {
-	const binding = setupTabsContent(props)
+	return renderTabsContent(setupTabsContent(props), props)
+}
+
+/** What the tabs content markup needs from its binding. */
+export type TTabsContentBinding = Pick<
+	ReturnType<typeof setupTabsContent>,
+	'ref' | 'forwardProps' | 'state'
+>
+
+/** Tabs content markup over its binding. */
+export function renderTabsContent(
+	binding: TTabsContentBinding,
+	props: TabsContentProps,
+): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

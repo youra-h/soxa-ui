@@ -8,8 +8,17 @@ import type { FrameProps } from './base.component'
  * атрибуты ложатся на него (AGENTS.md (React), «Teleport»).
  */
 export function Frame(props: FrameProps): ReactElement | null {
-	const { ref, forwardProps, state } = useSetupFrame(props)
+	return renderFrame(useSetupFrame(props), props)
+}
 
+/** What the Frame markup needs from its binding. */
+export type TFrameBinding = Pick<ReturnType<typeof useSetupFrame>, 'ref' | 'forwardProps' | 'state'>
+
+/** Render Frame over its setup binding. */
+export function renderFrame(
+	{ ref, forwardProps, state }: TFrameBinding,
+	props: FrameProps,
+): ReactElement | null {
 	const { rendered, tag, target, contained, aria, dataset, attrs } = state
 
 	if (!rendered) return null

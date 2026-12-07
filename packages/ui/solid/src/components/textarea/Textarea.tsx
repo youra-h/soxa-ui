@@ -13,7 +13,15 @@ import type { TextareaAttributes, TextareaProps } from './base.component'
 
 /** Многострочное поле: `<textarea>` внутри корня, под ним — счётчик символов при `counter`. */
 export function Textarea(props: TextareaProps): JSX.Element {
-	const binding = setupTextarea(props)
+	return renderTextarea(setupTextarea(props), props)
+}
+
+export type TTextareaBinding = Pick<
+	ReturnType<typeof setupTextarea>,
+	'ref' | 'forwardProps' | 'state'
+>
+
+export function renderTextarea(binding: TTextareaBinding, _props: TextareaProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

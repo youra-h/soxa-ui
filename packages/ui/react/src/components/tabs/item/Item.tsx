@@ -6,7 +6,6 @@ import {
 	toControlAttrs,
 	toRootForward,
 	toRootProps,
-	useClickAction,
 	withRenderBoundary,
 } from '../../../adapter'
 import { Button } from '../../button'
@@ -21,16 +20,19 @@ import type { TabsItemAttributes, TabsItemProps } from './base.component'
 export const TabsItem = withRenderBoundary(function TabsItem(
 	props: TabsItemProps,
 ): ReactElement | null {
-	const { ref, forwardProps, state, context } = useSetupTabsItem(props)
-	const activate = useClickAction(() => {
-		if (context) context.adapters.activation.active = true
-	})
-	const close = useClickAction((event) => {
-		// Stopped at the cross: the roots of the tab and the set would give `action:press`
-		event.stopPropagation()
-		context?.adapters.tabs.close()
-	})
+	return renderTabsItem(useSetupTabsItem(props), props)
+})
 
+/** What the TabsItem markup needs from its binding. */
+export type TTabsItemBinding = Pick<
+	ReturnType<typeof useSetupTabsItem>,
+	'ref' | 'forwardProps' | 'state' | 'activate' | 'close'
+>
+
+export function renderTabsItem(
+	{ ref, forwardProps, state, activate, close }: TTabsItemBinding,
+	props: TabsItemProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,
@@ -84,4 +86,4 @@ export const TabsItem = withRenderBoundary(function TabsItem(
 			) : null}
 		</Tag>
 	)
-})
+}

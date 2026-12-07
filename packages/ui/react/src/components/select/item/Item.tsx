@@ -6,7 +6,6 @@ import {
 	toControlAttrs,
 	toRootForward,
 	toRootProps,
-	useClickAction,
 	withRenderBoundary,
 } from '../../../adapter'
 import { ItemRow } from '../../item-row'
@@ -24,9 +23,19 @@ const CheckIcon = roleIcon('check')
 export const SelectItem = withRenderBoundary(function SelectItem(
 	props: SelectItemProps,
 ): ReactElement | null {
-	const { ref, forwardProps, state, context } = useSetupSelectItem(props)
-	const choose = useClickAction(() => context?.adapters.select.choose())
+	return renderSelectItem(useSetupSelectItem(props), props)
+})
 
+/** What the SelectItem markup needs from its binding. */
+export type TSelectItemBinding = Pick<
+	ReturnType<typeof useSetupSelectItem>,
+	'ref' | 'forwardProps' | 'state' | 'choose'
+>
+
+export function renderSelectItem(
+	{ ref, forwardProps, state, choose }: TSelectItemBinding,
+	props: SelectItemProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,
@@ -83,4 +92,4 @@ export const SelectItem = withRenderBoundary(function SelectItem(
 			</ItemRow>
 		</Tag>
 	)
-})
+}

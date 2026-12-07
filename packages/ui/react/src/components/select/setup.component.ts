@@ -1,14 +1,20 @@
+import type { TSelectCollectionFacade } from '@soxa-ui/core'
 import {
 	SelectCollectionDescriptor,
 	SelectDescriptor,
 	TCollectionExtension,
 	TFieldControlExtension,
 	TVirtualCollectionExtension,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
 import { useAdapter, useAdapterContext, useCollectionAdapter, useRootElement } from '../../adapter'
 import type { SelectProps } from './base.component'
 
-export function useSetupSelect(props: SelectProps) {
+export function useSetupSelect(
+	props: SelectProps,
+	options?: ICollectionAdapterSetupOptions<TSelectCollectionFacade>,
+) {
 	const {
 		contexts: [adapter, collectionAdapter],
 		layer,
@@ -28,6 +34,8 @@ export function useSetupSelect(props: SelectProps) {
 		)
 			.use(TCollectionExtension, { elevator })
 			.use(TVirtualCollectionExtension, { elevator })
+
+		installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 		return [adapter, collectionAdapter] as const
 	})

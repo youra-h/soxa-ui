@@ -31,31 +31,38 @@ import BaseMenuPopoverItem, { type MenuPopoverItemProps } from './base.component
  * `TDismissPlugin`, the panel's coordinates at the row — `TAnchorPlugin` of
  * its Frame, one open panel per menu — the menu's collection.
  */
+export function useSetupMenuPopoverItem(
+	props: MenuPopoverItemProps,
+	{ emit }: Pick<SetupContext, 'emit'>,
+) {
+	const adapter = createVueAdapterContext(MenuPopoverItemDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	})
+
+	const itemAdapter = createVueAdapterContext(
+		MenuCollectionItemDescriptor(),
+		{ props },
+		{ bundle: adapter.bundle },
+	).use(TCollectionItemExtension, { adapter, elevator: VueElevatorFactory })
+
+	const itemBinding = useCollectionAdapter(itemAdapter, props, emit)
+	// Выход `dismiss_ownerAttribute` шаблон раскладывает на панель
+	const ownerBinding = useAdapter(adapter, props, emit)
+
+	return extendBinding(joinBindings(ownerBinding, itemBinding), {
+		context: itemAdapter.instance.context,
+		arrowIconTag: roleIcon('arrowRight'),
+		...useSplitAttrs(),
+	})
+}
+
 export default {
 	name: '_MenuPopoverItem',
 	inheritAttrs: false,
 	extends: BaseMenuPopoverItem,
 	expose: useExpose(),
-	setup(props: MenuPopoverItemProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(MenuPopoverItemDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		})
-
-		const itemAdapter = createVueAdapterContext(
-			MenuCollectionItemDescriptor(),
-			{ props },
-			{ bundle: adapter.bundle },
-		).use(TCollectionItemExtension, { adapter, elevator: VueElevatorFactory })
-
-		const itemBinding = useCollectionAdapter(itemAdapter, props, emit)
-		// Выход `dismiss_ownerAttribute` шаблон раскладывает на панель
-		const ownerBinding = useAdapter(adapter, props, emit)
-
-		return extendBinding(joinBindings(ownerBinding, itemBinding), {
-			context: itemAdapter.instance.context,
-			arrowIconTag: roleIcon('arrowRight'),
-			...useSplitAttrs(),
-		})
+	setup(props: MenuPopoverItemProps, context: SetupContext) {
+		return useSetupMenuPopoverItem(props, context)
 	},
 }

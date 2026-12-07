@@ -6,7 +6,6 @@ import {
 	toControlAttrs,
 	toRootForward,
 	toRootProps,
-	useClickAction,
 	withRenderBoundary,
 } from '../../../adapter'
 import { ItemRow } from '../../item-row'
@@ -25,9 +24,19 @@ const ArrowIcon = roleIcon('arrowRight')
 export const MenuPopoverItem = withRenderBoundary(function MenuPopoverItem(
 	props: MenuPopoverItemProps,
 ): ReactElement | null {
-	const { ref, forwardProps, state, context, rootElement } = useSetupMenuPopoverItem(props)
-	const expand = useClickAction(() => context?.adapters.menu.open())
+	return renderMenuPopoverItem(useSetupMenuPopoverItem(props), props)
+})
 
+/** What the MenuPopoverItem markup needs from its binding. */
+export type TMenuPopoverItemBinding = Pick<
+	ReturnType<typeof useSetupMenuPopoverItem>,
+	'ref' | 'forwardProps' | 'state' | 'rootElement' | 'expand'
+>
+
+export function renderMenuPopoverItem(
+	{ ref, forwardProps, state, rootElement, expand }: TMenuPopoverItemBinding,
+	props: MenuPopoverItemProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,
@@ -86,4 +95,4 @@ export const MenuPopoverItem = withRenderBoundary(function MenuPopoverItem(
 			</Frame>
 		</Tag>
 	)
-})
+}

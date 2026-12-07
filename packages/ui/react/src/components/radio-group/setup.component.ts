@@ -1,14 +1,20 @@
+import type { TRadioGroupCollectionFacade } from '@soxa-ui/core'
 import {
 	RadioGroupCollectionDescriptor,
 	RadioGroupDescriptor,
 	TCollectionExtension,
 	TFieldControlExtension,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
 import { useAdapter, useAdapterContext, useCollectionAdapter } from '../../adapter'
 import type { RadioGroupProps } from './base.component'
 
 /** Поле формы `Field` связывается с группой, а не с радио: подпись называет группу, ошибка — её. */
-export function useSetupRadioGroup(props: RadioGroupProps) {
+export function useSetupRadioGroup(
+	props: RadioGroupProps,
+	options?: ICollectionAdapterSetupOptions<TRadioGroupCollectionFacade>,
+) {
 	const {
 		contexts: [adapter, collectionAdapter],
 		layer,
@@ -27,6 +33,8 @@ export function useSetupRadioGroup(props: RadioGroupProps) {
 			},
 			{ bundle: adapter.bundle },
 		).use(TCollectionExtension, { elevator })
+
+		installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 		return [adapter, collectionAdapter] as const
 	})

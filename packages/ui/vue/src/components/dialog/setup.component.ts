@@ -11,38 +11,45 @@ import {
 import BaseDialog, { type DialogProps } from './base.component'
 
 /**
- * Логики здесь нет: нажатие мимо — `TDismissPlugin`, фокус, Tab и Escape —
- * `TModalFocusPlugin`, немой фон — `THideOutsidePlugin`, запертая прокрутка —
- * `TScrollLockPlugin`, слой и размер в стилях — `TDialogLayoutPlugin`.
- * Разметка раскладывает то, что отдали ядро и плагины.
+ * No logic lives here: outside presses are handled by `TDismissPlugin`, focus,
+ * Tab and Escape by `TModalFocusPlugin`, the inert background by
+ * `THideOutsidePlugin`, scroll locking by `TScrollLockPlugin`, and the layer
+ * and size styles by `TDialogLayoutPlugin`. The template only lays out what the
+ * core and plugins provide.
  */
+export function useSetupDialog(
+	props: DialogProps,
+	{ emit, expose }: Pick<SetupContext, 'emit' | 'expose'>,
+) {
+	const adapter = createVueAdapterContext(DialogDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	})
+
+	// The template applies `layout_styles`, `layout_backdropStyles` and
+	// `dismiss_ownerAttribute` to the panel and backdrop.
+	const binding = useAdapter(adapter, props, emit)
+
+	// The template root is a teleport, so consumers receive the panel rather than its anchor.
+	exposeRoot(expose, binding.rootElement)
+
+	return extendBinding(binding, {
+		/**
+		 * The header buttons close the instance or toggle `maximized`. Focus
+		 * restoration belongs to the plugin, not to the markup.
+		 */
+		dialog: adapter.instance,
+		closeIconTag: roleIcon('close'),
+		maximizeIconTag: roleIcon('arrowsOutward'),
+		restoreIconTag: roleIcon('arrowsInward'),
+	})
+}
+
 export default {
 	name: '_Dialog',
 	extends: BaseDialog,
 	expose: useExpose(),
-	setup(props: DialogProps, { emit, expose }: SetupContext) {
-		const adapter = createVueAdapterContext(DialogDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		})
-
-		// Выходы `layout_styles`, `layout_backdropStyles` и
-		// `dismiss_ownerAttribute` шаблон раскладывает на панель и подложку
-		const binding = useAdapter(adapter, props, emit)
-
-		// Корень шаблона — телепорт: `$el` потребителю — панель, а не его якорь
-		exposeRoot(expose, binding.rootElement)
-
-		return extendBinding(binding, {
-			/**
-			 * Инстанс — для кнопок шапки: крестик просит окно закрыться
-			 * (`requestClose`), разворот переключает `maximized`. Возврат фокуса
-			 * — забота плагина, разметка о нём не знает.
-			 */
-			dialog: adapter.instance,
-			closeIconTag: roleIcon('close'),
-			maximizeIconTag: roleIcon('arrowsOutward'),
-			restoreIconTag: roleIcon('arrowsInward'),
-		})
+	setup(props: DialogProps, context: SetupContext) {
+		return useSetupDialog(props, context)
 	},
 }

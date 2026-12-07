@@ -60,6 +60,45 @@ type TSource = 'descriptor' | 'facade' | 'ownerFacade'
 type TInput = readonly [input: string, boolean: boolean]
 type TOutput = readonly [output: string, event: string, source: TSource]
 
+const SURFACE_METHODS: Readonly<Record<string, readonly string[]>> = {
+	input: [
+		'protected clearClick(event: Event): void {',
+		'event.stopPropagation()',
+		'const instance = this.instance()',
+		"if (instance && 'clear' in instance && typeof instance.clear === 'function')",
+		'instance.clear()',
+		'}',
+	],
+	popover: [
+		'protected close(): void {',
+		'const popover = this.instance()',
+		"if (popover && 'open' in popover) popover.open = false",
+		'}',
+	],
+	'tabs-item': [
+		'protected activate(): void {',
+		'const context = this.facade()?.context',
+		'if (context) context.adapters.activation.active = true',
+		'}',
+		'protected close(event: Event): void {',
+		'event.stopPropagation()',
+		'this.facade()?.context?.adapters.tabs.close()',
+		'}',
+	],
+	'tags-item': [
+		'protected close(event: Event): void {',
+		'event.stopPropagation()',
+		'this.facade()?.context?.adapters.tags.close()',
+		'}',
+	],
+	'radio-group-item': [
+		'protected activate(): void {',
+		'const context = this.facade()?.context',
+		'if (context) context.adapters.activation.active = true',
+		'}',
+	],
+}
+
 /** In order, without repeats: the first occurrence wins. */
 function unique<T>(values: readonly T[], key: (value: T) => string): T[] {
 	const seen = new Set<string>()
@@ -245,6 +284,7 @@ async function generate(): Promise<void> {
 						'}',
 					]
 				: []),
+			...(SURFACE_METHODS[name] ?? []),
 			...inputs.map(
 				([input]) =>
 					`declare ${input}: TInputValue<typeof descriptor, ${JSON.stringify(input)}>`,
@@ -270,6 +310,45 @@ async function generate(): Promise<void> {
 
 	const templates = [
 		['buttonTemplate', 'button/button.component.html'],
+		['inputTemplate', 'input/input.component.html'],
+		['textareaTemplate', 'textarea/textarea.component.html'],
+		['checkBoxTemplate', 'check-box/check-box.component.html'],
+		['switchTemplate', 'switch/switch.component.html'],
+		['toggleButtonTemplate', 'toggle-button/toggle-button.component.html'],
+		['badgeTemplate', 'badge/badge.component.html'],
+		['iconTemplate', null],
+		['frameTemplate', 'frame/frame.component.html'],
+		['popoverTemplate', 'popover/popover.component.html'],
+		['tooltipTemplate', 'tooltip/tooltip.component.html'],
+		['dialogTemplate', 'dialog/dialog.component.html'],
+		['drawerTemplate', 'drawer/drawer.component.html'],
+		['tabsTemplate', 'tabs/tabs.component.html'],
+		['tabsItemTemplate', 'tabs/item/tabs-item.component.html'],
+		['tabsContentTemplate', 'tabs/content/tabs-content.component.html'],
+		['listBoxTemplate', 'list-box/list-box.component.html'],
+		['listBoxItemTemplate', 'list-box/item/list-box-item.component.html'],
+		['listBoxGroupTemplate', 'list-box/group/list-box-group.component.html'],
+		['listBoxSeparatorTemplate', null],
+		['menuTemplate', 'menu/menu.component.html'],
+		['menuItemTemplate', 'menu/item/menu-item.component.html'],
+		['menuCheckboxItemTemplate', 'menu/checkbox-item/menu-checkbox-item.component.html'],
+		['menuRadioItemTemplate', 'menu/radio-item/menu-radio-item.component.html'],
+		['menuSubmenuTemplate', 'menu/submenu/menu-submenu.component.html'],
+		['menuPopoverItemTemplate', 'menu/popover-item/menu-popover-item.component.html'],
+		['menuGroupTemplate', 'menu/group/menu-group.component.html'],
+		['menuRadioGroupTemplate', 'menu/radio-group/menu-radio-group.component.html'],
+		['menuSeparatorTemplate', null],
+		['tagsTemplate', 'tags/tags.component.html'],
+		['tagsItemTemplate', 'tags/item/tags-item.component.html'],
+		['radioGroupTemplate', 'radio-group/radio-group.component.html'],
+		['radioGroupItemTemplate', 'radio-group/item/radio-group-item.component.html'],
+		['selectTemplate', 'select/select.component.html'],
+		['selectItemTemplate', 'select/item/select-item.component.html'],
+		['selectGroupTemplate', 'select/group/select-group.component.html'],
+		['selectSeparatorTemplate', null],
+		['tableTemplate', 'table/table.component.html'],
+		['tableColumnTemplate', 'table/column/table-column.component.html'],
+		['tableRowTemplate', 'table/row/table-row.component.html'],
 		['accordionTemplate', 'accordion/accordion.component.html'],
 		['accordionItemTemplate', 'accordion/item/accordion-item.component.html'],
 	] as const
@@ -277,11 +356,14 @@ async function generate(): Promise<void> {
 	const templateSource = [
 		'// Auto-generated from component HTML by the Angular generator. DO NOT EDIT.',
 		...templates.map(([name, file]) => {
-			const html = fs
-				.readFileSync(path.join(generatedDir, '../components', file), 'utf8')
-				.replace(/\r\n/g, '\n')
-				.replace(/<!--[\s\S]*?-->\s*/g, '')
-				.trimStart()
+			const html =
+				file === null
+					? ''
+					: fs
+							.readFileSync(path.join(generatedDir, '../components', file), 'utf8')
+							.replace(/\r\n/g, '\n')
+							.replace(/<!--[\s\S]*?-->\s*/g, '')
+							.trimStart()
 			return `export const ${name} = ${JSON.stringify(html)}`
 		}),
 	].join('\n')

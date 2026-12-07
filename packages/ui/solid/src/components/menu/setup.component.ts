@@ -1,4 +1,11 @@
-import { MenuCollectionDescriptor, MenuDescriptor, TCollectionExtension } from '@soxa-ui/setup'
+import type { TMenuCollectionFacade } from '@soxa-ui/core'
+import {
+	MenuCollectionDescriptor,
+	MenuDescriptor,
+	TCollectionExtension,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
+} from '@soxa-ui/setup'
 import {
 	createSolidAdapterContext,
 	useAdapter,
@@ -8,7 +15,10 @@ import {
 } from '../../adapter'
 import type { MenuProps } from './base.component'
 
-export function setupMenu(props: MenuProps) {
+export function setupMenu(
+	props: MenuProps,
+	options?: ICollectionAdapterSetupOptions<TMenuCollectionFacade>,
+) {
 	const { elevator, layer } = useElevator()
 	const adapter = createSolidAdapterContext(MenuDescriptor(), { ctrl: props.ctrl, props })
 
@@ -20,6 +30,8 @@ export function setupMenu(props: MenuProps) {
 		},
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator })
+
+	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 	const collectionBinding = useCollectionAdapter(collectionAdapter, props)
 	const owner = useAdapter(adapter, props)

@@ -7,6 +7,11 @@ import {
 } from '../../../adapter'
 import type { MenuGroupProps } from './base.component'
 
+export type TMenuGroupBinding = Pick<
+	ReturnType<typeof setupMenuGroup>,
+	'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupMenuGroup(
 	getProps: () => MenuGroupProps,
 	mountId: string,
