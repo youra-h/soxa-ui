@@ -113,6 +113,16 @@ export {
 	ɵsetupAccordion as setupAccordion,
 	ɵTAccordionItemSurface as TAccordionItemSurface,
 	ɵsetupAccordionItem as setupAccordionItem,
+	ɵTStepperSurface as TStepperSurface,
+	ɵsetupStepper as setupStepper,
+	ɵTStepperItemSurface as TStepperItemSurface,
+	ɵsetupStepperItem as setupStepperItem,
+	ɵTStepperContentSurface as TStepperContentSurface,
+	ɵsetupStepperContent as setupStepperContent,
+	ɵTToastsSurface as TToastsSurface,
+	ɵsetupToasts as setupToasts,
+	ɵTTreeSurface as TTreeSurface,
+	ɵsetupTree as setupTree,
 	ɵTBreadcrumbsSurface as TBreadcrumbsSurface,
 	ɵsetupBreadcrumbs as setupBreadcrumbs,
 	ɵTBreadcrumbsItemSurface as TBreadcrumbsItemSurface,
@@ -172,6 +182,11 @@ export {
 	ɵtableRowTemplate as tableRowTemplate,
 	ɵaccordionTemplate as accordionTemplate,
 	ɵaccordionItemTemplate as accordionItemTemplate,
+	ɵstepperTemplate as stepperTemplate,
+	ɵstepperItemTemplate as stepperItemTemplate,
+	ɵstepperContentTemplate as stepperContentTemplate,
+	ɵtoastsTemplate as toastsTemplate,
+	ɵtreeTemplate as treeTemplate,
 	ɵbreadcrumbsTemplate as breadcrumbsTemplate,
 	ɵbreadcrumbsItemTemplate as breadcrumbsItemTemplate,
 	ɵcalendarTemplate as calendarTemplate,
@@ -186,3 +201,8 @@ export { ɵbreadcrumbsItemTemplateImports as breadcrumbsItemTemplateImports } fr
 export { ɵpaginationTemplateImports as paginationTemplateImports } from '@soxa-ui/angular'
 export { ɵTBreadcrumbsOverflowItemComponent } from '@soxa-ui/angular'
 export { ɵTPaginationItemComponent } from '@soxa-ui/angular'
+export {
+	ɵTToastsItemComponent,
+	ɵtoastsTemplateImports as toastsTemplateImports,
+} from '@soxa-ui/angular'
+export { ɵTTreeItemComponent, ɵtreeTemplateImports as treeTemplateImports } from '@soxa-ui/angular'

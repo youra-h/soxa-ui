@@ -3,7 +3,12 @@ import {
 	StepperCollectionItemDescriptor,
 	StepperItemDescriptor,
 } from '@soxa-ui/setup'
-import { useAdapter, useAdapterContext, useCollectionAdapter } from '../../../adapter'
+import {
+	useAdapter,
+	useAdapterContext,
+	useClickAction,
+	useCollectionAdapter,
+} from '../../../adapter'
 import type { StepperItemProps } from './base.component'
 
 export function useSetupStepperItem(props: StepperItemProps) {
@@ -21,10 +26,10 @@ export function useSetupStepperItem(props: StepperItemProps) {
 		return [adapter, item] as const
 	})
 
-	return {
-		...useCollectionAdapter(useAdapter(adapter, props), item, props),
-		activate: () => {
-			item.instance.active = true
-		},
-	}
+	const binding = useCollectionAdapter(useAdapter(adapter, props), item, props)
+	const click = useClickAction(() => {
+		if (binding.state.stepper_interactive) item.instance.active = true
+	})
+
+	return { ...binding, click }
 }

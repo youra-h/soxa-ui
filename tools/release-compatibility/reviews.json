@@ -128,8 +128,6 @@
       "8e82e42982dc4f6dc99858e161163c897abb571b2406ae8ee83e48353621bb28",
       "1218c8b72b3ccbce1759b1756c37973705e5ddb87c8e19f818b8bf3c0a5d000c",
       "67690eae0ddbf52a067165d288ee153887e82f79ac01fa5dcf4659018c2b51c1",
-      "c103e7b5692f7438e120f8dec0944d11b94334b7ef6821dbb18944f124db91d2",
-      "749159ee8c0b53aec9bc6a5ba8b8aa192195bdbe5ba95651fe196afbde9eb8a1",
       "1a84eaf54f57007bc3a79afbe3e692099e1635f48b940af9c60f38b99a55291b",
       "d5ef6055b6bdd5f77a64f3f5666593e2adcb4aad7f6a9e9b5a49233d9b8c7f41",
       "20c6e2a94dd7c2a37fa3202780272e0655ae937a2d68697dfba8d31f3321623b",
@@ -186,6 +184,45 @@
     "changes": [
       "9d949e7823f93bc8418cc61405ef3708ee6566fa3472927a467174d914650489",
       "fcf13ec179c34d289c24a58ee99c111efa5ab5b44619dfc9010fbaa2c63f7941"
+    ]
+  },
+  {
+    "id": "authoring-stepper-toasts-options",
+    "baseline": "a9f38b4769a1eeee7993add7d09556c1aa6527903c1a87d4b2260a7bccf121dd",
+    "impact": "compatible",
+    "reason": "Stepper and Toasts setup functions accept optional adapter-extension options. Existing arguments and return types are unchanged.",
+    "guide": "docs/upgrade/authoring-layers.md",
+    "changes": [
+      "ad8a2ae8fb0dda6f875993a26834b193bc2e0e75b3440455d665b2cc153e19dd",
+      "157705e6f743f6caf6f7077684f265adbfbae9bcef676ec60c3a666373c10eb4",
+      "8b635d30cdd297a0c52bd0b52f9c7257f9b2cf87e1b98ca322331950f1fc8731",
+      "c593fd5328e836b53c0f631fac6159357ef0953a267c8946ff1cdebeafe63943",
+      "87c0bc74298367730150c69a5a4e50176cb638db3c43ad026e709caac8b439a7",
+      "7179d4279254453fcdaa1bd3463021e6d40a10828036551dfc58ef962f3cebfe"
+    ]
+  },
+  {
+    "id": "authoring-tree-surface-descriptor",
+    "baseline": "a9f38b4769a1eeee7993add7d09556c1aa6527903c1a87d4b2260a7bccf121dd",
+    "impact": "compatible",
+    "reason": "Angular now refers to the same Tree descriptor by its original exported name in the rolled-up surface declaration.",
+    "guide": "docs/upgrade/authoring-layers.md",
+    "changes": ["96d592f461f8feadb33f4048f1b03e1126d931518a1d5fc469a370c6a318c4b0"]
+  },
+  {
+    "id": "authoring-vue-stepper-declarations",
+    "baseline": "a9f38b4769a1eeee7993add7d09556c1aa6527903c1a87d4b2260a7bccf121dd",
+    "impact": "compatible",
+    "reason": "The Stepper content props type is defined in its reusable base and re-exported from the previous module. Its Vue declaration now resolves the existing optional descriptor props and bound setup. The owner and item declarations reorder existing event and exposed-key types.",
+    "guide": "docs/upgrade/authoring-layers.md",
+    "changes": [
+      "ba0ae5a5e5910cfcfb7a46dca13f91ee9acb5e80266bc3e52dd990b44958b2da",
+      "b536a4e644b1de1aaecc28d8cef965c6cf716a454b9f3947f68f830d634c6199",
+      "2ade2ad6a8c936917d83252b79acb4a38328cfb7c97f44c9c03390afac42d6e1",
+      "5e6f5bac85610662914ea09a761aceeed9d3a7c02ca5c06cc8eee1300104e230",
+      "638c6c7d89c447bde87f8056043864eb662767f63f33a54b83c383262cae9bbd",
+      "a79e67b648e259227dcc1e36eebefe73bdc5f0d1708cabb1061815d95df7f557",
+      "a83c5f35233335e472c88f440e25935891665fd8ef05daa2a2da0370bfc8e0ff"
     ]
   }
 ]

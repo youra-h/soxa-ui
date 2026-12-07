@@ -1,4 +1,6 @@
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	TCollectionExtension,
 	TToastsApiExtension,
 	ToastsCollectionDescriptor,
@@ -19,6 +21,7 @@ export function setupToasts(
 	ctrl: IToasts | undefined,
 	props: Record<string, unknown>,
 	onUpdate: TUpdateListener,
+	options?: ICollectionAdapterSetupOptions<TToastsCollectionFacade>,
 ): TBinding<IToasts, TToastsCollectionFacade> {
 	const adapter = createWebcAdapterContext(host, ToastsDescriptor(), { ctrl, props })
 	const elevator = createWebcElevator(host)
@@ -31,6 +34,8 @@ export function setupToasts(
 	)
 		.use(TCollectionExtension, { elevator })
 		.use(TToastsApiExtension, { elevator })
+
+	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 	const facade = useCollectionAdapter(collectionAdapter, host, onUpdate)
 	const owner = useAdapter(adapter, host, onUpdate)

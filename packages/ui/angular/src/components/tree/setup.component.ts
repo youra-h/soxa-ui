@@ -1,4 +1,6 @@
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	TCollectionExtension,
 	TVirtualCollectionExtension,
 	TreeCollectionDescriptor,
@@ -18,6 +20,7 @@ export function setupTree(
 	ctrl: TTree | undefined,
 	props: object,
 	engine: TTreeCollectionFacadeEngine | undefined,
+	options?: ICollectionAdapterSetupOptions<TTreeCollectionFacade>,
 ): TBinding<TTree, TTreeCollectionFacade> {
 	const adapter = createAngularAdapterContext(TreeDescriptor(), { ctrl, props })
 	const owner = useAdapter(adapter)
@@ -28,6 +31,8 @@ export function setupTree(
 	)
 		.use(TCollectionExtension, { elevator: AngularElevatorFactory })
 		.use(TVirtualCollectionExtension, { elevator: AngularElevatorFactory })
+
+	installCollectionAdapterExtensions(collectionAdapter, AngularElevatorFactory, options)
 
 	return joinBindings(owner, useCollectionAdapter(collectionAdapter))
 }

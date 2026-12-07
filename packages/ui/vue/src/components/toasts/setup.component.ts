@@ -1,4 +1,7 @@
+import type { TToastsCollectionFacade } from '@soxa-ui/core'
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	TCollectionExtension,
 	TToastsApiExtension,
 	ToastsDescriptor,
@@ -16,46 +19,45 @@ import {
 } from '../../adapter'
 import BaseToasts, { type ToastsProps } from './base.component'
 
-/**
- * Логики здесь нет: очередь, предел видимых и подъём региона — расширение
- * коллекции `toasts`, отсчёт — `TToastsTimerPlugin`, удаление догасших —
- * `TToastsRemovalPlugin`, F8 и Escape — `TToastsKeyboardPlugin`, листание
- * стопки — `TToastsCascadePlugin`, слой в стилях — `TToastsLayoutPlugin`, имя
- * региона — `TToastsNamesPlugin`. Разметка раскладывает то, что отдали ядро и
- * плагины.
- */
+/** Bind the Toasts region to the queue and make its API available to descendants. */
+export function useSetupToasts(
+	props: ToastsProps,
+	{ emit, expose }: Pick<SetupContext, 'emit' | 'expose'>,
+	options?: ICollectionAdapterSetupOptions<TToastsCollectionFacade>,
+) {
+	const adapter = createVueAdapterContext(ToastsDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	})
+
+	// Descendants receive the queue through the Toasts elevator.
+	const collectionAdapter = createVueAdapterContext(
+		ToastsCollectionDescriptor(),
+		{
+			props,
+			options: { owner: adapter.instance, engine: props.engine },
+		},
+		{ bundle: adapter.bundle },
+	)
+		.use(TCollectionExtension, { elevator: VueElevatorFactory })
+		.use(TToastsApiExtension, { elevator: VueElevatorFactory })
+
+	installCollectionAdapterExtensions(collectionAdapter, VueElevatorFactory, options)
+
+	const refsCollection = useCollectionAdapter(collectionAdapter, props, emit)
+	const refs = useAdapter(adapter, props, emit)
+
+	// Expose the teleported region as the public root.
+	exposeRoot(expose, refs.rootElement)
+
+	return joinBindings(refs, refsCollection)
+}
+
 export default {
 	name: '_Toasts',
 	extends: BaseToasts,
 	expose: useExpose(),
-	setup(props: ToastsProps, { emit, expose }: SetupContext) {
-		const adapter = createVueAdapterContext(ToastsDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		})
-
-		// API тостов — потомкам (`useToasts()`): лифт опускает очередь движка
-		const collectionAdapter = createVueAdapterContext(
-			ToastsCollectionDescriptor(),
-			{
-				props,
-				// Готовая коллекция снаружи. Дали — фасад работает на ней и своей
-				// не создаёт, лишь доложит недостающие расширения в неё же.
-				// Не дали — соберёт свою. Развилка в `completeEngine`
-				options: { owner: adapter.instance, engine: props.engine },
-			},
-			{ bundle: adapter.bundle },
-		)
-			.use(TCollectionExtension, { elevator: VueElevatorFactory })
-			.use(TToastsApiExtension, { elevator: VueElevatorFactory })
-
-		const refsCollection = useCollectionAdapter(collectionAdapter, props, emit)
-		const refs = useAdapter(adapter, props, emit)
-
-		// Первый узел шаблона — приложение в слоте, регион телепортирован:
-		// `$el` потребителю — регион, а не начало фрагмента
-		exposeRoot(expose, refs.rootElement)
-
-		return joinBindings(refs, refsCollection)
+	setup(props: ToastsProps, context: SetupContext) {
+		return useSetupToasts(props, context)
 	},
 }

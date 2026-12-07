@@ -54,6 +54,11 @@ const COMPONENTS = [
 	'Pagination',
 	'ToggleGroup',
 	'ToggleGroupItem',
+	'Stepper',
+	'StepperItem',
+	'StepperContent',
+	'Toasts',
+	'Tree',
 ]
 const COLLECTION_OWNERS = [
 	'Accordion',
@@ -69,6 +74,9 @@ const COLLECTION_OWNERS = [
 	'Calendar',
 	'Pagination',
 	'ToggleGroup',
+	'Stepper',
+	'Toasts',
+	'Tree',
 ]
 const COLLECTION_PATHS: Readonly<Record<string, string>> = {
 	Accordion: 'accordion',
@@ -84,6 +92,9 @@ const COLLECTION_PATHS: Readonly<Record<string, string>> = {
 	Calendar: 'calendar',
 	Pagination: 'pagination',
 	ToggleGroup: 'toggle-group',
+	Stepper: 'stepper',
+	Toasts: 'toasts',
+	Tree: 'tree',
 }
 
 type TAdapter = {

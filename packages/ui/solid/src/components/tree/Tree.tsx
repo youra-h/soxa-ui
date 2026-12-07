@@ -15,7 +15,15 @@ function fillerStyle(entry: TTreeRenderEntry): JSX.CSSProperties | undefined {
 }
 
 export function Tree(props: TreeProps): JSX.Element {
-	const binding = setupTree(props)
+	return renderTree(setupTree(props), props)
+}
+
+export type TTreeBinding = Pick<
+	ReturnType<typeof setupTree>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderTree(binding: TTreeBinding, props: TreeProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

@@ -4,8 +4,8 @@
 
 Authors reusing Button, Input, Textarea, CheckBox, Switch, ToggleButton, Badge,
 Icon, Tabs, ListBox, Menu, Tags, RadioGroup, Select, Table, Frame, Popover,
-Tooltip, Dialog, Drawer, Accordion, Breadcrumbs, Calendar, Pagination, ToggleGroup
-and their public compound parts through
+Tooltip, Dialog, Drawer, Accordion, Breadcrumbs, Calendar, Pagination, ToggleGroup,
+Stepper, Toasts, Tree and their public compound parts through
 adapter `/authoring` entries. Existing applications using ready components need
 no migration.
 
@@ -33,6 +33,10 @@ For Angular `Breadcrumbs.Item` and `Pagination`, spread
 `breadcrumbsItemTemplateImports` or `paginationTemplateImports` into the
 component `imports` alongside the public directives used by the template.
 These arrays supply the internal children through Angular compiler bridges.
+The authored `Toasts` and `Tree` templates use `toastsTemplateImports` and
+`treeTemplateImports` in the same way. Copy the ready component root spec and
+template members when composing these Angular surfaces. Longer templates such
+as `Stepper` also use class members to relay navigation and item scope.
 When reusing `paginationTemplate`, bind `requestPaginationPage` and
 `submitPaginationPage` from `@soxa-ui/plugins` as readonly members of the
 component class, as in the ready component.

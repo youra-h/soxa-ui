@@ -26,7 +26,18 @@ function drawEntry(entry: TTreeRenderEntry, slots: TreeItemProps['slots']): Reac
 }
 
 export function Tree(props: TreeProps): ReactElement | null {
-	const { ref, state, forwardProps, layer } = useSetupTree(props)
+	return renderTree(useSetupTree(props), props)
+}
+
+export type TTreeBinding = Pick<
+	ReturnType<typeof useSetupTree>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderTree(
+	{ ref, forwardProps, state, layer }: TTreeBinding,
+	props: TreeProps,
+): ReactElement | null {
 	const { rendered, tag, layout, attrs, aria, dataset } = state
 
 	if (!rendered) return null
