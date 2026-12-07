@@ -1,5 +1,11 @@
 # @soxa-ui/core
 
+## 1.3.0-beta.1
+
+### Patch Changes
+
+- e5ecb7c: Point package homepages to the Soxa UI website.
+
 ## 1.3.0-alpha.0
 
 No changes in this release.
