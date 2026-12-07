@@ -540,3 +540,34 @@ export {
 } from './components/tree/base.component'
 export { default as SetupTree, useSetupTree } from './components/tree/setup.component'
 export { Tree as TreeTemplate } from './components/tree'
+
+export {
+	default as BaseAlertDialog,
+	propsAlertDialog,
+	emitsAlertDialog,
+	type AlertDialogProps,
+} from './components/alert-dialog/base.component'
+export {
+	default as SetupAlertDialog,
+	useSetupAlertDialog,
+} from './components/alert-dialog/setup.component'
+export { AlertDialog as AlertDialogTemplate } from './components/alert-dialog'
+export {
+	default as BaseDatePicker,
+	propsDatePicker,
+	emitsDatePicker,
+	type DatePickerProps,
+} from './components/date-picker/base.component'
+export {
+	default as SetupDatePicker,
+	useSetupDatePicker,
+} from './components/date-picker/setup.component'
+export { DatePicker as DatePickerTemplate } from './components/date-picker'
+export {
+	default as BaseGuide,
+	propsGuide,
+	emitsGuide,
+	type GuideProps,
+} from './components/guide/base.component'
+export { default as SetupGuide, useSetupGuide } from './components/guide/setup.component'
+export { Guide as GuideTemplate } from './components/guide'

@@ -5,10 +5,11 @@
 
 import { describe, it, expect } from 'vitest'
 import { act, type ElementType, type ReactElement } from 'react'
-import { TButton } from '@soxa-ui/core'
+import { TAlertDialog, TButton } from '@soxa-ui/core'
 import { ButtonDescriptor } from '@soxa-ui/setup'
 import {
 	Elevate,
+	renderAlertDialog,
 	renderButton,
 	renderSlot,
 	toAriaProps,
@@ -16,12 +17,14 @@ import {
 	useComponent,
 	useSetupAccordion,
 	useSetupAccordionItem,
+	useSetupAlertDialog,
 	useSetupButton,
 	type AccordionItemProps,
 	type AccordionProps,
+	type AlertDialogProps,
 	type ButtonProps,
 } from '../src/authoring'
-import { find, mount } from './mount'
+import { find, mount, nextFrame } from './mount'
 
 function OwnButton(props: ButtonProps): ReactElement | null {
 	const { ref, forwardProps, state } = useSetupButton(props)
@@ -143,4 +146,44 @@ describe('own Accordion markup over useSetupAccordion and useSetupAccordionItem'
 		expect(headers()[0].getAttribute('aria-expanded')).toBe('false')
 		expect(headers()[1].getAttribute('aria-expanded')).toBe('true')
 	})
+})
+
+function AuthoredAlertDialog(props: AlertDialogProps): ReactElement | null {
+	return renderAlertDialog(useSetupAlertDialog(props), props)
+}
+
+it('reuses the AlertDialog presentation with live props, focus and a confirm action', async () => {
+	const ctrl = new TAlertDialog()
+	const confirmations: string[] = []
+	const onConfirm = () => confirmations.push('confirm')
+	const view = (title: string) => (
+		<>
+			<button type="button" className="origin">
+				Open
+			</button>
+			<AuthoredAlertDialog ctrl={ctrl} title={title} onConfirm={onConfirm} />
+		</>
+	)
+	const { container, render } = mount(view('Initial alert'))
+	const origin = find(container, '.origin', HTMLButtonElement)
+
+	act(() => {
+		origin.focus()
+		ctrl.visible = true
+	})
+	await nextFrame()
+	await nextFrame()
+	const dialog = find(document, '[role="alertdialog"]', HTMLElement)
+	expect(dialog.querySelector('h2')?.textContent).toBe('Initial alert')
+	expect(document.activeElement).toBe(dialog.querySelector('.so-alert-dialog__cancel'))
+
+	render(view('Updated alert'))
+	expect(find(document, '[role="alertdialog"]', HTMLElement)).toBe(dialog)
+	expect(dialog.querySelector('h2')?.textContent).toBe('Updated alert')
+
+	act(() => find(dialog, '.so-alert-dialog__action', HTMLButtonElement).click())
+	expect(confirmations).toEqual(['confirm'])
+	expect(ctrl.visible).toBe(false)
+	await nextFrame()
+	expect(document.activeElement).toBe(origin)
 })

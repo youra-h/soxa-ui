@@ -1,7 +1,16 @@
 import { GuideDescriptor } from '@soxa-ui/setup'
-import { useComponent } from '../../adapter'
+import { useClickAction, useComponent } from '../../adapter'
 import type { GuideProps } from './base.component'
 
 export function useSetupGuide(props: GuideProps) {
-	return useComponent((create) => create(GuideDescriptor(), { ctrl: props.ctrl, props }), props)
+	const binding = useComponent(
+		(create) => create(GuideDescriptor(), { ctrl: props.ctrl, props }),
+		props,
+	)
+	const ctrl = binding.ctrl
+	const previous = useClickAction(() => ctrl.previous())
+	const next = useClickAction(() => ctrl.next())
+	const close = useClickAction(() => ctrl.requestClose('button'))
+
+	return { ...binding, previous, next, close }
 }
