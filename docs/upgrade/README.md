@@ -7,6 +7,7 @@ compatibility ranges in their manifests.
 
 | Upgrade                                    | Status                                                                 | Guide                                      |
 | ------------------------------------------ | ---------------------------------------------------------------------- | ------------------------------------------ |
+| Components 1.3.0-beta.1, themes and icons  | Prerelease with authoring support for 79 components and parts          | [Upgrade guide](./1.3.0-beta.1.md)         |
 | Components 1.3.0-alpha.0 and themes        | Prerelease: reusable authoring layers and Accordion adapter extensions | [Upgrade guide](./1.3.0-alpha.0.md)        |
 | Components 1.2.1 and themes                | Pagination page picker and shared press effect                         | [Upgrade guide](./1.2.1.md)                |
 | Pagination page picker                     | Optional configuration for hidden page groups                          | [Page picker](./pagination-page-picker.md) |
