@@ -300,3 +300,37 @@ export { renderAvatarGroup, type TAvatarGroupBinding } from './components/avatar
 export type { CodeBlockProps } from './components/code-block/base.component'
 export { setupCodeBlock } from './components/code-block/setup.component'
 export { renderCodeBlock, type TCodeBlockBinding } from './components/code-block/CodeBlock'
+
+export type { ScrollerProps } from './components/scroller/base.component'
+export { setupScroller } from './components/scroller/setup.component'
+export { renderScroller, type TScrollerBinding } from './components/scroller/Scroller'
+
+export type { SidebarProps } from './components/sidebar/base.component'
+export { setupSidebar } from './components/sidebar/setup.component'
+export { renderSidebar, type TSidebarBinding } from './components/sidebar/Sidebar'
+
+export type { SidebarItemProps } from './components/sidebar/item/base.component'
+export { setupSidebarItem } from './components/sidebar/item/setup.component'
+export { renderSidebarItem, type TSidebarItemBinding } from './components/sidebar/item/Item'
+
+export type { SplitterProps } from './components/splitter/base.component'
+export { setupSplitter } from './components/splitter/setup.component'
+export { renderSplitter, type TSplitterBinding } from './components/splitter/Splitter'
+
+export type { SplitterPanelProps } from './components/splitter/panel/base.component'
+export { setupSplitterPanel } from './components/splitter/panel/setup.component'
+export {
+	renderSplitterPanel,
+	type TSplitterPanelBinding,
+} from './components/splitter/panel/SplitterPanel'
+
+export type { SplitterHandleProps } from './components/splitter/handle/base.component'
+export { setupSplitterHandle } from './components/splitter/handle/setup.component'
+export {
+	renderSplitterHandle,
+	type TSplitterHandleBinding,
+} from './components/splitter/handle/SplitterHandle'
+
+export type { VirtualProps } from './components/virtual/base.component'
+export { setupVirtual } from './components/virtual/setup.component'
+export { renderVirtual, type TVirtualBinding } from './components/virtual/Virtual'

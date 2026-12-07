@@ -4,7 +4,18 @@ import type { SplitterHandleProps } from './base.component'
 import { useSetupSplitterHandle } from './setup.component'
 
 export function SplitterHandle(props: SplitterHandleProps): ReactElement | null {
-	const { ref, state, forwardProps } = useSetupSplitterHandle(props)
+	return renderSplitterHandle(useSetupSplitterHandle(props), props)
+}
+
+export type TSplitterHandleBinding = Pick<
+	ReturnType<typeof useSetupSplitterHandle>,
+	'ref' | 'state' | 'forwardProps'
+>
+
+export function renderSplitterHandle(
+	{ ref, state, forwardProps }: TSplitterHandleBinding,
+	props: SplitterHandleProps,
+): ReactElement | null {
 	const { rendered, tag, attrs, aria, dataset } = state
 
 	if (!rendered) return null

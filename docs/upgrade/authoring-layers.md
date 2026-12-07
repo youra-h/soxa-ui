@@ -8,9 +8,10 @@ Tooltip, Dialog, Drawer, Accordion, Breadcrumbs, Calendar, Pagination, ToggleGro
 Stepper, Toasts, Tree, AlertDialog, DatePicker, Guide,
 Field, Label, DateInput, NumberInput, Slider, Rating, FileUpload, ProgressLinear,
 ProgressSpinner, Skeleton, Separator,
-Alert, Avatar, AvatarGroup, CodeBlock and their public compound parts through
-adapter `/authoring` entries. Existing applications using ready components need
-no migration.
+Alert, Avatar, AvatarGroup, CodeBlock,
+Scroller, Sidebar, SidebarItem, Splitter, SplitterPanel, SplitterHandle and Virtual
+can use the `/authoring` entry of their adapter. Ready components keep their
+existing usage.
 
 ## Before
 
@@ -49,7 +50,11 @@ When reusing `paginationTemplate`, bind `requestPaginationPage` and
 `submitPaginationPage` from `@soxa-ui/plugins` as readonly members of the
 component class, as in the ready component.
 
-Import from `@soxa-ui/<adapter>/authoring`, not `/authoring/button`.
+Angular `Virtual` uses `TVirtualSurface` and `setupVirtual` in a directive with
+`provideElevator()`. Its empty template represents the rootless directive.
+Across adapters, the setup supplies the viewport to the projected children.
+
+Import authoring layers from `@soxa-ui/<adapter>/authoring`.
 
 Each collection owner setup accepts a final
 `ICollectionAdapterSetupOptions` argument. Supply

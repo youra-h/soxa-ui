@@ -366,3 +366,40 @@ export { default as AvatarGroupTemplate } from './components/avatar/group/Avatar
 export type { CodeBlockProps } from './components/code-block/base.component'
 export { setupCodeBlock, type TCodeBlockBinding } from './components/code-block/setup.component'
 export { default as CodeBlockTemplate } from './components/code-block/CodeBlockTemplate.svelte'
+
+export type { ScrollerProps } from './components/scroller/base.component'
+export { setupScroller, type TScrollerBinding } from './components/scroller/setup.component'
+export { default as ScrollerTemplate } from './components/scroller/ScrollerTemplate.svelte'
+
+export type { SidebarProps } from './components/sidebar/base.component'
+export { setupSidebar, type TSidebarBinding } from './components/sidebar/setup.component'
+export { default as SidebarTemplate } from './components/sidebar/SidebarTemplate.svelte'
+
+export type { SidebarItemProps } from './components/sidebar/item/base.component'
+export {
+	setupSidebarItem,
+	type TSidebarItemBinding,
+} from './components/sidebar/item/setup.component'
+export { default as SidebarItemTemplate } from './components/sidebar/item/SidebarItemTemplate.svelte'
+
+export type { SplitterProps } from './components/splitter/base.component'
+export { setupSplitter, type TSplitterBinding } from './components/splitter/setup.component'
+export { default as SplitterTemplate } from './components/splitter/SplitterTemplate.svelte'
+
+export type { SplitterPanelProps } from './components/splitter/panel/base.component'
+export {
+	setupSplitterPanel,
+	type TSplitterPanelBinding,
+} from './components/splitter/panel/setup.component'
+export { default as SplitterPanelTemplate } from './components/splitter/panel/SplitterPanelTemplate.svelte'
+
+export type { SplitterHandleProps } from './components/splitter/handle/base.component'
+export {
+	setupSplitterHandle,
+	type TSplitterHandleBinding,
+} from './components/splitter/handle/setup.component'
+export { default as SplitterHandleTemplate } from './components/splitter/handle/SplitterHandleTemplate.svelte'
+
+export type { VirtualProps } from './components/virtual/base.component'
+export { setupVirtual, type TVirtualBinding } from './components/virtual/setup.component'
+export { default as VirtualTemplate } from './components/virtual/VirtualTemplate.svelte'

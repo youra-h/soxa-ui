@@ -168,3 +168,24 @@ export { avatarGroupTemplate } from './components/avatar/group/avatar-group.temp
 
 export { setupCodeBlock } from './components/code-block/setup.component'
 export { codeBlockTemplate } from './components/code-block/code-block.template'
+
+export { setupScroller } from './components/scroller/setup.component'
+export { scrollerTemplate } from './components/scroller/scroller.template'
+
+export { setupSidebar } from './components/sidebar/setup.component'
+export { sidebarTemplate } from './components/sidebar/sidebar.template'
+
+export { setupSidebarItem } from './components/sidebar/item/setup.component'
+export { sidebarItemTemplate } from './components/sidebar/item/sidebar-item.template'
+
+export { setupSplitter } from './components/splitter/setup.component'
+export { splitterTemplate } from './components/splitter/splitter.template'
+
+export { setupSplitterPanel } from './components/splitter/panel/setup.component'
+export { splitterPanelTemplate } from './components/splitter/panel/splitter-panel.template'
+
+export { setupSplitterHandle } from './components/splitter/handle/setup.component'
+export { splitterHandleTemplate } from './components/splitter/handle/splitter-handle.template'
+
+export { setupVirtual } from './components/virtual/setup.component'
+export { virtualTemplate } from './components/virtual/virtual.template'

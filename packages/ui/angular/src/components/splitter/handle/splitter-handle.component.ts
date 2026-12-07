@@ -8,13 +8,7 @@ import { setupSplitterHandle } from './setup.component'
 	selector: '[so-splitter-handle]',
 	imports: [NgTemplateOutlet],
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	template: `
-		@if (state()['thumbShown']) {
-			<span class="so-splitter__grip" aria-hidden="true">
-				<ng-container [ngTemplateOutlet]="slot('icon')" />
-			</span>
-		}
-	`,
+	templateUrl: './splitter-handle.component.html',
 })
 export class TSplitterHandleComponent extends TSplitterHandleSurface<ISplitterHandle> {
 	constructor() {

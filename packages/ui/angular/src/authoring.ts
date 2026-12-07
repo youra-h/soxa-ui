@@ -312,3 +312,45 @@ export {
 	ɵsetupCodeBlock as setupCodeBlock,
 	ɵcodeBlockTemplate as codeBlockTemplate,
 } from '@soxa-ui/angular'
+
+export {
+	ɵTScrollerSurface as TScrollerSurface,
+	ɵsetupScroller as setupScroller,
+	ɵscrollerTemplate as scrollerTemplate,
+} from '@soxa-ui/angular'
+
+export {
+	ɵTSidebarSurface as TSidebarSurface,
+	ɵsetupSidebar as setupSidebar,
+	ɵsidebarTemplate as sidebarTemplate,
+} from '@soxa-ui/angular'
+
+export {
+	ɵTSidebarItemSurface as TSidebarItemSurface,
+	ɵsetupSidebarItem as setupSidebarItem,
+	ɵsidebarItemTemplate as sidebarItemTemplate,
+} from '@soxa-ui/angular'
+
+export {
+	ɵTSplitterSurface as TSplitterSurface,
+	ɵsetupSplitter as setupSplitter,
+	ɵsplitterTemplate as splitterTemplate,
+} from '@soxa-ui/angular'
+
+export {
+	ɵTSplitterPanelSurface as TSplitterPanelSurface,
+	ɵsetupSplitterPanel as setupSplitterPanel,
+	ɵsplitterPanelTemplate as splitterPanelTemplate,
+} from '@soxa-ui/angular'
+
+export {
+	ɵTSplitterHandleSurface as TSplitterHandleSurface,
+	ɵsetupSplitterHandle as setupSplitterHandle,
+	ɵsplitterHandleTemplate as splitterHandleTemplate,
+} from '@soxa-ui/angular'
+
+export {
+	ɵTVirtualSurface as TVirtualSurface,
+	ɵsetupVirtual as setupVirtual,
+	ɵvirtualTemplate as virtualTemplate,
+} from '@soxa-ui/angular'

@@ -310,6 +310,13 @@ async function generate(): Promise<void> {
 
 	const templates = [
 		['buttonTemplate', 'button/button.component.html'],
+		['virtualTemplate', null],
+		['splitterHandleTemplate', 'splitter/handle/splitter-handle.component.html'],
+		['splitterPanelTemplate', 'splitter/panel/splitter-panel.component.html'],
+		['splitterTemplate', 'splitter/splitter.component.html'],
+		['sidebarItemTemplate', 'sidebar/item/sidebar-item.component.html'],
+		['sidebarTemplate', 'sidebar/sidebar.component.html'],
+		['scrollerTemplate', 'scroller/scroller.component.html'],
 		['codeBlockTemplate', 'code-block/code-block.component.html'],
 		['avatarGroupTemplate', 'avatar/group/avatar-group.component.html'],
 		['avatarTemplate', 'avatar/avatar.component.html'],
