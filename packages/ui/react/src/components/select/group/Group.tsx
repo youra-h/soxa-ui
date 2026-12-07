@@ -8,8 +8,19 @@ import type { SelectGroupProps } from './base.component'
  * docs/agents/patterns.md, «Граница переиспользования между похожими компонентами (критично)».
  */
 export function SelectGroup(props: SelectGroupProps): ReactElement | null {
-	const { ref, forwardProps, state, layer } = useSetupSelectGroup(props)
+	return renderSelectGroup(useSetupSelectGroup(props), props)
+}
 
+/** What the SelectGroup markup needs from its binding. */
+export type TSelectGroupBinding = Pick<
+	ReturnType<typeof useSetupSelectGroup>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderSelectGroup(
+	{ ref, forwardProps, state, layer }: TSelectGroupBinding,
+	props: SelectGroupProps,
+): ReactElement | null {
 	const { rendered, tag, label, labelAria, attrs, aria, dataset } = state
 
 	if (!rendered) return null

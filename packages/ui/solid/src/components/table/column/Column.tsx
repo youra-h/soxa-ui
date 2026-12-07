@@ -21,7 +21,20 @@ const SortIcon = roleIcon('arrowUpward')
  * подписи, а не в слоте: в подписи она дописала бы своё имя к имени заголовка.
  */
 export function TableColumn(props: TableColumnProps): JSX.Element {
-	const binding = setupTableColumn(props)
+	return renderTableColumn(setupTableColumn(props), props)
+}
+
+/** What the table column markup needs from its binding. */
+export type TTableColumnBinding = Pick<
+	ReturnType<typeof setupTableColumn>,
+	'ref' | 'forwardProps' | 'state' | 'column'
+>
+
+/** Table column markup over its binding. */
+export function renderTableColumn(
+	binding: TTableColumnBinding,
+	props: TableColumnProps,
+): JSX.Element {
 	const state = binding.state
 	const column = binding.column
 	const root = createRootProps(() => ({

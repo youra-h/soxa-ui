@@ -6,7 +6,6 @@ import {
 	toControlAttrs,
 	toRootForward,
 	toRootProps,
-	useClickAction,
 	withRenderBoundary,
 } from '../../../adapter'
 import { ItemRow } from '../../item-row'
@@ -21,9 +20,19 @@ import type { ListBoxItemAttributes, ListBoxItemProps } from './base.component'
 export const ListBoxItem = withRenderBoundary(function ListBoxItem(
 	props: ListBoxItemProps,
 ): ReactElement | null {
-	const { ref, forwardProps, state, context } = useSetupListBoxItem(props)
-	const choose = useClickAction(() => context?.adapters.list.choose())
+	return renderListBoxItem(useSetupListBoxItem(props), props)
+})
 
+/** What the ListBoxItem markup needs from its binding. */
+export type TListBoxItemBinding = Pick<
+	ReturnType<typeof useSetupListBoxItem>,
+	'ref' | 'forwardProps' | 'state' | 'choose'
+>
+
+export function renderListBoxItem(
+	{ ref, forwardProps, state, choose }: TListBoxItemBinding,
+	props: ListBoxItemProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,
@@ -84,4 +93,4 @@ export const ListBoxItem = withRenderBoundary(function ListBoxItem(
 			</ItemRow>
 		</Tag>
 	)
-})
+}

@@ -32,7 +32,17 @@ function fillerStyleOf(entry: TDrawnEntry<ITableRow>): JSX.CSSProperties | undef
  * уходит строке как есть — строку в его scope кладут её ячейки.
  */
 export function Table(props: TableProps): JSX.Element {
-	const binding = setupTable(props)
+	return renderTable(setupTable(props), props)
+}
+
+/** What the table markup needs from its binding. */
+export type TTableBinding = Pick<
+	ReturnType<typeof setupTable>,
+	'consumerRef' | 'bindRef' | 'forwardProps' | 'state' | 'layer' | 'facade'
+>
+
+/** Table markup over its binding. */
+export function renderTable(binding: TTableBinding, props: TableProps): JSX.Element {
 	const state = binding.state
 	const facade = binding.facade
 	const layout = createWrappedRootProps(() => ({

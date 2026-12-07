@@ -6,7 +6,6 @@ import {
 	toControlAttrs,
 	toRootForward,
 	toRootProps,
-	useClickAction,
 	withRenderBoundary,
 } from '../../../adapter'
 import { Button } from '../../button'
@@ -25,14 +24,19 @@ const CloseIcon = roleIcon('close')
 export const TagsItem = withRenderBoundary(function TagsItem(
 	props: TagsItemProps,
 ): ReactElement | null {
-	const { ref, forwardProps, state, context } = useSetupTagsItem(props)
-	const close = useClickAction((event) => {
-		// Stopped at the cross: the roots of the tag and the set and the Select field would
-		// take the click as theirs
-		event.stopPropagation()
-		context?.adapters.tags.close()
-	})
+	return renderTagsItem(useSetupTagsItem(props), props)
+})
 
+/** What the TagsItem markup needs from its binding. */
+export type TTagsItemBinding = Pick<
+	ReturnType<typeof useSetupTagsItem>,
+	'ref' | 'forwardProps' | 'state' | 'context' | 'close'
+>
+
+export function renderTagsItem(
+	{ ref, forwardProps, state, context, close }: TTagsItemBinding,
+	props: TagsItemProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,
@@ -90,4 +94,4 @@ export const TagsItem = withRenderBoundary(function TagsItem(
 			) : null}
 		</Tag>
 	)
-})
+}

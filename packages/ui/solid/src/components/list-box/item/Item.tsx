@@ -24,7 +24,20 @@ const CHECK = roleIcon('check')
  * item-адаптера, а не `selection.toggle()`: выключенному откажет список, как клавиатуре.
  */
 export function ListBoxItem(props: ListBoxItemProps): JSX.Element {
-	const binding = setupListBoxItem(props)
+	return renderListBoxItem(setupListBoxItem(props), props)
+}
+
+/** What the list box item markup needs from its binding. */
+export type TListBoxItemBinding = Pick<
+	ReturnType<typeof setupListBoxItem>,
+	'ref' | 'forwardProps' | 'state' | 'context'
+>
+
+/** List box item markup over its binding. */
+export function renderListBoxItem(
+	binding: TListBoxItemBinding,
+	props: ListBoxItemProps,
+): JSX.Element {
 	const state = binding.state
 	const context = binding.context
 	const root = createRootProps(() => ({

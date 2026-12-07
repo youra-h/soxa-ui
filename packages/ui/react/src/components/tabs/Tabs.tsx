@@ -20,8 +20,19 @@ import type { TabsAttributes, TabsProps } from './base.component'
  * списку: AGENTS.md (React), «Корень и `ref` потребителя».
  */
 export function Tabs(props: TabsProps): ReactElement | null {
-	const { ref, forwardProps, state, layer } = useSetupTabs(props)
+	return renderTabs(useSetupTabs(props), props)
+}
 
+/** What the Tabs markup needs from its binding. */
+export type TTabsBinding = Pick<
+	ReturnType<typeof useSetupTabs>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderTabs(
+	{ ref, forwardProps, state, layer }: TTabsBinding,
+	props: TabsProps,
+): ReactElement | null {
 	const { rendered, shown, attrs, aria, dataset } = state
 
 	if (!rendered) return null

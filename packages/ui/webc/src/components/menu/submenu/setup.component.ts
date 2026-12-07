@@ -10,6 +10,8 @@ import {
 	MenuSubmenuDescriptor,
 	TCollectionExtension,
 	TCollectionItemExtension,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	type DescriptorPluginOutputs,
 } from '@soxa-ui/setup'
 import type { IMenuSubmenu, TMenuCollectionFacade, TMenuItemCollectionFacade } from '@soxa-ui/core'
@@ -30,6 +32,7 @@ export function setupMenuSubmenu(
 	ctrl: IMenuSubmenu | undefined,
 	props: Record<string, unknown>,
 	onUpdate: TUpdateListener,
+	options?: ICollectionAdapterSetupOptions<TMenuCollectionFacade>,
 ): TBinding<IMenuSubmenu, TMenuItemCollectionFacade, TMenuSubmenuOutputs, TMenuCollectionFacade> {
 	const elevator = createWebcElevator(host)
 	const adapter = createWebcAdapterContext(host, MenuSubmenuDescriptor(), { ctrl, props })
@@ -49,6 +52,8 @@ export function setupMenuSubmenu(
 		{ props, options: { owner: adapter.instance, engine: props['engine'] } },
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator })
+
+	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 	const item = useCollectionAdapter(itemAdapter, host, onUpdate)
 	const menu = useCollectionAdapter(collectionAdapter, host, onUpdate)

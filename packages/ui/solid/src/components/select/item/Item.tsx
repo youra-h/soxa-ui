@@ -25,7 +25,17 @@ const CHECK = roleIcon('check')
  * отметки — и у невыбранной: держит место, и строка не прыгает при выборе.
  */
 export function SelectItem(props: SelectItemProps): JSX.Element {
-	const binding = setupSelectItem(props)
+	return renderSelectItem(setupSelectItem(props), props)
+}
+
+/** What the select item markup needs from its binding. */
+export type TSelectItemBinding = Pick<
+	ReturnType<typeof setupSelectItem>,
+	'ref' | 'forwardProps' | 'state' | 'context'
+>
+
+/** Select item markup over its binding. */
+export function renderSelectItem(binding: TSelectItemBinding, props: SelectItemProps): JSX.Element {
 	const state = binding.state
 	const context = binding.context
 	const root = createRootProps(() => ({

@@ -11,6 +11,11 @@ import {
 } from '../../../adapter'
 import type { MenuRadioGroupProps } from './base.component'
 
+export type TMenuRadioGroupBinding = Pick<
+	ReturnType<typeof setupMenuRadioGroup>,
+	'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupMenuRadioGroup(
 	getProps: () => MenuRadioGroupProps,
 	mountId: string,

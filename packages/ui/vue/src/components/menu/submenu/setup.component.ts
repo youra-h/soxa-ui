@@ -4,7 +4,10 @@ import {
 	MenuCollectionItemDescriptor,
 	MenuSubmenuCollectionDescriptor,
 	MenuSubmenuDescriptor,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
+import type { TMenuCollectionFacade } from '@soxa-ui/core'
 import {
 	useAdapter,
 	extendBinding,
@@ -35,44 +38,54 @@ import BaseMenuSubmenu, { type MenuSubmenuProps } from './base.component'
  * `TDismissPlugin`, the panel's coordinates at the row — `TAnchorPlugin` of
  * its Frame.
  */
+export function useSetupMenuSubmenu(
+	props: MenuSubmenuProps,
+	{ emit }: Pick<SetupContext, 'emit'>,
+	options?: ICollectionAdapterSetupOptions<TMenuCollectionFacade>,
+) {
+	const adapter = createVueAdapterContext(MenuSubmenuDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	})
+
+	// В меню над ним — пункт
+	const itemAdapter = createVueAdapterContext(
+		MenuCollectionItemDescriptor(),
+		{ props },
+		{ bundle: adapter.bundle },
+	).use(TCollectionItemExtension, { adapter, elevator: VueElevatorFactory })
+
+	// Для своих пунктов — меню. Готовая коллекция снаружи — как у меню:
+	// дали — фасад работает на ней, не дали — соберёт свою
+	const collectionAdapter = createVueAdapterContext(
+		MenuSubmenuCollectionDescriptor(),
+		{
+			props,
+			options: { owner: adapter.instance, engine: props.engine },
+		},
+		{ bundle: adapter.bundle },
+	).use(TCollectionExtension, { elevator: VueElevatorFactory })
+
+	installCollectionAdapterExtensions(collectionAdapter, VueElevatorFactory, options)
+
+	const itemBinding = useCollectionAdapter(itemAdapter, props, emit)
+	const collectionBinding = useCollectionAdapter(collectionAdapter, props, emit)
+	// Выход `dismiss_ownerAttribute` шаблон раскладывает на панель
+	const ownerBinding = useAdapter(adapter, props, emit)
+
+	return extendBinding(joinBindings(ownerBinding, itemBinding, collectionBinding), {
+		context: itemAdapter.instance.context,
+		arrowIconTag: roleIcon('arrowRight'),
+		...useSplitAttrs(),
+	})
+}
+
 export default {
 	name: '_MenuSubmenu',
 	inheritAttrs: false,
 	extends: BaseMenuSubmenu,
 	expose: useExpose(),
-	setup(props: MenuSubmenuProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(MenuSubmenuDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		})
-
-		// В меню над ним — пункт
-		const itemAdapter = createVueAdapterContext(
-			MenuCollectionItemDescriptor(),
-			{ props },
-			{ bundle: adapter.bundle },
-		).use(TCollectionItemExtension, { adapter, elevator: VueElevatorFactory })
-
-		// Для своих пунктов — меню. Готовая коллекция снаружи — как у меню:
-		// дали — фасад работает на ней, не дали — соберёт свою
-		const collectionAdapter = createVueAdapterContext(
-			MenuSubmenuCollectionDescriptor(),
-			{
-				props,
-				options: { owner: adapter.instance, engine: props.engine },
-			},
-			{ bundle: adapter.bundle },
-		).use(TCollectionExtension, { elevator: VueElevatorFactory })
-
-		const itemBinding = useCollectionAdapter(itemAdapter, props, emit)
-		const collectionBinding = useCollectionAdapter(collectionAdapter, props, emit)
-		// Выход `dismiss_ownerAttribute` шаблон раскладывает на панель
-		const ownerBinding = useAdapter(adapter, props, emit)
-
-		return extendBinding(joinBindings(ownerBinding, itemBinding, collectionBinding), {
-			context: itemAdapter.instance.context,
-			arrowIconTag: roleIcon('arrowRight'),
-			...useSplitAttrs(),
-		})
+	setup(props: MenuSubmenuProps, context: SetupContext) {
+		return useSetupMenuSubmenu(props, context)
 	},
 }

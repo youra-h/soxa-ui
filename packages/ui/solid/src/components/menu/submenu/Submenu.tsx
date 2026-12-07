@@ -114,7 +114,20 @@ export function drawItems(state: TItemsState, slots: TItemSlots): JSX.Element {
 
 /** Пункт с подменю: строка пункта в меню над ним и своя панель с пунктами. */
 export function MenuSubmenu(props: MenuSubmenuProps): JSX.Element {
-	const binding = setupMenuSubmenu(props)
+	return renderMenuSubmenu(setupMenuSubmenu(props), props)
+}
+
+/** What the menu submenu markup needs from its binding. */
+export type TMenuSubmenuBinding = Pick<
+	ReturnType<typeof setupMenuSubmenu>,
+	'ref' | 'rootElement' | 'forwardProps' | 'state' | 'context' | 'layer'
+>
+
+/** Menu submenu markup over its binding. */
+export function renderMenuSubmenu(
+	binding: TMenuSubmenuBinding,
+	props: MenuSubmenuProps,
+): JSX.Element {
 	const state = binding.state
 	const context = binding.context
 	const root = createRootProps(() => ({

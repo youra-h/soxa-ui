@@ -22,7 +22,17 @@ import type { TabsAttributes, TabsProps } from './base.component'
  * корня дочерними комбинаторами: ряд и панели — дети корня, список — ребёнок ряда.
  */
 export function Tabs(props: TabsProps): JSX.Element {
-	const binding = setupTabs(props)
+	return renderTabs(setupTabs(props), props)
+}
+
+/** What the tabs markup needs from its binding. */
+export type TTabsBinding = Pick<
+	ReturnType<typeof setupTabs>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+/** Tabs markup over its binding. */
+export function renderTabs(binding: TTabsBinding, props: TabsProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

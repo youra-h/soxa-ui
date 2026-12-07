@@ -5,8 +5,19 @@ import type { TabsContentProps } from './base.component'
 
 /** TabsContent — панель таба: рисуется, пока активен таб того же `value`. */
 export function TabsContent(props: TabsContentProps): ReactElement | null {
-	const { ref, forwardProps, state } = useSetupTabsContent(props)
+	return renderTabsContent(useSetupTabsContent(props), props)
+}
 
+/** What the TabsContent markup needs from its binding. */
+export type TTabsContentBinding = Pick<
+	ReturnType<typeof useSetupTabsContent>,
+	'ref' | 'forwardProps' | 'state'
+>
+
+export function renderTabsContent(
+	{ ref, forwardProps, state }: TTabsContentBinding,
+	props: TabsContentProps,
+): ReactElement | null {
 	const { rendered, active, tag, attrs, aria } = state
 
 	if (!rendered || !active) return null

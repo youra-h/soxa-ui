@@ -7,6 +7,11 @@ import {
 } from '../../adapter'
 import type { CheckBoxProps } from './base.component'
 
+export type TCheckBoxBinding = Pick<
+	ReturnType<typeof setupCheckBox>,
+	'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupCheckBox(
 	getProps: () => CheckBoxProps,
 	mountId: string,

@@ -13,6 +13,11 @@ import {
 } from '../../../adapter'
 import type { MenuItemProps } from './base.component'
 
+export type TMenuItemBinding = Pick<
+	ReturnType<typeof setupMenuItem>,
+	'state' | 'context' | 'forwardProps' | 'attachElement'
+>
+
 export function setupMenuItem(
 	getProps: () => MenuItemProps,
 	mountId: string,

@@ -1,5 +1,5 @@
 import { PopoverDescriptor } from '@soxa-ui/setup'
-import { useComponent, useRootElement } from '../../adapter'
+import { useClickAction, useComponent, useRootElement } from '../../adapter'
 import type { PopoverProps } from './base.component'
 
 export function useSetupPopover(props: PopoverProps) {
@@ -7,6 +7,9 @@ export function useSetupPopover(props: PopoverProps) {
 		(create) => create(PopoverDescriptor(), { ctrl: props.ctrl, props }),
 		props,
 	)
+	const close = useClickAction(() => {
+		binding.ctrl.open = false
+	})
 
-	return { ...binding, rootElement: useRootElement(binding.root) }
+	return { ...binding, rootElement: useRootElement(binding.root), close }
 }

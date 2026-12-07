@@ -13,6 +13,11 @@ import {
 } from '../../../adapter'
 import type { MenuCheckboxItemProps } from './base.component'
 
+export type TMenuCheckboxItemBinding = Pick<
+	ReturnType<typeof setupMenuCheckboxItem>,
+	'state' | 'context' | 'forwardProps' | 'attachElement'
+>
+
 export function setupMenuCheckboxItem(
 	getProps: () => MenuCheckboxItemProps,
 	mountId: string,

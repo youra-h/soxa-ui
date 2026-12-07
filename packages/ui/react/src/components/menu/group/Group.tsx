@@ -5,8 +5,19 @@ import type { MenuGroupProps } from './base.component'
 
 /** MenuGroup — пункты меню под общей подписью. */
 export function MenuGroup(props: MenuGroupProps): ReactElement | null {
-	const { ref, forwardProps, state, layer } = useSetupMenuGroup(props)
+	return renderMenuGroup(useSetupMenuGroup(props), props)
+}
 
+/** What the MenuGroup markup needs from its binding. */
+export type TMenuGroupBinding = Pick<
+	ReturnType<typeof useSetupMenuGroup>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderMenuGroup(
+	{ ref, forwardProps, state, layer }: TMenuGroupBinding,
+	props: MenuGroupProps,
+): ReactElement | null {
 	const { rendered, tag, label, labelAria, attrs, aria, dataset } = state
 
 	if (!rendered) return null

@@ -7,6 +7,11 @@ import {
 } from '../../adapter'
 import type { InputProps } from './base.component'
 
+export type TInputBinding = Pick<
+	ReturnType<typeof setupInput>,
+	'ctrl' | 'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupInput(getProps: () => InputProps, mountId: string, receive: TRootReceiver) {
 	const elevator = useElevator()
 	const adapter = createSvelteAdapterContext(InputDescriptor(), {

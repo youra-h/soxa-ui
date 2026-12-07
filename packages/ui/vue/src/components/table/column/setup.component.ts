@@ -19,23 +19,27 @@ import BaseTableColumn, { type TableColumnProps } from './base.component'
  * заголовка и ручки — `TTableColumnIdsPlugin`, сортировку по нажатию кнопки —
  * расширение сортировки коллекции строк.
  */
+export function useSetupTableColumn(props: TableColumnProps, { emit }: Pick<SetupContext, 'emit'>) {
+	const adapter = createVueAdapterContext(TableColumnDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	})
+
+	return extendBinding(useAdapter(adapter, props, emit), {
+		/**
+		 * The state carries no methods of the column — the instance goes out:
+		 * the sort button calls its `toggleSort()`.
+		 */
+		column: adapter.instance,
+		sortIconTag: roleIcon('arrowUpward'),
+	})
+}
+
 export default {
 	name: '_TableColumn',
 	extends: BaseTableColumn,
 	expose: useExpose(),
-	setup(props: TableColumnProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(TableColumnDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		})
-
-		return extendBinding(useAdapter(adapter, props, emit), {
-			/**
-			 * The state carries no methods of the column — the instance goes out:
-			 * the sort button calls its `toggleSort()`.
-			 */
-			column: adapter.instance,
-			sortIconTag: roleIcon('arrowUpward'),
-		})
+	setup(props: TableColumnProps, context: SetupContext) {
+		return useSetupTableColumn(props, context)
 	},
 }

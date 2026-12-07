@@ -3,7 +3,12 @@ import {
 	TabsCollectionItemDescriptor,
 	TabsItemDescriptor,
 } from '@soxa-ui/setup'
-import { useAdapter, useAdapterContext, useCollectionAdapter } from '../../../adapter'
+import {
+	useAdapter,
+	useAdapterContext,
+	useClickAction,
+	useCollectionAdapter,
+} from '../../../adapter'
 import type { TabsItemProps } from './base.component'
 
 export function useSetupTabsItem(props: TabsItemProps) {
@@ -21,8 +26,18 @@ export function useSetupTabsItem(props: TabsItemProps) {
 		return [adapter, item] as const
 	})
 
-	return {
+	const binding = {
 		...useCollectionAdapter(useAdapter(adapter, props), item, props),
 		context: item.instance.context,
 	}
+	const activate = useClickAction(() => {
+		if (binding.context) binding.context.adapters.activation.active = true
+	})
+	const close = useClickAction((event) => {
+		// Stopped at the cross: the roots of the tab and the set would give `action:press`
+		event.stopPropagation()
+		binding.context?.adapters.tabs.close()
+	})
+
+	return { ...binding, activate, close }
 }

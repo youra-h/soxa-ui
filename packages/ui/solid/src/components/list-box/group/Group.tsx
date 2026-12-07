@@ -6,7 +6,20 @@ import type { ListBoxGroupProps } from './base.component'
 
 /** Элементы списка под общей подписью: ключ группы элементы читают из её слоя (`Elevate`). */
 export function ListBoxGroup(props: ListBoxGroupProps): JSX.Element {
-	const binding = setupListBoxGroup(props)
+	return renderListBoxGroup(setupListBoxGroup(props), props)
+}
+
+/** What the list box group markup needs from its binding. */
+export type TListBoxGroupBinding = Pick<
+	ReturnType<typeof setupListBoxGroup>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+/** List box group markup over its binding. */
+export function renderListBoxGroup(
+	binding: TListBoxGroupBinding,
+	props: ListBoxGroupProps,
+): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,
