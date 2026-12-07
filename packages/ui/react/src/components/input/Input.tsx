@@ -9,7 +9,6 @@ import {
 	toControlAttrs,
 	toRootForward,
 	toRootProps,
-	useClickAction,
 } from '../../adapter'
 import { Button } from '../button'
 import { Icon } from '../icon'
@@ -18,13 +17,18 @@ import type { InputAttributes, InputProps } from './base.component'
 
 /** Input — текстовое поле со слотами по сторонам: AGENTS.md (React), «Поля ввода». */
 export function Input(props: InputProps): ReactElement | null {
-	const { ctrl, ref, forwardProps, state, layer } = useSetupInput(props)
-	const clear = useClickAction((event) => {
-		// Stopped at the button: the root of a select-only Select would open the panel
-		event.stopPropagation()
-		ctrl.clear()
-	})
+	return renderInput(useSetupInput(props), props)
+}
 
+export type TInputBinding = Pick<
+	ReturnType<typeof useSetupInput>,
+	'ctrl' | 'ref' | 'forwardProps' | 'state' | 'layer' | 'clear'
+>
+
+export function renderInput(
+	{ ctrl, ref, forwardProps, state, layer, clear }: TInputBinding,
+	props: InputProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,

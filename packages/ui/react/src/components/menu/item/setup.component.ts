@@ -3,7 +3,12 @@ import {
 	MenuItemDescriptor,
 	TCollectionItemExtension,
 } from '@soxa-ui/setup'
-import { useAdapter, useAdapterContext, useCollectionAdapter } from '../../../adapter'
+import {
+	useAdapter,
+	useAdapterContext,
+	useClickAction,
+	useCollectionAdapter,
+} from '../../../adapter'
 import type { MenuItemProps } from './base.component'
 
 export function useSetupMenuItem(props: MenuItemProps) {
@@ -21,8 +26,11 @@ export function useSetupMenuItem(props: MenuItemProps) {
 		return [adapter, item] as const
 	})
 
-	return {
+	const binding = {
 		...useCollectionAdapter(useAdapter(adapter, props), item, props),
 		context: item.instance.context,
 	}
+	const choose = useClickAction(() => binding.context?.adapters.menu.choose())
+
+	return { ...binding, choose }
 }

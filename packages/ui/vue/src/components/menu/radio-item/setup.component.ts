@@ -27,29 +27,36 @@ import BaseMenuRadioItem, { type MenuRadioItemProps } from './base.component'
  * `context` goes to the template explicitly: the press is a method of the
  * item adapter, and the state carries no methods.
  */
+export function useSetupMenuRadioItem(
+	props: MenuRadioItemProps,
+	{ emit }: Pick<SetupContext, 'emit'>,
+) {
+	const adapter = createVueAdapterContext(MenuRadioItemDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	}).use(TMenuRadioItemExtension, { elevator: VueElevatorFactory })
+
+	const itemAdapter = createVueAdapterContext(
+		MenuCollectionRadioItemDescriptor(),
+		{ props },
+		{ bundle: adapter.bundle },
+	).use(TCollectionItemExtension, { adapter, elevator: VueElevatorFactory })
+
+	const itemBinding = useCollectionAdapter(itemAdapter, props, emit)
+	const ownerBinding = useAdapter(adapter, props, emit)
+
+	return extendBinding(joinBindings(ownerBinding, itemBinding), {
+		context: itemAdapter.instance.context,
+		...useSplitAttrs(),
+	})
+}
+
 export default {
 	name: '_MenuRadioItem',
 	inheritAttrs: false,
 	extends: BaseMenuRadioItem,
 	expose: useExpose(),
-	setup(props: MenuRadioItemProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(MenuRadioItemDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		}).use(TMenuRadioItemExtension, { elevator: VueElevatorFactory })
-
-		const itemAdapter = createVueAdapterContext(
-			MenuCollectionRadioItemDescriptor(),
-			{ props },
-			{ bundle: adapter.bundle },
-		).use(TCollectionItemExtension, { adapter, elevator: VueElevatorFactory })
-
-		const itemBinding = useCollectionAdapter(itemAdapter, props, emit)
-		const ownerBinding = useAdapter(adapter, props, emit)
-
-		return extendBinding(joinBindings(ownerBinding, itemBinding), {
-			context: itemAdapter.instance.context,
-			...useSplitAttrs(),
-		})
+	setup(props: MenuRadioItemProps, context: SetupContext) {
+		return useSetupMenuRadioItem(props, context)
 	},
 }

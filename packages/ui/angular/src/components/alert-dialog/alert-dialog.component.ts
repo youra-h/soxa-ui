@@ -6,7 +6,7 @@ import { BackdropDirective } from '../../adapter/backdrop/backdrop.directive'
 import { TButtonComponent } from '../button'
 import { TIconComponent } from '../icon'
 import { TAlertDialogSurface } from '../../generated/alert-dialog.metadata'
-import { setupAlertDialog } from './setup.component'
+import { alertDialogRootSpec, setupAlertDialog } from './setup.component'
 
 @Component({
 	selector: 'div[so-alert-dialog], [so-alert-dialog]',
@@ -24,10 +24,6 @@ import { setupAlertDialog } from './setup.component'
 })
 export class TAlertDialogComponent extends TAlertDialogSurface<IAlertDialog> {
 	constructor() {
-		super(setupAlertDialog, {
-			strategy: 'host',
-			teleport: { target: 'target', companion: true },
-			plugins: ['dismiss_ownerAttribute'],
-		})
+		super(setupAlertDialog, alertDialogRootSpec)
 	}
 }

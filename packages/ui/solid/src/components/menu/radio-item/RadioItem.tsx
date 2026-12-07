@@ -15,7 +15,20 @@ import type { MenuRadioItemAttributes, MenuRadioItemProps } from './base.compone
 
 /** Переключатель меню: строка пункта с отметкой в начале; точку отмеченного рисует тема. */
 export function MenuRadioItem(props: MenuRadioItemProps): JSX.Element {
-	const binding = setupMenuRadioItem(props)
+	return renderMenuRadioItem(setupMenuRadioItem(props), props)
+}
+
+/** What the menu radio item markup needs from its binding. */
+export type TMenuRadioItemBinding = Pick<
+	ReturnType<typeof setupMenuRadioItem>,
+	'ref' | 'forwardProps' | 'state' | 'context'
+>
+
+/** Menu radio item markup over its binding. */
+export function renderMenuRadioItem(
+	binding: TMenuRadioItemBinding,
+	props: MenuRadioItemProps,
+): JSX.Element {
 	const state = binding.state
 	const context = binding.context
 	const root = createRootProps(() => ({

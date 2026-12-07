@@ -7,6 +7,11 @@ import {
 } from '../../../adapter'
 import type { SelectGroupProps } from './base.component'
 
+export type TSelectGroupBinding = Pick<
+	ReturnType<typeof setupSelectGroup>,
+	'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupSelectGroup(
 	getProps: () => SelectGroupProps,
 	mountId: string,

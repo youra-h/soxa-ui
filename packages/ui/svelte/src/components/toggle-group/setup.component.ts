@@ -1,4 +1,7 @@
+import type { TToggleGroupCollectionFacade } from '@soxa-ui/core'
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	ToggleGroupCollectionDescriptor,
 	ToggleGroupDescriptor,
 	TCollectionExtension,
@@ -13,10 +16,16 @@ import {
 } from '../../adapter'
 import type { ToggleGroupProps } from './base.component'
 
+export type TToggleGroupBinding = Pick<
+	ReturnType<typeof setupToggleGroup>,
+	'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupToggleGroup(
 	getProps: () => ToggleGroupProps,
 	mountId: string,
 	receive: TRootReceiver,
+	options?: ICollectionAdapterSetupOptions<TToggleGroupCollectionFacade>,
 ) {
 	const elevator = useElevator()
 	const props = getProps()
@@ -35,6 +44,8 @@ export function setupToggleGroup(
 		},
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator })
+
+	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 	const collectionBinding = useCollectionAdapter(collectionAdapter, getProps)
 	const owner = useAdapter(adapter, getProps, receive)

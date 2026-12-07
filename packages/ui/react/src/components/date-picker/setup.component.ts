@@ -1,5 +1,5 @@
 import { DatePickerDescriptor, TFieldControlExtension } from '@soxa-ui/setup'
-import { useComponent, useRootElement } from '../../adapter'
+import { useClickAction, useComponent, useRootElement } from '../../adapter'
 import type { DatePickerProps } from './base.component'
 
 /**
@@ -17,12 +17,25 @@ export function useSetupDatePicker(props: DatePickerProps) {
 			),
 		props,
 	)
-	const picker = binding.ctrl
+	const ctrl = binding.ctrl
+	const clearValue = useClickAction((event) => {
+		// Stopped at the button: the root of a select-only Select would open the panel
+		event.stopPropagation()
+		ctrl.clear()
+	})
+	const cancel = useClickAction(() => {
+		ctrl.open = false
+	})
+	const confirm = useClickAction(() => ctrl.confirm())
 
 	return {
 		...binding,
+		clearValue,
+		cancel,
+		confirm,
+
 		rootElement: useRootElement(binding.root),
-		calendar: picker.calendar,
-		engine: picker.engine,
+		calendar: ctrl.calendar,
+		engine: ctrl.engine,
 	}
 }

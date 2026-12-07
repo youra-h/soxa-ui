@@ -1,7 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core'
 import { NgTemplateOutlet } from '@angular/common'
 import type { IPagination } from '@soxa-ui/core'
-import { requestPaginationPage, submitPaginationPage } from '@soxa-ui/plugins'
 import {
 	AttributesDirective,
 	RoleIconDirective,
@@ -15,6 +14,8 @@ import { TPopoverComponent } from '../popover'
 import { TPaginationItemComponent } from './item'
 import { TPaginationSurface } from '../../generated/pagination.metadata'
 import { setupPagination } from './setup.component'
+
+export const paginationTemplateImports = [TPaginationItemComponent] as const
 
 /**
  * Постраничная навигация: стрелка «назад», список страниц, стрелка «вперёд».
@@ -31,16 +32,13 @@ import { setupPagination } from './setup.component'
 		TIconComponent,
 		TInputComponent,
 		TPopoverComponent,
-		TPaginationItemComponent,
+		...paginationTemplateImports,
 	],
 	providers: [provideElevator()],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	templateUrl: './pagination.component.html',
 })
 export class TPaginationComponent extends TPaginationSurface<IPagination> {
-	protected readonly requestPaginationPage = requestPaginationPage
-	protected readonly submitPaginationPage = submitPaginationPage
-
 	constructor() {
 		super((ctrl, inputs) => setupPagination(ctrl, inputs, this.engine), { strategy: 'host' })
 	}

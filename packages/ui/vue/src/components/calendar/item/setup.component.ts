@@ -15,30 +15,35 @@ import {
 import BaseCalendarItem, { type CalendarItemProps } from './base.component'
 
 /**
- * День календаря: свой контекст и контекст фасада дня на одном наборе. Своего
- * у дня в разметке нет — дату, номер и наборы ему пишут вид и расширения
- * коллекции, а выбирают его плагины календаря по нажатию и клавишам на корне
- * календаря.
+ * Share the day model and its collection facade through the same plugin bundle.
+ * Collection extensions provide date and selection state. Calendar plugins handle input.
  */
+export function useSetupCalendarItem(
+	props: CalendarItemProps,
+	{ emit }: Pick<SetupContext, 'emit'>,
+) {
+	const adapter = createVueAdapterContext(CalendarItemDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	})
+
+	const itemAdapter = createVueAdapterContext(
+		CalendarCollectionItemDescriptor(),
+		{ props },
+		{ bundle: adapter.bundle },
+	).use(TCollectionItemExtension, { adapter, elevator: VueElevatorFactory })
+
+	const itemBinding = useCollectionAdapter(itemAdapter, props, emit)
+	const ownerBinding = useAdapter(adapter, props, emit)
+
+	return joinBindings(ownerBinding, itemBinding)
+}
+
 export default {
 	name: '_CalendarItem',
 	extends: BaseCalendarItem,
 	expose: useExpose(),
-	setup(props: CalendarItemProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(CalendarItemDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		})
-
-		const itemAdapter = createVueAdapterContext(
-			CalendarCollectionItemDescriptor(),
-			{ props },
-			{ bundle: adapter.bundle },
-		).use(TCollectionItemExtension, { adapter, elevator: VueElevatorFactory })
-
-		const itemBinding = useCollectionAdapter(itemAdapter, props, emit)
-		const ownerBinding = useAdapter(adapter, props, emit)
-
-		return joinBindings(ownerBinding, itemBinding)
+	setup(props: CalendarItemProps, context: SetupContext) {
+		return useSetupCalendarItem(props, context)
 	},
 }

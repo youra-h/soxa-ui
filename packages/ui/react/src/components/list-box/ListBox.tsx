@@ -75,8 +75,19 @@ function drawSection(
  * (критично)»; петля по секциям — docs/agents/collections.md, «Рисование — механизм коллекции».
  */
 export function ListBox(props: ListBoxProps): ReactElement | null {
-	const { ref, forwardProps, state, layer } = useSetupListBox(props)
+	return renderListBox(useSetupListBox(props), props)
+}
 
+/** What the ListBox markup needs from its binding. */
+export type TListBoxBinding = Pick<
+	ReturnType<typeof useSetupListBox>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderListBox(
+	{ ref, forwardProps, state, layer }: TListBoxBinding,
+	props: ListBoxProps,
+): ReactElement | null {
 	const { rendered, drawnSections, groupSeparators, shown, attrs, aria, dataset } = state
 
 	if (!rendered) return null

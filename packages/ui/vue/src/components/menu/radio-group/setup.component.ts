@@ -18,18 +18,25 @@ import BaseMenuRadioGroup, { type MenuRadioGroupProps } from './base.component'
  * переключателям внутри опускает проводкой (`TMenuRadioGroupExtension`), а
  * что в группе отмечен один, держит коллекция меню.
  */
+export function useSetupMenuRadioGroup(
+	props: MenuRadioGroupProps,
+	{ emit }: Pick<SetupContext, 'emit'>,
+) {
+	const adapter = createVueAdapterContext(MenuRadioGroupDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	})
+		.use(TItemGroupExtension, { elevator: VueElevatorFactory })
+		.use(TMenuRadioGroupExtension, { elevator: VueElevatorFactory })
+
+	return useAdapter(adapter, props, emit)
+}
+
 export default {
 	name: '_MenuRadioGroup',
 	extends: BaseMenuRadioGroup,
 	expose: useExpose(),
-	setup(props: MenuRadioGroupProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(MenuRadioGroupDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		})
-			.use(TItemGroupExtension, { elevator: VueElevatorFactory })
-			.use(TMenuRadioGroupExtension, { elevator: VueElevatorFactory })
-
-		return useAdapter(adapter, props, emit)
+	setup(props: MenuRadioGroupProps, context: SetupContext) {
+		return useSetupMenuRadioGroup(props, context)
 	},
 }

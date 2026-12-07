@@ -28,7 +28,15 @@ const arrowAttributes = { autocomplete: 'off' }
  * поэтому выключенность кнопкам отдаёт разметка (`prevDisabled`, `nextDisabled`).
  */
 export function Scroller(props: ScrollerProps): JSX.Element {
-	const binding = setupScroller(props)
+	return renderScroller(setupScroller(props), props)
+}
+
+export type TScrollerBinding = Pick<
+	ReturnType<typeof setupScroller>,
+	'state' | 'forwardProps' | 'ref'
+>
+
+export function renderScroller(binding: TScrollerBinding, props: ScrollerProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

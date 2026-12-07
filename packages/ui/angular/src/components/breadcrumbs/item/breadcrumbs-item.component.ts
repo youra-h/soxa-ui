@@ -8,6 +8,8 @@ import { TMenuComponent } from '../../menu'
 import { TBreadcrumbsOverflowItemComponent } from '../overflow-item'
 import { TBreadcrumbsItemSurface } from '../../../generated/breadcrumbs-item.metadata'
 import { setupBreadcrumbsItem } from './setup.component'
+export const breadcrumbsItemTemplateImports = [TBreadcrumbsOverflowItemComponent] as const
+
 @Component({
 	selector: 'li[so-breadcrumbs-item], [so-breadcrumbs-item]',
 	imports: [
@@ -17,7 +19,7 @@ import { setupBreadcrumbsItem } from './setup.component'
 		TItemRowComponent,
 		TButtonComponent,
 		TMenuComponent,
-		TBreadcrumbsOverflowItemComponent,
+		...breadcrumbsItemTemplateImports,
 	],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	templateUrl: './breadcrumbs-item.component.html',

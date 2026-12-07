@@ -4,7 +4,15 @@ import { useSetupBadge } from './setup.component'
 import type { BadgeProps } from './base.component'
 
 export function Badge(props: BadgeProps): ReactElement | null {
-	const { ref, forwardProps, state } = useSetupBadge(props)
+	return renderBadge(useSetupBadge(props), props)
+}
+
+export type TBadgeBinding = Pick<ReturnType<typeof useSetupBadge>, 'ref' | 'forwardProps' | 'state'>
+
+export function renderBadge(
+	{ ref, forwardProps, state }: TBadgeBinding,
+	props: BadgeProps,
+): ReactElement | null {
 	const { rendered, tag, displayValue, aria, dataset, attrs } = state
 
 	if (!rendered) return null

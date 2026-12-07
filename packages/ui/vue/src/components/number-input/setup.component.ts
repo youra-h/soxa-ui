@@ -19,22 +19,26 @@ import BaseNumberInput, { type NumberInputProps } from './base.component'
  * `id` и ссылки на подпись и справку даёт поле формы `Field` над ним — своим
  * расширением.
  */
+export function useSetupNumberInput(props: NumberInputProps, { emit }: Pick<SetupContext, 'emit'>) {
+	const adapter = createVueAdapterContext(NumberInputDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	}).use(TFieldControlExtension, { elevator: VueElevatorFactory })
+
+	return extendBinding(useAdapter(adapter, props, emit), {
+		...useSplitAttrs(),
+		clearIconTag: roleIcon('close'),
+		minusIconTag: roleIcon('minus'),
+		plusIconTag: roleIcon('plus'),
+	})
+}
+
 export default {
 	name: '_NumberInput',
 	inheritAttrs: false,
 	extends: BaseNumberInput,
 	expose: useExpose(),
-	setup(props: NumberInputProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(NumberInputDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		}).use(TFieldControlExtension, { elevator: VueElevatorFactory })
-
-		return extendBinding(useAdapter(adapter, props, emit), {
-			...useSplitAttrs(),
-			clearIconTag: roleIcon('close'),
-			minusIconTag: roleIcon('minus'),
-			plusIconTag: roleIcon('plus'),
-		})
+	setup(props: NumberInputProps, context: SetupContext) {
+		return useSetupNumberInput(props, context)
 	},
 }

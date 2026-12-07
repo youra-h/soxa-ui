@@ -133,6 +133,8 @@ export function exportedDeclarations(): TDeclaration[] {
 	for (const [name, value] of Object.entries(entries)) {
 		const declaration = isConstructor(value) ? declarationOf(name, value) : null
 
+		// The compiler can import template internals through bridges. They have no standalone surface.
+		if (declaration?.kind === 'component' && name.startsWith('\u0275')) continue
 		if (declaration) result.push(declaration)
 	}
 

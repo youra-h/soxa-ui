@@ -7,6 +7,11 @@ import {
 } from '../../../adapter'
 import type { SplitterHandleProps } from './base.component'
 
+export type TSplitterHandleBinding = Pick<
+	ReturnType<typeof setupSplitterHandle>,
+	'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupSplitterHandle(
 	getProps: () => SplitterHandleProps,
 	mountId: string,

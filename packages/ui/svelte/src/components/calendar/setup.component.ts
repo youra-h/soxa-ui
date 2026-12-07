@@ -1,4 +1,7 @@
+import type { TCalendarCollectionFacade } from '@soxa-ui/core'
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	CalendarCollectionDescriptor,
 	CalendarDescriptor,
 	TCollectionExtension,
@@ -13,10 +16,16 @@ import {
 } from '../../adapter'
 import type { CalendarProps } from './base.component'
 
+export type TCalendarBinding = Pick<
+	ReturnType<typeof setupCalendar>,
+	'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupCalendar(
 	getProps: () => CalendarProps,
 	mountId: string,
 	receive: TRootReceiver,
+	options?: ICollectionAdapterSetupOptions<TCalendarCollectionFacade>,
 ) {
 	const elevator = useElevator()
 	const props = getProps()
@@ -35,6 +44,8 @@ export function setupCalendar(
 		},
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator })
+
+	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 	const collectionBinding = useCollectionAdapter(collectionAdapter, getProps)
 	const owner = useAdapter(adapter, getProps, receive)

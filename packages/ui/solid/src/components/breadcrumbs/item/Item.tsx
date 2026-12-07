@@ -17,8 +17,19 @@ import { setupBreadcrumbsItem } from './setup.component'
 import type { BreadcrumbsItemAttributes, BreadcrumbsItemProps } from './base.component'
 
 export function BreadcrumbsItem(props: BreadcrumbsItemProps): JSX.Element {
-	const binding = setupBreadcrumbsItem(props),
-		state = binding.state
+	return renderBreadcrumbsItem(setupBreadcrumbsItem(props), props)
+}
+
+export type TBreadcrumbsItemBinding = Pick<
+	ReturnType<typeof setupBreadcrumbsItem>,
+	'ref' | 'forwardProps' | 'state'
+>
+
+export function renderBreadcrumbsItem(
+	binding: TBreadcrumbsItemBinding,
+	props: BreadcrumbsItemProps,
+): JSX.Element {
+	const state = binding.state
 
 	// State fields are proxy-backed; list root fields explicitly when overriding only visibility.
 	const rootState: TRootState = state

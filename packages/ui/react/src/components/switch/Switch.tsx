@@ -13,8 +13,18 @@ import type { SwitchAttributes, SwitchProps } from './base.component'
 
 /** Switch — переключатель на нативном флажке: AGENTS.md (React), «Поля ввода». */
 export function Switch(props: SwitchProps): ReactElement | null {
-	const { ctrl, ref, forwardProps, state, layer } = useSetupSwitch(props)
+	return renderSwitch(useSetupSwitch(props), props)
+}
 
+export type TSwitchBinding = Pick<
+	ReturnType<typeof useSetupSwitch>,
+	'ctrl' | 'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderSwitch(
+	{ ctrl, ref, forwardProps, state, layer }: TSwitchBinding,
+	props: SwitchProps,
+): ReactElement | null {
 	const { rendered, tag, attrs, aria, dataset, id, value, name, disabled, required } = state
 
 	if (!rendered) return null

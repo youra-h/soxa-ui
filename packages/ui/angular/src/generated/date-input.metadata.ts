@@ -140,6 +140,12 @@ export abstract class TDateInputSurface<TInstance extends IEntity> extends TView
 	protected override slotTemplates(): readonly SlotDirective[] {
 		return this._slots()
 	}
+	protected clearClick(event: Event): void {
+		event.stopPropagation()
+		const instance = this.instance()
+		if (instance && 'clear' in instance && typeof instance.clear === 'function')
+			instance.clear()
+	}
 	declare embedded: TInputValue<typeof descriptor, 'embedded'>
 	declare pluginProps: TInputValue<typeof descriptor, 'pluginProps'>
 	declare rendered: TInputValue<typeof descriptor, 'rendered'>

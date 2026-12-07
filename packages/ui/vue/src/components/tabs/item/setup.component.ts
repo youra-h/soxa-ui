@@ -17,27 +17,31 @@ import {
 } from '../../../adapter'
 import BaseTabsItem, { type TabsItemProps } from './base.component'
 
+export function useSetupTabsItem(props: TabsItemProps, { emit }: Pick<SetupContext, 'emit'>) {
+	const adapter = createVueAdapterContext(TabsItemDescriptor(), { ctrl: props.ctrl, props })
+
+	const itemAdapter = createVueAdapterContext(
+		TabsCollectionItemDescriptor(),
+		{ props },
+		{ bundle: adapter.bundle },
+	).use(TCollectionItemExtension, { adapter, elevator: VueElevatorFactory })
+
+	const itemBinding = useCollectionAdapter(itemAdapter, props, emit)
+	const ownerBinding = useAdapter(adapter, props, emit)
+
+	return extendBinding(joinBindings(ownerBinding, itemBinding), {
+		context: itemAdapter.instance.context,
+		closeIconTag: roleIcon('close'),
+		...useSplitAttrs(),
+	})
+}
+
 export default {
 	name: '_TabsItem',
 	inheritAttrs: false,
 	extends: BaseTabsItem,
 	expose: useExpose(),
-	setup(props: TabsItemProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(TabsItemDescriptor(), { ctrl: props.ctrl, props })
-
-		const itemAdapter = createVueAdapterContext(
-			TabsCollectionItemDescriptor(),
-			{ props },
-			{ bundle: adapter.bundle },
-		).use(TCollectionItemExtension, { adapter, elevator: VueElevatorFactory })
-
-		const itemBinding = useCollectionAdapter(itemAdapter, props, emit)
-		const ownerBinding = useAdapter(adapter, props, emit)
-
-		return extendBinding(joinBindings(ownerBinding, itemBinding), {
-			context: itemAdapter.instance.context,
-			closeIconTag: roleIcon('close'),
-			...useSplitAttrs(),
-		})
+	setup(props: TabsItemProps, context: SetupContext) {
+		return useSetupTabsItem(props, context)
 	},
 }

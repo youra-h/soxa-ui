@@ -1,3 +1,4 @@
+import type { TRootSpec } from '../../adapter'
 import {
 	DatePickerDescriptor,
 	TFieldControlExtension,
@@ -29,3 +30,5 @@ export function setupDatePicker(
 
 	return useAdapter(adapter, host, onUpdate)
 }
+
+export const datePickerRootSpec: TRootSpec = { strategy: 'host', aria: 'rootAria' }

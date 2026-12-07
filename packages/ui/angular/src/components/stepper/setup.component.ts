@@ -1,4 +1,6 @@
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	TCollectionExtension,
 	StepperCollectionDescriptor,
 	StepperDescriptor,
@@ -17,6 +19,7 @@ export function setupStepper(
 	ctrl: IStepper | undefined,
 	props: object,
 	engine: IStepperProps['engine'],
+	options?: ICollectionAdapterSetupOptions<TStepperCollectionFacade>,
 ): TBinding<IStepper, TStepperCollectionFacade> {
 	const adapter = createAngularAdapterContext(StepperDescriptor(), { ctrl, props })
 	const owner = useAdapter(adapter)
@@ -26,6 +29,8 @@ export function setupStepper(
 		{ props, options: { owner: adapter.instance, engine: engine } },
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator: AngularElevatorFactory })
+
+	installCollectionAdapterExtensions(collectionAdapter, AngularElevatorFactory, options)
 
 	return joinBindings(owner, useCollectionAdapter(collectionAdapter))
 }

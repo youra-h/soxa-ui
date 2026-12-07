@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Dynamic, toRootProps } from '../../adapter'
+	import ProgressLinearTemplate from './ProgressLinearTemplate.svelte'
 	import { setupProgressLinear } from './setup.component'
 	import type { ProgressLinearProps } from './base.component'
 
@@ -7,23 +7,6 @@
 	const mountId = $props.id()
 
 	const binding = setupProgressLinear(() => props, mountId, (node) => (ref = node))
-	const state = binding.state
 </script>
 
-<!--
-	Корень по умолчанию `span`, и заливка тоже: полосу кладут в `Button` и `Label`, где HTML
-	разрешает только строчную разметку. Бег тема рисует псевдоэлементом корня, своего узла нет.
--->
-<Dynamic
-	rendered={state.rendered}
-	tag={state.tag}
-	attributes={toRootProps(
-		state,
-		[state.attrs, state.aria, state.dataset],
-		binding.forwardProps,
-		state.percentStyle,
-	)}
-	attach={binding.attachElement}
->
-	<span class="so-progress-linear__range"></span>
-</Dynamic>
+<ProgressLinearTemplate {binding} />

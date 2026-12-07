@@ -17,22 +17,23 @@ import BaseScroller, { type ScrollerProps } from './base.component'
  * Инстанс наружу не отдаётся: нажатия ловит плагин на корне, и обработчику в
  * разметке взяться неоткуда.
  */
+export function useSetupScroller(props: ScrollerProps, { emit }: Pick<SetupContext, 'emit'>) {
+	const adapter = createVueAdapterContext(ScrollerDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	})
+
+	return extendBinding(useAdapter(adapter, props, emit), {
+		/** The theme mirrors the shared arrow icon for the previous direction. */
+		arrowIconTag: roleIcon('arrowRight'),
+	})
+}
+
 export default {
 	name: '_Scroller',
 	extends: BaseScroller,
 	expose: useExpose(),
-	setup(props: ScrollerProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(ScrollerDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		})
-
-		return extendBinding(useAdapter(adapter, props, emit), {
-			/**
-			 * Одна иконка на обе кнопки: роли «влево» в контракте иконок нет, и
-			 * ту стрелку, что смотрит в начало строки, зеркалит тема.
-			 */
-			arrowIconTag: roleIcon('arrowRight'),
-		})
+	setup(props: ScrollerProps, context: SetupContext) {
+		return useSetupScroller(props, context)
 	},
 }

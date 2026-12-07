@@ -8,7 +8,7 @@ import { setupSplitter } from './setup.component'
 	selector: '[so-splitter]',
 	providers: [provideElevator()],
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	template: '<ng-content />',
+	templateUrl: './splitter.component.html',
 })
 export class TSplitterComponent extends TSplitterSurface<ISplitter> {
 	constructor() {

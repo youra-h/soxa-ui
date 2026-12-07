@@ -13,6 +13,11 @@ import {
 } from '../../../adapter'
 import type { CalendarItemProps } from './base.component'
 
+export type TCalendarItemBinding = Pick<
+	ReturnType<typeof setupCalendarItem>,
+	'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupCalendarItem(
 	getProps: () => CalendarItemProps,
 	mountId: string,

@@ -4,16 +4,23 @@ import {
 	MenuSubmenuDescriptor,
 	TCollectionExtension,
 	TCollectionItemExtension,
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
+import type { TMenuCollectionFacade } from '@soxa-ui/core'
 import {
 	useAdapter,
 	useAdapterContext,
+	useClickAction,
 	useCollectionAdapter,
 	useRootElement,
 } from '../../../adapter'
 import type { MenuSubmenuProps } from './base.component'
 
-export function useSetupMenuSubmenu(props: MenuSubmenuProps) {
+export function useSetupMenuSubmenu(
+	props: MenuSubmenuProps,
+	options?: ICollectionAdapterSetupOptions<TMenuCollectionFacade>,
+) {
 	const {
 		contexts: [adapter, item, collectionAdapter],
 		layer,
@@ -33,6 +40,8 @@ export function useSetupMenuSubmenu(props: MenuSubmenuProps) {
 			{ bundle: adapter.bundle },
 		).use(TCollectionExtension, { elevator })
 
+		installCollectionAdapterExtensions(collectionAdapter, elevator, options)
+
 		return [adapter, item, collectionAdapter] as const
 	})
 
@@ -41,11 +50,14 @@ export function useSetupMenuSubmenu(props: MenuSubmenuProps) {
 		collectionAdapter,
 		props,
 	)
+	const rootElement = useRootElement(binding.root)
+	const expand = useClickAction(() => item.instance.context?.adapters.menu.open())
 
 	return {
 		...binding,
 		context: item.instance.context,
-		rootElement: useRootElement(binding.root),
+		rootElement,
 		layer,
+		expand,
 	}
 }

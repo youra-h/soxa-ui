@@ -1,4 +1,7 @@
+import type { TTreeCollectionFacade } from '@soxa-ui/core'
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	TCollectionExtension,
 	TVirtualCollectionExtension,
 	TreeCollectionDescriptor,
@@ -14,7 +17,17 @@ import {
 } from '../../adapter'
 import type { TreeProps } from './base.component'
 
-export function setupTree(getProps: () => TreeProps, mountId: string, receive: TRootReceiver) {
+export type TTreeBinding = Pick<
+	ReturnType<typeof setupTree>,
+	'state' | 'forwardProps' | 'attachElement'
+>
+
+export function setupTree(
+	getProps: () => TreeProps,
+	mountId: string,
+	receive: TRootReceiver,
+	options?: ICollectionAdapterSetupOptions<TTreeCollectionFacade>,
+) {
 	const elevator = useElevator()
 	const props = getProps()
 	const adapter = createSvelteAdapterContext(TreeDescriptor(), {
@@ -29,6 +42,8 @@ export function setupTree(getProps: () => TreeProps, mountId: string, receive: T
 	)
 		.use(TCollectionExtension, { elevator })
 		.use(TVirtualCollectionExtension, { elevator })
+
+	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 	const facade = useCollectionAdapter(collectionAdapter, getProps)
 

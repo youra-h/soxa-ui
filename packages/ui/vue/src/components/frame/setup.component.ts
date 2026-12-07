@@ -8,22 +8,29 @@ import {
 } from '../../adapter'
 import BaseFrame, { type FrameProps } from './base.component'
 
+export function useSetupFrame(
+	props: FrameProps,
+	{ emit, expose }: Pick<SetupContext, 'emit' | 'expose'>,
+) {
+	const adapter = createVueAdapterContext(FrameDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	})
+
+	// The `layout_styles` output is applied to the root by the template.
+	const binding = useAdapter(adapter, props, emit)
+
+	// The template root is a teleport, so consumers receive the panel rather than its anchor.
+	exposeRoot(expose, binding.rootElement)
+
+	return binding
+}
+
 export default {
 	name: '_Frame',
 	extends: BaseFrame,
 	expose: useExpose(),
-	setup(props: FrameProps, { emit, expose }: SetupContext) {
-		const adapter = createVueAdapterContext(FrameDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		})
-
-		// Выход `layout_styles` шаблон кладёт в `:style` корня
-		const binding = useAdapter(adapter, props, emit)
-
-		// Корень шаблона — телепорт: `$el` потребителю — панель, а не его якорь
-		exposeRoot(expose, binding.rootElement)
-
-		return binding
+	setup(props: FrameProps, context: SetupContext) {
+		return useSetupFrame(props, context)
 	},
 }

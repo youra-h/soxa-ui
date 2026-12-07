@@ -106,8 +106,19 @@ function drawSection(
  * docs/agents/patterns.md, «Готовые паттерны» (Select).
  */
 export function Select(props: SelectProps): ReactElement | null {
-	const { ref, forwardProps, state, rootElement, field, layer } = useSetupSelect(props)
+	return renderSelect(useSetupSelect(props), props)
+}
 
+/** What the Select markup needs from its binding. */
+export type TSelectBinding = Pick<
+	ReturnType<typeof useSetupSelect>,
+	'ref' | 'forwardProps' | 'state' | 'rootElement' | 'field' | 'layer'
+>
+
+export function renderSelect(
+	{ ref, forwardProps, state, rootElement, field, layer }: TSelectBinding,
+	props: SelectProps,
+): ReactElement | null {
 	const {
 		rendered,
 		attrs,

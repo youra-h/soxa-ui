@@ -17,16 +17,20 @@ import BaseDateInput, { type DateInputProps } from './base.component'
  * между которым их делить, у даты нет. Ошибку и ссылки на подпись и справку
  * даёт поле формы `Field` над ним — своим расширением.
  */
+export function useSetupDateInput(props: DateInputProps, { emit }: Pick<SetupContext, 'emit'>) {
+	const adapter = createVueAdapterContext(DateInputDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	}).use(TFieldControlExtension, { elevator: VueElevatorFactory })
+
+	return extendBinding(useAdapter(adapter, props, emit), { clearIconTag: roleIcon('close') })
+}
+
 export default {
 	name: '_DateInput',
 	extends: BaseDateInput,
 	expose: useExpose(),
-	setup(props: DateInputProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(DateInputDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		}).use(TFieldControlExtension, { elevator: VueElevatorFactory })
-
-		return extendBinding(useAdapter(adapter, props, emit), { clearIconTag: roleIcon('close') })
+	setup(props: DateInputProps, context: SetupContext) {
+		return useSetupDateInput(props, context)
 	},
 }

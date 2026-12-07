@@ -9,7 +9,6 @@ import {
 	toControlAttrs,
 	toRootForward,
 	toRootProps,
-	useClickAction,
 } from '../../adapter'
 import { Button } from '../button'
 import { Icon } from '../icon'
@@ -22,13 +21,18 @@ const PlusMark = roleIcon('plus')
 
 /** NumberInput — поле числа с кнопками шага: docs/agents/patterns.md, «Готовые паттерны». */
 export function NumberInput(props: NumberInputProps): ReactElement | null {
-	const { ctrl, ref, forwardProps, state, layer } = useSetupNumberInput(props)
-	const clear = useClickAction((event) => {
-		// Stopped at the button: the root of a select-only Select would open the panel
-		event.stopPropagation()
-		ctrl.clear()
-	})
+	return renderNumberInput(useSetupNumberInput(props), props)
+}
 
+export type TNumberInputBinding = Pick<
+	ReturnType<typeof useSetupNumberInput>,
+	'ctrl' | 'ref' | 'forwardProps' | 'state' | 'layer' | 'clear'
+>
+
+export function renderNumberInput(
+	{ ctrl, ref, forwardProps, state, layer, clear }: TNumberInputBinding,
+	props: NumberInputProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,

@@ -5,7 +5,12 @@ import { setupBadge } from './setup.component'
 import type { BadgeProps } from './base.component'
 
 export function Badge(props: BadgeProps): JSX.Element {
-	const binding = setupBadge(props)
+	return renderBadge(setupBadge(props), props)
+}
+
+export type TBadgeBinding = Pick<ReturnType<typeof setupBadge>, 'ref' | 'forwardProps' | 'state'>
+
+export function renderBadge(binding: TBadgeBinding, props: BadgeProps): JSX.Element {
 	const state = binding.state
 
 	const root = createRootProps(() => ({

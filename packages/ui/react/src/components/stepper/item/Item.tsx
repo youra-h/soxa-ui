@@ -7,7 +7,6 @@ import {
 	toControlAttrs,
 	toRootForward,
 	toRootProps,
-	useClickAction,
 	withRenderBoundary,
 } from '../../../adapter'
 import { Icon } from '../../icon'
@@ -17,11 +16,18 @@ import type { StepperItemAttributes, StepperItemProps } from './base.component'
 export const StepperItem = withRenderBoundary(function StepperItem(
 	props: StepperItemProps,
 ): ReactElement | null {
-	const { ref, forwardProps, state, activate } = useSetupStepperItem(props)
-	const click = useClickAction(() => {
-		if (state.stepper_interactive) activate()
-	})
+	return renderStepperItem(useSetupStepperItem(props), props)
+})
 
+export type TStepperItemBinding = Pick<
+	ReturnType<typeof useSetupStepperItem>,
+	'ref' | 'forwardProps' | 'state' | 'click'
+>
+
+export function renderStepperItem(
+	{ ref, forwardProps, state, click }: TStepperItemBinding,
+	props: StepperItemProps,
+): ReactElement | null {
 	if (!state.rendered) return null
 
 	const Trigger = state.stepper_interactive ? 'button' : 'span'
@@ -88,4 +94,4 @@ export const StepperItem = withRenderBoundary(function StepperItem(
 			{details != null && <div className="so-stepper-item__details">{details}</div>}
 		</li>
 	)
-})
+}

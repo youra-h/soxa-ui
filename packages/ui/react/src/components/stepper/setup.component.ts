@@ -1,4 +1,7 @@
+import type { TStepperCollectionFacade } from '@soxa-ui/core'
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	TCollectionExtension,
 	StepperCollectionDescriptor,
 	StepperDescriptor,
@@ -6,7 +9,10 @@ import {
 import { useAdapter, useAdapterContext, useCollectionAdapter } from '../../adapter'
 import type { StepperProps } from './base.component'
 
-export function useSetupStepper(props: StepperProps) {
+export function useSetupStepper(
+	props: StepperProps,
+	options?: ICollectionAdapterSetupOptions<TStepperCollectionFacade>,
+) {
 	const {
 		contexts: [adapter, collectionAdapter],
 		layer,
@@ -21,6 +27,8 @@ export function useSetupStepper(props: StepperProps) {
 			},
 			{ bundle: adapter.bundle },
 		).use(TCollectionExtension, { elevator })
+
+		installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 		return [adapter, collectionAdapter] as const
 	})

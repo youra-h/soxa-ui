@@ -15,7 +15,15 @@ import type { SwitchAttributes, SwitchProps } from './base.component'
 
 /** Переключатель: нативный `<input type="checkbox">` и дорожка; всё — `span` (кладут в `Label`). */
 export function Switch(props: SwitchProps): JSX.Element {
-	const binding = setupSwitch(props)
+	return renderSwitch(setupSwitch(props), props)
+}
+
+export type TSwitchBinding = Pick<
+	ReturnType<typeof setupSwitch>,
+	'ctrl' | 'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderSwitch(binding: TSwitchBinding, props: SwitchProps): JSX.Element {
 	const state = binding.state
 	const ctrl = binding.ctrl
 	const root = createRootProps(() => ({

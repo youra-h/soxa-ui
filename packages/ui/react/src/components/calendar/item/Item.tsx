@@ -7,8 +7,18 @@ import type { CalendarItemProps } from './base.component'
 export const CalendarItem = withRenderBoundary(function CalendarItem(
 	props: CalendarItemProps,
 ): ReactElement | null {
-	const { ref, forwardProps, state } = useSetupCalendarItem(props)
+	return renderCalendarItem(useSetupCalendarItem(props), props)
+})
 
+export type TCalendarItemBinding = Pick<
+	ReturnType<typeof useSetupCalendarItem>,
+	'ref' | 'forwardProps' | 'state'
+>
+
+export function renderCalendarItem(
+	{ ref, forwardProps, state }: TCalendarItemBinding,
+	props: CalendarItemProps,
+): ReactElement | null {
 	const { rendered, tag, text, attrs, aria, dataset } = state
 
 	if (!rendered) return null
@@ -22,4 +32,4 @@ export const CalendarItem = withRenderBoundary(function CalendarItem(
 			</div>
 		</Tag>
 	)
-})
+}

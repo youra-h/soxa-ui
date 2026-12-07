@@ -33,7 +33,17 @@ function fillerStyleOf(entry: TDrawnEntry<IListBoxItem>): JSX.CSSProperties | un
  * секции — одной петлёй: петли по блокам перемонтировали бы элемент при переходе.
  */
 export function ListBox(props: ListBoxProps): JSX.Element {
-	const binding = setupListBox(props)
+	return renderListBox(setupListBox(props), props)
+}
+
+/** What the list box markup needs from its binding. */
+export type TListBoxBinding = Pick<
+	ReturnType<typeof setupListBox>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+/** List box markup over its binding. */
+export function renderListBox(binding: TListBoxBinding, props: ListBoxProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

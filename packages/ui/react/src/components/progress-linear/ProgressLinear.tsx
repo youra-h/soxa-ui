@@ -8,8 +8,19 @@ import type { ProgressLinearProps } from './base.component'
  * Всё `span`: полосу кладут в `Button` и `Label`, где разрешена только строчная разметка.
  */
 export function ProgressLinear(props: ProgressLinearProps): ReactElement | null {
-	const { ref, forwardProps, state } = useSetupProgressLinear(props)
+	return renderProgressLinear(useSetupProgressLinear(props))
+}
 
+export type TProgressLinearBinding = Pick<
+	ReturnType<typeof useSetupProgressLinear>,
+	'ref' | 'forwardProps' | 'state'
+>
+
+export function renderProgressLinear({
+	ref,
+	forwardProps,
+	state,
+}: TProgressLinearBinding): ReactElement | null {
 	const { rendered, tag, aria, dataset, attrs, percentStyle } = state
 
 	if (!rendered) return null

@@ -1,5 +1,5 @@
 import type { ElementType, ReactElement } from 'react'
-import { renderSlot, roleIcon, toAriaProps, toRootProps, useClickAction } from '../../adapter'
+import { renderSlot, roleIcon, toAriaProps, toRootProps } from '../../adapter'
 import { Button } from '../button'
 import { Frame } from '../frame'
 import { Icon } from '../icon'
@@ -13,11 +13,20 @@ const CloseIcon = roleIcon('close')
  * корень значением: AGENTS.md (React), «Корень и `ref` потребителя».
  */
 export function Popover(props: PopoverProps): ReactElement | null {
-	const { ctrl, ref, forwardProps, state, rootElement } = useSetupPopover(props)
-	const close = useClickAction(() => {
-		ctrl.open = false
-	})
+	return renderPopover(useSetupPopover(props), props)
+}
 
+/** What the Popover markup needs from its binding. */
+export type TPopoverBinding = Pick<
+	ReturnType<typeof useSetupPopover>,
+	'ref' | 'forwardProps' | 'state' | 'rootElement' | 'close'
+>
+
+/** Render Popover over its setup binding. */
+export function renderPopover(
+	{ ref, forwardProps, state, rootElement, close }: TPopoverBinding,
+	props: PopoverProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,

@@ -28,30 +28,34 @@ import BaseDatePicker, { type DatePickerProps } from './base.component'
  * A form `Field` above the DatePicker links with it, not with its fields: the
  * fields are details of its markup (`embedded`) and take no form-field link.
  */
+export function useSetupDatePicker(props: DatePickerProps, { emit }: Pick<SetupContext, 'emit'>) {
+	const adapter = createVueAdapterContext(DatePickerDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+	}).use(TFieldControlExtension, { elevator: VueElevatorFactory })
+	const picker = adapter.instance
+
+	// The template spreads the output `dismiss_ownerAttribute` onto the panel
+	return extendBinding(useAdapter(adapter, props, emit), {
+		/**
+		 * The instance — for the mode's fields and the footer buttons with
+		 * `confirmable`: «OK» accepts the choice (`confirm`), «Cancel» closes
+		 * the panel, and the closing itself drops the draft. Returning the
+		 * focus is the plugin's business; the markup knows nothing of it.
+		 */
+		picker,
+		calendar: picker.calendar,
+		engine: picker.engine,
+		clearIconTag: roleIcon('close'),
+		calendarIconTag: roleIcon('calendar'),
+	})
+}
+
 export default {
 	name: '_DatePicker',
 	extends: BaseDatePicker,
 	expose: useExpose(),
-	setup(props: DatePickerProps, { emit }: SetupContext) {
-		const adapter = createVueAdapterContext(DatePickerDescriptor(), {
-			ctrl: props.ctrl,
-			props,
-		}).use(TFieldControlExtension, { elevator: VueElevatorFactory })
-		const picker = adapter.instance
-
-		// The template spreads the output `dismiss_ownerAttribute` onto the panel
-		return extendBinding(useAdapter(adapter, props, emit), {
-			/**
-			 * The instance — for the mode's fields and the footer buttons with
-			 * `confirmable`: «OK» accepts the choice (`confirm`), «Cancel» closes
-			 * the panel, and the closing itself drops the draft. Returning the
-			 * focus is the plugin's business; the markup knows nothing of it.
-			 */
-			picker,
-			calendar: picker.calendar,
-			engine: picker.engine,
-			clearIconTag: roleIcon('close'),
-			calendarIconTag: roleIcon('calendar'),
-		})
+	setup(props: DatePickerProps, context: SetupContext) {
+		return useSetupDatePicker(props, context)
 	},
 }

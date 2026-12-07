@@ -102,6 +102,10 @@ export abstract class TPopoverSurface<TInstance extends IEntity> extends TViewSu
 	protected override slotTemplates(): readonly SlotDirective[] {
 		return this._slots()
 	}
+	protected close(): void {
+		const panel = this.instance()
+		if (panel && 'open' in panel) panel.open = false
+	}
 	declare embedded: TInputValue<typeof descriptor, 'embedded'>
 	declare pluginProps: TInputValue<typeof descriptor, 'pluginProps'>
 	declare rendered: TInputValue<typeof descriptor, 'rendered'>

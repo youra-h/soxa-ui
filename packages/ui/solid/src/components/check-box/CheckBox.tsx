@@ -23,7 +23,15 @@ const IndeterminateMark = roleIcon('checkIndeterminate')
  * контекст и плагины на каждую — в таблице «выбрать все» тысячами.
  */
 export function CheckBox(props: CheckBoxProps): JSX.Element {
-	const binding = setupCheckBox(props)
+	return renderCheckBox(setupCheckBox(props), props)
+}
+
+export type TCheckBoxBinding = Pick<
+	ReturnType<typeof setupCheckBox>,
+	'ref' | 'forwardProps' | 'state' | 'layer'
+>
+
+export function renderCheckBox(binding: TCheckBoxBinding, props: CheckBoxProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

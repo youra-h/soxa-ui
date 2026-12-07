@@ -13,6 +13,11 @@ import {
 } from '../../../adapter'
 import type { TagsItemProps } from './base.component'
 
+export type TTagsItemBinding = Pick<
+	ReturnType<typeof setupTagsItem>,
+	'state' | 'context' | 'forwardProps' | 'attachElement'
+>
+
 export function setupTagsItem(
 	getProps: () => TagsItemProps,
 	mountId: string,

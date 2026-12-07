@@ -6,7 +6,14 @@ import type { FrameProps } from './base.component'
 
 /** Слой поверх страницы: корень уходит телепортом в `target`, `contained` телепорт выключает. */
 export function Frame(props: FrameProps): JSX.Element {
-	const binding = setupFrame(props)
+	return renderFrame(setupFrame(props), props)
+}
+
+/** What the frame markup needs from its binding. */
+export type TFrameBinding = Pick<ReturnType<typeof setupFrame>, 'ref' | 'forwardProps' | 'state'>
+
+/** Frame markup over its binding. */
+export function renderFrame(binding: TFrameBinding, props: FrameProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,
