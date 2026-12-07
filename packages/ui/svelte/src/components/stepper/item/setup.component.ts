@@ -13,6 +13,11 @@ import {
 } from '../../../adapter'
 import type { StepperItemProps } from './base.component'
 
+export type TStepperItemBinding = Pick<
+	ReturnType<typeof setupStepperItem>,
+	'state' | 'forwardProps' | 'attachElement' | 'activate'
+>
+
 export function setupStepperItem(
 	getProps: () => StepperItemProps,
 	mountId: string,

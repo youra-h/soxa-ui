@@ -16,7 +16,18 @@ function StepperSlot({
 }
 
 export function Stepper(props: StepperProps): ReactElement | null {
-	const { ref, forwardProps, state, layer, next, previous } = useSetupStepper(props)
+	return renderStepper(useSetupStepper(props), props)
+}
+
+export type TStepperBinding = Pick<
+	ReturnType<typeof useSetupStepper>,
+	'ref' | 'forwardProps' | 'state' | 'layer' | 'next' | 'previous'
+>
+
+export function renderStepper(
+	{ ref, forwardProps, state, layer, next, previous }: TStepperBinding,
+	props: StepperProps,
+): ReactElement | null {
 	if (!state.rendered) return null
 
 	const Tag = state.tag as ElementType

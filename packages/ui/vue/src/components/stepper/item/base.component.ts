@@ -5,11 +5,14 @@ import type { TProps, UseProps } from '../../../types/common'
 
 export type StepperItemProps = UseProps<typeof StepperItemDescriptor, IStepperItem>
 
+export const emitsStepperItem = useEmits(StepperItemDescriptor())
+export const propsStepperItem = {
+	...(useProps(StepperItemDescriptor()) as TProps),
+	...(useProps(StepperCollectionItemDescriptor()) as TProps),
+}
+
 export default {
 	name: 'BaseStepperItem',
-	emits: useEmits(StepperItemDescriptor()),
-	props: {
-		...(useProps(StepperItemDescriptor()) as TProps),
-		...(useProps(StepperCollectionItemDescriptor()) as TProps),
-	},
+	emits: emitsStepperItem,
+	props: propsStepperItem,
 }

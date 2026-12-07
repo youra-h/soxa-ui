@@ -1,4 +1,7 @@
+import type { TTreeCollectionFacade } from '@soxa-ui/core'
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	TCollectionExtension,
 	TVirtualCollectionExtension,
 	TreeCollectionDescriptor,
@@ -7,7 +10,10 @@ import {
 import { useAdapter, useAdapterContext, useCollectionAdapter } from '../../adapter'
 import type { TreeProps } from './base.component'
 
-export function useSetupTree(props: TreeProps) {
+export function useSetupTree(
+	props: TreeProps,
+	options?: ICollectionAdapterSetupOptions<TTreeCollectionFacade>,
+) {
 	const {
 		contexts: [adapter, collectionAdapter],
 		layer,
@@ -20,6 +26,8 @@ export function useSetupTree(props: TreeProps) {
 		)
 			.use(TCollectionExtension, { elevator })
 			.use(TVirtualCollectionExtension, { elevator })
+
+		installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 
 		return [adapter, collectionAdapter] as const
 	})

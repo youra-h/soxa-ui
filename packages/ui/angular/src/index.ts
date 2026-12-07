@@ -223,6 +223,16 @@ export { TToggleGroupSurface as ɵTToggleGroupSurface } from './generated/toggle
 export { setupToggleGroup as ɵsetupToggleGroup } from './components/toggle-group/setup.component'
 export { TToggleGroupItemSurface as ɵTToggleGroupItemSurface } from './generated/toggle-group-item.metadata'
 export { setupToggleGroupItem as ɵsetupToggleGroupItem } from './components/toggle-group/item/setup.component'
+export { TStepperSurface as ɵTStepperSurface } from './generated/stepper.metadata'
+export { setupStepper as ɵsetupStepper } from './components/stepper/setup.component'
+export { TStepperItemSurface as ɵTStepperItemSurface } from './generated/stepper-item.metadata'
+export { setupStepperItem as ɵsetupStepperItem } from './components/stepper/item/setup.component'
+export { TStepperContentSurface as ɵTStepperContentSurface } from './generated/stepper-content.metadata'
+export { setupStepperContent as ɵsetupStepperContent } from './components/stepper/content/setup.component'
+export { TToastsSurface as ɵTToastsSurface } from './generated/toasts.metadata'
+export { setupToasts as ɵsetupToasts } from './components/toasts/setup.component'
+export { TTreeSurface as ɵTTreeSurface } from './generated/tree.metadata'
+export { setupTree as ɵsetupTree } from './components/tree/setup.component'
 export { setupRadioGroup as ɵsetupRadioGroup } from './components/radio-group/setup.component'
 export { setupRadioGroupItem as ɵsetupRadioGroupItem } from './components/radio-group/item/setup.component'
 export { setupSelect as ɵsetupSelect } from './components/select/setup.component'
@@ -268,6 +278,11 @@ export {
 	tagsTemplate as ɵtagsTemplate,
 	tagsItemTemplate as ɵtagsItemTemplate,
 	radioGroupTemplate as ɵradioGroupTemplate,
+	stepperTemplate as ɵstepperTemplate,
+	stepperItemTemplate as ɵstepperItemTemplate,
+	stepperContentTemplate as ɵstepperContentTemplate,
+	toastsTemplate as ɵtoastsTemplate,
+	treeTemplate as ɵtreeTemplate,
 	breadcrumbsTemplate as ɵbreadcrumbsTemplate,
 	breadcrumbsItemTemplate as ɵbreadcrumbsItemTemplate,
 	calendarTemplate as ɵcalendarTemplate,
@@ -292,3 +307,7 @@ export { breadcrumbsItemTemplateImports as ɵbreadcrumbsItemTemplateImports } fr
 export { paginationTemplateImports as ɵpaginationTemplateImports } from './components/pagination/pagination.component'
 export { TBreadcrumbsOverflowItemComponent as ɵTBreadcrumbsOverflowItemComponent } from './components/breadcrumbs/overflow-item'
 export { TPaginationItemComponent as ɵTPaginationItemComponent } from './components/pagination/item'
+export { TToastsItemComponent as ɵTToastsItemComponent } from './components/toasts/item'
+export { toastsTemplateImports as ɵtoastsTemplateImports } from './components/toasts/toasts.component'
+export { TTreeItemComponent as ɵTTreeItemComponent } from './components/tree/item'
+export { treeTemplateImports as ɵtreeTemplateImports } from './components/tree/tree.component'

@@ -5,7 +5,18 @@ import { setupStepperContent } from './setup.component'
 import type { StepperContentProps } from './base.component'
 
 export function StepperContent(props: StepperContentProps): JSX.Element {
-	const binding = setupStepperContent(props)
+	return renderStepperContent(setupStepperContent(props), props)
+}
+
+export type TStepperContentBinding = Pick<
+	ReturnType<typeof setupStepperContent>,
+	'ref' | 'forwardProps' | 'state'
+>
+
+export function renderStepperContent(
+	binding: TStepperContentBinding,
+	props: StepperContentProps,
+): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

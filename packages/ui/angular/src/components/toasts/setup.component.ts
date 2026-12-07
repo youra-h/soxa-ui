@@ -1,4 +1,6 @@
 import {
+	installCollectionAdapterExtensions,
+	type ICollectionAdapterSetupOptions,
 	TCollectionExtension,
 	TToastsApiExtension,
 	ToastsCollectionDescriptor,
@@ -19,6 +21,7 @@ export function setupToasts(
 	ctrl: IToasts | undefined,
 	props: object,
 	engine: IToastsProps['engine'],
+	options?: ICollectionAdapterSetupOptions<TToastsCollectionFacade>,
 ): TBinding<IToasts, TToastsCollectionFacade> {
 	const adapter = createAngularAdapterContext(ToastsDescriptor(), { ctrl, props })
 	const owner = useAdapter(adapter)
@@ -30,6 +33,8 @@ export function setupToasts(
 	)
 		.use(TCollectionExtension, { elevator: AngularElevatorFactory })
 		.use(TToastsApiExtension, { elevator: AngularElevatorFactory })
+
+	installCollectionAdapterExtensions(collectionAdapter, AngularElevatorFactory, options)
 
 	return joinBindings(owner, useCollectionAdapter(collectionAdapter))
 }

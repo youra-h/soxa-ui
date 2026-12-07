@@ -25,16 +25,22 @@ import {
 	BreadcrumbsItemTemplate,
 	BreadcrumbsTemplate,
 	ButtonTemplate,
+	StepperContentTemplate,
+	StepperTemplate,
 	createVueAdapterContext,
 	useAdapter,
 	useSetupAccordion,
 	useSetupBreadcrumbs,
 	useSetupBreadcrumbsItem,
 	useSetupButton,
+	useSetupStepper,
+	useSetupStepperContent,
 	type AccordionProps,
 	type BreadcrumbsItemProps,
 	type BreadcrumbsProps,
 	type ButtonProps,
+	type StepperContentProps,
+	type StepperProps,
 } from '../src/authoring'
 import AuthoringButton from './AuthoringButton.test.vue'
 import AuthoringAccordion from './AuthoringAccordion.test.vue'
@@ -238,4 +244,44 @@ it('reuses Breadcrumbs owner and item markup with authored setup and mount clean
 	}
 	expect(engine.extensions.batch.items).toHaveLength(0)
 	expect(trace).toEqual(['attach', 'destroy'])
+})
+
+it('connects authored Stepper content to its owner across a value change', async () => {
+	const Steps = defineComponent({
+		...StepperTemplate,
+		setup(props: StepperProps, context: SetupContext) {
+			return useSetupStepper(props, context)
+		},
+	})
+	const Panel = defineComponent({
+		...StepperContentTemplate,
+		setup(props: StepperContentProps, context: SetupContext) {
+			return useSetupStepperContent(props, context)
+		},
+	})
+
+	const wrapper = mount(Steps, {
+		props: {
+			value: 'contact',
+			items: [
+				{ value: 'contact', text: 'Contact' },
+				{ value: 'shipping', text: 'Shipping' },
+			],
+		},
+		slots: {
+			content: () => [
+				h(Panel, { value: 'contact' }, () => 'Contact panel'),
+				h(Panel, { value: 'shipping' }, () => 'Shipping panel'),
+			],
+		},
+	})
+
+	try {
+		expect(wrapper.get('.so-stepper-content').text()).toBe('Contact panel')
+		await wrapper.setProps({ value: 'shipping' })
+		expect(wrapper.get('[aria-current="step"]').text()).toContain('Shipping')
+		expect(wrapper.get('.so-stepper-content').text()).toBe('Shipping panel')
+	} finally {
+		wrapper.unmount()
+	}
 })

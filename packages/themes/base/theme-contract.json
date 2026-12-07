@@ -3209,7 +3209,7 @@
         "packages/ui/angular/src/components/stepper/stepper.component.html",
         "packages/ui/react/src/components/stepper/Stepper.tsx",
         "packages/ui/solid/src/components/stepper/Stepper.tsx",
-        "packages/ui/svelte/src/components/stepper/Stepper.svelte",
+        "packages/ui/svelte/src/components/stepper/StepperTemplate.svelte",
         "packages/ui/vue/src/components/stepper/Stepper.vue",
         "packages/ui/webc/src/components/stepper/stepper.template.ts"
       ],
@@ -3222,7 +3222,7 @@
         "packages/ui/angular/src/components/stepper/item/stepper-item.component.html",
         "packages/ui/react/src/components/stepper/item/Item.tsx",
         "packages/ui/solid/src/components/stepper/item/Item.tsx",
-        "packages/ui/svelte/src/components/stepper/item/Item.svelte",
+        "packages/ui/svelte/src/components/stepper/item/StepperItemTemplate.svelte",
         "packages/ui/vue/src/components/stepper/item/Item.vue",
         "packages/ui/webc/src/components/stepper/item/stepper-item.template.ts"
       ],
@@ -3235,7 +3235,7 @@
         "packages/ui/angular/src/components/stepper/item/stepper-item.component.html",
         "packages/ui/react/src/components/stepper/item/Item.tsx",
         "packages/ui/solid/src/components/stepper/item/Item.tsx",
-        "packages/ui/svelte/src/components/stepper/item/Item.svelte",
+        "packages/ui/svelte/src/components/stepper/item/StepperItemTemplate.svelte",
         "packages/ui/vue/src/components/stepper/item/Item.vue",
         "packages/ui/webc/src/components/stepper/item/stepper-item.template.ts"
       ],
@@ -3248,7 +3248,7 @@
         "packages/ui/angular/src/components/stepper/item/stepper-item.component.html",
         "packages/ui/react/src/components/stepper/item/Item.tsx",
         "packages/ui/solid/src/components/stepper/item/Item.tsx",
-        "packages/ui/svelte/src/components/stepper/item/Item.svelte",
+        "packages/ui/svelte/src/components/stepper/item/StepperItemTemplate.svelte",
         "packages/ui/vue/src/components/stepper/item/Item.vue",
         "packages/ui/webc/src/components/stepper/item/stepper-item.template.ts"
       ],
@@ -3261,7 +3261,7 @@
         "packages/ui/angular/src/components/stepper/item/stepper-item.component.html",
         "packages/ui/react/src/components/stepper/item/Item.tsx",
         "packages/ui/solid/src/components/stepper/item/Item.tsx",
-        "packages/ui/svelte/src/components/stepper/item/Item.svelte",
+        "packages/ui/svelte/src/components/stepper/item/StepperItemTemplate.svelte",
         "packages/ui/vue/src/components/stepper/item/Item.vue",
         "packages/ui/webc/src/components/stepper/item/stepper-item.template.ts"
       ],
@@ -3274,7 +3274,7 @@
         "packages/ui/angular/src/components/stepper/item/stepper-item.component.html",
         "packages/ui/react/src/components/stepper/item/Item.tsx",
         "packages/ui/solid/src/components/stepper/item/Item.tsx",
-        "packages/ui/svelte/src/components/stepper/item/Item.svelte",
+        "packages/ui/svelte/src/components/stepper/item/StepperItemTemplate.svelte",
         "packages/ui/vue/src/components/stepper/item/Item.vue",
         "packages/ui/webc/src/components/stepper/item/stepper-item.template.ts"
       ],
@@ -3287,7 +3287,7 @@
         "packages/ui/angular/src/components/stepper/item/stepper-item.component.html",
         "packages/ui/react/src/components/stepper/item/Item.tsx",
         "packages/ui/solid/src/components/stepper/item/Item.tsx",
-        "packages/ui/svelte/src/components/stepper/item/Item.svelte",
+        "packages/ui/svelte/src/components/stepper/item/StepperItemTemplate.svelte",
         "packages/ui/vue/src/components/stepper/item/Item.vue",
         "packages/ui/webc/src/components/stepper/item/stepper-item.template.ts"
       ],
@@ -3300,7 +3300,7 @@
         "packages/ui/angular/src/components/stepper/item/stepper-item.component.html",
         "packages/ui/react/src/components/stepper/item/Item.tsx",
         "packages/ui/solid/src/components/stepper/item/Item.tsx",
-        "packages/ui/svelte/src/components/stepper/item/Item.svelte",
+        "packages/ui/svelte/src/components/stepper/item/StepperItemTemplate.svelte",
         "packages/ui/vue/src/components/stepper/item/Item.vue",
         "packages/ui/webc/src/components/stepper/item/stepper-item.template.ts"
       ],
@@ -3313,7 +3313,7 @@
         "packages/ui/angular/src/components/stepper/item/stepper-item.component.html",
         "packages/ui/react/src/components/stepper/item/Item.tsx",
         "packages/ui/solid/src/components/stepper/item/Item.tsx",
-        "packages/ui/svelte/src/components/stepper/item/Item.svelte",
+        "packages/ui/svelte/src/components/stepper/item/StepperItemTemplate.svelte",
         "packages/ui/vue/src/components/stepper/item/Item.vue",
         "packages/ui/webc/src/components/stepper/item/stepper-item.template.ts"
       ],
@@ -3326,7 +3326,7 @@
         "packages/ui/angular/src/components/stepper/item/stepper-item.component.html",
         "packages/ui/react/src/components/stepper/item/Item.tsx",
         "packages/ui/solid/src/components/stepper/item/Item.tsx",
-        "packages/ui/svelte/src/components/stepper/item/Item.svelte",
+        "packages/ui/svelte/src/components/stepper/item/StepperItemTemplate.svelte",
         "packages/ui/vue/src/components/stepper/item/Item.vue",
         "packages/ui/webc/src/components/stepper/item/stepper-item.template.ts"
       ],
@@ -3676,7 +3676,7 @@
         "packages/ui/angular/src/components/toasts/toasts.component.html",
         "packages/ui/react/src/components/toasts/Toasts.tsx",
         "packages/ui/solid/src/components/toasts/Toasts.tsx",
-        "packages/ui/svelte/src/components/toasts/Toasts.svelte",
+        "packages/ui/svelte/src/components/toasts/ToastsTemplate.svelte",
         "packages/ui/vue/src/components/toasts/Toasts.vue",
         "packages/ui/webc/src/components/toasts/toasts.template.ts"
       ],
@@ -3806,7 +3806,7 @@
         "packages/ui/angular/src/components/tree/tree.component.html",
         "packages/ui/react/src/components/tree/Tree.tsx",
         "packages/ui/solid/src/components/tree/Tree.tsx",
-        "packages/ui/svelte/src/components/tree/Tree.svelte",
+        "packages/ui/svelte/src/components/tree/TreeTemplate.svelte",
         "packages/ui/vue/src/components/tree/Tree.vue",
         "packages/ui/vue/src/components/tree/item/Item.vue",
         "packages/ui/webc/src/components/tree/tree.template.ts"
