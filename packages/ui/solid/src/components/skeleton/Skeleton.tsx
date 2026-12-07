@@ -9,7 +9,15 @@ import type { SkeletonProps } from './base.component'
  * решают только, показана ли заглушка (`present`), — в раскладку корня их нет.
  */
 export function Skeleton(props: SkeletonProps): JSX.Element {
-	const binding = setupSkeleton(props)
+	return renderSkeleton(setupSkeleton(props), props)
+}
+
+export type TSkeletonBinding = Pick<
+	ReturnType<typeof setupSkeleton>,
+	'state' | 'forwardProps' | 'ref'
+>
+
+export function renderSkeleton(binding: TSkeletonBinding, props: SkeletonProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state: { classes: state.classes, layout_styles: state.layout_styles },

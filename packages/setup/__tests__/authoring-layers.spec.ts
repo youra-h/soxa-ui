@@ -5,6 +5,17 @@ import { describe, expect, it } from 'vitest'
 
 const ROOT = resolve(__dirname, '../../..')
 const COMPONENTS = [
+	'Field',
+	'Label',
+	'DateInput',
+	'NumberInput',
+	'Slider',
+	'Rating',
+	'FileUpload',
+	'ProgressLinear',
+	'ProgressSpinner',
+	'Skeleton',
+	'Separator',
 	'Button',
 	'Accordion',
 	'AccordionItem',

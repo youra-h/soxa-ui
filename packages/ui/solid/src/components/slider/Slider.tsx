@@ -17,7 +17,15 @@ import type { SliderProps } from './base.component'
  * Дорожку, ручку и поле плагины ищут только прямыми детьми (`slide/parts.ts`).
  */
 export function Slider(props: SliderProps): JSX.Element {
-	const binding = setupSlider(props)
+	return renderSlider(setupSlider(props), props)
+}
+
+export type TSliderBinding = Pick<
+	ReturnType<typeof setupSlider>,
+	'state' | 'forwardProps' | 'ref' | 'layer'
+>
+
+export function renderSlider(binding: TSliderBinding, props: SliderProps): JSX.Element {
 	const state = binding.state
 	const root = createRootProps(() => ({
 		state,

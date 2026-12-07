@@ -7,6 +7,11 @@ import {
 } from '../../adapter'
 import type { RatingProps } from './base.component'
 
+export type TRatingBinding = Pick<
+	ReturnType<typeof setupRating>,
+	'state' | 'forwardProps' | 'attachElement'
+>
+
 export function setupRating(getProps: () => RatingProps, mountId: string, receive: TRootReceiver) {
 	const elevator = useElevator()
 	const adapter = createSvelteAdapterContext(RatingDescriptor(), {

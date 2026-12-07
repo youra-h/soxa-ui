@@ -1,14 +1,6 @@
 import type { ElementType, ReactElement } from 'react'
 import type { TDateInputSegment } from '@soxa-ui/core'
-import {
-	elevated,
-	hasSlot,
-	renderSlot,
-	roleIcon,
-	toAriaProps,
-	toRootProps,
-	useClickAction,
-} from '../../adapter'
+import { elevated, hasSlot, renderSlot, roleIcon, toAriaProps, toRootProps } from '../../adapter'
 import { Button } from '../button'
 import { Icon } from '../icon'
 import { useSetupDateInput } from './setup.component'
@@ -49,13 +41,18 @@ function drawSegment(segment: TDateInputSegment): ReactElement {
 
 /** DateInput — поле даты из частей по формату локали: docs/agents/dates.md, «Даты». */
 export function DateInput(props: DateInputProps): ReactElement | null {
-	const { ctrl, ref, forwardProps, state, layer } = useSetupDateInput(props)
-	const clear = useClickAction((event) => {
-		// Stopped at the button: the root of a select-only Select would open the panel
-		event.stopPropagation()
-		ctrl.clear()
-	})
+	return renderDateInput(useSetupDateInput(props), props)
+}
 
+export type TDateInputBinding = Pick<
+	ReturnType<typeof useSetupDateInput>,
+	'ctrl' | 'ref' | 'forwardProps' | 'state' | 'layer' | 'clear'
+>
+
+export function renderDateInput(
+	{ ctrl, ref, forwardProps, state, layer, clear }: TDateInputBinding,
+	props: DateInputProps,
+): ReactElement | null {
 	const {
 		rendered,
 		tag,

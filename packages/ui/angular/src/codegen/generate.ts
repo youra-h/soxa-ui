@@ -310,6 +310,17 @@ async function generate(): Promise<void> {
 
 	const templates = [
 		['buttonTemplate', 'button/button.component.html'],
+		['separatorTemplate', null],
+		['skeletonTemplate', 'skeleton/skeleton.component.html'],
+		['progressSpinnerTemplate', 'progress-spinner/progress-spinner.component.html'],
+		['progressLinearTemplate', 'progress-linear/progress-linear.component.html'],
+		['fileUploadTemplate', 'file-upload/file-upload.component.html'],
+		['ratingTemplate', 'rating/rating.component.html'],
+		['sliderTemplate', 'slider/slider.component.html'],
+		['numberInputTemplate', 'number-input/number-input.component.html'],
+		['dateInputTemplate', 'date-input/date-input.component.html'],
+		['labelTemplate', 'label/label.component.html'],
+		['fieldTemplate', 'field/field.component.html'],
 		['inputTemplate', 'input/input.component.html'],
 		['textareaTemplate', 'textarea/textarea.component.html'],
 		['checkBoxTemplate', 'check-box/check-box.component.html'],
