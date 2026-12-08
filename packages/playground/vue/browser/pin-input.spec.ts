@@ -5,6 +5,7 @@ import { PinInput } from '@soxa-ui/vue'
 import { TPinInput } from '@soxa-ui/core'
 import { render } from './render'
 import '@soxa-ui/theme-oren'
+import '@soxa-ui/theme-burg'
 
 describe('PinInput', () => {
 	it('types through positions and applies the public gap in RTL', async () => {
@@ -38,5 +39,30 @@ describe('PinInput', () => {
 		await userEvent.keyboard('{Delete}')
 		expect(ctrl.value).toEqual(['0', '', '2', '3'])
 		expect(form.checkValidity()).toBe(false)
+	})
+
+	it.each(['burg', 'burg-dark'])('styles cells and errors in %s', async (theme) => {
+		const previous = document.documentElement.getAttribute('data-so-theme')
+		document.documentElement.setAttribute('data-so-theme', theme)
+		try {
+			const ctrl = new TPinInput({ length: 4 })
+			const container = render(
+				defineComponent({ render: () => h(PinInput, { ctrl, aria_label: 'PIN' }) }),
+			)
+			await nextTick()
+			const cell = container.querySelector<HTMLInputElement>('.so-pin-input__cell')
+			if (!cell) throw new Error('Missing cell')
+
+			const before = getComputedStyle(cell).borderColor
+			expect(getComputedStyle(cell).borderStyle).toBe('solid')
+			expect(getComputedStyle(cell).borderWidth).toBe('1px')
+			expect(getComputedStyle(cell).backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+			ctrl.invalid = true
+			await nextTick()
+			await expect.poll(() => getComputedStyle(cell).borderColor).not.toBe(before)
+		} finally {
+			if (previous === null) document.documentElement.removeAttribute('data-so-theme')
+			else document.documentElement.setAttribute('data-so-theme', previous)
+		}
 	})
 })

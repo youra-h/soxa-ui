@@ -3,14 +3,17 @@ import { Root, createRootProps, createPartProps, fieldText } from '../../adapter
 import { Index, Show } from '../../adapter/runtime/flow'
 import { setupPinInput } from './setup.component'
 import type { PinInputProps } from './base.component'
+
 export function PinInput(props: PinInputProps): JSX.Element {
 	const binding = setupPinInput(props)
 	const state = binding.state
+
 	const root = createRootProps(() => ({
 		state,
 		sets: [state.attrs, state.aria, state.dataset],
 		forward: binding.forwardProps(),
 	}))
+
 	return (
 		<Show when={state.rendered}>
 			<Root tag={state.tag} attributes={root} ref={binding.ref}>

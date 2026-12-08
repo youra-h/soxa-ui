@@ -27,6 +27,7 @@ export const variants = {
 	field: ['normal'],
 	'file-upload': ['normal', 'negative', 'positive'],
 	input: ['normal', 'negative', 'positive'],
+	'pin-input': ['normal', 'negative', 'positive'],
 	label: ['normal'],
 	'list-box': ['normal'],
 	menu: ['normal'],

@@ -6,7 +6,9 @@ import type {
 } from '../../base/input-control'
 
 export type TPinInputCharacters = 'numeric' | 'alphabetic' | 'alphanumeric'
+
 export type TPinInputValue = ReadonlyArray<string>
+
 export interface IPinInputProps extends IInputControlProps<TPinInputValue> {
 	length?: number
 	characters?: TPinInputCharacters
@@ -16,6 +18,7 @@ export interface IPinInputProps extends IInputControlProps<TPinInputValue> {
 	placeholder?: string
 	form?: string
 }
+
 export type TPinInputEvents = TInputControlEvents<TPinInputValue> & {
 	'change:length': (payload: TValuePayload<number>) => void
 	'change:characters': (payload: TValuePayload<TPinInputCharacters>) => void
@@ -26,11 +29,13 @@ export type TPinInputEvents = TInputControlEvents<TPinInputValue> & {
 	'change:form': (payload: TValuePayload<string>) => void
 	complete: (value: TPinInputValue) => void
 }
+
 export interface IPinInputPart {
 	index: number
 	literal: string
 	characters: TPinInputCharacters
 }
+
 export interface IPinInput extends IInputControl<TPinInputValue, IPinInputProps, TPinInputEvents> {
 	length: number
 	characters: TPinInputCharacters

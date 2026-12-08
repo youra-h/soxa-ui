@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { TPinInput } from '@soxa-ui/core'
 import { TPinInputElement } from '@soxa-ui/webc'
+
 describe('PinInput', () => {
 	it('retains the focused cell across updates and submits one value', async () => {
 		const ctrl = new TPinInput({ length: 4, name: 'code' })

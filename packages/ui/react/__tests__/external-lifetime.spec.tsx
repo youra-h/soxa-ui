@@ -56,6 +56,7 @@ import {
 	TGuide,
 	TIcon,
 	TInput,
+	TPinInput,
 	TLabel,
 	TListBox,
 	TMenu,
@@ -135,6 +136,7 @@ import {
 	Guide,
 	Icon,
 	Input,
+	PinInput,
 	Label,
 	ListBox,
 	Menu,
@@ -726,6 +728,12 @@ const COMPONENTS: Readonly<Record<string, Readonly<Record<string, TCase>>>> = {
 		ctrl: overCtrl(
 			() => new TIcon({ tag: 'i' }),
 			(ctrl) => <Icon ctrl={ctrl} />,
+		),
+	},
+	PinInput: {
+		ctrl: overCtrl(
+			() => new TPinInput(),
+			(ctrl) => <PinInput ctrl={ctrl} />,
 		),
 	},
 	Input: {

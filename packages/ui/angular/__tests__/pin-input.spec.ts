@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { TestBed } from '@angular/core/testing'
 import { TPinInput } from '@soxa-ui/core'
 import { TPinInputComponent } from '@soxa-ui/angular'
+
 describe('PinInput', () => {
 	it('renders and edits the shared positional value', async () => {
 		const ctrl = new TPinInput({ length: 4 })

@@ -2,10 +2,14 @@ import type { ElementType, ReactElement } from 'react'
 import { NativeInput, toAriaProps, toRootProps } from '../../adapter'
 import { useSetupPinInput } from './setup.component'
 import type { PinInputProps } from './base.component'
+
 export function PinInput(props: PinInputProps): ReactElement | null {
 	const { ref, state, forwardProps } = useSetupPinInput(props)
+
 	if (!state.rendered) return null
+
 	const Tag = state.tag as ElementType
+
 	return (
 		<Tag {...toRootProps(ref, state, [state.attrs, state.aria, state.dataset], forwardProps)}>
 			{state.pin_fields?.map((field, position) =>

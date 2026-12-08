@@ -39,6 +39,7 @@ the controller's `invalid`, as for other Soxa fields.
 Typing advances to the next position. Focus selects the current character.
 Left/Right and Home/End move between positions. Delete clears the current position;
 Backspace clears it or clears the previous position when the current one is empty.
+Readonly fields retain this navigation while refusing edits.
 Tab uses the native input order. Paste distributes accepted characters from the
 current position and ignores excess characters. Form reset restores the mounted
 initial value. Code order remains left-to-right inside RTL pages.
@@ -53,5 +54,7 @@ disabled, readonly, required and invalid states.
 
 - `--so-pin-input-gap`: spacing between cells and separators; default `0.5rem`.
 - `--so-pin-input-cell-width`: cell width; default follows the Input height scale.
+
+Both Oren and Burg style the cells.
 
 The Playground PinInput page exposes the live component in all six adapters.

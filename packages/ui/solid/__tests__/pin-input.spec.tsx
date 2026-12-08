@@ -3,6 +3,7 @@ import { describe, it, expect } from 'vitest'
 import { TPinInput } from '@soxa-ui/core'
 import { PinInput } from '@soxa-ui/solid'
 import { mount, nextFrame } from './mount'
+
 describe('PinInput', () => {
 	it('distributes input, retains empty positions, and follows external state', async () => {
 		const ctrl = new TPinInput({ length: 4, name: 'code' })

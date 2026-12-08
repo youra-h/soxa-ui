@@ -18,6 +18,7 @@ export const MOBILE_COMPONENTS = [
 	'toggle-button',
 	'toggle-group',
 	'input',
+	'pin-input',
 	'number-input',
 	'textarea',
 	'check-box',

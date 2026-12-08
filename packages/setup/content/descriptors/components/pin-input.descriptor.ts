@@ -14,6 +14,7 @@ const PinInputPluginDescriptor = definePlugin({
 		props: { fields: { type: Array, protected: true, triggers: ['create', 'change:fields'] } },
 	},
 })
+
 export const PinInputDescriptor = defineDescriptor(() =>
 	defineComponent({
 		ctor: TPinInput,
