@@ -1,0 +1,23 @@
+@for (field of state()['pin_fields']; track $index) {
+	@if (field.index < 0) {
+		<span class="so-pin-input__separator" [so-attributes]="field.attrs">{{
+			field.literal
+		}}</span>
+	} @else {
+		<input
+			class="so-pin-input__cell"
+			[so-attributes]="field.attrs"
+			[so-field-text]="field.value"
+			[disabled]="field.disabled"
+			[readOnly]="field.readonly"
+			[required]="field.required"
+		/>
+	}
+}
+<input
+	type="hidden"
+	[attr.name]="state()['name']"
+	[value]="state()['text']"
+	[disabled]="state()['disabled'] === true"
+	[attr.form]="state()['form'] || null"
+/>

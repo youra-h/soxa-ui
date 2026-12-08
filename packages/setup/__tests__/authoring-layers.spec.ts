@@ -20,6 +20,7 @@ const COMPONENTS = [
 	'Label',
 	'DateInput',
 	'NumberInput',
+	'PinInput',
 	'Slider',
 	'Rating',
 	'FileUpload',

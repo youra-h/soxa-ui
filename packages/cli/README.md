@@ -56,3 +56,16 @@ local composition while the original still uses `so-button`.
 
 Running `add` for an existing file leaves it intact. Use `soxa --help` for the
 command syntax and `soxa --version` for the installed CLI version.
+
+## Developing the catalog
+
+After building the monorepo, run `npm run check:cli-consumers -- --local`.
+This installs tarballs of the current library into clean projects and checks all
+catalog templates with each adapter, with and without themes. PR CI uses this mode
+so new components can be checked before their first publication. The local mode
+generates the CLI entry before installing prerelease adapters; it does not claim
+that the released CLI version floor accepts those prereleases.
+
+The default `npm run check:cli-consumers` still uses exact published versions
+and remains required by the release workflow. Before publishing a catalog that
+needs new API, publish the library and update the CLI adapter floor and fixtures.

@@ -241,5 +241,27 @@
       "38f3e876829df1db8c7821053064e94cf4b9d5bacdcf040c0f21fb795e2f7213",
       "35b89e1dbcabfbb094d98404adc55545d9fe655264c33544d6da57e9df808827"
     ]
+  },
+  {
+    "id": "pin-input-theme-catalogs",
+    "baseline": "a9f38b4769a1eeee7993add7d09556c1aa6527903c1a87d4b2260a7bccf121dd",
+    "impact": "compatible",
+    "reason": "The exported Oren and Burg variant catalogs add only the pin-input key. All existing keys and their literal values are unchanged; existing component styling and consumer types need no migration.",
+    "guide": "docs/upgrade/pin-input.md",
+    "changes": [
+      "1523cb87755794fe3fe8d0e716154bc29cbd0c92be9e529b4c3d625efe1c5f1d",
+      "8a2fc3f58c1e12c5581bf47e0348e1cf4396ca1b2affbdef838f6cdfbcbaa833"
+    ]
+  },
+  {
+    "id": "pin-input-theme-registries",
+    "baseline": "a9f38b4769a1eeee7993add7d09556c1aa6527903c1a87d4b2260a7bccf121dd",
+    "impact": "compatible",
+    "reason": "The theme module augmentations add only IPinInputVariants for the new, unreleased PinInput component. Existing component registries and their values are unchanged.",
+    "guide": "docs/upgrade/pin-input.md",
+    "changes": [
+      "3395683cf8e3d275bde9617f94bfb0af644f08919733c5e6bc5448ced9fa10bf",
+      "7049bca9e4ec1a94c2d9bdb806ced995a3c83612dc10c1cea605a61768c79e99"
+    ]
   }
 ]

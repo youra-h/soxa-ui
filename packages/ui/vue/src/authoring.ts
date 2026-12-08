@@ -802,3 +802,12 @@ export {
 } from './components/virtual/base.component'
 export { default as SetupVirtual, useSetupVirtual } from './components/virtual/setup.component'
 export { Virtual as VirtualTemplate } from './components/virtual'
+
+export {
+	default as BasePinInput,
+	propsPinInput,
+	emitsPinInput,
+	type PinInputProps,
+} from './components/pin-input/base.component'
+export { default as SetupPinInput, useSetupPinInput } from './components/pin-input/setup.component'
+export { PinInput as PinInputTemplate } from './components/pin-input'

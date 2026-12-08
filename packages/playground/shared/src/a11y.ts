@@ -12,6 +12,7 @@ export const A11Y_COMPONENTS = [
 	'file-upload',
 	'breadcrumbs',
 	'input',
+	'pin-input',
 	'number-input',
 	'textarea',
 	'check-box',
@@ -407,6 +408,31 @@ export const A11Y_CASES: readonly TAuditCase[] = [
 	audit('button', 'disabled', '.so-button', { text: 'Save changes', disabled: true }, [
 		'button:disabled',
 	]),
+	audit(
+		'pin-input',
+		'named',
+		'.so-pin-input',
+		{ aria_label: 'Verification code', length: 6 },
+		['.so-pin-input__cell'],
+		{ count: { selector: '.so-pin-input__cell', min: 6, max: 6 } },
+	),
+	audit(
+		'pin-input',
+		'masked',
+		'.so-pin-input',
+		{ aria_label: 'PIN', length: 4, masked: true, value: ['0', '1', '2', '3'] },
+		['.so-pin-input__cell[type="password"]'],
+	),
+	audit(
+		'pin-input',
+		'readonly',
+		'.so-pin-input',
+		{ aria_label: 'Verification code', readonly: true },
+		['.so-pin-input__cell[readonly]'],
+	),
+	audit('pin-input', 'mask', '.so-pin-input', { aria_label: 'Access code', mask: 'AA-9999' }, [
+		'.so-pin-input__separator',
+	]),
 	audit('input', 'named', '.so-input', { aria_label: 'Name' }, ['input[aria-label="Name"]']),
 	audit('number-input', 'named', '.so-number-input', { aria_label: 'Quantity', value: 12 }, [
 		'input[role="spinbutton"]',
@@ -700,7 +726,7 @@ export const A11Y_CASES: readonly TAuditCase[] = [
 		{ count: { selector: '.so-list-box [role="option"]', min: 1, max: 100 } },
 	),
 
-	...['input', 'number-input', 'textarea'].map((id) =>
+	...['input', 'pin-input', 'number-input', 'textarea'].map((id) =>
 		audit(id, 'disabled', '.so-' + id, { disabled: true, aria_label: 'Disabled control' }, [
 			'.so-' + id + ' input:disabled, .so-' + id + ' textarea:disabled',
 		]),

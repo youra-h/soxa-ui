@@ -28,6 +28,7 @@ export {
 	TDrawerComponent,
 	TToastsComponent,
 	TInputComponent,
+	TPinInputComponent,
 	TNumberInputComponent,
 	TTextareaComponent,
 	TDateInputComponent,
@@ -415,3 +416,7 @@ export { splitterHandleTemplate as ɵsplitterHandleTemplate } from './generated/
 export { TVirtualSurface as ɵTVirtualSurface } from './generated/virtual.metadata'
 export { setupVirtual as ɵsetupVirtual } from './components/virtual/setup.component'
 export { virtualTemplate as ɵvirtualTemplate } from './generated/authoring-templates'
+
+export { TPinInputSurface as ɵTPinInputSurface } from './generated/pin-input.metadata'
+export { setupPinInput as ɵsetupPinInput } from './components/pin-input/setup.component'
+export { pinInputTemplate as ɵpinInputTemplate } from './generated/authoring-templates'

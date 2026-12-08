@@ -189,3 +189,6 @@ export { splitterHandleTemplate } from './components/splitter/handle/splitter-ha
 
 export { setupVirtual } from './components/virtual/setup.component'
 export { virtualTemplate } from './components/virtual/virtual.template'
+
+export { setupPinInput } from './components/pin-input/setup.component'
+export { pinInputTemplate } from './components/pin-input/pin-input.template'

@@ -13,3 +13,15 @@ export type TAssemblyMustStayPrivate = typeof useAdapter
 // @ts-expect-error No public internal entry point is provided.
 import type { useAdapter as internalAdapter } from '@soxa-ui/vue/internal'
 export type TInternalMustStayPrivate = typeof internalAdapter
+
+import type * as PinInputAuthoring from '@soxa-ui/vue/authoring'
+
+export type TPinInputAuthoringApi = [
+	typeof PinInputAuthoring.BasePinInput,
+	typeof PinInputAuthoring.propsPinInput,
+	typeof PinInputAuthoring.emitsPinInput,
+	typeof PinInputAuthoring.SetupPinInput,
+	typeof PinInputAuthoring.useSetupPinInput,
+	typeof PinInputAuthoring.PinInputTemplate,
+	PinInputAuthoring.PinInputProps,
+]

@@ -99,14 +99,16 @@ jobs:
       - run: npm run check:cli-package
 
   cli-consumers:
-    name: CLI consumers - published adapters
+    name: CLI consumers - built tarballs
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: npm run check:cli-consumers
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:cli-consumers -- --local
 
   mcp-package:
     name: MCP package - ${{ matrix.os }} / Node ${{ matrix.node }}

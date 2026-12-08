@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { extname, join } from 'node:path'
@@ -77,7 +78,8 @@ const apps = {
 const npmCli = process.env.npm_execpath
 if (!npmCli) throw new Error('Run this check through npm run check:cli-consumers.')
 
-const frameworks = process.argv.slice(2)
+const local = process.argv.includes('--local')
+const frameworks = process.argv.slice(2).filter((arg) => arg !== '--local')
 if (!frameworks.length) frameworks.push(...Object.keys(entries))
 for (const framework of frameworks) {
 	if (!Object.hasOwn(entries, framework)) throw new Error(`Unknown consumer: ${framework}`)
@@ -85,6 +87,66 @@ for (const framework of frameworks) {
 
 const workspace = await mkdtemp(join(tmpdir(), 'soxa-cli-consumers-'))
 const cli = join(root, 'packages/cli/cli.mjs')
+const readManifest = (directory) =>
+	JSON.parse(readFileSync(join(root, directory, 'package.json'), 'utf8'))
+let localPackages = {}
+const dependency = (name, published) => (local ? localPackages[name] : published)
+
+/** Pack the complete library closure so no dependency silently comes from npm. */
+async function packLocal() {
+	const packs = join(workspace, 'packs')
+	await mkdir(packs)
+	const directories = [
+		'packages/core',
+		'packages/plugins',
+		'packages/setup',
+		...[...new Set(frameworks.map((name) => (name === 'next' ? 'react' : name)))].map(
+			(name) => 'packages/ui/' + name,
+		),
+		...['base', 'oren', 'burg'].map((name) => 'packages/themes/' + name),
+		...['material', 'lucide'].map((name) => 'packages/icons/' + name),
+	]
+	const packed = JSON.parse(
+		execFileSync(
+			process.execPath,
+			[
+				npmCli,
+				'pack',
+				...directories.map((dir) => '--workspace=' + dir),
+				'--pack-destination',
+				packs,
+				'--json',
+			],
+			{ cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 },
+		),
+	)
+	const names = new Set(packed.map((item) => item.name))
+	for (const item of packed) {
+		const directory = directories.find((dir) => readManifest(dir).name === item.name)
+		if (!directory) throw new Error('Unknown packed workspace: ' + item.name)
+		const manifest = readManifest(directory)
+		for (const name of Object.keys({
+			...manifest.dependencies,
+			...manifest.peerDependencies,
+		})) {
+			if (name.startsWith('@soxa-ui/') && !names.has(name))
+				throw new Error(item.name + ': missing local dependency ' + name)
+		}
+		for (const entry of [manifest.main, manifest.types].filter(Boolean)) {
+			if (!item.files.some((file) => file.path === entry.replace(/^\.\//, '')))
+				throw new Error(
+					item.name + ': missing build entry ' + entry + '; run npm run build first',
+				)
+		}
+	}
+	return Object.fromEntries(
+		packed.map((item) => [
+			item.name,
+			'file:' + join(packs, item.filename).replaceAll('\\', '/'),
+		]),
+	)
+}
+
 const sourceFolder = (project) => (project === 'next' ? 'app' : 'src')
 const npm = (cwd, ...args) =>
 	execFileSync(process.execPath, [npmCli, ...args], {
@@ -114,9 +176,9 @@ async function prepare(project) {
 	}
 	const dependencies = {
 		...manifest.dependencies,
-		[`@soxa-ui/${framework}`]: adapterVersion,
-		'@soxa-ui/core': adapterVersion,
-		'@soxa-ui/setup': adapterVersion,
+		[`@soxa-ui/${framework}`]: dependency(`@soxa-ui/${framework}`, adapterVersion),
+		'@soxa-ui/core': dependency('@soxa-ui/core', adapterVersion),
+		'@soxa-ui/setup': dependency('@soxa-ui/setup', adapterVersion),
 	}
 	manifest.dependencies = dependencies
 	await writeFile(join(cwd, 'package.json'), JSON.stringify(manifest))
@@ -158,32 +220,43 @@ async function prepare(project) {
 }
 
 try {
+	if (local) localPackages = await packLocal()
+
 	await writeFile(
 		join(workspace, 'package.json'),
 		JSON.stringify({
 			private: true,
 			workspaces: frameworks,
 			devDependencies: {
+				...localPackages,
 				// Theme augmentations and adapters must resolve the same core identity.
-				'@soxa-ui/core': adapterVersion,
-				'@soxa-ui/setup': adapterVersion,
-				'@soxa-ui/plugins': adapterVersion,
+				'@soxa-ui/core': dependency('@soxa-ui/core', adapterVersion),
+				'@soxa-ui/setup': dependency('@soxa-ui/setup', adapterVersion),
+				'@soxa-ui/plugins': dependency('@soxa-ui/plugins', adapterVersion),
 				...Object.fromEntries(
 					Object.entries(themes).map(([theme, version]) => [
 						`@soxa-ui/theme-${theme}`,
-						version,
+						dependency(`@soxa-ui/theme-${theme}`, version),
 					]),
 				),
 			},
 		}),
 	)
 	await Promise.all(frameworks.map(prepare))
+	// Generate before installing prereleases: the published version gate still runs in release mode.
+	if (local)
+		for (const project of frameworks)
+			execFileSync(process.execPath, [cli, 'add', 'button'], {
+				cwd: join(workspace, project),
+				stdio: 'inherit',
+			})
 	npm(workspace, 'install', '--no-audit', '--no-fund', '--ignore-scripts')
 
 	for (const project of frameworks) {
 		const cwd = join(workspace, project)
 		const src = join(cwd, sourceFolder(project))
-		execFileSync(process.execPath, [cli, 'add', 'button'], { cwd, stdio: 'inherit' })
+		if (!local)
+			execFileSync(process.execPath, [cli, 'add', 'button'], { cwd, stdio: 'inherit' })
 		const cases = project === 'next' ? [''] : ['', ...Object.keys(themes)]
 		for (const theme of cases) {
 			console.log(`Soxa CLI consumer: ${project}, ${theme || 'without a theme'}`)

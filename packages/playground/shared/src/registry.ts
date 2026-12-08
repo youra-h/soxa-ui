@@ -35,6 +35,7 @@ import {
 	FrameDescriptor,
 	IconDescriptor,
 	InputDescriptor,
+	PinInputDescriptor,
 	InputControlDescriptor,
 	InteractiveDescriptor,
 	LabelDescriptor,
@@ -267,6 +268,14 @@ export const COMPONENTS: readonly TComponentEntry[] = [
 		group: 'forms',
 		span: 1,
 		description: 'Кнопка: текст, иконки в слотах, четыре вида оформления',
+	},
+	{
+		id: 'pin-input',
+		label: 'PinInput',
+		descriptor: PinInputDescriptor,
+		group: 'forms',
+		span: 1,
+		description: 'PIN и OTP: позиции кода, маска и скрытый ввод',
 	},
 	{
 		id: 'input',

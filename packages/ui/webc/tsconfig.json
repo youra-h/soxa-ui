@@ -60,7 +60,8 @@
       "@soxa-ui/webc/file-upload": ["./src/components/file-upload/index.ts"],
       "@soxa-ui/webc/code-block": ["./src/components/code-block/index.ts"],
       "@soxa-ui/webc/avatar": ["./src/components/avatar/index.ts"],
-      "@soxa-ui/webc/alert-dialog": ["./src/components/alert-dialog/index.ts"]
+      "@soxa-ui/webc/alert-dialog": ["./src/components/alert-dialog/index.ts"],
+      "@soxa-ui/webc/pin-input": ["./src/components/pin-input/index.ts"]
     }
   },
   "include": ["env.d.ts", "src/**/*", "__tests__/**/*"]

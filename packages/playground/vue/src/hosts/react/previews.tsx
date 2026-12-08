@@ -45,6 +45,7 @@ import {
 	Field,
 	Icon,
 	Input,
+	PinInput,
 	Alert,
 	Avatar,
 	AvatarGroup,
@@ -404,6 +405,7 @@ export const PREVIEWS: Record<string, TPreview> = {
 	),
 
 	input: (bind) => <Input {...bind} />,
+	'pin-input': (bind) => <PinInput {...bind} />,
 	'number-input': (bind) => <NumberInput {...bind} />,
 
 	textarea: (bind) => <Textarea {...bind} />,

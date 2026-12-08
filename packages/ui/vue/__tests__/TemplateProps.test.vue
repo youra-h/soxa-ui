@@ -31,6 +31,7 @@ import {
 	Frame,
 	Icon,
 	Input,
+	PinInput,
 	Label,
 	ListBox,
 	LocaleProvider,
@@ -223,6 +224,13 @@ const dragAndDrop = new TDragAndDrop()
 	<!-- @vue-expect-error — плейсхолдер строкой -->
 	<Input :placeholder="42" />
 	<Input placeholder="Поиск" />
+
+	<PinInput :length="4" characters="numeric" :value="['0', '', '2', '3']" otp />
+	<PinInput mask="AA-9999" masked />
+	<!-- @vue-expect-error -->
+	<PinInput characters="digits" />
+	<!-- @vue-expect-error -->
+	<PinInput value="0123" />
 
 	<!-- @vue-expect-error — стороны `left` у подписи нет: стороны логические -->
 	<Label position="left" />

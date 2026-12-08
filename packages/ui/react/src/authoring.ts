@@ -324,3 +324,7 @@ export {
 export type { VirtualProps } from './components/virtual/base.component'
 export { useSetupVirtual } from './components/virtual/setup.component'
 export { renderVirtual, type TVirtualBinding } from './components/virtual/Virtual'
+
+export type { PinInputProps } from './components/pin-input/base.component'
+export { useSetupPinInput } from './components/pin-input/setup.component'
+export { renderPinInput, type TPinInputBinding } from './components/pin-input/PinInput'

@@ -230,6 +230,12 @@
       "scope": "so-pagination-item"
     },
     {
+      "name": "so-pin-input",
+      "sources": ["packages/core/src/components/custom/pin-input/pin-input.class.ts"],
+      "description": "Positional PIN and OTP input.",
+      "scope": "PinInput"
+    },
+    {
       "name": "so-popover",
       "sources": ["packages/core/src/components/custom/popover/popover.class.ts"],
       "description": "Root of popover. Inherited component classes use the concrete component's base name.",
@@ -2612,6 +2618,32 @@
       "scope": "so-pagination"
     },
     {
+      "name": "so-pin-input__cell",
+      "sources": [
+        "packages/ui/angular/src/components/pin-input/pin-input.component.html",
+        "packages/ui/react/src/components/pin-input/PinInput.tsx",
+        "packages/ui/solid/src/components/pin-input/PinInput.tsx",
+        "packages/ui/svelte/src/components/pin-input/PinInputCell.svelte",
+        "packages/ui/vue/src/components/pin-input/PinInput.vue",
+        "packages/ui/webc/src/components/pin-input/pin-input.template.ts"
+      ],
+      "description": "Native editable code position.",
+      "scope": "PinInput"
+    },
+    {
+      "name": "so-pin-input__separator",
+      "sources": [
+        "packages/ui/angular/src/components/pin-input/pin-input.component.html",
+        "packages/ui/react/src/components/pin-input/PinInput.tsx",
+        "packages/ui/solid/src/components/pin-input/PinInput.tsx",
+        "packages/ui/svelte/src/components/pin-input/PinInputTemplate.svelte",
+        "packages/ui/vue/src/components/pin-input/PinInput.vue",
+        "packages/ui/webc/src/components/pin-input/pin-input.template.ts"
+      ],
+      "description": "Literal mask separator.",
+      "scope": "PinInput"
+    },
+    {
       "name": "so-popover__close",
       "sources": [
         "packages/ui/angular/src/components/popover/popover.component.html",
@@ -4132,6 +4164,14 @@
       "scope": "so-sidebar, so-splitter",
       "values": "empty",
       "presence": "When the state applies"
+    },
+    {
+      "name": "data-complete",
+      "sources": ["packages/core/src/components/custom/pin-input/pin-input.class.ts"],
+      "description": "Every code position contains an accepted character.",
+      "scope": "PinInput root",
+      "values": "true | false",
+      "presence": "Always present on the PinInput root."
     },
     {
       "name": "data-completed",

@@ -354,3 +354,9 @@ export {
 	ɵsetupVirtual as setupVirtual,
 	ɵvirtualTemplate as virtualTemplate,
 } from '@soxa-ui/angular'
+
+export {
+	ɵTPinInputSurface as TPinInputSurface,
+	ɵsetupPinInput as setupPinInput,
+	ɵpinInputTemplate as pinInputTemplate,
+} from '@soxa-ui/angular'

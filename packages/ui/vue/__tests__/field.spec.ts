@@ -28,6 +28,7 @@ import {
 	Input,
 	Label,
 	NumberInput,
+	PinInput,
 	RadioGroup,
 	RadioGroupItem,
 	Rating,
@@ -223,6 +224,7 @@ describe.each(LABELABLES)('%s в поле', (_name, control, root, element) => {
 /** Группа: подпись называет её ссылкой, `for` нет. Селектор — элемент с именем группы. */
 const GROUPS: ReadonlyArray<readonly [string, () => VNode, string]> = [
 	['DateInput', () => h(DateInput), '.so-date-input'],
+	['PinInput', () => h(PinInput), '.so-pin-input'],
 	['DatePicker', () => h(DatePicker), '.so-date-picker__field'],
 	['DatePicker range', () => h(DatePicker, { mode: 'range' }), '.so-date-picker'],
 	[

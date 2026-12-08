@@ -26,6 +26,7 @@ export const variants = {
 	'date-picker': ['normal', 'accent', 'positive', 'negative', 'caution'],
 	field: ['normal', 'accent', 'positive', 'negative', 'caution'],
 	'file-upload': ['normal', 'accent', 'positive', 'negative', 'caution'],
+	'pin-input': base,
 	input: ['normal', 'accent', 'positive', 'negative', 'caution'],
 	label: ['normal', 'accent', 'positive', 'negative', 'caution'],
 	'list-box': ['normal', 'accent', 'positive', 'negative', 'caution'],

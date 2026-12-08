@@ -26,6 +26,7 @@ import DrawerPreview from './DrawerPreview.svelte'
 import FieldPreview from './FieldPreview.svelte'
 import IconPreview from './IconPreview.svelte'
 import InputPreview from './InputPreview.svelte'
+import PinInputPreview from './PinInputPreview.svelte'
 import LabelPreview from './LabelPreview.svelte'
 import ListBoxPreview from './ListBoxPreview.svelte'
 import MenuPreview from './MenuPreview.svelte'
@@ -77,6 +78,7 @@ export const PREVIEWS: Record<string, TPreview> = {
 	'toggle-button': ToggleButtonPreview,
 	'toggle-group': ToggleGroupPreview,
 	input: InputPreview,
+	'pin-input': PinInputPreview,
 	'number-input': NumberInputPreview,
 	textarea: TextareaPreview,
 	'check-box': CheckBoxPreview,

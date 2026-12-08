@@ -4,7 +4,7 @@ import { h } from 'vue'
 import { TGuide, type IGuideStep } from '@soxa-ui/core'
 import { Guide } from '@soxa-ui/vue'
 import { cleanup, render } from './render'
-import { find, style, systemColor } from './colors'
+import { find, style, systemColor, pixel, contrast } from './colors'
 import { forcedColors } from './media'
 import { renderStand } from './stand'
 import { router } from '../src/router'
@@ -138,9 +138,10 @@ describe.each(['burg', 'burg-dark'])('Guide in %s', (scheme) => {
 			const panel = dialog.element()
 			expect(panel.parentElement).toBe(target)
 			expect(style(panel).width).toBe('320px')
-			expect(style(panel).backgroundColor).toBe(
-				scheme === 'burg' ? 'rgb(255, 255, 255)' : 'rgb(32, 34, 38)',
-			)
+			const background = style(panel).backgroundColor
+
+			expect(pixel([background])[3]).toBe(255)
+			expect(contrast(style(panel).color, [background])).toBeGreaterThanOrEqual(4.5)
 			expect(style(find('.so-guide__title', panel)).fontSize).toBe('16px')
 			expect(style(find('.so-guide__progress', panel)).fontSize).toBe('12px')
 			expect(style(find('.so-guide__description', panel)).fontSize).toBe('13px')

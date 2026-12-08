@@ -34,6 +34,7 @@ import {
 	TFieldComponent,
 	TIconComponent,
 	TInputComponent,
+	TPinInputComponent,
 	TLabelComponent,
 	TNumberInputComponent,
 	TBreadcrumbsComponent,
@@ -1666,4 +1667,68 @@ export class SplitterPreview implements TFixture {
 	readonly panels = input<TSplitterComponent['panels']>()
 	readonly copy = viewChild.required(CopyDirective)
 	readonly subjects = viewChildren(TSplitterComponent)
+}
+
+@Component({
+	selector: 'pg-pin-input-preview',
+	imports: [TPinInputComponent, CopyDirective],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	host: { style: 'display: contents' },
+	template: `
+		<ng-template pg-copy>
+			<div
+				so-pin-input
+				[ctrl]="ctrl()"
+				[rendered]="rendered()"
+				[visible]="visible()"
+				[direction]="direction()"
+				[size]="size()"
+				[variant]="variant()"
+				[disabled]="disabled()"
+				[focused]="focused()"
+				[value]="value()"
+				[name]="name()"
+				[readonly]="readonly()"
+				[required]="required()"
+				[length]="length()"
+				[characters]="characters()"
+				[mask]="mask()"
+				[masked]="masked()"
+				[otp]="otp()"
+				[form]="form()"
+				[placeholder]="placeholder()"
+				[aria_label]="aria_label()"
+				[aria_labelledBy]="aria_labelledBy()"
+				[aria_describedBy]="aria_describedBy()"
+				[id]="id()"
+			></div>
+		</ng-template>
+	`,
+})
+export class PinInputPreview implements TFixture {
+	readonly ctrl = input<TPinInputComponent['ctrl']>()
+	readonly rendered = input<TPinInputComponent['rendered']>()
+	readonly visible = input<TPinInputComponent['visible']>()
+	readonly direction = input<TPinInputComponent['direction']>()
+	readonly size = input<TPinInputComponent['size']>()
+	readonly variant = input<TPinInputComponent['variant']>()
+	readonly disabled = input<TPinInputComponent['disabled']>()
+	readonly focused = input<TPinInputComponent['focused']>()
+	readonly value = input<TPinInputComponent['value']>()
+	readonly name = input<TPinInputComponent['name']>()
+	readonly readonly = input<TPinInputComponent['readonly']>()
+	readonly required = input<TPinInputComponent['required']>()
+	readonly length = input<TPinInputComponent['length']>()
+	readonly characters = input<TPinInputComponent['characters']>()
+	readonly mask = input<TPinInputComponent['mask']>()
+	readonly masked = input<TPinInputComponent['masked']>()
+	readonly otp = input<TPinInputComponent['otp']>()
+	readonly form = input<TPinInputComponent['form']>()
+	readonly placeholder = input<TPinInputComponent['placeholder']>()
+	readonly aria_label = input<TPinInputComponent['aria_label']>()
+	readonly aria_labelledBy = input<TPinInputComponent['aria_labelledBy']>()
+	readonly aria_describedBy = input<TPinInputComponent['aria_describedBy']>()
+	readonly id = input<TPinInputComponent['id']>()
+	readonly copy = viewChild.required(CopyDirective)
+	readonly subjects = viewChildren(TPinInputComponent)
 }

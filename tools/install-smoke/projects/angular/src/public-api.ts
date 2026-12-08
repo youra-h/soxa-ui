@@ -13,3 +13,11 @@ export type TAssemblyMustStayPrivate = typeof useAdapter
 // @ts-expect-error No public internal entry point is provided.
 import type { useAdapter as internalAdapter } from '@soxa-ui/angular/internal'
 export type TInternalMustStayPrivate = typeof internalAdapter
+
+import type * as PinInputAuthoring from '@soxa-ui/angular/authoring'
+
+export type TPinInputAuthoringApi = [
+	typeof PinInputAuthoring.TPinInputSurface,
+	typeof PinInputAuthoring.setupPinInput,
+	typeof PinInputAuthoring.pinInputTemplate,
+]
