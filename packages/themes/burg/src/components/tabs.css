@@ -1,6 +1,6 @@
 :where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
 	:where(.so-tabs) {
-		--so-burg-tabs-marker: var(--so-burg-text);
+		--so-burg-tabs-marker: var(--so-component-text);
 		--so-burg-tabs-radius: var(--so-tabs-radius, var(--so-radius));
 		--so-burg-tabs-space: calc(var(--so-spacing) * var(--so-tabs-spacing-factor, 1));
 	}
@@ -11,15 +11,15 @@
 
 	:where(.so-tabs:not(.so-code-block__tabs)) > :where(.so-tabs__bar) {
 		&:focus-visible {
-			outline: var(--so-burg-focus-ring);
-			outline-color: var(--so-burg-focus-edge);
+			outline: 3px solid var(--so-component-focus-ring);
+			outline-color: var(--so-component-focus-ring);
 			outline-offset: -3px;
 		}
 
 		& > :where(.so-tabs__list) > :where(.so-tabs-item) {
 			& > :where(.so-button) {
 				--so-burg-button-fill: transparent;
-				--so-burg-button-ink: var(--so-burg-muted);
+				--so-burg-button-ink: var(--so-neutral-500);
 				border-radius: var(--so-burg-tabs-radius);
 			}
 
@@ -34,7 +34,7 @@
 			}
 
 			& > :where(.so-button:focus-visible) {
-				outline-color: var(--so-burg-focus-edge);
+				outline-color: var(--so-component-focus-ring);
 				outline-offset: -3px;
 			}
 		}
@@ -175,7 +175,11 @@
 
 		padding: var(--so-burg-tabs-inset);
 		border-radius: var(--so-tabs-radius, calc(var(--so-radius) + var(--so-burg-tabs-inset)));
-		background-color: var(--so-burg-subtle-surface);
+		background-color: color-mix(
+			in oklab,
+			var(--so-component-surface),
+			var(--so-neutral-500) var(--so-component-fill)
+		);
 
 		& > :where(.so-tabs__list) > :where(.so-tabs-item) {
 			border-radius: var(--so-burg-tabs-radius);
@@ -197,7 +201,7 @@
 			> :where(.so-tabs__list)
 			> :where(.so-tabs-item[data-selected='true']) {
 			border-radius: var(--so-burg-tabs-radius);
-			background-color: var(--so-burg-surface);
+			background-color: var(--so-component-surface);
 			box-shadow:
 				0 1px 2px light-dark(rgb(0 0 0 / 10%), rgb(0 0 0 / 32%)),
 				0 2px 4px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 28%));
@@ -235,12 +239,12 @@
 		> :where(.so-tabs__bar)
 		> :where(.so-tabs__list)
 		> :where(.so-tabs-item) {
-		border: 1px solid var(--so-burg-border);
+		border: 1px solid var(--so-neutral-300);
 		border-radius: var(--so-burg-tabs-radius);
 
 		&:where([data-selected='true']) {
 			border-color: var(--so-burg-tabs-marker);
-			background-color: var(--so-burg-surface);
+			background-color: var(--so-component-surface);
 		}
 	}
 

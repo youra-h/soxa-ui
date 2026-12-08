@@ -1,14 +1,14 @@
 :where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
 	:where(.so-sidebar__content) {
 		padding: calc(var(--so-spacing) * 2);
-		color: var(--so-burg-text);
-		background-color: var(--so-burg-surface);
-		border-right: 1px solid var(--so-burg-border);
+		color: var(--so-component-text);
+		background-color: var(--so-component-surface);
+		border-right: 1px solid var(--so-neutral-300);
 	}
 
 	:where(.so-sidebar[data-side='right'] > .so-sidebar__content) {
 		border-right-width: 0;
-		border-left: 1px solid var(--so-burg-border);
+		border-left: 1px solid var(--so-neutral-300);
 	}
 
 	:where(.so-sidebar[data-collapse='icon'][data-collapsed] > .so-sidebar__content) {
@@ -16,7 +16,7 @@
 	}
 
 	:where(.so-sidebar-item) {
-		--so-burg-button-tone: var(--so-burg-text);
+		--so-burg-button-tone: var(--so-component-text);
 		--so-icon-color: currentColor;
 		color: var(--so-burg-button-ink);
 		font-size: var(--so-burg-button-font-size-normal);

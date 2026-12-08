@@ -1,6 +1,6 @@
 :where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
 	:where(.so-separator) {
-		border: 0 solid var(--so-burg-border);
+		border: 0 solid var(--so-neutral-300);
 	}
 
 	:where(.so-separator--orientation-horizontal) {

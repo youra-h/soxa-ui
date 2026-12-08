@@ -1,23 +1,23 @@
 :where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
 	:where(.so-radio-group-item) {
-		color: var(--so-burg-text);
+		color: var(--so-component-text);
 	}
 
 	:where(.so-radio-group-item__control) {
 		--so-burg-radio-tone: initial;
-		--so-burg-radio-border: var(--so-burg-radio-tone, var(--so-burg-focus-edge));
+		--so-burg-radio-border: var(--so-burg-radio-tone, var(--so-neutral-400));
 		border: 1px solid var(--so-burg-radio-border);
 		border-radius: 50%;
-		background-color: var(--so-burg-surface);
+		background-color: var(--so-component-surface);
 		color: var(--so-burg-radio-tone, currentColor);
 	}
 
 	:where(.so-radio-group-item--variant-negative) > :where(.so-radio-group-item__control) {
-		--so-burg-radio-tone: var(--so-burg-danger);
+		--so-burg-radio-tone: var(--so-negative-700);
 	}
 
 	:where(.so-radio-group-item--variant-positive) > :where(.so-radio-group-item__control) {
-		--so-burg-radio-tone: var(--so-burg-positive);
+		--so-burg-radio-tone: var(--so-positive-700);
 	}
 
 	:where(.so-radio-group-item__indicator) {
@@ -46,18 +46,18 @@
 				:is(:hover, :where(.so-label:hover > .so-label__control *))
 			)
 			> :where(.so-radio-group-item__control) {
-			--so-burg-radio-border: var(--so-burg-radio-tone, var(--so-burg-muted));
+			--so-burg-radio-border: var(--so-burg-radio-tone, var(--so-neutral-500));
 		}
 	}
 
 	:where(.so-radio-group[data-invalid='true'])
 		:where(.so-radio-group-item:not([data-selected='true']))
 		> :where(.so-radio-group-item__control) {
-		--so-burg-radio-border: var(--so-burg-danger);
+		--so-burg-radio-border: var(--so-negative-700);
 	}
 
 	:where(.so-radio-group-item__input:focus-visible) + :where(.so-radio-group-item__control) {
-		outline: 2px solid var(--so-burg-focus-edge);
+		outline: 2px solid var(--so-component-focus-ring);
 		outline-offset: 2px;
 	}
 

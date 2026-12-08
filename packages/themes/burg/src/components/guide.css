@@ -26,7 +26,7 @@
 	}
 
 	:where(.so-guide__progress) {
-		color: var(--so-burg-muted);
+		color: var(--so-neutral-500);
 		font-size: var(--so-button-font-size-sm);
 		font-weight: 500;
 		font-variant-numeric: tabular-nums;
@@ -40,7 +40,7 @@
 	}
 
 	:where(.so-guide__description) {
-		color: var(--so-burg-muted);
+		color: var(--so-neutral-500);
 		line-height: 1.5;
 	}
 
@@ -54,20 +54,20 @@
 		margin-block-start: calc(var(--so-spacing) * 3);
 		padding-block-start: calc(var(--so-spacing) * 3);
 		border-block-start: 1px solid
-			color-mix(in oklab, var(--so-burg-border) 60%, var(--so-panel-surface));
+			color-mix(in oklab, var(--so-neutral-300) 60%, var(--so-panel-surface));
 
 		& > :where(.so-button:first-child) {
 			--so-burg-button-fill: transparent;
 			--so-burg-button-ink: var(--so-burg-button-tone);
-			--so-burg-button-border: var(--so-burg-border);
+			--so-burg-button-border: var(--so-neutral-300);
 		}
 	}
 
 	:where(.so-guide__spotlight) {
 		border-radius: var(--so-radius);
-		outline: 1px solid var(--so-burg-focus-edge);
+		outline: 1px solid var(--so-neutral-400);
 		outline-offset: 1px;
-		box-shadow: 0 0 0 4px var(--so-burg-focus);
+		box-shadow: 0 0 0 4px var(--so-component-focus-ring);
 	}
 
 	@media (forced-colors: active) {

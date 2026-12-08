@@ -1,7 +1,7 @@
 :where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
 	:where(.so-toasts-item) {
-		--so-burg-toast-surface: var(--so-burg-surface);
-		--so-burg-toast-border: var(--so-burg-border);
+		--so-burg-toast-surface: var(--so-component-surface);
+		--so-burg-toast-border: var(--so-neutral-300);
 		outline: none;
 	}
 
@@ -21,7 +21,7 @@
 			> .so-toasts__list
 			> .so-toasts-item:not([class*='so-toasts-item--view-'])
 	) {
-		--so-burg-message-on-color: var(--so-burg-surface);
+		--so-burg-message-on-color: var(--so-neutral-50);
 		--so-burg-message-action-ink: var(--so-burg-signal);
 		--so-burg-toast-surface: var(--so-burg-signal);
 		--so-burg-toast-border: transparent;
@@ -32,13 +32,13 @@
 		border: 1px solid var(--so-burg-toast-border);
 		border-radius: var(--so-toasts-radius, calc(var(--so-radius) * 1.25));
 		background-color: var(--so-panel-surface);
-		color: var(--so-burg-message-on-color, var(--so-burg-text));
+		color: var(--so-burg-message-on-color, var(--so-component-text));
 		box-shadow: 0 2px 8px rgb(0 0 0 / 16%);
 	}
 
 	:where(.so-toasts-item:focus-visible) > :where(.so-toasts-item__card) {
-		border-color: var(--so-burg-focus-edge);
-		outline: var(--so-burg-focus-ring);
+		border-color: var(--so-neutral-400);
+		outline: 3px solid var(--so-component-focus-ring);
 		outline-offset: 0;
 	}
 
@@ -60,7 +60,7 @@
 	}
 
 	:where(.so-toasts-item__description) {
-		color: var(--so-burg-message-on-color, var(--so-burg-muted));
+		color: var(--so-burg-message-on-color, var(--so-neutral-500));
 	}
 
 	/* Rear cards show their surface while keeping their text in the toast list. */

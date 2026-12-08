@@ -9,21 +9,25 @@
 		--so-burg-table-divider: color-mix(
 			in oklab,
 			var(--so-place-surface),
-			var(--so-burg-border) 60%
+			var(--so-neutral-300) 60%
 		);
-		--so-burg-table-hover: color-mix(in oklab, var(--so-burg-text) 3%, transparent);
-		--so-burg-table-selected: var(--so-burg-row-highlight);
+		--so-burg-table-hover: color-mix(in oklab, var(--so-component-text) 3%, transparent);
+		--so-burg-table-selected: color-mix(
+			in oklab,
+			var(--so-neutral-500) var(--so-component-state-hover),
+			transparent
+		);
 		--so-burg-table-active: color-mix(
 			in oklab,
-			var(--so-burg-text) 10%,
+			var(--so-component-text) 10%,
 			var(--so-place-surface)
 		);
-		color: var(--so-burg-text);
+		color: var(--so-component-text);
 		font-variant-numeric: tabular-nums;
 	}
 
 	:where(.so-table__head-row) {
-		border-block-end: 1px solid var(--so-burg-border);
+		border-block-end: 1px solid var(--so-neutral-300);
 	}
 
 	:where(.so-table-row, .so-table__empty-row) {
@@ -31,12 +35,12 @@
 	}
 
 	:where(.so-table-column, .so-table__select) {
-		color: var(--so-burg-muted);
+		color: var(--so-neutral-500);
 		font-weight: 550;
 	}
 
 	:where(.so-table-column[data-sort]) {
-		color: var(--so-burg-text);
+		color: var(--so-component-text);
 	}
 
 	:where(.so-table-row__cell) {
@@ -48,17 +52,17 @@
 	}
 
 	:where(.so-table__empty) {
-		color: var(--so-burg-muted);
+		color: var(--so-neutral-500);
 	}
 
 	:where(.so-table-column__sort) {
-		--so-burg-button-ink: var(--so-burg-muted);
+		--so-burg-button-ink: var(--so-neutral-500);
 		--so-burg-button-fill: transparent;
 		--so-press-effect: none;
 	}
 
 	:where(.so-table-column[data-sort]) :where(.so-table-column__sort) {
-		--so-burg-button-ink: var(--so-burg-text);
+		--so-burg-button-ink: var(--so-component-text);
 	}
 
 	:where(.so-table-column__sort-icon) {
@@ -152,7 +156,7 @@
 			> :where(.so-table__body)
 			> :where(.so-table-row)
 			> :where(.so-table-row__cell, .so-table-row__select):focus-visible {
-			outline: var(--so-burg-focus-ring);
+			outline: 3px solid var(--so-component-focus-ring);
 			outline-offset: -3px;
 		}
 	}
@@ -165,7 +169,7 @@
 		pointer-events: none;
 		inline-size: 2px;
 		border-radius: 9999px;
-		background-color: var(--so-burg-focus-edge);
+		background-color: var(--so-component-focus-ring);
 	}
 
 	:where(.so-table-column__resizer)::before {
@@ -203,7 +207,7 @@
 
 	:where(.so-table-column[data-dragging='true']) {
 		background-color: var(--so-burg-table-active);
-		box-shadow: var(--so-burg-overlay-shadow);
+		box-shadow: 0 8px 24px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 32%));
 	}
 
 	:where(.so-table-column[data-drop])::before {
@@ -221,7 +225,7 @@
 
 	:where(.so-table[data-sticky-head='true']) > :where(.so-table__head) {
 		--so-table-head-border: 1px;
-		--so-burg-table-head-line: var(--so-burg-border);
+		--so-burg-table-head-line: var(--so-neutral-300);
 		--so-burg-table-head-surface: var(--so-place-surface);
 		background-color: var(--so-burg-table-head-surface);
 		background-image: linear-gradient(
@@ -242,7 +246,7 @@
 
 	@media (forced-colors: active) {
 		:where(.so-table) {
-			--so-burg-focus-ring: 3px solid Highlight;
+			--so-component-focus-ring: Highlight;
 		}
 
 		:where(.so-table-row[data-selected='true']) {

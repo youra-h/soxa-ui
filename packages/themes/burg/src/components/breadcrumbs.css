@@ -5,7 +5,7 @@
 
 	:where(.so-breadcrumbs__link, .so-breadcrumbs__trigger) {
 		--so-burg-button-fill: transparent;
-		--so-burg-button-ink: var(--so-burg-muted);
+		--so-burg-button-ink: var(--so-neutral-500);
 	}
 
 	:where(.so-breadcrumbs__link) {
@@ -15,20 +15,20 @@
 	}
 
 	:where(.so-breadcrumbs-item[data-selected='true']) > :where(.so-breadcrumbs__link) {
-		--so-burg-button-ink: var(--so-burg-text);
+		--so-burg-button-ink: var(--so-component-text);
 		font-weight: 600;
 	}
 
 	@media (hover: hover) {
 		:where(.so-breadcrumbs__link[href]:not([data-disabled='true']):hover) {
-			--so-burg-button-ink: var(--so-burg-text);
+			--so-burg-button-ink: var(--so-component-text);
 			text-decoration: underline;
 			text-underline-offset: 0.18em;
 		}
 	}
 
 	:where(.so-breadcrumbs__separator) {
-		color: var(--so-burg-muted);
+		color: var(--so-neutral-500);
 
 		&::before {
 			content: '/';
