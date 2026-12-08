@@ -11,6 +11,7 @@ const ATTRIBUTE_TO_PROP: Record<string, string> = {
 	readonly: 'readOnly',
 	for: 'htmlFor',
 	inputmode: 'inputMode',
+	autocomplete: 'autoComplete',
 	contenteditable: 'contentEditable',
 	spellcheck: 'spellCheck',
 	autocorrect: 'autoCorrect',

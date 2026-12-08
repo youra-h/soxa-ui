@@ -568,6 +568,7 @@ export const PREVIEWS: Record<string, TPreview> = {
 	},
 
 	input: { tag: 'div', is: 'so-input' },
+	'pin-input': { tag: 'div', is: 'so-pin-input' },
 	'number-input': { tag: 'div', is: 'so-number-input' },
 
 	textarea: { tag: 'div', is: 'so-textarea' },

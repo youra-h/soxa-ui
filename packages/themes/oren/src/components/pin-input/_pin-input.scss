@@ -1,0 +1,20 @@
+@use '../input/mixins' as input;
+
+.so-pin-input__cell {
+	@include input.field-frame-look('input');
+	@include input.input-variant('neutral', ':disabled');
+	&:focus-visible:not(:disabled) {
+		@include input.field-focus;
+	}
+	&::placeholder {
+		@apply text-so-component-placeholder;
+	}
+}
+@each $variant in input.$variants {
+	.so-pin-input--variant-#{$variant} .so-pin-input__cell {
+		@include input.input-variant($variant, ':disabled');
+	}
+}
+.so-pin-input[data-invalid='true'] .so-pin-input__cell {
+	@include input.field-invalid('input', ':disabled');
+}

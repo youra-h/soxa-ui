@@ -122,6 +122,7 @@ describe('узел фокуса у дескрипторов с TActionPlugin', (
 				'MenuRadioItemDescriptor',
 				'MenuSubmenuDescriptor',
 				'NumberInputDescriptor',
+				'PinInputDescriptor',
 				'PaginationDescriptor',
 				'RadioGroupDescriptor',
 				'RadioGroupItemDescriptor',

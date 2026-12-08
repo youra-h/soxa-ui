@@ -28,6 +28,7 @@ export {
 	TDrawerComponent,
 	TToastsComponent,
 	TInputComponent,
+	TPinInputComponent,
 	TNumberInputComponent,
 	TTextareaComponent,
 	TDateInputComponent,

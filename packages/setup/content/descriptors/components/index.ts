@@ -82,3 +82,4 @@ export {
 } from './stepper.descriptor'
 export { GuideDescriptor } from './guide.descriptor'
 export * from './tree'
+export { PinInputDescriptor } from './pin-input.descriptor'

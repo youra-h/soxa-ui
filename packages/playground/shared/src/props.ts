@@ -586,6 +586,7 @@ const OWN: Record<string, Record<string, string>> = {
  * for example, label and field position may have different choices.
  */
 const OPTIONS: Record<string, Record<string, readonly string[]>> = {
+	'pin-input': { characters: ['numeric', 'alphabetic', 'alphanumeric'] },
 	'*': {
 		backdrop: BACKDROP_VIEWS,
 		size: COMPONENT_SIZES,
@@ -707,6 +708,7 @@ export const PREVIEW_PROPS: Readonly<Record<string, Readonly<Record<string, unkn
 	// строка `text` не меняла бы ничего видимого
 	button: { text: 'Кнопка' },
 	input: { placeholder: 'Введите текст' },
+	'pin-input': { length: 6, aria_label: 'Код подтверждения', otp: true },
 	// Число с группой и дробью: формат локали видно с первой отрисовки. Имени
 	// без подписи у поля нет
 	'number-input': { value: 1234.5, aria_label: 'Количество' },

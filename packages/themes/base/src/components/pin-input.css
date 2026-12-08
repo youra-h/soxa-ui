@@ -1,0 +1,35 @@
+/* Positional codes keep their reading order inside either page direction. */
+.so-pin-input {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--so-pin-input-gap, 0.5rem);
+	direction: ltr;
+}
+.so-pin-input__cell {
+	box-sizing: border-box;
+	flex: none;
+	inline-size: var(--so-pin-input-cell-width, var(--so-input-height-normal));
+	block-size: var(--so-input-height-normal);
+	text-align: center;
+	font: inherit;
+}
+.so-pin-input--size-sm .so-pin-input__cell {
+	inline-size: var(--so-pin-input-cell-width, var(--so-input-height-sm));
+	block-size: var(--so-input-height-sm);
+	font-size: var(--so-input-font-size-sm);
+}
+.so-pin-input--size-lg .so-pin-input__cell {
+	inline-size: var(--so-pin-input-cell-width, var(--so-input-height-lg));
+	block-size: var(--so-input-height-lg);
+	font-size: var(--so-input-font-size-lg);
+}
+.so-pin-input--size-xl .so-pin-input__cell {
+	inline-size: var(--so-pin-input-cell-width, var(--so-input-height-xl));
+	block-size: var(--so-input-height-xl);
+	font-size: var(--so-input-font-size-xl);
+}
+.so-pin-input--size-2xl .so-pin-input__cell {
+	inline-size: var(--so-pin-input-cell-width, var(--so-input-height-2xl));
+	block-size: var(--so-input-height-2xl);
+	font-size: var(--so-input-font-size-2xl);
+}

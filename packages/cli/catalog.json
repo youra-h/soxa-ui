@@ -1177,6 +1177,33 @@
       }
     }
   },
+  "pin-input": {
+    "name": "PinInput",
+    "frameworks": {
+      "vue": {
+        "exportName": "PinInput"
+      },
+      "react": {
+        "exportName": "PinInput"
+      },
+      "angular": {
+        "exportName": "TPinInputComponent",
+        "selector": "div[so-pin-input], [so-pin-input]"
+      },
+      "solid": {
+        "exportName": "PinInput"
+      },
+      "svelte": {
+        "exportName": "PinInput"
+      },
+      "webc": {
+        "exportName": "TPinInputElement",
+        "selector": "div[is=\"so-pin-input\"]",
+        "subpath": "/pin-input",
+        "typeName": "TPinInputElementProps"
+      }
+    }
+  },
   "popover": {
     "name": "Popover",
     "frameworks": {

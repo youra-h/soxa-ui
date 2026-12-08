@@ -80,6 +80,7 @@ export const COMPONENTS: Readonly<Record<string, readonly string[]>> = {
 	drawer: ['icon', 'button', 'modal', 'swipe', 'place', 'drawer'],
 	field: ['icon', 'field'],
 	icon: ['icon'],
+	'pin-input': ['pin-input'],
 	input: ['icon', 'button', 'input'],
 	label: ['label'],
 	'list-box': ['icon', 'button', 'group', 'list-box'],
