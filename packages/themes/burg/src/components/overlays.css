@@ -11,19 +11,19 @@
 	[data-so-theme='burg'] *,
 	[data-so-theme='burg-dark'] *
 ) {
-	--so-panel-surface: var(--so-burg-surface);
+	--so-panel-surface: var(--so-component-surface);
 	background-color: var(--so-panel-surface);
-	color: var(--so-burg-text);
-	outline: 1px solid var(--so-burg-border);
-	box-shadow: var(--so-burg-overlay-shadow);
+	color: var(--so-component-text);
+	outline: 1px solid var(--so-neutral-300);
+	box-shadow: 0 8px 24px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 32%));
 }
 
 :where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
 	&:where(.so-tooltip__panel),
 	:where(.so-tooltip__panel, .so-slider__tooltip) {
 		border-radius: var(--so-tooltip-radius, calc(var(--so-radius) * 0.75));
-		background-color: var(--so-burg-text);
-		color: var(--so-burg-surface);
+		background-color: var(--so-component-text);
+		color: var(--so-neutral-50);
 		outline: 1px solid transparent;
 		font-size: 0.75rem;
 	}
@@ -101,16 +101,16 @@
 	}
 
 	:where(.so-alert-dialog__cancel) {
-		--so-burg-button-border: var(--so-burg-border);
+		--so-burg-button-border: var(--so-neutral-300);
 	}
 
 	:where(.so-alert-dialog__action) {
-		--so-burg-button-tone: var(--so-burg-danger);
+		--so-burg-button-tone: var(--so-negative-700);
 	}
 
 	:where(.so-popover__handle, .so-date-picker__handle, .so-drawer__handle)::before {
 		border-radius: 9999px;
-		background-color: var(--so-burg-border);
+		background-color: var(--so-neutral-300);
 	}
 
 	@media (forced-colors: active) {
@@ -125,7 +125,10 @@
 		.so-backdrop:has(+ :where(.so-dialog, .so-alert-dialog, .so-drawer)),
 		.so-guide__decoration > .so-backdrop
 	) {
-		background-color: var(--so-burg-backdrop-fill);
+		background-color: light-dark(
+			color-mix(in srgb, var(--so-component-veil) 32%, transparent),
+			color-mix(in srgb, var(--so-component-veil) 48%, transparent)
+		);
 
 		&:where(.so-backdrop--view-none) {
 			background-color: transparent;

@@ -1,31 +1,31 @@
 :where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
 	:where(.so-rating) {
-		--so-burg-rating-fill: var(--so-burg-caution);
+		--so-burg-rating-fill: var(--so-caution-700);
 		padding-block: max(0px, calc((var(--so-target-size) - var(--so-rating-star-size)) / 2));
 		--so-burg-rating-empty: color-mix(
 			in oklab,
 			var(--so-place-surface),
-			var(--so-burg-text) 28%
+			var(--so-component-text) 28%
 		);
 	}
 
 	:where(.so-rating--variant-normal) {
-		--so-burg-rating-fill: var(--so-burg-text);
+		--so-burg-rating-fill: var(--so-component-text);
 	}
 
 	:where(.so-rating--variant-positive) {
-		--so-burg-rating-fill: var(--so-burg-positive);
+		--so-burg-rating-fill: var(--so-positive-700);
 	}
 
 	:where(.so-rating--variant-negative) {
-		--so-burg-rating-fill: var(--so-burg-danger);
+		--so-burg-rating-fill: var(--so-negative-700);
 	}
 
 	:where(.so-rating[data-invalid='true'], .so-rating:has(.so-rating__input:user-invalid)) {
 		--so-burg-rating-empty: color-mix(
 			in oklab,
 			var(--so-place-surface),
-			var(--so-burg-danger) 65%
+			var(--so-negative-700) 65%
 		);
 	}
 
@@ -46,9 +46,9 @@
 	}
 
 	:where(.so-rating__thumb:has(> .so-rating__input:focus-visible)) {
-		outline: var(--so-burg-focus-ring);
+		outline: 3px solid var(--so-component-focus-ring);
 		outline-offset: 0;
-		box-shadow: inset 0 0 0 1px var(--so-burg-focus-edge);
+		box-shadow: inset 0 0 0 1px var(--so-neutral-400);
 	}
 
 	@media (forced-colors: active) {

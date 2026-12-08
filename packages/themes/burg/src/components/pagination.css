@@ -28,12 +28,12 @@
 
 	:where(.so-pagination-item[data-selected='true'] > .so-button) {
 		--so-burg-button-background: var(--so-burg-button-tone);
-		--so-burg-button-ink: var(--so-burg-surface);
+		--so-burg-button-ink: var(--so-neutral-50);
 	}
 
 	:where(.so-pagination__ellipsis) {
 		inline-size: calc(var(--so-pagination-cell) * 0.6);
-		color: var(--so-burg-muted);
+		color: var(--so-neutral-500);
 	}
 
 	:where(.so-pagination--size-normal)
@@ -51,11 +51,11 @@
 	}
 
 	:where(.so-pagination__picker-heading) {
-		color: var(--so-burg-muted);
+		color: var(--so-neutral-500);
 	}
 
 	:where(.so-pagination__picker-jump) {
-		border-color: var(--so-burg-border);
+		border-color: var(--so-neutral-300);
 	}
 
 	@media (forced-colors: active) {

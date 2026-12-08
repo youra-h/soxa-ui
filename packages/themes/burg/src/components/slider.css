@@ -1,16 +1,16 @@
 :where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
 	:where(.so-slider) {
 		--so-slider-thumb-border: 1px;
-		--so-burg-slider-fill: var(--so-burg-text);
-		--so-burg-slider-rail: var(--so-burg-border);
+		--so-burg-slider-fill: var(--so-component-text);
+		--so-burg-slider-rail: var(--so-neutral-300);
 	}
 
 	:where(.so-slider--variant-positive) {
-		--so-burg-slider-fill: var(--so-burg-positive);
+		--so-burg-slider-fill: var(--so-positive-700);
 	}
 
 	:where(.so-slider--variant-negative) {
-		--so-burg-slider-fill: var(--so-burg-danger);
+		--so-burg-slider-fill: var(--so-negative-700);
 	}
 
 	:where(.so-slider__track)::before,
@@ -29,44 +29,53 @@
 
 	:where(.so-slider__thumb) {
 		border: var(--so-slider-thumb-border) solid var(--so-burg-slider-fill);
-		background-color: var(--so-burg-surface);
+		background-color: var(--so-component-knob);
 	}
 
 	@media (hover: hover) {
 		:where(.so-slider:not([data-disabled='true'])) :where(.so-slider__thumb:hover) {
-			box-shadow: 0 0 0 2px var(--so-burg-row-highlight);
+			box-shadow: 0 0 0 2px
+				color-mix(
+					in oklab,
+					var(--so-neutral-500) var(--so-component-state-hover),
+					transparent
+				);
 		}
 	}
 
 	:where(.so-slider__thumb[data-dragging='true']) {
-		background-color: var(--so-burg-row-highlight);
+		background-color: color-mix(
+			in oklab,
+			var(--so-component-knob),
+			var(--so-neutral-500) var(--so-component-state-active)
+		);
 	}
 
 	:where(.so-slider__thumb:has(> .so-slider__input:focus-visible)) {
-		border-color: var(--so-burg-focus-edge);
-		outline: var(--so-burg-focus-ring);
+		border-color: var(--so-neutral-400);
+		outline: 3px solid var(--so-component-focus-ring);
 		outline-offset: 0;
 	}
 
 	:where(.so-slider__mark)::before {
-		background-color: var(--so-burg-muted);
+		background-color: var(--so-neutral-500);
 	}
 
 	:where(.so-slider__mark[data-in-range='true'])::before {
-		background-color: var(--so-burg-surface);
+		background-color: var(--so-neutral-50);
 	}
 
 	:where(.so-slider__mark-label) {
-		color: var(--so-burg-muted);
+		color: var(--so-neutral-500);
 	}
 
 	:where(.so-slider__mark[data-current='true']) > :where(.so-slider__mark-label) {
-		color: var(--so-burg-text);
+		color: var(--so-component-text);
 		font-weight: 600;
 	}
 
 	:where(.so-slider[data-invalid='true']) > :where(.so-slider__track)::before {
-		outline: 1px solid var(--so-burg-danger);
+		outline: 1px solid var(--so-negative-700);
 		outline-offset: 1px;
 	}
 

@@ -177,7 +177,7 @@ describe('Stepper indicators', () => {
 			expect(getComputedStyle(active).outlineWidth).toBe('3px')
 			expect(getComputedStyle(active).outlineOffset).toBe('0px')
 			expect(getComputedStyle(active).outlineColor).toBe(
-				getComputedStyle(root).getPropertyValue('--so-burg-focus').trim(),
+				getComputedStyle(root).getPropertyValue('--so-component-focus-ring').trim(),
 			)
 		})
 	})
