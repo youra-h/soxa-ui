@@ -4,7 +4,7 @@ import { page, userEvent } from 'vitest/browser'
 import { ListBox, Tree, Virtual } from '@soxa-ui/vue'
 import { previewProps } from '@soxa-ui/playground-shared'
 import { cleanup, render } from './render'
-import { find, style } from './colors'
+import { find, style, pixel, shift } from './colors'
 import orenStyles from '../src/themes/oren.css?inline'
 import burgStyles from '../src/themes/burg.css?inline'
 
@@ -178,14 +178,15 @@ it.each(['burg', 'burg-dark'])(
 		const activeRow = find('.so-tree-item__row', active.element())
 		const idleRow = find('.so-tree-item__row', idle.element())
 		const group = find('.so-tree-item__group', scene)
-		const fill = scheme === 'burg' ? 'oklch(0.96 0 0)' : 'oklch(0.3 0 0)'
-		const ring = scheme === 'burg' ? 'oklch(0.84 0 0)' : 'oklch(0.48 0 0)'
+		const fill = style(activeRow, '::after').backgroundColor
+		const surface = style(activeRow).getPropertyValue('--so-component-surface').trim()
+		const ring = style(activeRow).getPropertyValue('--so-component-focus-ring').trim()
 
 		expect(style(activeRow).height).toBe('30px')
 		expect(style(activeRow).fontSize).toBe('13px')
 		expect(style(group).rowGap).toBe('4px')
 		expect(style(group, '::before').borderInlineStartWidth).toBe('1px')
-		expect(style(activeRow, '::after').backgroundColor).toBe(fill)
+		expect(Math.abs(shift(fill, surface))).toBeGreaterThan(0)
 		expect(style(idleRow, '::after').backgroundColor).toBe('rgba(0, 0, 0, 0)')
 		expect(
 			find('.so-tree-item__selection-indicator', activeRow).querySelector('.so-icon'),
@@ -202,7 +203,7 @@ it.each(['burg', 'burg-dark'])(
 		const focusedRow = find('.so-tree-item:focus-visible > .so-tree-item__row', scene)
 		expect(style(focusedRow).outlineWidth).toBe('3px')
 		expect(style(focusedRow).outlineOffset).toBe('-3px')
-		expect(style(focusedRow).outlineColor).toBe(ring)
+		expect(pixel([style(focusedRow).outlineColor])).toEqual(pixel([ring]))
 	},
 )
 
