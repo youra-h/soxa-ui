@@ -4,8 +4,19 @@ import { useSetupPinInput } from './setup.component'
 import type { PinInputProps } from './base.component'
 
 export function PinInput(props: PinInputProps): ReactElement | null {
-	const { ref, state, forwardProps } = useSetupPinInput(props)
+	return renderPinInput(useSetupPinInput(props))
+}
 
+export type TPinInputBinding = Pick<
+	ReturnType<typeof useSetupPinInput>,
+	'ref' | 'state' | 'forwardProps'
+>
+
+export function renderPinInput({
+	ref,
+	state,
+	forwardProps,
+}: TPinInputBinding): ReactElement | null {
 	if (!state.rendered) return null
 
 	const Tag = state.tag as ElementType

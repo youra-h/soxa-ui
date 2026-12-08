@@ -13,3 +13,12 @@ export type TAssemblyMustStayPrivate = typeof useAdapter
 // @ts-expect-error No public internal entry point is provided.
 import type { useAdapter as internalAdapter } from '@soxa-ui/react/internal'
 export type TInternalMustStayPrivate = typeof internalAdapter
+
+import type * as PinInputAuthoring from '@soxa-ui/react/authoring'
+
+export type TPinInputAuthoringApi = [
+	typeof PinInputAuthoring.useSetupPinInput,
+	typeof PinInputAuthoring.renderPinInput,
+	PinInputAuthoring.PinInputProps,
+	PinInputAuthoring.TPinInputBinding,
+]

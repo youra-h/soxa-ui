@@ -5,7 +5,15 @@ import { setupPinInput } from './setup.component'
 import type { PinInputProps } from './base.component'
 
 export function PinInput(props: PinInputProps): JSX.Element {
-	const binding = setupPinInput(props)
+	return renderPinInput(setupPinInput(props))
+}
+
+export type TPinInputBinding = Pick<
+	ReturnType<typeof setupPinInput>,
+	'ref' | 'state' | 'forwardProps'
+>
+
+export function renderPinInput(binding: TPinInputBinding): JSX.Element {
 	const state = binding.state
 
 	const root = createRootProps(() => ({

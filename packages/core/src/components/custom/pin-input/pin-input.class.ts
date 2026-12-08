@@ -62,6 +62,7 @@ export class TPinInput
 		return value
 	}
 
+	/** Ordered editable cells and literal separators. Editable indexes address value; separator indexes are -1. */
 	get parts(): ReadonlyArray<IPinInputPart> {
 		if (!this.mask)
 			return Array.from({ length: this.length }, (_, index) => ({
@@ -104,6 +105,7 @@ export class TPinInput
 		return /^[A-Za-z0-9]$/.test(value)
 	}
 
+	/** Positional characters; empty strings preserve unfilled cells. Invalid entries become empty and missing cells are padded. */
 	override get value(): TPinInputValue {
 		return this.parts
 			.filter((part) => part.index >= 0)
@@ -117,11 +119,13 @@ export class TPinInput
 		super.value = [...value]
 	}
 
+	/** True when at least one editable cell exists and every cell is filled. */
 	get complete(): boolean {
 		const value = this.value
 		return value.length > 0 && value.every(Boolean)
 	}
 
+	/** Concatenated effective value without separators or empty positions; used for form submission. */
 	get text(): string {
 		return this.value.join('')
 	}
@@ -172,6 +176,7 @@ export class TPinInput
 		this.value = []
 	}
 
+	/** Positive safe integer cell count without a mask. Defaults to 6; invalid lengths throw RangeError. */
 	get length(): number {
 		return this._length
 	}
@@ -189,6 +194,7 @@ export class TPinInput
 		this.events.emit('change:length', { oldValue, newValue: value })
 	}
 
+	/** Allowed ASCII characters without a mask: numeric (0-9), alphabetic (A-Z/a-z), or alphanumeric. Defaults to numeric. */
 	get characters(): TPinInputCharacters {
 		return this._characters
 	}
@@ -205,6 +211,7 @@ export class TPinInput
 		this.events.emit('change:characters', { oldValue, newValue: value })
 	}
 
+	/** Positional format: 9 accepts a digit, A a letter, * either; backslash escapes the next character. Overrides length and characters; literals are not submitted. */
 	get mask(): string {
 		return this._mask
 	}
@@ -221,6 +228,7 @@ export class TPinInput
 		this.events.emit('change:mask', { oldValue, newValue: value })
 	}
 
+	/** Uses native password inputs to conceal characters. Defaults to false; the model and submitted value stay unchanged. */
 	get masked(): boolean {
 		return this._masked
 	}
@@ -234,6 +242,7 @@ export class TPinInput
 		this.events.emit('change:masked', { oldValue, newValue: value })
 	}
 
+	/** Requests autocomplete="one-time-code" on the cells. Defaults to false (autocomplete="off"); this does not fetch or verify a code. */
 	get otp(): boolean {
 		return this._otp
 	}
@@ -247,6 +256,7 @@ export class TPinInput
 		this.events.emit('change:otp', { oldValue, newValue: value })
 	}
 
+	/** Placeholder shown in each empty cell. Defaults to an empty string. */
 	get placeholder(): string {
 		return this._placeholder
 	}
@@ -260,6 +270,7 @@ export class TPinInput
 		this.events.emit('change:placeholder', { oldValue, newValue: value })
 	}
 
+	/** ID of an external form owning the cells and hidden submitted input. Defaults to the nearest ancestor form. */
 	get form(): string {
 		return this._form
 	}

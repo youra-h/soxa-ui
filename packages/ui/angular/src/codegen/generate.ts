@@ -384,6 +384,7 @@ async function generate(): Promise<void> {
 		['ratingTemplate', 'rating/rating.component.html'],
 		['sliderTemplate', 'slider/slider.component.html'],
 		['numberInputTemplate', 'number-input/number-input.component.html'],
+		['pinInputTemplate', 'pin-input/pin-input.component.html'],
 		['dateInputTemplate', 'date-input/date-input.component.html'],
 		['labelTemplate', 'label/label.component.html'],
 		['fieldTemplate', 'field/field.component.html'],

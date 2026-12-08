@@ -30273,9 +30273,9 @@
           "name": "variant",
           "canonicalName": "variant",
           "type": "undefined",
-          "declaredType": "TComponentVariant",
+          "declaredType": "TPinInputVariant",
           "required": false,
-          "description": "Вариант темы. Не задан — модификатора нет, компонент выглядит вариантом темы по умолчанию",
+          "description": "Color variant supplied by the active theme.",
           "hasDefault": true,
           "default": "undefined"
         },
@@ -30301,8 +30301,9 @@
           "name": "value",
           "canonicalName": "value",
           "type": "import(\"@soxa-ui/core\").TPinInputValue | undefined",
-          "declaredType": "TValue",
+          "declaredType": "TPinInputValue",
           "required": false,
+          "description": "Positional characters; empty strings preserve unfilled cells. Invalid entries become empty and missing cells are padded.",
           "hasDefault": true,
           "default": "[]"
         },
@@ -30339,6 +30340,7 @@
           "type": "number | undefined",
           "declaredType": "number",
           "required": false,
+          "description": "Positive safe integer cell count without a mask. Defaults to 6; invalid lengths throw RangeError.",
           "hasDefault": true,
           "default": "6"
         },
@@ -30349,6 +30351,7 @@
           "declaredType": "TPinInputCharacters",
           "values": ["numeric", "alphabetic", "alphanumeric"],
           "required": false,
+          "description": "Allowed ASCII characters without a mask: numeric (0-9), alphabetic (A-Z/a-z), or alphanumeric. Defaults to numeric.",
           "hasDefault": true,
           "default": "\"numeric\""
         },
@@ -30358,6 +30361,7 @@
           "type": "string | undefined",
           "declaredType": "string",
           "required": false,
+          "description": "Positional format: 9 accepts a digit, A a letter, * either; backslash escapes the next character. Overrides length and characters; literals are not submitted.",
           "hasDefault": true,
           "default": "\"\""
         },
@@ -30367,6 +30371,7 @@
           "type": "boolean | undefined",
           "declaredType": "boolean",
           "required": false,
+          "description": "Uses native password inputs to conceal characters. Defaults to false; the model and submitted value stay unchanged.",
           "hasDefault": true,
           "default": "false"
         },
@@ -30376,6 +30381,7 @@
           "type": "boolean | undefined",
           "declaredType": "boolean",
           "required": false,
+          "description": "Requests autocomplete=\"one-time-code\" on the cells. Defaults to false (autocomplete=\"off\"); this does not fetch or verify a code.",
           "hasDefault": true,
           "default": "false"
         },
@@ -30385,6 +30391,7 @@
           "type": "string | undefined",
           "declaredType": "string",
           "required": false,
+          "description": "Placeholder shown in each empty cell. Defaults to an empty string.",
           "hasDefault": true,
           "default": "\"\""
         },
@@ -30394,6 +30401,7 @@
           "type": "string | undefined",
           "declaredType": "string",
           "required": false,
+          "description": "ID of an external form owning the cells and hidden submitted input. Defaults to the nearest ancestor form.",
           "hasDefault": true,
           "default": "\"\""
         },
@@ -30485,7 +30493,7 @@
         },
         {
           "name": "change:variant",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TComponentVariant | undefined>) => void",
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TPinInputVariant | undefined>) => void",
           "description": "change:variant"
         },
         {
@@ -30514,34 +30522,45 @@
           "name": "change:required",
           "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<boolean>) => void"
         },
-        { "name": "complete", "type": "(value: import(\"@soxa-ui/core\").TPinInputValue) => void" },
+        {
+          "name": "complete",
+          "type": "(value: import(\"@soxa-ui/core\").TPinInputValue) => void",
+          "description": "Effective positional value after a changed user edit fills every cell. Not emitted by assigning value."
+        },
         {
           "name": "change:length",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<number>) => void"
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<number>) => void",
+          "description": "Emitted after length changes, with oldValue and newValue."
         },
         {
           "name": "change:characters",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TPinInputCharacters>) => void"
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<import(\"@soxa-ui/core\").TPinInputCharacters>) => void",
+          "description": "Emitted after characters changes, with oldValue and newValue."
         },
         {
           "name": "change:mask",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<string>) => void"
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<string>) => void",
+          "description": "Emitted after mask changes, with oldValue and newValue."
         },
         {
           "name": "change:masked",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<boolean>) => void"
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<boolean>) => void",
+          "description": "Emitted after masked changes, with oldValue and newValue."
         },
         {
           "name": "change:otp",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<boolean>) => void"
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<boolean>) => void",
+          "description": "Emitted after otp changes, with oldValue and newValue."
         },
         {
           "name": "change:placeholder",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<string>) => void"
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<string>) => void",
+          "description": "Emitted after placeholder changes, with oldValue and newValue."
         },
         {
           "name": "change:form",
-          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<string>) => void"
+          "type": "(payload: import(\"@soxa-ui/core\").TValuePayload<string>) => void",
+          "description": "Emitted after form changes, with oldValue and newValue."
         },
         { "name": "element:ready", "type": "(element: Element) => void" },
         { "name": "element:removed", "type": "() => void" },

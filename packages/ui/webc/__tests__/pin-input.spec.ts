@@ -1,12 +1,30 @@
 import { describe, it, expect } from 'vitest'
 import { TPinInput } from '@soxa-ui/core'
 import { TPinInputElement } from '@soxa-ui/webc'
+import { PinInputDescriptor } from '@soxa-ui/setup'
+import {
+	ElementBase,
+	defineElement,
+	setupPinInput,
+	pinInputTemplate,
+} from '@soxa-ui/webc/authoring'
 
-describe('PinInput', () => {
+const AuthoredPinInput = ElementBase(HTMLDivElement, {
+	descriptor: PinInputDescriptor,
+	template: pinInputTemplate,
+	root: { strategy: 'host', sets: ['attrs', 'aria', 'dataset'] },
+	setup: setupPinInput,
+})
+defineElement('own-pin-input', AuthoredPinInput, 'div')
+
+describe.each([
+	['ready', TPinInputElement],
+	['authoring', AuthoredPinInput],
+] as const)('PinInput %s', (_name, Component) => {
 	it('retains the focused cell across updates and submits one value', async () => {
 		const ctrl = new TPinInput({ length: 4, name: 'code' })
 		const form = document.createElement('form')
-		const root = new TPinInputElement()
+		const root = new Component()
 		root.ctrl = ctrl
 		form.append(root)
 		document.body.append(form)

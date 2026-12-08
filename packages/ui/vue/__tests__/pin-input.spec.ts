@@ -3,14 +3,20 @@ import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { TPinInput } from '@soxa-ui/core'
 import { PinInput } from '@soxa-ui/vue'
+import { PinInputTemplate, useSetupPinInput } from '../src/authoring'
+
+const AuthoredPinInput = { ...PinInputTemplate, setup: useSetupPinInput }
 
 const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
-describe('PinInput', () => {
+describe.each([
+	['ready', PinInput],
+	['authoring', AuthoredPinInput],
+] as const)('PinInput %s', (_name, Component) => {
 	it('renders positions, native constraints and a single form value', async () => {
 		const ctrl = new TPinInput({ length: 4, name: 'code', required: true })
 		const form = document.createElement('form')
 		document.body.append(form)
-		const wrapper = mount(PinInput, { props: { ctrl }, attachTo: form })
+		const wrapper = mount(Component, { props: { ctrl }, attachTo: form })
 
 		try {
 			await frame()
@@ -44,7 +50,7 @@ describe('PinInput', () => {
 
 	it('renders masks, switches password and OTP attributes, and updates from ctrl', async () => {
 		const ctrl = new TPinInput({ mask: 'AA-99', masked: true, otp: true })
-		const wrapper = mount(PinInput, { props: { ctrl } })
+		const wrapper = mount(Component, { props: { ctrl } })
 
 		try {
 			expect(wrapper.findAll('.so-pin-input__cell')).toHaveLength(4)
@@ -75,7 +81,7 @@ describe('PinInput', () => {
 		const secondForm = document.createElement('form')
 		secondForm.id = 'pin-form-second'
 		document.body.append(firstForm, secondForm)
-		const wrapper = mount(PinInput, {
+		const wrapper = mount(Component, {
 			props: { length: 2, value: ['0', '1'], form: firstForm.id },
 			attachTo: document.body,
 		})
@@ -119,7 +125,7 @@ describe('PinInput', () => {
 
 	it('handles paste, composition, navigation and readonly edits through the shared plugin', async () => {
 		const ctrl = new TPinInput({ length: 4 })
-		const wrapper = mount(PinInput, { props: { ctrl }, attachTo: document.body })
+		const wrapper = mount(Component, { props: { ctrl }, attachTo: document.body })
 
 		try {
 			await frame()

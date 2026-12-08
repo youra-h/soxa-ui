@@ -27,3 +27,8 @@ Open the PinInput Playground page in the chosen adapter and theme. Check typing,
 paste, readonly navigation, Field errors and form submission. Run the compatibility
 check after building; the only changes to existing theme declarations are the two
 new catalog entries.
+
+PinInput also exports its setup and presentation layers through every adapter's
+`/authoring` entry. Oren and Burg add `IPinInputVariants` to their core module
+augmentations; existing component registries and variants are unchanged.
+See [PinInput API and authoring examples](../components/pin-input.md).

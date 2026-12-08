@@ -1,3 +1,4 @@
+import { AuthoredPinInput } from '../authoring-pin-input'
 import { Component, signal } from '@angular/core'
 import { FormsModule, ReactiveFormsModule, FormControl } from '@angular/forms'
 import {
@@ -12,6 +13,7 @@ import {
 @Component({
 	selector: 'app-root',
 	imports: [
+		AuthoredPinInput,
 		FormsModule,
 		ReactiveFormsModule,
 		TButtonComponent,
@@ -23,6 +25,7 @@ import {
 	],
 	template: `
 		<main>
+			<div authored-pin-input [length]="4" aria_label="Verification code"></div>
 			<button so-button text="Open dialog" variant="accent" (click)="open.set(true)"></button>
 			<div so-dialog [visible]="open()" (soChangeVisible)="open.set($event.newValue)">
 				<span slot="title">Settings</span>

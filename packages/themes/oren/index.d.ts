@@ -42,6 +42,7 @@ declare module '@soxa-ui/core' {
 	interface IDatePickerVariants extends Record<(typeof variants)['date-picker'][number], true> {}
 	interface IFieldVariants extends Record<(typeof variants)['field'][number], true> {}
 	interface IFileUploadVariants extends Record<(typeof variants)['file-upload'][number], true> {}
+	interface IPinInputVariants extends Record<(typeof variants)['pin-input'][number], true> {}
 	interface IInputVariants extends Record<(typeof variants)['input'][number], true> {}
 	interface ILabelVariants extends Record<(typeof variants)['label'][number], true> {}
 	interface IListBoxVariants extends Record<(typeof variants)['list-box'][number], true> {}

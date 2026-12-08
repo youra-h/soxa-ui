@@ -6,7 +6,7 @@ Authors reusing Button, Input, Textarea, CheckBox, Switch, ToggleButton, Badge,
 Icon, Tabs, ListBox, Menu, Tags, RadioGroup, Select, Table, Frame, Popover,
 Tooltip, Dialog, Drawer, Accordion, Breadcrumbs, Calendar, Pagination, ToggleGroup,
 Stepper, Toasts, Tree, AlertDialog, DatePicker, Guide,
-Field, Label, DateInput, NumberInput, Slider, Rating, FileUpload, ProgressLinear,
+Field, Label, DateInput, NumberInput, PinInput, Slider, Rating, FileUpload, ProgressLinear,
 ProgressSpinner, Skeleton, Separator,
 Alert, Avatar, AvatarGroup, CodeBlock,
 Scroller, Sidebar, SidebarItem, Splitter, SplitterPanel, SplitterHandle and Virtual

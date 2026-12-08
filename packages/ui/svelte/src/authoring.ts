@@ -403,3 +403,7 @@ export { default as SplitterHandleTemplate } from './components/splitter/handle/
 export type { VirtualProps } from './components/virtual/base.component'
 export { setupVirtual, type TVirtualBinding } from './components/virtual/setup.component'
 export { default as VirtualTemplate } from './components/virtual/VirtualTemplate.svelte'
+
+export type { PinInputProps } from './components/pin-input/base.component'
+export { setupPinInput, type TPinInputBinding } from './components/pin-input/setup.component'
+export { default as PinInputTemplate } from './components/pin-input/PinInputTemplate.svelte'

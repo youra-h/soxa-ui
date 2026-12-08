@@ -2,12 +2,16 @@ import { describe, it, expect } from 'vitest'
 import { flushSync } from 'svelte'
 import { TPinInput } from '@soxa-ui/core'
 import { PinInput } from '@soxa-ui/svelte'
+import AuthoredPinInput from './AuthoringPinInput.test.svelte'
 import { mount, nextFrame } from './mount'
 
-describe('PinInput', () => {
+describe.each([
+	['ready', PinInput],
+	['authoring', AuthoredPinInput],
+] as const)('PinInput %s', (_name, Component) => {
 	it('distributes input, retains empty positions, and follows external state', async () => {
 		const ctrl = new TPinInput({ length: 4, name: 'code' })
-		const root = mount(PinInput, { ctrl }).root()
+		const root = mount(Component, { ctrl }).root()
 		await nextFrame()
 		const cells = root.querySelectorAll<HTMLInputElement>('.so-pin-input__cell')
 		expect(cells).toHaveLength(4)
