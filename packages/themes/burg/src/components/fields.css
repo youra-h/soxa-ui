@@ -1,44 +1,44 @@
 :where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
 	:where(.so-pin-input) {
 		--so-burg-field-tone: initial;
-		--so-burg-field-border: var(--so-burg-field-tone, var(--so-burg-border));
+		--so-burg-field-border: var(--so-burg-field-tone, var(--so-neutral-300));
 	}
 
 	:where(.so-pin-input--variant-negative) {
-		--so-burg-field-tone: var(--so-burg-danger);
+		--so-burg-field-tone: var(--so-negative-700);
 	}
 
 	:where(.so-pin-input--variant-positive) {
-		--so-burg-field-tone: var(--so-burg-positive);
+		--so-burg-field-tone: var(--so-positive-700);
 	}
 
 	:where(.so-pin-input__cell) {
 		border: 1px solid var(--so-burg-field-border);
 		border-radius: var(--so-input-radius, var(--so-radius));
-		background-color: var(--so-burg-surface);
-		color: var(--so-burg-text);
+		background-color: var(--so-component-surface);
+		color: var(--so-component-text);
 		font-variant-numeric: tabular-nums;
 
 		&::placeholder {
-			color: var(--so-burg-muted);
+			color: var(--so-neutral-500);
 			opacity: 1;
 		}
 
 		&:focus {
-			border-color: var(--so-burg-field-tone, var(--so-burg-focus-edge));
-			outline: var(--so-burg-focus-ring);
+			border-color: var(--so-burg-field-tone, var(--so-neutral-400));
+			outline: 3px solid var(--so-component-focus-ring);
 			outline-offset: 0;
 		}
 	}
 
 	@media (hover: hover) {
 		:where(.so-pin-input__cell:hover:not(:disabled, [readonly])) {
-			border-color: var(--so-burg-field-tone, var(--so-burg-focus-edge));
+			border-color: var(--so-burg-field-tone, var(--so-neutral-400));
 		}
 	}
 
 	:where(.so-pin-input[data-invalid='true']) {
-		--so-burg-field-tone: var(--so-burg-danger);
+		--so-burg-field-tone: var(--so-negative-700);
 	}
 
 	@media (forced-colors: active) {
