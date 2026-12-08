@@ -1,6 +1,6 @@
 :where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
 	:where(.so-accordion-item) {
-		border-block-end: 1px solid var(--so-burg-border);
+		border-block-end: 1px solid var(--so-neutral-300);
 	}
 
 	:where(.so-accordion-item):has(
@@ -20,7 +20,11 @@
 
 	:where(.so-accordion-item[data-selected='true'])
 		> :where(.so-accordion-item__header:not(.so-button--view-filled)) {
-		--so-burg-button-background: var(--so-burg-row-highlight);
+		--so-burg-button-background: color-mix(
+			in oklab,
+			var(--so-neutral-500) var(--so-component-state-hover),
+			transparent
+		);
 	}
 
 	:where(.so-accordion-item__header):where(

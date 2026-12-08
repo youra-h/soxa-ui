@@ -34,7 +34,7 @@ const themes = ['burg', 'burg-dark']
 
 function themeColor(root: HTMLElement, token: string): string {
 	const probe = document.createElement('span')
-	probe.style.color = 'var(--so-burg-' + token + ')'
+	probe.style.color = 'var(--so-' + token + ')'
 	root.append(probe)
 	const color = style(probe).color
 	probe.remove()
@@ -65,8 +65,8 @@ it.each(themes)(
 		const themeColors = (divider: string, mark: string) =>
 			[divider, mark].map((token) => pixel([themeColor(root, token)]))
 		const idle = themeColors('neutral-300', 'neutral-400')
-		const hover = themeColors('focus-edge', 'muted')
-		const active = themeColors('text', 'muted')
+		const hover = themeColors('neutral-400', 'neutral-500')
+		const active = themeColors('component-text', 'neutral-500')
 
 		await userEvent.hover(panel)
 		grip.style.color = 'red'
@@ -183,7 +183,9 @@ it.each(themes)('colors all Button views in %s', (theme) => {
 			),
 	})
 	const root = find('[data-so-theme]', scene)
-	const tones = ['text', 'danger', 'positive'].map((token) => themeColor(root, token))
+	const tones = ['component-text', 'negative-700', 'positive-700'].map((token) =>
+		themeColor(root, token),
+	)
 	for (const [index, variant] of variants.entries()) {
 		const row = find('[data-case="' + variant + '"]', root)
 		const filled = find('.so-button--view-filled', row)
@@ -193,7 +195,7 @@ it.each(themes)('colors all Button views in %s', (theme) => {
 		expect(style(filled, '::after').backgroundColor).toBe(tones[index])
 		expect(style(outlined).color).toBe(tones[index])
 		expect(style(outlined, '::after').borderTopColor).toBe(
-			index === 0 ? themeColor(root, 'border') : tones[index],
+			index === 0 ? themeColor(root, 'neutral-300') : tones[index],
 		)
 		expect(style(plain).color).toBe(tones[index])
 	}
@@ -274,7 +276,9 @@ it.each(themes)('updates the painted field borders in %s', async (theme) => {
 		'.so-date-picker--mode-range',
 		'.so-select__field',
 	].map((selector) => find(selector, root))
-	const tones = ['border', 'danger', 'positive'].map((token) => themeColor(root, token))
+	const tones = ['neutral-300', 'negative-700', 'positive-700'].map((token) =>
+		themeColor(root, token),
+	)
 
 	for (const [index, value] of variants.entries()) {
 		variant.value = value
@@ -330,9 +334,9 @@ it.each(themes)('paints button groups and input controls in %s', async (theme) =
 	] as const
 
 	for (const [value, token] of [
-		['normal', 'text'],
-		['negative', 'danger'],
-		['positive', 'positive'],
+		['normal', 'component-text'],
+		['negative', 'negative-700'],
+		['positive', 'positive-700'],
 	] as const) {
 		variant.value = value
 		await nextTick()
@@ -340,7 +344,9 @@ it.each(themes)('paints button groups and input controls in %s', async (theme) =
 			const element = find(selector, root)
 			const color = themeColor(
 				root,
-				token === 'text' && selector === '.so-file-upload__dropzone' ? 'border' : token,
+				token === 'component-text' && selector === '.so-file-upload__dropzone'
+					? 'neutral-300'
+					: token,
 			)
 			expect(style(element)[property], selector).toBe(color)
 		}
@@ -352,11 +358,11 @@ it.each(themes)('keeps the full Alert and Toasts palettes in %s', async (theme) 
 	onTestFinished(() => document.documentElement.removeAttribute('data-so-theme'))
 
 	const messages = [
-		['normal', undefined, 'muted'],
-		['accent', 'info', 'progress-accent'],
-		['positive', 'success', 'positive'],
-		['caution', 'warning', 'caution'],
-		['negative', 'error', 'danger'],
+		['normal', undefined, 'neutral-500'],
+		['accent', 'info', 'accent-700'],
+		['positive', 'success', 'positive-700'],
+		['caution', 'warning', 'caution-700'],
+		['negative', 'error', 'negative-700'],
 	] as const
 	const engine = createEngineToasts()
 	const scene = render({
@@ -385,4 +391,52 @@ it.each(themes)('keeps the full Alert and Toasts palettes in %s', async (theme) 
 		expect(style(alert).borderInlineStartColor).toBe(tone)
 		expect(style(toast).backgroundColor).toBe(tone)
 	}
+})
+
+it.each(themes)('keeps shared semantic overrides independent in %s', (theme) => {
+	const scene = render({
+		render: () =>
+			h('div', { 'data-so-theme': theme }, [
+				h(Input, { value: 'Shared tokens' }),
+				h(Button, { text: 'Negative', variant: 'negative', view: 'filled' }),
+				h(Switch, { value: true }),
+				h(Slider, { value: 50 }),
+			]),
+	})
+	const root = find('[data-so-theme]', scene)
+	root.style.setProperty('--so-component-surface', '#f0e2d5')
+	root.style.setProperty('--so-component-knob', '#7d56ab')
+	root.style.setProperty('--so-component-text', '#18325b')
+	root.style.setProperty('--so-component-focus-ring', '#be3b61')
+	root.style.setProperty('--so-negative-700', '#b12569')
+	const field = find('.so-input', root)
+	const button = find('.so-button--variant-negative', root)
+
+	expect(style(field).backgroundColor).toBe(themeColor(root, 'component-surface'))
+	expect(style(field).color).toBe(themeColor(root, 'component-text'))
+	for (const selector of ['.so-switch__track--thumb', '.so-slider__thumb']) {
+		expect(style(find(selector, root)).backgroundColor, selector).toBe(
+			themeColor(root, 'component-knob'),
+		)
+	}
+	expect(style(button, '::after').backgroundColor).toBe(themeColor(root, 'negative-700'))
+	expect(style(button).color).toBe(themeColor(root, 'neutral-50'))
+	find('input', field).focus()
+	expect(style(field).outlineColor).toBe(themeColor(root, 'component-focus-ring'))
+	expect(style(field).outlineWidth).toBe('3px')
+
+	for (const token of [
+		'component-surface',
+		'component-knob',
+		'component-text',
+		'component-focus-ring',
+		'negative-700',
+	]) {
+		root.style.removeProperty('--so-' + token)
+	}
+	root.dataset.soTheme = theme === 'burg' ? 'burg-dark' : 'burg'
+	expect(style(field).backgroundColor).toBe(themeColor(root, 'component-surface'))
+	expect(style(field).color).toBe(themeColor(root, 'component-text'))
+	expect(style(field).outlineColor).toBe(themeColor(root, 'component-focus-ring'))
+	expect(style(button, '::after').backgroundColor).toBe(themeColor(root, 'negative-700'))
 })

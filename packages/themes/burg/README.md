@@ -35,6 +35,44 @@ For example, `variants.tabs` is `['normal']` after
 `import { variants } from '@soxa-ui/theme-burg/variants'`. This optional tooling entry
 is separate from `./setup` and does not increase ordinary application bundles.
 
+### Color tokens
+
+Burg and Oren expose the same five color families: `accent`, `positive`,
+`negative`, `caution`, and `neutral`. Each has steps `50`, `100`, `200`,
+`300`, `400`, `500`, `600`, `700`, `800`, `900`, and `950` in both schemes.
+Use `--so-<family>-<step>` inside the theme boundary. Burg retains its own
+palette and component treatments; the shared names do not make its colors
+identical to Oren. Its existing chromatic tones correspond to step 700.
+
+Shared semantic roles are `--so-component-text`, `--so-component-surface`,
+`--so-component-knob`, `--so-component-focus-ring`, and `--so-component-veil`.
+The focus token is a color, not an entire outline. `--so-place-surface`
+continues to describe the local backing surface, including teleported panels.
+State overlays use the shared percentage tokens `--so-component-state-hover`,
+`--so-component-state-active`, `--so-component-state-active-hover`, and
+`--so-component-fill`.
+
+The former Burg palette aliases have been removed:
+
+| Previous token                                                | Replacement                                                                                                |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `--so-burg-surface`                                           | `--so-component-surface` for surfaces; `--so-component-knob` for thumbs; `--so-neutral-50` for inverse ink |
+| `--so-burg-text`                                              | `--so-component-text`                                                                                      |
+| `--so-burg-muted`                                             | `--so-neutral-500`                                                                                         |
+| `--so-burg-border`, `--so-burg-neutral-300`                   | `--so-neutral-300`                                                                                         |
+| `--so-burg-neutral-400`, `--so-burg-focus-edge`               | `--so-neutral-400` for edges; `--so-component-focus-ring` for focus outlines                               |
+| `--so-burg-focus`, `--so-burg-focus-ring`                     | `--so-component-focus-ring`; write the outline width and style at its use site                             |
+| `--so-burg-progress-accent`                                   | `--so-accent-700`                                                                                          |
+| `--so-burg-positive`, `--so-burg-danger`, `--so-burg-caution` | `--so-positive-700`, `--so-negative-700`, `--so-caution-700`                                               |
+| `--so-burg-row-highlight`                                     | A transparent mix of `--so-neutral-500` at `--so-component-state-hover`                                    |
+| `--so-burg-subtle-surface`                                    | Mix `--so-component-surface` with `--so-neutral-500` at `--so-component-fill`                              |
+| `--so-burg-backdrop-fill`                                     | Mix `--so-component-veil` with transparency                                                                |
+| `--so-burg-overlay-shadow`                                    | Set `box-shadow` in the consuming style                                                                    |
+
+Remove any compatibility layer that redefines the shared tokens through the
+old Burg names. Component-specific variables such as `--so-burg-button-ink`
+remain distinct from the palette and continue to control their component.
+
 ### Press effect
 
 Set `--so-press-effect` on a control, container, or theme boundary.

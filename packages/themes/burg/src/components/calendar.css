@@ -1,21 +1,21 @@
 :where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
 	:where(.so-calendar) {
-		--so-burg-calendar-tone: var(--so-burg-text);
+		--so-burg-calendar-tone: var(--so-component-text);
 		--so-burg-calendar-radius: var(--so-calendar-radius, calc(var(--so-radius) * 0.75));
 		--so-burg-calendar-band: color-mix(
 			in oklab,
 			var(--so-place-surface),
 			var(--so-burg-calendar-tone) 12%
 		);
-		color: var(--so-burg-text);
+		color: var(--so-component-text);
 	}
 
 	:where(.so-calendar--variant-positive) {
-		--so-burg-calendar-tone: var(--so-burg-positive);
+		--so-burg-calendar-tone: var(--so-positive-700);
 	}
 
 	:where(.so-calendar--variant-negative) {
-		--so-burg-calendar-tone: var(--so-burg-danger);
+		--so-burg-calendar-tone: var(--so-negative-700);
 	}
 
 	:where(
@@ -43,7 +43,7 @@
 	}
 
 	:where(.so-calendar__weekday) {
-		color: var(--so-burg-muted);
+		color: var(--so-neutral-500);
 		font-weight: 500;
 	}
 
@@ -62,22 +62,26 @@
 	}
 
 	:where(.so-calendar-item[data-today='true']) > :where(.so-calendar-item__day) {
-		border-color: var(--so-burg-focus-edge);
+		border-color: var(--so-neutral-400);
 	}
 
 	:where(.so-calendar-item[data-unavailable='true']) {
-		color: var(--so-burg-muted);
+		color: var(--so-neutral-500);
 		text-decoration: line-through;
 	}
 
 	:where(.so-calendar-item[data-out-of-bounds='true']) {
-		color: var(--so-burg-muted);
+		color: var(--so-neutral-500);
 	}
 
 	@media (hover: hover) {
 		:where(.so-calendar-item:not([data-disabled='true'], [data-unavailable='true']):hover)
 			> :where(.so-calendar-item__day) {
-			background-color: var(--so-burg-row-highlight);
+			background-color: color-mix(
+				in oklab,
+				var(--so-neutral-500) var(--so-component-state-hover),
+				transparent
+			);
 		}
 	}
 
@@ -89,12 +93,12 @@
 		)
 		> :where(.so-calendar-item__day) {
 		background-color: var(--so-burg-calendar-tone);
-		color: var(--so-burg-surface);
+		color: var(--so-neutral-50);
 	}
 
 	:where(.so-calendar-item:focus-visible) > :where(.so-calendar-item__day) {
-		border-color: var(--so-burg-focus-edge);
-		outline: var(--so-burg-focus-ring);
+		border-color: var(--so-neutral-400);
+		outline: 3px solid var(--so-component-focus-ring);
 		outline-offset: 0;
 		z-index: 1;
 	}
@@ -132,7 +136,7 @@
 	}
 
 	:where(.so-calendar-item[data-preview='true']) {
-		--so-burg-calendar-preview-edge: 1px dashed var(--so-burg-focus-edge);
+		--so-burg-calendar-preview-edge: 1px dashed var(--so-neutral-400);
 
 		&::before {
 			border-block: var(--so-burg-calendar-preview-edge);
@@ -166,18 +170,21 @@
 	}
 
 	:where(.so-calendar__month > .so-calendar__heading .so-popover__panel[data-contained='true']) {
-		background-color: var(--so-burg-backdrop-fill);
+		background-color: light-dark(
+			color-mix(in srgb, var(--so-component-veil) 32%, transparent),
+			color-mix(in srgb, var(--so-component-veil) 48%, transparent)
+		);
 		border-radius: var(--so-burg-calendar-radius);
 		outline: none;
 		box-shadow: none;
 	}
 
 	:where(.so-calendar__picker) {
-		--so-panel-surface: var(--so-burg-surface);
+		--so-panel-surface: var(--so-component-surface);
 		background-color: var(--so-panel-surface);
 		border-radius: var(--so-burg-calendar-radius);
-		outline: 1px solid var(--so-burg-border);
-		box-shadow: var(--so-burg-overlay-shadow);
+		outline: 1px solid var(--so-neutral-300);
+		box-shadow: 0 8px 24px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 32%));
 	}
 
 	:where(.so-calendar__picker > .so-calendar__picker-list) {

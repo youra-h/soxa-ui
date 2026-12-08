@@ -4,10 +4,10 @@
 	:is([data-so-theme='burg'], [data-so-theme='burg-dark']) *
 ) {
 	:where(.so-splitter__thumb) {
-		--so-burg-splitter-line: var(--so-burg-border);
+		--so-burg-splitter-line: var(--so-neutral-300);
 		--so-burg-splitter-rule: 1px;
-		--so-splitter-grip-color: var(--so-burg-neutral-400);
-		color: var(--so-burg-muted);
+		--so-splitter-grip-color: var(--so-neutral-400);
+		color: var(--so-neutral-500);
 
 		&::before {
 			content: '';
@@ -94,8 +94,8 @@
 
 	@media (hover: hover) {
 		:where(.so-splitter__thumb:hover:not([data-disabled], [data-dragging], :focus-visible)) {
-			--so-burg-splitter-line: var(--so-burg-focus-edge);
-			--so-splitter-grip-color: var(--so-burg-muted);
+			--so-burg-splitter-line: var(--so-neutral-400);
+			--so-splitter-grip-color: var(--so-neutral-500);
 
 			/* Delay hover entry. Leaving, focusing or dragging cancels the pending highlight. */
 			&::before {
@@ -111,13 +111,13 @@
 	}
 
 	:where(.so-splitter__thumb:not([data-disabled]):is([data-dragging], :focus-visible)) {
-		--so-burg-splitter-line: var(--so-burg-text);
+		--so-burg-splitter-line: var(--so-component-text);
 		--so-burg-splitter-rule: 2px;
-		--so-splitter-grip-color: var(--so-burg-muted);
+		--so-splitter-grip-color: var(--so-neutral-500);
 	}
 
 	:where(.so-splitter__thumb:focus-visible) {
-		outline: var(--so-burg-focus-ring);
+		outline: 3px solid var(--so-component-focus-ring);
 		outline-offset: 0;
 	}
 

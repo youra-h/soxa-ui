@@ -27,17 +27,25 @@
 		.so-date-input__literal,
 		.so-date-picker__dash
 	) {
-		color: var(--so-burg-muted);
+		color: var(--so-neutral-500);
 	}
 
 	:where(.so-date-input__segment:focus) {
-		background-color: var(--so-burg-row-highlight);
-		color: var(--so-burg-text);
+		background-color: color-mix(
+			in oklab,
+			var(--so-neutral-500) var(--so-component-state-hover),
+			transparent
+		);
+		color: var(--so-component-text);
 	}
 
 	:where(.so-date-input__segment, .so-date-input__literal)::selection {
-		background-color: var(--so-burg-row-highlight);
-		color: var(--so-burg-text);
+		background-color: color-mix(
+			in oklab,
+			var(--so-neutral-500) var(--so-component-state-hover),
+			transparent
+		);
+		color: var(--so-component-text);
 	}
 
 	:where(
@@ -47,7 +55,7 @@
 		.so-date-picker__cancel
 	) {
 		--so-burg-button-fill: transparent;
-		--so-burg-button-ink: var(--so-burg-muted);
+		--so-burg-button-ink: var(--so-neutral-500);
 	}
 
 	&:where(.so-date-picker__panel),

@@ -1,9 +1,13 @@
 :where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
 	:where(.so-toggle-group) {
 		padding: var(--so-toggle-group-bleed);
-		border: 1px solid var(--so-burg-border);
+		border: 1px solid var(--so-neutral-300);
 		border-radius: var(--so-toggle-group-radius, var(--so-radius));
-		background-color: var(--so-burg-subtle-surface);
+		background-color: color-mix(
+			in oklab,
+			var(--so-component-surface),
+			var(--so-neutral-500) var(--so-component-fill)
+		);
 	}
 
 	:where(.so-toggle-group-item) {
@@ -19,19 +23,23 @@
 	}
 
 	:where(.so-toggle-button:not(.so-button--view-filled, .so-button--view-plain)) {
-		--so-burg-button-border: var(--so-burg-button-variant, var(--so-burg-border));
+		--so-burg-button-border: var(--so-burg-button-variant, var(--so-neutral-300));
 	}
 
 	:where(.so-toggle-button:not(.so-button--view-filled)[data-selected='true']) {
-		--so-burg-button-fill: var(--so-burg-row-highlight);
+		--so-burg-button-fill: color-mix(
+			in oklab,
+			var(--so-neutral-500) var(--so-component-state-hover),
+			transparent
+		);
 		--so-burg-button-background: var(--so-burg-button-fill);
-		--so-burg-button-border: var(--so-burg-focus-edge);
+		--so-burg-button-border: var(--so-neutral-400);
 	}
 
 	:where(.so-toggle-group-item:not(.so-button--view-filled)[data-selected='true']) {
-		--so-burg-button-fill: var(--so-burg-surface);
+		--so-burg-button-fill: var(--so-component-surface);
 		--so-burg-button-background: var(--so-burg-button-fill);
-		--so-burg-button-border: var(--so-burg-focus-edge);
+		--so-burg-button-border: var(--so-neutral-400);
 	}
 
 	@media (forced-colors: active) {

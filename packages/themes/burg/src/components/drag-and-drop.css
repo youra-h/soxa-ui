@@ -1,10 +1,14 @@
 :where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
 	:where(.so-drag-and-drop__item) {
 		border-radius: var(--so-drag-and-drop-radius, calc(var(--so-radius) * 0.75));
-		outline: 1px solid var(--so-burg-focus-edge);
+		outline: 1px solid var(--so-neutral-400);
 		outline-offset: -1px;
-		background-color: var(--so-burg-row-highlight);
-		box-shadow: var(--so-burg-overlay-shadow);
+		background-color: color-mix(
+			in oklab,
+			var(--so-neutral-500) var(--so-component-state-hover),
+			transparent
+		);
+		box-shadow: 0 8px 24px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 32%));
 	}
 
 	@media (forced-colors: active) {

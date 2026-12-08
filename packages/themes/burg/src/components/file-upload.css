@@ -1,41 +1,49 @@
 :where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
 	:where(.so-file-upload) {
 		--so-burg-upload-variant: initial;
-		--so-burg-upload-tone: var(--so-burg-upload-variant, var(--so-burg-text));
+		--so-burg-upload-tone: var(--so-burg-upload-variant, var(--so-component-text));
 		gap: calc(var(--so-spacing) * 2);
-		color: var(--so-burg-text);
+		color: var(--so-component-text);
 	}
 
 	:where(.so-file-upload--variant-negative) {
-		--so-burg-upload-variant: var(--so-burg-danger);
+		--so-burg-upload-variant: var(--so-negative-700);
 	}
 
 	:where(.so-file-upload--variant-positive) {
-		--so-burg-upload-variant: var(--so-burg-positive);
+		--so-burg-upload-variant: var(--so-positive-700);
 	}
 
 	:where(.so-file-upload__dropzone, .so-file-upload__item) {
-		border: 1px solid var(--so-burg-border);
+		border: 1px solid var(--so-neutral-300);
 		border-radius: var(--so-radius);
-		background-color: var(--so-burg-surface);
+		background-color: var(--so-component-surface);
 	}
 
 	:where(.so-file-upload__dropzone) {
 		border-style: dashed;
-		border-color: var(--so-burg-upload-variant, var(--so-burg-border));
+		border-color: var(--so-burg-upload-variant, var(--so-neutral-300));
 		padding: calc(var(--so-spacing) * 4) calc(var(--so-spacing) * 3);
 	}
 
 	:where(.so-file-upload[data-dragging='true']) > :where(.so-file-upload__dropzone) {
 		border-color: var(--so-burg-upload-tone);
-		background-color: var(--so-burg-subtle-surface);
+		background-color: color-mix(
+			in oklab,
+			var(--so-component-surface),
+			var(--so-neutral-500) var(--so-component-fill)
+		);
 		outline: 1px solid var(--so-burg-upload-tone);
 		outline-offset: -1px;
 	}
 
 	:where(.so-file-upload__choose, .so-file-upload__preview) {
 		border-radius: calc(var(--so-radius) * 0.75);
-		background-color: var(--so-burg-subtle-surface);
+		background-color: color-mix(
+			in oklab,
+			var(--so-component-surface),
+			var(--so-neutral-500) var(--so-component-fill)
+		);
 	}
 
 	:where(.so-file-upload__choose, .so-file-upload__browse) {
@@ -49,7 +57,7 @@
 		block-size: var(--so-burg-upload-choose-size);
 		margin-block-end: var(--so-spacing);
 		padding: 0;
-		border: 1px solid var(--so-burg-border);
+		border: 1px solid var(--so-neutral-300);
 	}
 
 	:where(.so-file-upload__symbol) {
@@ -66,9 +74,9 @@
 	}
 
 	:where(.so-file-upload__choose, .so-file-upload__browse):where(:focus-visible) {
-		outline: var(--so-burg-focus-ring);
+		outline: 3px solid var(--so-component-focus-ring);
 		outline-offset: 0;
-		box-shadow: inset 0 0 0 1px var(--so-burg-focus-edge);
+		box-shadow: inset 0 0 0 1px var(--so-neutral-400);
 	}
 
 	:where(.so-file-upload__choose, .so-file-upload__browse):where(:disabled) {
@@ -81,7 +89,11 @@
 		}
 
 		:where(.so-file-upload__browse:not(:disabled):hover) {
-			background-color: var(--so-burg-row-highlight);
+			background-color: color-mix(
+				in oklab,
+				var(--so-neutral-500) var(--so-component-state-hover),
+				transparent
+			);
 		}
 	}
 
@@ -97,7 +109,7 @@
 		inline-size: calc(var(--so-target-size) + var(--so-spacing));
 		block-size: calc(var(--so-target-size) + var(--so-spacing));
 		overflow: hidden;
-		color: var(--so-burg-muted);
+		color: var(--so-neutral-500);
 		font-size: 0.75em;
 		font-weight: 550;
 	}
@@ -108,16 +120,16 @@
 
 	:where(.so-file-upload__hint, .so-file-upload__size, .so-file-upload__message) {
 		font-size: 0.875em;
-		color: var(--so-burg-muted);
+		color: var(--so-neutral-500);
 	}
 
 	:where(.so-file-upload__message) {
-		color: var(--so-burg-danger);
+		color: var(--so-negative-700);
 	}
 
 	:where(.so-file-upload__remove) {
 		--so-burg-button-fill: transparent;
-		--so-burg-button-ink: var(--so-burg-muted);
+		--so-burg-button-ink: var(--so-neutral-500);
 	}
 
 	@media (forced-colors: active) {

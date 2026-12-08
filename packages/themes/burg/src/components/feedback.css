@@ -1,15 +1,15 @@
 :where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
 	:where(.so-alert, .so-badge, .so-skeleton, .so-toasts-item) {
-		--so-burg-signal: var(--so-burg-muted);
+		--so-burg-signal: var(--so-neutral-500);
 		--so-burg-signal-soft: color-mix(
 			in oklab,
-			var(--so-burg-surface),
+			var(--so-component-surface),
 			var(--so-burg-signal) 9%
 		);
 	}
 
 	:where(.so-alert--variant-accent, .so-toasts-item--type-info) {
-		--so-burg-signal: var(--so-burg-progress-accent);
+		--so-burg-signal: var(--so-accent-700);
 	}
 
 	:where(
@@ -18,11 +18,11 @@
 		.so-skeleton--variant-positive,
 		.so-toasts-item--type-success
 	) {
-		--so-burg-signal: var(--so-burg-positive);
+		--so-burg-signal: var(--so-positive-700);
 	}
 
 	:where(.so-alert--variant-caution, .so-toasts-item--type-warning) {
-		--so-burg-signal: var(--so-burg-caution);
+		--so-burg-signal: var(--so-caution-700);
 	}
 
 	:where(
@@ -31,7 +31,7 @@
 		.so-skeleton--variant-negative,
 		.so-toasts-item--type-error
 	) {
-		--so-burg-signal: var(--so-burg-danger);
+		--so-burg-signal: var(--so-negative-700);
 	}
 
 	:where(.so-alert, .so-toasts-item) {
@@ -41,12 +41,12 @@
 
 	:where(.so-alert__close, .so-toasts-item__close) {
 		--so-burg-button-fill: transparent;
-		--so-burg-button-ink: var(--so-burg-message-on-color, var(--so-burg-muted));
+		--so-burg-button-ink: var(--so-burg-message-on-color, var(--so-neutral-500));
 	}
 
 	:where(.so-alert__action, .so-toasts-item__content)
 		> :where(.so-button:not(.so-button--variant-negative, .so-button--variant-positive)) {
-		--so-burg-button-tone: var(--so-burg-message-on-color, var(--so-burg-text));
+		--so-burg-button-tone: var(--so-burg-message-on-color, var(--so-component-text));
 	}
 
 	:where(.so-alert__action, .so-toasts-item__content)
@@ -58,7 +58,7 @@
 				.so-button--variant-positive
 			)
 		) {
-		--so-burg-button-ink: var(--so-burg-message-action-ink, var(--so-burg-surface));
+		--so-burg-button-ink: var(--so-burg-message-action-ink, var(--so-neutral-50));
 	}
 
 	:where(
@@ -67,10 +67,10 @@
 		.so-toasts-item__close,
 		.so-toasts-item__content > .so-button
 	):where(:focus-visible) {
-		outline-color: var(--so-burg-message-on-color, var(--so-burg-focus));
+		outline-color: var(--so-burg-message-on-color, var(--so-component-focus-ring));
 
 		&::after {
-			border-color: var(--so-burg-message-on-color, var(--so-burg-focus-edge));
+			border-color: var(--so-burg-message-on-color, var(--so-neutral-400));
 		}
 	}
 
@@ -86,7 +86,7 @@
 		border-radius: var(--so-alert-radius, var(--so-radius));
 		--so-place-surface: var(--so-burg-alert-fill);
 		background-color: var(--so-burg-alert-fill);
-		color: var(--so-burg-message-on-color, var(--so-burg-text));
+		color: var(--so-burg-message-on-color, var(--so-component-text));
 	}
 
 	:where(.so-alert--size-normal) {
@@ -94,12 +94,12 @@
 	}
 
 	:where(.so-alert--view-outlined) {
-		--so-burg-alert-fill: var(--so-burg-surface);
-		--so-burg-alert-edge: var(--so-burg-border);
+		--so-burg-alert-fill: var(--so-component-surface);
+		--so-burg-alert-edge: var(--so-neutral-300);
 	}
 
 	:where(.so-alert--view-filled) {
-		--so-burg-message-on-color: var(--so-burg-surface);
+		--so-burg-message-on-color: var(--so-neutral-50);
 		--so-burg-message-action-ink: var(--so-burg-signal);
 		--so-burg-alert-fill: var(--so-burg-signal);
 		--so-burg-alert-edge: var(--so-burg-signal);
@@ -124,12 +124,12 @@
 
 	:where(.so-badge--view-filled, .so-badge[data-dot='true']) > :where(.so-badge__indicator) {
 		background-color: var(--so-burg-signal);
-		color: var(--so-burg-surface);
+		color: var(--so-neutral-50);
 	}
 
 	:where(.so-badge--view-outlined) > :where(.so-badge__indicator) {
 		border-color: currentColor;
-		background-color: var(--so-burg-surface);
+		background-color: var(--so-component-surface);
 		color: var(--so-burg-signal);
 	}
 

@@ -1,23 +1,27 @@
 :where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
 	:where(.so-avatar, .so-avatar-group__count) {
 		border-radius: 50%;
-		background-color: var(--so-burg-subtle-surface);
-		color: var(--so-burg-muted);
+		background-color: color-mix(
+			in oklab,
+			var(--so-component-surface),
+			var(--so-neutral-500) var(--so-component-fill)
+		);
+		color: var(--so-neutral-500);
 		font-weight: 550;
 	}
 
 	:where(.so-avatar--variant-negative) {
-		--so-burg-avatar-tone: var(--so-burg-danger);
+		--so-burg-avatar-tone: var(--so-negative-700);
 	}
 
 	:where(.so-avatar--variant-positive) {
-		--so-burg-avatar-tone: var(--so-burg-positive);
+		--so-burg-avatar-tone: var(--so-positive-700);
 	}
 
 	:where(.so-avatar--variant-negative, .so-avatar--variant-positive) {
 		background-color: color-mix(
 			in oklab,
-			var(--so-burg-surface),
+			var(--so-component-surface),
 			var(--so-burg-avatar-tone) 12%
 		);
 		color: var(--so-burg-avatar-tone);
