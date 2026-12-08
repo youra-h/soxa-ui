@@ -2,4 +2,4 @@
 '@soxa-ui/theme-burg': patch
 ---
 
-Add light and dark color scales for neutral, accent, positive, negative, caution, violet, cyan, and pink without changing existing component colors.
+Add light and dark color scales for accent, positive, negative, caution, and neutral without changing existing component colors.
