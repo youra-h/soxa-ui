@@ -11,11 +11,16 @@ if (/[\u0400-\u04ff]/.test(message)) {
 	console.error('Commit messages must be written in English.')
 	process.exitCode = 1
 }
+const aiIdentity =
+	/\b(?:copilot|claude|anthropic|codex|chatgpt|openai|gemini|cursor(?:agent)?|windsurf|devin|aider|cline|roo[ -]?code|amazon[ -]?q|qwen|deepseek|grok)\b/i
+const aiAttribution = /^\s*Co-authored-by\s*:\s*(.*)$|generated (?:with|by)\s+([^\r\n]*)/im
+
 if (
-	/^co-authored-by:.*(?:claude|anthropic)|generated (?:with|by).*(?:claude|anthropic)/im.test(
-		message,
-	)
+	message.split(/\r?\n/).some((line) => {
+		const attribution = line.match(aiAttribution)
+		return attribution && aiIdentity.test(attribution[1] ?? attribution[2])
+	})
 ) {
-	console.error('Do not add Claude/Anthropic attribution.')
+	console.error('Do not add AI attribution to commit messages.')
 	process.exitCode = 1
 }

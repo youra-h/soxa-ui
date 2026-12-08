@@ -44,7 +44,7 @@ test('stdio stays valid JSON-RPC across notifications, malformed frames and tool
 	assert.equal(output[5].error.code, -32700)
 })
 
-test('Git commit guard accepts English and rejects Cyrillic and obsolete attribution', (t) => {
+test('Git commit guard accepts English and rejects Cyrillic and AI attribution', (t) => {
 	const directory = mkdtempSync(join(tmpdir(), 'soxa-commit-'))
 	t.after(() => rmSync(directory, { recursive: true, force: true }))
 	const message = join(directory, 'message')
@@ -53,6 +53,9 @@ test('Git commit guard accepts English and rejects Cyrillic and obsolete attribu
 		['Fix task queue ordering\n', 0],
 		['\u0418\u0441\u043f\u0440\u0430\u0432\u0438\u0442\u044c', 1],
 		['Fix queue\n\nCo-Authored-By: Claude <noreply@anthropic.com>\n', 1],
+		['Fix queue\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>\n', 1],
+		['Fix queue\n\nGenerated with Codex\n', 1],
+		['Fix queue\n\nCo-authored-by: Jane Smith <jane@example.com>\n', 0],
 	]) {
 		writeFileSync(message, text)
 		assert.equal(
