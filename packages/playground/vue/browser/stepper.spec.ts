@@ -6,7 +6,7 @@ import { FRAMEWORKS, loadHost } from '../src/hosts'
 import { COMPONENT_SIZES, COMPONENT_VARIANTS } from '@soxa-ui/playground-shared'
 import type { IStepperProps } from '@soxa-ui/core'
 import { render, cleanup } from './render'
-import { find } from './colors'
+import { find, pixel } from './colors'
 import orenStyles from '../src/themes/oren.css?inline'
 import burgStyles from '../src/themes/burg.css?inline'
 
@@ -176,9 +176,8 @@ describe('Stepper indicators', () => {
 			expect(document.activeElement).toBe(active)
 			expect(getComputedStyle(active).outlineWidth).toBe('3px')
 			expect(getComputedStyle(active).outlineOffset).toBe('0px')
-			expect(getComputedStyle(active).outlineColor).toBe(
-				getComputedStyle(root).getPropertyValue('--so-component-focus-ring').trim(),
-			)
+			const ring = getComputedStyle(root).getPropertyValue('--so-component-focus-ring').trim()
+			expect(pixel([getComputedStyle(active).outlineColor])).toEqual(pixel([ring]))
 		})
 	})
 })
