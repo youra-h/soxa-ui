@@ -1,6 +1,6 @@
 {
   "name": "@soxa-ui/svelte",
-  "version": "1.3.0-beta.1",
+  "version": "1.3.0",
   "description": "Адаптер Svelte: компоненты на headless-моделях ядра",
   "keywords": [
     "soxa",
@@ -48,9 +48,9 @@
     "check": "svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
-    "@soxa-ui/core": "1.3.0-beta.1",
-    "@soxa-ui/plugins": "1.3.0-beta.1",
-    "@soxa-ui/setup": "1.3.0-beta.1",
+    "@soxa-ui/core": "1.3.0",
+    "@soxa-ui/plugins": "1.3.0",
+    "@soxa-ui/setup": "1.3.0",
     "esm-env": "^1.2.2"
   },
   "peerDependencies": {
@@ -58,8 +58,8 @@
   },
   "devDependencies": {
     "@sinonjs/fake-timers": "^15.4.0",
-    "@soxa-ui/icons-material": "0.3.6-beta.1",
-    "@soxa-ui/theme-oren": "0.8.2-beta.1",
+    "@soxa-ui/icons-material": "0.3.6",
+    "@soxa-ui/theme-oren": "0.8.2",
     "@sveltejs/package": "^3.0.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.0",
     "svelte": "^5.55.10",
