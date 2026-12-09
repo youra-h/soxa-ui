@@ -13,10 +13,10 @@ render it in Vue, React, Angular, Svelte, Solid and Web Components.**
 [![npm](https://img.shields.io/npm/v/@soxa-ui/core?label=npm)](https://www.npmjs.com/org/soxa-ui)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-> **Prerelease** Soxa UI `1.3.0-beta.1` provides reusable authoring layers for 79
-> components and parts across all six adapters. Collection authors can install
-> adapter-context extensions through the shared collection setup option.
-> Install the component prerelease with the `beta` npm tag. Stable `latest` remains `1.2.1`.
+> **Soxa UI 1.3.0** provides stable setup and presentation layers for 80
+> components and parts across all six adapters, including PinInput. Collection
+> authors can install adapter-context extensions through the shared collection
+> setup option.
 > Sidebar, Tree, Guide, Stepper, Splitter and FileUpload are included across all six adapters.
 > Every released component in [the component table](#components) is available in all six adapters:
 > Vue, React, Angular, Svelte, Solid and Web Components. The public API has been frozen since the first beta;
@@ -102,11 +102,9 @@ dependency on that same version. A theme and an icon pack have versions of their
 the range of library versions they work with, which npm checks on install. Then plug in the theme
 and the icons at the application entry point, as shown below.
 
-Stable remains `1.2.1` for component packages, Theme Base `0.8.0`, Oren `0.8.1`, Burg
-`0.4.0`, and either icon pack `0.3.5`. The authoring prerelease uses component
-packages `1.3.0-beta.1`, Theme Base `0.8.1-beta.1`, Oren `0.8.2-beta.1`, Burg
-`0.4.1-beta.1`, and icon packs `0.3.6-beta.1`. See the
-[1.3.0-beta.1 upgrade guide](docs/upgrade/1.3.0-beta.1.md).
+The stable release includes component packages at `1.3.0`, Theme Base `0.8.1`,
+Oren `0.8.2`, Burg `0.5.0` and both icon packs at `0.3.6`. See the
+[1.3.0 upgrade guide](docs/upgrade/1.3.0.md).
 
 ## Add components with the CLI
 
@@ -328,6 +326,7 @@ release that includes the component in at least one adapter. `0.3.0` is the firs
 | Button          | Button: text, icons in slots, four views                                                                      | *          | 0.3.0   |
 | Input           | Text field with slots for icons and buttons                                                                   | *          | 0.3.0   |
 | NumberInput     | Number field in the locale's format: step and bounds, arrow keys, − and + buttons with hold                   | *          | 0.3.0   |
+| PinInput        | Positional PIN and verification code input with masks and OTP autocomplete                                    | *          | 1.3.0   |
 | CheckBox        | Checkbox with a third, indeterminate state                                                                    | *          | 0.3.0   |
 | Switch          | Switch: the same value as a checkbox, a different metaphor                                                    | *          | 0.3.0   |
 | Label           | Control label: clicking the text toggles the control, and the text is its accessible name                     | *          | 0.3.0   |
