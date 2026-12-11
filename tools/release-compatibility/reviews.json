@@ -263,5 +263,13 @@
       "3395683cf8e3d275bde9617f94bfb0af644f08919733c5e6bc5448ced9fa10bf",
       "7049bca9e4ec1a94c2d9bdb806ced995a3c83612dc10c1cea605a61768c79e99"
     ]
+  },
+  {
+    "id": "keyed-plugin-registration",
+    "baseline": "a9f38b4769a1eeee7993add7d09556c1aa6527903c1a87d4b2260a7bccf121dd",
+    "impact": "compatible",
+    "reason": "The component constructor is expressed through the equivalent TComponentType alias. The options type accepts the same calls and adds an optional string or symbol key. Calls without a key keep the previous registration behavior.",
+    "guide": "docs/upgrade/1.3.2.md",
+    "changes": ["3e1afc92aa3181d8c351e8fa8aab29f20157d1e7ed145afabe0b46212fb9cd34"]
   }
 ]
