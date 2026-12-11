@@ -1,5 +1,11 @@
 # @soxa-ui/theme-burg
 
+## 0.5.1
+
+### Patch Changes
+
+- da1d598: Smooth out the Drawer exit and keep its backdrop in sync.
+
 ## 0.5.0
 
 ### Minor Changes

@@ -7,6 +7,7 @@ compatibility ranges in their manifests.
 
 | Upgrade                                    | Status                                                                 | Guide                                      |
 | ------------------------------------------ | ---------------------------------------------------------------------- | ------------------------------------------ |
+| Burg 0.5.1                                 | Smooth Drawer exit and synchronized backdrop                           | [Upgrade guide](./theme-burg-0.5.1.md)     |
 | Components 1.3.0, themes and icons         | Stable authoring API, PinInput and shared Burg color tokens            | [Upgrade guide](./1.3.0.md)                |
 | Components 1.3.0-beta.1, themes and icons  | Prerelease with authoring support for 79 components and parts          | [Upgrade guide](./1.3.0-beta.1.md)         |
 | Components 1.3.0-alpha.0 and themes        | Prerelease: reusable authoring layers and Accordion adapter extensions | [Upgrade guide](./1.3.0-alpha.0.md)        |

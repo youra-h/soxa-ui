@@ -17,6 +17,6 @@
   },
   "devDependencies": {
     "@soxa-ui/theme-oren": "0.8.2",
-    "@soxa-ui/theme-burg": "0.5.0"
+    "@soxa-ui/theme-burg": "0.5.1"
   }
 }
