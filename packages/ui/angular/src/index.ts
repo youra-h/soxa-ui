@@ -135,6 +135,7 @@ export {
 	type TSetup as ɵTSetup,
 	type TTemplateRef as ɵTTemplateRef,
 	provideElevator as ɵprovideElevator,
+	AngularElevatorFactory as ɵAngularElevatorFactory,
 } from './adapter'
 
 export { TButtonSurface as ɵTButtonSurface } from './generated/button.metadata'

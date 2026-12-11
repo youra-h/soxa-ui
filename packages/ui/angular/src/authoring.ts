@@ -20,6 +20,7 @@ export {
 	ɵSubtreeDirective,
 	ɵTButtonSurface as TButtonSurface,
 	ɵprovideElevator as provideElevator,
+	ɵAngularElevatorFactory as AngularElevatorFactory,
 } from '@soxa-ui/angular'
 
 /**

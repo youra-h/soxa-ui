@@ -1,4 +1,5 @@
 ---
+'@soxa-ui/angular': patch
 '@soxa-ui/vue': patch
 '@soxa-ui/react': patch
 '@soxa-ui/solid': patch
