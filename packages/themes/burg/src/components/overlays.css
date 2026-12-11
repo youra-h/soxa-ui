@@ -164,6 +164,11 @@
 
 	&:where([data-open='false']) {
 		opacity: 0;
+
+		&:where(.so-drawer, .so-backdrop:has(+ .so-drawer)) {
+			transition-duration: 250ms;
+			transition-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+		}
 	}
 
 	&:where([data-swiping='true']) {
@@ -188,6 +193,7 @@
 		transition-property: translate, opacity, display;
 
 		&:where([data-open='false']) {
+			opacity: 1;
 			translate: var(--so-burg-drawer-away);
 		}
 
@@ -209,6 +215,7 @@
 	transition-property: translate, opacity, display;
 
 	&:where([data-open='false']) {
+		opacity: 1;
 		translate: var(--so-burg-drawer-away);
 	}
 
