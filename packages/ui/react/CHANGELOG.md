@@ -1,5 +1,14 @@
 # @soxa-ui/react
 
+## 1.3.1
+
+### Patch Changes
+
+- 3f55088: Expose the adapter bindings and elevator primitives used to author collection components through the public authoring entry points.
+- @soxa-ui/core@1.3.1
+  - @soxa-ui/plugins@1.3.1
+  - @soxa-ui/setup@1.3.1
+
 ## 1.3.0
 
 ### Minor Changes

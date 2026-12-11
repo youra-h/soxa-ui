@@ -3364,6 +3364,7 @@
       "TextPipe",
       "provideAttrs",
       "useToasts",
+      "ɵAngularElevatorFactory",
       "ɵBackdropDirective",
       "ɵFieldTextDirective",
       "ɵSubtreeDirective",
@@ -3646,6 +3647,7 @@
     "subpaths": {
       "./authoring": {
         "values": [
+          "AngularElevatorFactory",
           "BackdropDirective",
           "FieldTextDirective",
           "TAccordionItemSurface",
