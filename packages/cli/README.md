@@ -1,7 +1,7 @@
 # Soxa UI CLI
 
 Copy component templates into an existing project with a Soxa UI adapter
-in the `^1.2.0` range.
+in the `^1.3.0` range as of CLI 0.0.2.
 The copied files import the adapter and can be edited in your project.
 Configure a Soxa theme in the application to style the components. Each theme
 defines the allowed `variant` and `view` values for each component. Generated
@@ -11,6 +11,7 @@ templates leave both properties unset so the app can use its theme's defaults.
 npx @soxa-ui/cli add button
 npx @soxa-ui/cli add checkbox
 npx @soxa-ui/cli add tabs
+npx @soxa-ui/cli add pin-input
 ```
 
 The catalog covers public components, including separately exported parts, for
