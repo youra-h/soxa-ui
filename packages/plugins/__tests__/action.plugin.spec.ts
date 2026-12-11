@@ -18,8 +18,8 @@ import type { TValuePayload } from '@soxa-ui/core'
  * разметку тест строит сам в том виде, в каком её рисует Vue.
  */
 
-import { describe, it, expect, afterEach } from 'vitest'
-import { TControl, TTabs, TTabsItem, createEngineTabs } from '@soxa-ui/core'
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest'
+import { TControl, TTabs, TTabsItem, TToggleButton, createEngineTabs } from '@soxa-ui/core'
 import type { IControlProps, ITabsItem, ITabsItemProps } from '@soxa-ui/core'
 import {
 	TActionPlugin,
@@ -27,6 +27,7 @@ import {
 	TCollectionElements,
 	TElementPlugin,
 	TPluginBundle,
+	TToggleButtonPlugin,
 	fieldOf,
 	listOf,
 	tabStopOf,
@@ -87,6 +88,88 @@ async function mount(
 
 afterEach(() => {
 	document.body.innerHTML = ''
+})
+
+describe('activation before the first frame', () => {
+	beforeEach(() => {
+		vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame'] })
+	})
+
+	afterEach(() => {
+		vi.useRealTimers()
+	})
+
+	function setup() {
+		const ctrl = new TToggleButton({ pressed: true })
+		const bundle = new TPluginBundle(ctrl)
+			.use(TElementPlugin)
+			.use(TActionPlugin)
+			.use(TToggleButtonPlugin)
+		const element = pluginOf(bundle, TElementPlugin)
+		const root = document.body.appendChild(document.createElement('button'))
+		const press = vi.fn()
+		const ready = vi.fn()
+		const removed = vi.fn()
+
+		pluginOf(bundle, TActionPlugin).events.on('press', press)
+		element.events.on('ready', ready)
+		element.events.on('removed', removed)
+		element.element = root
+
+		return { bundle, ctrl, element, root, press, ready, removed }
+	}
+
+	it('toggles once per native click before and after ready', async () => {
+		const { bundle, ctrl, root, press, ready } = setup()
+
+		root.click()
+		await Promise.resolve()
+
+		expect(ready).not.toHaveBeenCalled()
+		expect(press).toHaveBeenCalledTimes(1)
+		expect(ctrl.pressed).toBe(false)
+
+		vi.advanceTimersToNextFrame()
+		expect(ready).toHaveBeenCalledExactlyOnceWith(root)
+
+		root.click()
+		await Promise.resolve()
+
+		expect(press).toHaveBeenCalledTimes(2)
+		expect(ctrl.pressed).toBe(true)
+		bundle.destroy()
+	})
+
+	it('moves the listener to a replacement before ready and detaches it on removal', async () => {
+		const { bundle, ctrl, element, root, press, ready, removed } = setup()
+		const replacement = document.createElement('button')
+
+		root.replaceWith(replacement)
+		element.element = replacement
+		root.click()
+
+		expect(press).not.toHaveBeenCalled()
+		expect(removed).not.toHaveBeenCalled()
+
+		replacement.click()
+		await Promise.resolve()
+
+		expect(press).toHaveBeenCalledTimes(1)
+		expect(ctrl.pressed).toBe(false)
+		expect(ready).not.toHaveBeenCalled()
+
+		vi.advanceTimersToNextFrame()
+		expect(ready).toHaveBeenCalledExactlyOnceWith(replacement)
+
+		element.element = null
+		replacement.click()
+		await Promise.resolve()
+
+		expect(removed).toHaveBeenCalledTimes(1)
+		expect(press).toHaveBeenCalledTimes(1)
+		expect(ctrl.pressed).toBe(false)
+		bundle.destroy()
+	})
 })
 
 describe('запись focused · узел фокуса', () => {
