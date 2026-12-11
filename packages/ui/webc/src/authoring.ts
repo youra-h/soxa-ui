@@ -1,5 +1,14 @@
 /** Web Components adapter building blocks for components authored outside Soxa UI. */
-export { ElementBase, defineElement, createWebcAdapterContext, useAdapter, bind } from './adapter'
+export {
+	ElementBase,
+	defineElement,
+	createWebcAdapterContext,
+	useAdapter,
+	useCollectionAdapter,
+	joinBindings,
+	bind,
+} from './adapter'
+export { createWebcElevator } from './adapter/elevator'
 export type { ITemplate, TElementClassOf, TElementType, TUpdateListener } from './adapter'
 
 /**

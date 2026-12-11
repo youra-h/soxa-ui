@@ -2,6 +2,9 @@
 export {
 	createSolidAdapterContext,
 	useAdapter,
+	useCollectionAdapter,
+	joinBindings,
+	useElevator,
 	Root,
 	createRootProps,
 	createPartProps,

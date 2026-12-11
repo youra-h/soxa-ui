@@ -1,6 +1,9 @@
 /** React adapter building blocks for components authored outside Soxa UI. */
 export {
 	useComponent,
+	useAdapter,
+	useAdapterContext,
+	useCollectionAdapter,
 	renderSlot,
 	toAriaProps,
 	toRootProps,
