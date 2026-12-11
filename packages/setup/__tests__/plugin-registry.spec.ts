@@ -42,7 +42,9 @@ class TOtherPlugin extends TBasePlugin {}
 const disposers: (() => void)[] = []
 
 const register = (...args: Parameters<typeof usePlugins>) => {
-	disposers.push(usePlugins(...args))
+	const dispose = usePlugins(...args)
+	disposers.push(dispose)
+	return dispose
 }
 
 afterEach(() => {
@@ -166,5 +168,73 @@ describe('usePlugins · состав и опции', () => {
 
 		expect(before.bundle?.get(TProbePlugin)).toBeInstanceOf(TProbePlugin)
 		expect(button().bundle?.get(TProbePlugin)).toBeUndefined()
+	})
+})
+
+describe('usePlugins · registration key', () => {
+	it.each(['original', 'replacement'])(
+		'handles disposal of the %s registration first',
+		(first) => {
+			const key = Symbol('renderer')
+			const disposeA = register(TButton, [TProbePlugin], { key })
+			const before = button().bundle
+			const originalPlugin = before?.get(TProbePlugin)
+			expect(originalPlugin).toBeInstanceOf(TProbePlugin)
+			expect(before?.get(TOtherPlugin)).toBeUndefined()
+
+			const disposeB = register(TButton, [TOtherPlugin], { key })
+			const after = button().bundle
+			const replacementPlugin = after?.get(TOtherPlugin)
+			expect(replacementPlugin).toBeInstanceOf(TOtherPlugin)
+			expect(after?.get(TProbePlugin)).toBeUndefined()
+
+			if (first === 'original') {
+				disposeA()
+				expect(button().bundle?.get(TOtherPlugin)).toBeInstanceOf(TOtherPlugin)
+				disposeB()
+			} else {
+				disposeB()
+				expect(button().bundle?.get(TProbePlugin)).toBeUndefined()
+				const disposeC = register(TButton, [TOtherPlugin], { key })
+				disposeA()
+				disposeB()
+				expect(button().bundle?.get(TOtherPlugin)).toBeInstanceOf(TOtherPlugin)
+				disposeC()
+			}
+
+			const current = button().bundle
+			expect(current?.get(TProbePlugin)).toBeUndefined()
+			expect(current?.get(TOtherPlugin)).toBeUndefined()
+			expect(before?.get(TProbePlugin)).toBe(originalPlugin)
+			expect(after?.get(TOtherPlugin)).toBe(replacementPlugin)
+		},
+	)
+
+	it('shares a key across scopes for one component type', () => {
+		const key = 'renderer'
+		register(TButton, [TProbePlugin], { key, scope: 'all' })
+		register(TSwitch, [TProbePlugin], { key })
+		register(TButton, [TOtherPlugin], { key })
+		register(TButton, [TProbePlugin], { key: 'independent' })
+
+		const own = button().bundle
+		const embedded = button({ embedded: 'tags.close' }).bundle
+		const otherType = createAdapterContext(SwitchDescriptor(), {}).bundle
+
+		expect(own?.get(TOtherPlugin)).toBeInstanceOf(TOtherPlugin)
+		expect(own?.get(TProbePlugin)).toBeInstanceOf(TProbePlugin)
+		expect(embedded?.get(TProbePlugin)).toBeUndefined()
+		expect(embedded?.get(TOtherPlugin)).toBeUndefined()
+		expect(otherType?.get(TProbePlugin)).toBeInstanceOf(TProbePlugin)
+	})
+
+	it('restores previous options when an additive registration is disposed', () => {
+		const base = { interval: 1000 }
+		const override = { interval: 500 }
+		register(TButton, [{ ctor: TProbePlugin, options: base }])
+		const dispose = register(TButton, [{ ctor: TProbePlugin, options: override }])
+		expect(button().bundle?.get(TProbePlugin)?.options).toBe(override)
+		dispose()
+		expect(button().bundle?.get(TProbePlugin)?.options).toBe(base)
 	})
 })

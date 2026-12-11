@@ -28,28 +28,53 @@
 import type { IPluginConstructor } from '@soxa-ui/plugins'
 import type { IBundleContext } from '../define'
 import { createRegistrations } from './registrations'
-import type { IPluginRegistrationOptions, IResolvedPlugin, TRegisteredPlugin } from './types'
+import type {
+	IPluginRegistrationOptions,
+	IResolvedPlugin,
+	TComponentType,
+	TRegisteredPlugin,
+} from './types'
 
 const registrations = createRegistrations<IResolvedPlugin>()
+const keyedRegistrations = new WeakMap<TComponentType, Map<string | symbol, () => void>>()
 
 /**
- * Поставить плагины на все компоненты типа. Возвращает отмену регистрации:
- * её зовут, когда плагины больше не нужны новым компонентам (модуль выгружен,
- * тест закончился). Уже собранные наборы отмена не трогает.
+ * Register plugins for future bundles and return a function that cancels the registration.
+ * A key replaces the entire previous registration for the same component class and key.
+ * Only the active registration's disposer can free the key. Existing bundles keep their plugins.
  */
 export function usePlugins(
-	type: abstract new (...args: any[]) => object,
+	type: TComponentType,
 	plugins: readonly TRegisteredPlugin[],
-	options: IPluginRegistrationOptions = {},
+	options: IPluginRegistrationOptions & { key?: string | symbol } = {},
 ): () => void {
-	return registrations.add(
+	const { key } = options
+	const dispose = registrations.add(
 		type,
-		// Из определения берутся только класс и опции: контракт остаётся свойством класса
+		// The contract stays on the plugin class.
 		plugins.map((plugin) =>
 			'ctor' in plugin ? { ctor: plugin.ctor, options: plugin.options } : { ctor: plugin },
 		),
 		options,
 	)
+
+	if (key === undefined) return dispose
+
+	let registrationsByKey = keyedRegistrations.get(type)
+
+	if (!registrationsByKey) {
+		registrationsByKey = new Map()
+		keyedRegistrations.set(type, registrationsByKey)
+	}
+
+	registrationsByKey.get(key)?.()
+	registrationsByKey.set(key, dispose)
+
+	return () => {
+		if (registrationsByKey.get(key) !== dispose) return
+		registrationsByKey.delete(key)
+		dispose()
+	}
 }
 
 /**

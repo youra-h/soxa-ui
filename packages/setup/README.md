@@ -52,6 +52,27 @@ export const ButtonDescriptor = defineDescriptor(() =>
 )
 ```
 
+### Replace a plugin registration
+
+Pass a string or symbol as `key` to replace the entire registration for the same component
+class in the current setup module's registry. The replacement can use a different plugin class.
+
+```ts
+const renderer = Symbol('renderer')
+const disposeA = usePlugins(TChart, [TRendererA], { key: renderer })
+const disposeB = usePlugins(TChart, [TRendererB], { key: renderer })
+
+disposeA() // The current registration still provides TRendererB.
+disposeB() // The key is now free.
+```
+
+Bundles created before replacement or disposal keep their plugin instances. Disposing the
+current registration leaves the key free until the next registration. The active registration's
+`scope` still determines whether embedded components receive its plugins.
+
+Registrations without a key stack as usual. The latest matching registration for each plugin
+class supplies its options.
+
 ## API metadata
 
 The static JSON export `@soxa-ui/setup/api.json` describes the public component API, including
