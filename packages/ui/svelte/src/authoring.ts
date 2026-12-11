@@ -2,6 +2,10 @@
 export {
 	createSvelteAdapterContext,
 	useAdapter,
+	useCollectionAdapter,
+	joinBindings,
+	useElevator,
+	type TRootReceiver,
 	Dynamic,
 	toRootProps,
 	clickAction,

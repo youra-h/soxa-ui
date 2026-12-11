@@ -425,6 +425,7 @@
           "TooltipTemplate",
           "TreeTemplate",
           "VirtualTemplate",
+          "VueElevatorFactory",
           "createVueAdapterContext",
           "emitsAccordion",
           "emitsAccordionItem",
@@ -506,6 +507,8 @@
           "emitsTooltip",
           "emitsTree",
           "emitsVirtual",
+          "extendBinding",
+          "joinBindings",
           "propsAccordion",
           "propsAccordionItem",
           "propsAlert",
@@ -587,6 +590,7 @@
           "propsTree",
           "propsVirtual",
           "useAdapter",
+          "useCollectionAdapter",
           "useEmits",
           "useExpose",
           "useProps",
@@ -669,7 +673,8 @@
           "useSetupToggleGroupItem",
           "useSetupTooltip",
           "useSetupTree",
-          "useSetupVirtual"
+          "useSetupVirtual",
+          "useSplitAttrs"
         ],
         "types": [
           "AccordionItemProps",
@@ -1136,7 +1141,10 @@
           "renderVirtual",
           "toAriaProps",
           "toRootProps",
+          "useAdapter",
+          "useAdapterContext",
           "useClickAction",
+          "useCollectionAdapter",
           "useComponent",
           "useSetupAccordion",
           "useSetupAccordionItem",
@@ -1685,6 +1693,7 @@
           "createPartProps",
           "createRootProps",
           "createSolidAdapterContext",
+          "joinBindings",
           "renderAccordion",
           "renderAccordionItem",
           "renderAlert",
@@ -1846,7 +1855,9 @@
           "setupTooltip",
           "setupTree",
           "setupVirtual",
-          "useAdapter"
+          "useAdapter",
+          "useCollectionAdapter",
+          "useElevator"
         ],
         "types": [
           "AccordionItemProps",
@@ -2390,6 +2401,7 @@
           "VirtualTemplate",
           "clickAction",
           "createSvelteAdapterContext",
+          "joinBindings",
           "setupAccordion",
           "setupAccordionItem",
           "setupAlert",
@@ -2471,7 +2483,9 @@
           "setupTree",
           "setupVirtual",
           "toRootProps",
-          "useAdapter"
+          "useAdapter",
+          "useCollectionAdapter",
+          "useElevator"
         ],
         "types": [
           "AccordionItemProps",
@@ -2585,6 +2599,7 @@
           "TRadioGroupBinding",
           "TRadioGroupItemBinding",
           "TRatingBinding",
+          "TRootReceiver",
           "TScrollerBinding",
           "TSelectBinding",
           "TSelectGroupBinding",
@@ -3093,6 +3108,7 @@
           "checkBoxTemplate",
           "codeBlockTemplate",
           "createWebcAdapterContext",
+          "createWebcElevator",
           "dateInputTemplate",
           "datePickerRootSpec",
           "datePickerTemplate",
@@ -3106,6 +3122,7 @@
           "guideTemplate",
           "iconTemplate",
           "inputTemplate",
+          "joinBindings",
           "labelTemplate",
           "listBoxGroupTemplate",
           "listBoxItemTemplate",
@@ -3242,6 +3259,7 @@
           "tooltipTemplate",
           "treeTemplate",
           "useAdapter",
+          "useCollectionAdapter",
           "virtualTemplate"
         ],
         "types": ["ITemplate", "TElementClassOf", "TElementType", "TUpdateListener"]
