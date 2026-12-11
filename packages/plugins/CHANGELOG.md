@@ -1,5 +1,11 @@
 # @soxa-ui/plugins
 
+## 1.3.1
+
+### Patch Changes
+
+- @soxa-ui/core@1.3.1
+
 ## 1.3.0
 
 ### Patch Changes
