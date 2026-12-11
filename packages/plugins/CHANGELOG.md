@@ -1,5 +1,12 @@
 # @soxa-ui/plugins
 
+## 1.3.2
+
+### Patch Changes
+
+- 719802f: Handle native button clicks immediately when the root element is bound, including before its first animation frame.
+- @soxa-ui/core@1.3.2
+
 ## 1.3.1
 
 ### Patch Changes

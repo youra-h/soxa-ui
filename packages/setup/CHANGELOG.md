@@ -1,5 +1,14 @@
 # @soxa-ui/setup
 
+## 1.3.2
+
+### Patch Changes
+
+- ac11e36: Add keyed plugin registration to usePlugins so applications can replace the plugins used by future bundles.
+- Updated dependencies [719802f]
+  - @soxa-ui/plugins@1.3.2
+  - @soxa-ui/core@1.3.2
+
 ## 1.3.1
 
 ### Patch Changes

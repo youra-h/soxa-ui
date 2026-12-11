@@ -1,5 +1,15 @@
 # @soxa-ui/angular
 
+## 1.3.2
+
+### Patch Changes
+
+- Updated dependencies [ac11e36]
+- Updated dependencies [719802f]
+  - @soxa-ui/setup@1.3.2
+  - @soxa-ui/plugins@1.3.2
+  - @soxa-ui/core@1.3.2
+
 ## 1.3.1
 
 ### Patch Changes

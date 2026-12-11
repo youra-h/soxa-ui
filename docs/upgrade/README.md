@@ -7,6 +7,7 @@ compatibility ranges in their manifests.
 
 | Upgrade                                    | Status                                                                 | Guide                                      |
 | ------------------------------------------ | ---------------------------------------------------------------------- | ------------------------------------------ |
+| Components 1.3.2                           | Native click handling and keyed plugin registration                    | [Upgrade guide](./1.3.2.md)                |
 | Components 1.3.1                           | Public collection adapter helpers                                      | [Upgrade guide](./1.3.1.md)                |
 | Burg 0.5.1                                 | Smooth Drawer exit and synchronized backdrop                           | [Upgrade guide](./theme-burg-0.5.1.md)     |
 | Components 1.3.0, themes and icons         | Stable authoring API, PinInput and shared Burg color tokens            | [Upgrade guide](./1.3.0.md)                |
