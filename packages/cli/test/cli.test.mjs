@@ -129,15 +129,15 @@ test('accepts a trailing directory separator and checks the installed adapter be
 			}),
 		)
 	await writeFile(join(installed, 'index.js'), '')
-	await install('0.4.0')
-	const rejected = run('add', 'stepper')
-	assert.equal(rejected.status, 1)
-	assert.match(rejected.stderr, /requires \^1\.2\.0/)
-	assert.equal(existsSync(join(cwd, 'src')), false)
 	await install('1.2.0')
-	const added = run('add', 'stepper')
+	const rejected = run('add', 'pin-input')
+	assert.equal(rejected.status, 1)
+	assert.match(rejected.stderr, /requires \^1\.3\.0/)
+	assert.equal(existsSync(join(cwd, 'src')), false)
+	await install('1.3.0')
+	const added = run('add', 'pin-input')
 	assert.equal(added.status, 0, added.stderr)
-	assert.ok(existsSync(join(cwd, 'src/ui/Stepper.vue')))
+	assert.ok(existsSync(join(cwd, 'src/ui/PinInput.vue')))
 })
 
 test('uses the Web Components entry that exports the requested part', async (t) => {

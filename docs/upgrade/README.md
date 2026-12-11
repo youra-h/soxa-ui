@@ -13,6 +13,7 @@ compatibility ranges in their manifests.
 | Components 1.2.1 and themes                | Pagination page picker and shared press effect                         | [Upgrade guide](./1.2.1.md)                |
 | Pagination page picker                     | Optional configuration for hidden page groups                          | [Page picker](./pagination-page-picker.md) |
 | Authoring layers                           | Optional reusable setup and presentation; existing consumers unchanged | [Authoring](./authoring-layers.md)         |
+| CLI 0.0.2                                  | PinInput templates and the Soxa UI 1.3 adapter requirement             | [CLI upgrade](./cli-0.0.2.md)              |
 | CLI 0.0.1                                  | Editable templates with configurable paths and names                   | [CLI adoption](./cli-0.0.1.md)             |
 | Theme press effect                         | CSS variable renamed                                                   | [Guide](./theme-press-effect.md)           |
 | 1.2.0                                      | Component-specific theme variants                                      | [Variant registries](./1.2.0.md)           |

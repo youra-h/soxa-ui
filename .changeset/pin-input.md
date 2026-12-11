@@ -2,6 +2,4 @@
 '@soxa-ui/cli': patch
 ---
 
-Add PinInput for positional PIN and OTP entry across all six adapters. Configure length, accepted characters, format masks, password presentation, and OTP autocomplete. Preserve empty positions during editing and submit one form value. Add Oren and Burg styling, gap and cell width variables, and CLI catalog discovery.
-
-Expose PinInput setup and presentation through all six adapter authoring entries, document its positional API, and register component-specific theme variants.
+Add editable PinInput templates for Vue, React, Angular, Solid, Svelte, and Web Components. The full catalog now requires a Soxa UI adapter in the `^1.3.0` range. See the [CLI 0.0.2 upgrade guide](../docs/upgrade/cli-0.0.2.md).

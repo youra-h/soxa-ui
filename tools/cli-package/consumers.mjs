@@ -19,8 +19,8 @@ const entries = {
 	next: 'page.tsx',
 }
 const themes = {
-	oren: '0.8.0',
-	burg: '0.3.0',
+	oren: '0.8.2',
+	burg: '0.5.0',
 }
 const apps = {
 	vue: `

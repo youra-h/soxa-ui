@@ -2,7 +2,7 @@ import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { readJson } from './config.mjs'
 
-export const adapterVersion = '1.2.0'
+export const adapterVersion = '1.3.0'
 const [major, minor, patch] = adapterVersion.split('.').map(Number)
 
 export async function checkAdapterVersion(framework) {
