@@ -59,6 +59,8 @@ const NATIVE_ACTIVATION = new Set(['button', 'input', 'select', 'textarea'])
  */
 export class TActionPlugin extends TBasePlugin<any, TActionPluginEvents> {
 	private _element: Element | null = null
+	private _clickTarget: IDomEventTarget | null = null
+	private _unsubscribeBind: (() => void) | null = null
 	private _instance: IControl | null = null
 	/** Контекст набора: его получает правило узла фокуса. */
 	private _ctx: IPluginContext | null = null
@@ -83,8 +85,15 @@ export class TActionPlugin extends TBasePlugin<any, TActionPluginEvents> {
 
 		const elementPlugin = ctx.get(TElementPlugin)
 
-		elementPlugin?.events.on('ready', (element) => this._attach(element))
-		elementPlugin?.events.on('removed', () => this._detach())
+		if (elementPlugin) {
+			// Native clicks can arrive as soon as the root is bound.
+			elementPlugin.events.on('bind', this._bindClick)
+			this._unsubscribeBind = () => elementPlugin.events.off('bind', this._bindClick)
+			this._bindClick(elementPlugin.element)
+
+			elementPlugin.events.on('ready', (element) => this._attach(element))
+			elementPlugin.events.on('removed', () => this._detach())
+		}
 
 		this._listenTo(this._instance?.events, 'change:focused', ({ newValue }) =>
 			this._onFocusedChange(newValue),
@@ -92,6 +101,9 @@ export class TActionPlugin extends TBasePlugin<any, TActionPluginEvents> {
 	}
 
 	override destroy(): void {
+		this._unsubscribeBind?.()
+		this._unsubscribeBind = null
+		this._bindClick(null)
 		this._detach()
 
 		this._instance = null
@@ -131,6 +143,12 @@ export class TActionPlugin extends TBasePlugin<any, TActionPluginEvents> {
 		if (isFocusableElement(active)) active.blur()
 	}
 
+	private readonly _bindClick = (target: IDomEventTarget | null): void => {
+		this._clickTarget?.removeEventListener('click', this._onClick)
+		this._clickTarget = target
+		target?.addEventListener('click', this._onClick)
+	}
+
 	private _attach(element: Element): void {
 		this._detach()
 
@@ -138,7 +156,6 @@ export class TActionPlugin extends TBasePlugin<any, TActionPluginEvents> {
 
 		const target: IDomEventTarget = element
 
-		target.addEventListener('click', this._onClick)
 		target.addEventListener('keydown', this._onKeyDown)
 		target.addEventListener('keyup', this._onKeyUp)
 		target.addEventListener('focusin', this._onFocusIn)
@@ -156,7 +173,6 @@ export class TActionPlugin extends TBasePlugin<any, TActionPluginEvents> {
 
 		if (!target) return
 
-		target.removeEventListener('click', this._onClick)
 		target.removeEventListener('keydown', this._onKeyDown)
 		target.removeEventListener('keyup', this._onKeyUp)
 		target.removeEventListener('focusin', this._onFocusIn)
