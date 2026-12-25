@@ -14,7 +14,7 @@ import { TMenuItemComponent } from '../menu/item'
 import { TMenuSubmenuComponent } from '../menu/submenu'
 import { TMenuGroupComponent } from '../menu/group'
 import { TMenuSeparatorComponent } from '../menu/separator'
-import { menuTemplate } from '../../generated/authoring-templates'
+import { menuPanelTemplate } from '../../generated/authoring-templates'
 import { TMenuButtonSurface } from '../../generated/menu-button.metadata'
 import { setupMenuButton } from './setup.component'
 
@@ -36,11 +36,21 @@ import { setupMenuButton } from './setup.component'
 	providers: [provideElevator()],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	template:
-		`<button so-button embedded="menu-button.trigger" type="button" [ctrl]="instance()?.triggerButton"
-[so-attributes]="{ ...state()['triggerAria'], ...state()['triggerDataset'] }">
-			<svg slot="trailing" so-icon embedded="menu-button.arrow" so-role-icon="arrowDown"
-				[size]="state()['size']"></svg>
-</button>` + menuTemplate,
+		`<button
+	so-button
+	embedded="menu-button.trigger"
+	type="button"
+	[ctrl]="instance()?.triggerButton"
+	[so-attributes]="{ ...state()['triggerAria'], ...state()['triggerDataset'] }"
+>
+	<svg
+		slot="trailing"
+		so-icon
+		embedded="menu-button.arrow"
+		so-role-icon="arrowDown"
+		[size]="state()['size']"
+	></svg>
+</button>` + menuPanelTemplate,
 })
 export class TMenuButtonComponent extends TMenuButtonSurface<IMenuButton> {
 	constructor() {
@@ -48,10 +58,5 @@ export class TMenuButtonComponent extends TMenuButtonSurface<IMenuButton> {
 			strategy: 'host',
 			sets: ['attrs', 'dataset'],
 		})
-	}
-
-	/** MenuButton owns its trigger, so an inherited trigger slot is never rendered. */
-	protected override slot(name: string) {
-		return name === 'trigger' ? null : super.slot(name)
 	}
 }

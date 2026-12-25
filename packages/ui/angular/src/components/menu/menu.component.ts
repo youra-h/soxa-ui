@@ -7,6 +7,7 @@ import { TMenuItemComponent } from './item'
 import { TMenuSubmenuComponent } from './submenu'
 import { TMenuGroupComponent } from './group'
 import { TMenuSeparatorComponent } from './separator'
+import { menuTemplate } from '../../generated/authoring-templates'
 import { TMenuSurface } from '../../generated/menu.metadata'
 import { setupMenu } from './setup.component'
 
@@ -28,7 +29,7 @@ import { setupMenu } from './setup.component'
 	],
 	providers: [provideElevator()],
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	templateUrl: './menu.component.html',
+	template: menuTemplate,
 })
 export class TMenuComponent extends TMenuSurface<IMenu> {
 	constructor() {
