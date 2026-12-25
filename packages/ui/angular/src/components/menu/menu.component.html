@@ -1,13 +1,3 @@
-<!-- Keep the trigger node stable so closing the menu can restore focus. -->
-@if (slot('trigger'); as trigger) {
-	<ng-container
-		[ngTemplateOutlet]="trigger"
-		[ngTemplateOutletContext]="{
-			triggerAria: state()['triggerAria'] ?? {},
-			triggerDataset: state()['triggerDataset'] ?? {},
-		}"
-	/>
-}
 <ng-template #entries let-items>
 	@for (item of items; track item.uid) {
 		@if (state()['submenus']?.get(item); as submenu) {

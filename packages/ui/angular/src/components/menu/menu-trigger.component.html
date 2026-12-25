@@ -1,0 +1,10 @@
+<!-- Keep the trigger node stable so closing the menu can restore focus. -->
+@if (slot('trigger'); as trigger) {
+	<ng-container
+		[ngTemplateOutlet]="trigger"
+		[ngTemplateOutletContext]="{
+			triggerAria: state()['triggerAria'] ?? {},
+			triggerDataset: state()['triggerDataset'] ?? {},
+		}"
+	/>
+}

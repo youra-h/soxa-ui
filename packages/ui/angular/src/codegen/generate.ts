@@ -49,6 +49,16 @@ import { ComponentViewDescriptor, type IComponentDescriptor } from '@soxa-ui/set
 import { collectManifests } from './collect-manifests'
 import { surfaceOf } from './surface'
 
+function readTemplate(file: string | null): string {
+	if (file === null) return ''
+
+	return fs
+		.readFileSync(path.resolve(import.meta.dirname, '../components', file), 'utf8')
+		.replace(/\r\n/g, '\n')
+		.replace(/<!--[\s\S]*?-->\s*/g, '')
+		.trimStart()
+}
+
 function toPascalCase(str: string): string {
 	return str.replace(/(^\w|-\w)/g, (g) => g.replace('-', '').toUpperCase())
 }
@@ -408,7 +418,8 @@ async function generate(): Promise<void> {
 		['listBoxItemTemplate', 'list-box/item/list-box-item.component.html'],
 		['listBoxGroupTemplate', 'list-box/group/list-box-group.component.html'],
 		['listBoxSeparatorTemplate', null],
-		['menuTemplate', 'menu/menu.component.html'],
+		['menuTemplate', 'menu/menu-trigger.component.html', 'menu/menu.component.html'],
+		['menuPanelTemplate', 'menu/menu.component.html'],
 		['menuItemTemplate', 'menu/item/menu-item.component.html'],
 		['menuCheckboxItemTemplate', 'menu/checkbox-item/menu-checkbox-item.component.html'],
 		['menuRadioItemTemplate', 'menu/radio-item/menu-radio-item.component.html'],
@@ -449,15 +460,10 @@ async function generate(): Promise<void> {
 	const templatePath = path.join(generatedDir, 'authoring-templates.ts')
 	const templateSource = [
 		'// Auto-generated from component HTML by the Angular generator. DO NOT EDIT.',
-		...templates.map(([name, file]) => {
-			const html =
-				file === null
-					? ''
-					: fs
-							.readFileSync(path.join(generatedDir, '../components', file), 'utf8')
-							.replace(/\r\n/g, '\n')
-							.replace(/<!--[\s\S]*?-->\s*/g, '')
-							.trimStart()
+		...templates.map(([name, ...files]) => {
+			// Join fragments before emitting the literal to preserve the published declaration.
+			const html = files.map(readTemplate).join('')
+
 			return `export const ${name} = ${JSON.stringify(html)}`
 		}),
 	].join('\n')
