@@ -4421,7 +4421,10 @@
     },
     {
       "name": "data-invalid",
-      "sources": ["packages/core/src/components/base/value-control/value-control.class.ts"],
+      "sources": [
+        "packages/core/src/components/base/value-control/value-control.class.ts",
+        "packages/setup/content/extensions/field/field-control.extension.class.ts"
+      ],
       "description": "Current value fails validation.",
       "scope": "Value controls; Field association propagates it to its control",
       "values": "true | false",

@@ -52,7 +52,7 @@ import { TInputPort } from './input-port.class'
 import type { TLine } from './line.class'
 import { TPreparedMember, type TMember } from './member.class'
 import { TRouting } from './routing.class'
-import { TStateStore } from './state-store.class'
+import { prepareState, TStateStore } from './state-store.class'
 import { TTap } from './tap.class'
 import type { IRoute, TRequestArgs } from './types'
 import { TUpdatePort } from './update-port.class'
@@ -91,13 +91,13 @@ export class TExchange {
 			}
 		})
 
-		const first = members[0] instanceof TPreparedMember ? members[0].first : undefined
-
 		this.lines = routing.lines
 		this.owners = owners
-		this.state = new TStateStore(routing.readable, owners, tap, first)
+		this.state = new TStateStore(routing.readable, owners, tap)
 		this.inputs = new TInputPort(routing.writable, owners, buildProps)
 		this.events = new TEventRelay(owners, tap)
+
+		if (members[0] instanceof TPreparedMember) prepareState(this.state, members[0].first)
 	}
 
 	/** Пропсы, которые компонент не съел: уходят атрибутами в корневой узел. */

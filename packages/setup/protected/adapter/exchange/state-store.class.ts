@@ -26,7 +26,11 @@ import type { TTap } from './tap.class'
 import type { IFirstRead, TStateListener, TStateSnapshot } from './types'
 import { sameValue } from './value'
 
+/** Attach a projection before the exchange exposes its store to the adapter. */
+export let prepareState: (store: TStateStore, first: IFirstRead) => void
+
 export class TStateStore {
+	private _first?: IFirstRead
 	/** Значения по линиям — с первого чтения. */
 	private _values?: unknown[]
 	/** Подписчики — пока есть хоть один. Список не правится на месте: уведомление обходит тот, что застало. */
@@ -37,20 +41,25 @@ export class TStateStore {
 	 * @param _lines — Readable properties in state order.
 	 * @param _owners — Members in assembly order.
 	 * @param _tap — Listener shared with the event port.
-	 * @param _first — Temporary values until the framework accepts an external controller.
 	 */
 	constructor(
 		private readonly _lines: readonly TLine[],
 		private readonly _owners: readonly object[],
 		private readonly _tap: TTap,
-		private _first?: IFirstRead,
-	) {
-		_first?.onAccept(() => {
-			this._first = undefined
+	) {}
 
-			// A rejected input emits no change. Reconcile even before the first subscription.
-			if (this._values) this._refresh()
-		})
+	// Keep projection access private to the exchange and off the adapter's state port.
+	static {
+		prepareState = (store, first) => {
+			store._first = first
+
+			first.onAccept(() => {
+				store._first = undefined
+
+				// A rejected input emits no change. Reconcile even before the first subscription.
+				if (store._values) store._refresh()
+			})
+		}
 	}
 
 	subscribe(listener: TStateListener): () => void {

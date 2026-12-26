@@ -2,7 +2,6 @@
  * Project initial controller inputs for one render attempt and apply them once on acceptance.
  */
 
-import { TClasses } from '@soxa-ui/core'
 import type { TPluginMount } from '@soxa-ui/plugins'
 import type { IComponentDescriptor, TPropSpec } from '../../define'
 import { initialWrites } from '../exchange/input-port.class'
@@ -22,7 +21,25 @@ function record(value: unknown): value is Record<string, unknown> {
 }
 
 /** Preserve custom attributes and collection state absent from getProps(). */
-function project(live: unknown, before: unknown, after: unknown): unknown {
+function project(name: string, live: unknown, before: unknown, after: unknown): unknown {
+	// Apply only the model's modifier changes. Keep application classes in their original order.
+	if (
+		name === 'classes' &&
+		Array.isArray(live) &&
+		Array.isArray(before) &&
+		Array.isArray(after)
+	) {
+		const next: unknown[] = live.filter(
+			(item: unknown) => !before.includes(item) || after.includes(item),
+		)
+
+		for (const item of after) {
+			if (!before.includes(item) && !next.includes(item)) next.push(item)
+		}
+
+		return Object.freeze(next)
+	}
+
 	if (record(before) && record(after) && record(live)) {
 		const next = { ...live }
 
@@ -66,16 +83,6 @@ export class TControllerInputs implements IFirstRead {
 		const owner = member.owner
 		const model = new descriptor.ctor(_mount.patches.props, {})
 
-		// Classes supplied imperatively do not appear in the constructor props.
-		if (
-			'classes' in owner &&
-			owner.classes instanceof TClasses &&
-			'classes' in model &&
-			model.classes instanceof TClasses
-		) {
-			for (const name of owner.classes.toArray()) model.classes.add(name, false)
-		}
-
 		const { readable } = TRouting.of(surface, [member])
 		const before = readable.map((line) => line.spec.read(model))
 
@@ -94,7 +101,7 @@ export class TControllerInputs implements IFirstRead {
 			if (sameValue(before[index], after)) continue
 
 			const live = line.spec.read(owner)
-			const value = project(live, before[index], after)
+			const value = project(line.spec.name.name, live, before[index], after)
 
 			if (!sameValue(live, value)) this._values.set(line.spec, value)
 		}

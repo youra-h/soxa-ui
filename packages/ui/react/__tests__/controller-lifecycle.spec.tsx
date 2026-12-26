@@ -270,6 +270,7 @@ it('renders a pending field and its clear action without editing the input', () 
 it('preserves application classes alongside projected theme modifiers', () => {
 	const ctrl = new TButton()
 	ctrl.classes.add('custom', false)
+	ctrl.classes.add(() => 'computed')
 
 	const server = document.createElement('div')
 	server.innerHTML = renderToString(<Button ctrl={ctrl} size="sm" />)
@@ -277,6 +278,8 @@ it('preserves application classes alongside projected theme modifiers', () => {
 	const button = find(server, 'button', HTMLElement)
 
 	expect(button.classList.contains('custom')).toBe(true)
+	expect(button.classList.contains('computed')).toBe(true)
+	expect(button.className.split(' ').filter((name) => name === 'so-button')).toHaveLength(1)
 	expect(button.classList.contains('so-button--size-sm')).toBe(true)
 	expect(button.classList.contains('so-button--size-normal')).toBe(false)
 	expect(ctrl.size).toBe('normal')
