@@ -230,9 +230,10 @@ Vue согласовать между A и C. В D проверить напра
 `adapter/context` и `adapter/exchange`. Этот PR заменяет исходные ожидания для
 `ctrl` целевыми. Поведение внешнего `engine` и замены массива во Vue ещё не исправлено.
 
-- [Три проверки setup](../packages/setup/__tests__/controller-inputs.spec.ts) покрывают
+- [Четыре проверки setup](../packages/setup/__tests__/controller-inputs.spec.ts) покрывают
   две одновременные сборки одной кнопки, отмену, двойной `attach`, сохранение правки
-  пользователя, изменение значения обработчиком и прежний путь с обычным `TPluginMount`.
+  пользователя, изменение значения обработчиком при первом чтении до и после принятия,
+  а также прежний путь с обычным `TPluginMount`.
 - [26 проверок React](../packages/ui/react/__tests__/controller-lifecycle.spec.tsx).
   У Button, Input, CheckBox, Switch, Tabs, ListBox, Tabs.Item и ListBox.Item при SSR
   HTML описывает отключённый контрол, а исходная модель остаётся включённой.
@@ -245,8 +246,8 @@ Vue согласовать между A и C. В D проверить напра
   `pluginProps` при принятии. [Проверка подписок](../packages/ui/react/__tests__/external-lifetime.spec.tsx)
   видит у ожидающей Button ноль слушателей на шине контроллера. NumberInput по-прежнему
   использует прежний путь с освобождением по таймеру.
-- Локально прошли полные тесты React (2 007), setup (4 363), plugins (1 557), Vue
-  (2 094), `npm run check:public-api` (220), `tsc --noEmit` для React, setup и plugins,
+- Локально прошли полные тесты core (3 223), React (2 007), setup (4 364),
+  plugins (1 557), Vue (2 094), `npm run check:public-api` (220), `tsc --noEmit` для React, setup и plugins,
   ESLint и Prettier изменённых файлов, проверки английских комментариев и changeset.
   Команда тестов каждого пакета — `npm run test --workspace=@soxa-ui/<пакет> -- --maxWorkers=4`.
   `npm run test:theme` прошёл, 130 тестов базы и 170 Oren. После `npm run build`
@@ -260,7 +261,15 @@ Vue согласовать между A и C. В D проверить напра
 обнаружено копирование имён классов через `classes.add`. В `b96e225e2` восстановлена
 исходная сигнатура, список источников атрибута в справочнике дополнен Field,
 а снимок меняет только затронутые модификаторы. 47 сбоев стенда на `f6f4ebd4a`
-совпали с `main` по названиям. Итоговый CI проверять по текущей ревизии PR.
+совпали с `main` по названиям.
+
+[На 91d290f90](https://github.com/youra-h/soxa-ui/actions/runs/51964197700/job/160664081288)
+`test:side-effects` обнаружил присваивание при импорте класса. В
+[276869923](https://github.com/youra-h/soxa-ui/commit/276869923411ac8f1fbf5b9b58674639d397c4cd)
+первое чтение состояния забирает снимок своей сборки из `WeakMap`.
+После повторной сборки setup локально прошли `test:side-effects` (123),
+`check:published-imports` (92), `check:client-directive` (47), совместимость, типы
+и тесты темы. Итоговый CI проверять по текущей ревизии PR.
 
 #### Границы решения
 
