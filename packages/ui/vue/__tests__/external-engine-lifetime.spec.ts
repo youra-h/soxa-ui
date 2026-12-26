@@ -1,5 +1,3 @@
-import { TBreadcrumbs, createEngineBreadcrumbs } from '@soxa-ui/core'
-import { Breadcrumbs } from '@soxa-ui/vue'
 /**
  * Монтирование над движком и владельцем снаружи ничего не оставляет на их шинах.
  *
@@ -19,10 +17,22 @@ import { Breadcrumbs } from '@soxa-ui/vue'
 
 import { describe, it, expect, afterEach, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
-import { defineComponent, nextTick, ref } from 'vue'
-import { TEvented, TListBox, createEngineListBox } from '@soxa-ui/core'
+import { createSSRApp, defineComponent, h, nextTick, ref, type Component } from 'vue'
+import { renderToString } from '@vue/server-renderer'
+import {
+	TBreadcrumbs,
+	TButton,
+	TEvented,
+	TListBox,
+	TTabs,
+	TTags,
+	createEngineBreadcrumbs,
+	createEngineListBox,
+	createEngineTabs,
+	createEngineTags,
+} from '@soxa-ui/core'
 import type { TListBoxCollection } from '@soxa-ui/core'
-import { ListBox } from '@soxa-ui/vue'
+import { Breadcrumbs, Button, ListBox, Tabs, Tags } from '@soxa-ui/vue'
 
 const ITEMS = [
 	{ value: 'a', text: 'Первый' },
@@ -34,7 +44,7 @@ afterEach(() => {
 	vi.restoreAllMocks()
 })
 
-/** Живые подписки шин: `on` без парного `off` и перехватчики `use`, которые не сняли. */
+/** Reports subscriptions and middleware still active since tracking began. */
 function watchBuses(buses: readonly TEvented<any>[]): () => string[] {
 	const live = new Map<string, number>()
 	const keys = new Map<unknown, Map<string, string>>()
@@ -59,6 +69,17 @@ function watchBuses(buses: readonly TEvented<any>[]): () => string[] {
 		const on = bus.on.bind(bus)
 		const off = bus.off.bind(bus)
 		const original = bus.use.bind(bus)
+		const listen = bus.listen.bind(bus)
+		const unlisten = bus.unlisten.bind(bus)
+
+		vi.spyOn(bus, 'listen').mockImplementation((handler) => {
+			count(keyOf(handler, 'listen'), 1)
+			listen(handler)
+		})
+		vi.spyOn(bus, 'unlisten').mockImplementation((handler) => {
+			count(keyOf(handler, 'listen'), -1)
+			unlisten(handler)
+		})
 
 		vi.spyOn(bus, 'on').mockImplementation((event, handler) => {
 			count(keyOf(handler, String(event)), 1)
@@ -279,5 +300,117 @@ describe('Breadcrumbs external engine lifetime', () => {
 			app.unmount()
 		}
 		expect(live()).toEqual([])
+	})
+})
+
+describe('Vue SSR lifetime', () => {
+	it('releases an external engine before the first change after renderToString', async () => {
+		const engine = createEngineTabs({ items: ITEMS })
+		const updates = vi.fn()
+
+		await renderToString(
+			createSSRApp({
+				render: () => h(Tabs, { engine, 'onUpdate:items': updates }),
+			}),
+		)
+
+		expect(engine.options.get('owner')).toBeUndefined()
+
+		engine.extensions.plain.remove(engine.extensions.batch.items[0])
+		await nextTick()
+
+		expect(updates).not.toHaveBeenCalled()
+	})
+
+	it.each([
+		['Tabs', Tabs, () => createEngineTabs({ owner: new TTabs(), items: ITEMS })],
+		['Tags', Tags, () => createEngineTags({ owner: new TTags(), items: ITEMS })],
+		['ListBox', ListBox, () => createEngineListBox({ owner: new TListBox(), items: ITEMS })],
+	] as const)(
+		'%s restores the engine owner and releases its listeners',
+		async (_, view: Component, create) => {
+			const engine = create()
+			const owner = engine.options.get('owner')
+			const items = engine.extensions.batch.items
+			const live = watchBuses([
+				engine.events,
+				engine.getCore().driver.events,
+				...Object.values(engine.extensions).flatMap((extension) =>
+					extension ? [extension.events] : [],
+				),
+				...items.map((item) => item.events),
+			])
+			const updates = vi.fn()
+
+			const html = await renderToString(
+				createSSRApp({
+					render: () => h(view, { engine, 'onUpdate:items': updates }),
+				}),
+			)
+
+			expect(html).toContain(ITEMS[0].text)
+			expect(engine.options.get('owner')).toBe(owner)
+			expect(engine.extensions.batch.items).toEqual(items)
+			expect(live()).toEqual([])
+
+			engine.extensions.batch.clear()
+			await nextTick()
+
+			expect(updates).not.toHaveBeenCalled()
+		},
+	)
+
+	it('restores the original owner when two renders overlap', async () => {
+		const owner = new TTabs()
+		const engine = createEngineTabs({ owner, items: ITEMS })
+		const render = () => renderToString(createSSRApp({ render: () => h(Tabs, { engine }) }))
+
+		await Promise.all([render(), render()])
+
+		expect(engine.options.get('owner')).toBe(owner)
+	})
+
+	it.each(['replace', 'clear'])(
+		'keeps an explicit owner change during SSR (%s)',
+		async (action) => {
+			const replacement = action === 'replace' ? new TTabs() : undefined
+			const engine = createEngineTabs({ owner: new TTabs(), items: ITEMS })
+			const render = () =>
+				h(
+					Tabs,
+					{ engine },
+					{
+						content: () => {
+							engine.options.set({ owner: replacement })
+							return null
+						},
+					},
+				)
+
+			await renderToString(createSSRApp({ render }))
+
+			expect(engine.options.get('owner')).toBe(replacement)
+		},
+	)
+
+	it('stops listening to a Button controller when rendering ends', async () => {
+		const ctrl = new TButton({ text: 'Before' })
+		const live = watchBuses([ctrl.events])
+		const update = vi.fn()
+		const html = await renderToString(
+			createSSRApp({
+				render: () =>
+					h(Button, { ctrl, 'onUpdate:text': update, 'onUpdate:disabled': update }),
+			}),
+		)
+
+		expect(html).toContain('Before')
+		expect(live()).toEqual([])
+
+		ctrl.text = 'After'
+		ctrl.disabled = true
+		await nextTick()
+
+		expect(update).not.toHaveBeenCalled()
 	})
 })

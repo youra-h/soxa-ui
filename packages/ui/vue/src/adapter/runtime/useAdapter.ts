@@ -7,7 +7,8 @@
  * 2. Accepts the component: `adapter.attach()` in `setup()`
  * 3. Binds the root DOM element to `TElementPlugin` through the context
  * 4. Calls `adapter.detach()` when the unmount begins and `adapter.destroy()`
- *    when it ends
+ *    when it ends. On the server, Vue stops the render's synchronous watcher
+ *    after the last descendant and teleport have rendered.
  *
  * The template gets a view of the binding (`./view.ts`): a component with
  * facades joins them with `joinBindings`, and adds its own values with
@@ -40,6 +41,7 @@ import { collectionInputs } from '../common/collectionInputs'
 import { VueProfile } from '../common/profile'
 import { bindingOf } from './view'
 import { useHydratedAttributes } from './hydrated-attributes'
+import { useServerLifetime } from './server-lifetime'
 
 /** The public properties and getters of the controller (`TInstance`), without its methods. */
 export type TExtractControllerState<TInstance> = {
@@ -99,10 +101,11 @@ function useAdapterParts<C extends IComponentContract, TProps extends object>(
 	emit?: (event: string, ...args: unknown[]) => void,
 ): TBindingState<C, TProps> {
 	const link = adapter.connect(VueProfile)
+	const server = inject<object | null>(ssrContextKey, null)
 
-	// Prepared membership exists before children. Vue SSR has no unmount cleanup,
-	// so its snapshot must not accept foreign subscriptions or replace an engine owner.
-	if (collectionInitialPrepared(adapter) && inject(ssrContextKey, null) !== null) {
+	// Prepared membership exists before children. Its server snapshot needs no
+	// subscriptions or temporary engine owner.
+	if (server && collectionInitialPrepared(adapter)) {
 		// The descriptor supplies the same keys as the live subscription.
 		return collectionInitialState(adapter, link.state).getSnapshot() as TBindingState<C, TProps>
 	}
@@ -174,6 +177,12 @@ function useAdapterParts<C extends IComponentContract, TProps extends object>(
 		unsubscribe()
 	})
 
+	if (server) useServerLifetime(server, adapter, props)
+	else {
+		onBeforeUnmount(() => adapter.detach())
+		onUnmounted(() => adapter.destroy())
+	}
+
 	// Items must join before server rendering, so acceptance runs in setup.
 	adapter.attach()
 
@@ -192,10 +201,6 @@ function useAdapterParts<C extends IComponentContract, TProps extends object>(
 	// (`v-model:items` of a `v-if`-ed owner emptied the parent's list), and the
 	// blur of the removed node
 	if (emit) stop = link.events.listen((name, args) => emit(name, ...args))
-
-	onBeforeUnmount(() => adapter.detach())
-
-	onUnmounted(() => adapter.destroy())
 
 	// The same descriptor supplies the instance and plugin fields.
 	return state as TBindingState<C, TProps>

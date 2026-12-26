@@ -18,6 +18,7 @@
 
 import { describe, it, expect, afterEach } from 'vitest'
 import { h, nextTick } from 'vue'
+import { createEngineTabs, TTabs } from '@soxa-ui/core'
 import { Tabs, TabsItem, Tags, TagsItem } from '@soxa-ui/vue'
 import { hydrate, unmountHydrated } from './hydrate'
 
@@ -28,6 +29,47 @@ const stops = (root: HTMLElement, role: string) =>
 	[...root.querySelectorAll(`[role="${role}"]`)].map((row) => row.getAttribute('tabindex'))
 
 describe('Tabs · сервер и гидратация', () => {
+	it('releases server declarations before hydrating the same engine and switching tabs', async () => {
+		const owner = new TTabs()
+		const engine = createEngineTabs({ owner })
+		const render = () =>
+			h(
+				Tabs,
+				{ engine },
+				{
+					default: () => [
+						h(TabsItem, { value: 'a', text: 'A', active: true }),
+						h(TabsItem, { value: 'b', text: 'B' }),
+					],
+					content: () => [
+						h(Tabs.Content, { value: 'a' }, () => 'Panel A'),
+						h(Tabs.Content, { value: 'b' }, () => 'Panel B'),
+					],
+				},
+			)
+
+		const { server, client, warnings } = await hydrate(render, () => {
+			expect(engine.options.get('owner')).toBe(owner)
+			expect(engine.extensions.batch.items).toHaveLength(0)
+		})
+		await nextTick()
+
+		expect(stops(server, 'tab')).toEqual(['0', '-1'])
+		expect(server.querySelector('[role=tabpanel]')?.textContent).toBe('Panel A')
+		expect(client.querySelector('[role=tabpanel]')?.textContent).toBe('Panel A')
+		expect(warnings).toEqual([])
+
+		const tabs = [...client.querySelectorAll<HTMLElement>('[role=tab]')]
+		expect(tabs).toHaveLength(2)
+
+		tabs[1].click()
+		await nextTick()
+
+		expect(tabs.map((tab) => tab.getAttribute('aria-selected'))).toEqual(['false', 'true'])
+		expect(client.querySelector('[role=tabpanel]')?.textContent).toBe('Panel B')
+		expect(warnings).toEqual([])
+	})
+
 	it('табы разметки, активный вторым: у таба выше вторая остановка Tab — цена сервера, см. «Цена»; гидратация её снимает', async () => {
 		const { server, client, warnings } = await hydrate(() =>
 			h(Tabs, null, () => [
