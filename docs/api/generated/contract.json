@@ -43649,7 +43649,7 @@
           "type": "number | undefined",
           "declaredType": "number",
           "required": false,
-          "description": "Откуда растёт заливка одной ручки. Не задано — от `min`; середина хода —\nзаливка от центра. У нескольких ручек заливка всегда между крайними.",
+          "description": "A single thumb fills from this point, defaulting to min. Multiple thumbs use their outer bounds.",
           "hasDefault": true,
           "default": "undefined"
         },

@@ -5,6 +5,7 @@ import {
 } from '@soxa-ui/setup'
 import {
 	createVueAdapterContext,
+	useServerPluginMount,
 	joinBindings,
 	useAdapter,
 	useCollectionAdapter,
@@ -17,6 +18,7 @@ import BaseSliderItem, { type SliderItemProps } from './base.component'
 export function useSetupSliderItem(props: SliderItemProps, { emit }: Pick<SetupContext, 'emit'>) {
 	const adapter = createVueAdapterContext(SliderItemDescriptor(), {
 		ctrl: props.ctrl,
+		pluginMount: useServerPluginMount(),
 		props,
 	})
 	const item = createVueAdapterContext(

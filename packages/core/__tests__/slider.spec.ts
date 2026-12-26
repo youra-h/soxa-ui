@@ -945,7 +945,7 @@ describe('Slider collection', () => {
 		const { batch } = createEngineSlider({ owner, items: [left, right] }).extensions
 
 		expect(owner.value).toEqual([0, 30, 30, 90])
-		expect(owner.grab(2, 0.3)).toBe(false)
+		expect(owner.grab(3, 0.9)).toBe(false)
 		owner.shift(3, 1)
 		expect(right.value).toEqual([10, 90])
 
@@ -1016,4 +1016,63 @@ describe('Slider collection', () => {
 			newValue: [60, 100],
 		})
 	})
+})
+
+it('resolves coincident thumbs to an enabled interval in either direction', () => {
+	const owner = slider()
+	const { batch } = createEngineSlider({
+		owner,
+		items: [{ value: [0, 40] }, { value: [40, 100], disabled: true }],
+	}).extensions
+
+	expect(owner.grab(2, 0.4)).toBe(true)
+	expect(owner.activeThumb).toBe(1)
+	owner.drag(0.2)
+	owner.release()
+	expect(owner.value).toEqual([0, 20, 40, 100])
+
+	batch.items[0].value = [0, 40]
+	batch.items[0].disabled = true
+	batch.items[1].disabled = false
+
+	expect(owner.press(0.4)).toBe(true)
+	owner.drag(0.6)
+	owner.release()
+	expect(owner.value).toEqual([0, 40, 60, 100])
+
+	batch.items[0].disabled = false
+	batch.items[1].disabled = true
+	expect(owner.press(0.6)).toBe(false)
+})
+
+it.each([50, 80])('does not commit an external change to a sibling ending at %i', (end) => {
+	const owner = slider()
+	const { batch } = createEngineSlider({
+		owner,
+		items: [{ value: [0, 30] }, { value: [70, 100] }],
+	}).extensions
+	const commit = vi.fn()
+	owner.events.on('commit', commit)
+	batch.items[1].events.on('commit', commit)
+
+	owner.grab(2, 0.7)
+	batch.items[0].value = [0, end]
+	owner.release()
+
+	expect(commit).not.toHaveBeenCalled()
+	expect(batch.items[1].value).toEqual([70, 100])
+})
+
+it('does not repeat a keyboard commit when a stationary pointer releases', () => {
+	const owner = slider()
+	createEngineSlider({ owner, items: [{ value: [0, 30] }, { value: [70, 100] }] })
+	const commit = vi.fn()
+	owner.events.on('commit', commit)
+
+	owner.grab(2, 0.7)
+	owner.shift(1, 1)
+	owner.release()
+
+	expect(commit).toHaveBeenCalledTimes(1)
+	expect(owner.value).toEqual([0, 31, 70, 100])
 })

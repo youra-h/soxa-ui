@@ -86,7 +86,7 @@ export class TCollectionExtension {
 		const itemElevator = elevator(COLLECTION_ENGINE_ELEVATOR)
 
 		// The collection comes down with its owner, and its members with it
-		const members = new TCollectionMembers()
+		const members = new TCollectionMembers(context.instance)
 
 		elevator(COLLECTION_MEMBERS_ELEVATOR).down(members)
 		context.events.on('detach', () => members.detach())

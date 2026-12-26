@@ -8,7 +8,7 @@ import type { IExtensionContext, TBaseItemEventsExtension } from '../../../base/
 import type { ISlider, TSliderStyle } from '../types'
 import type { ISliderItem } from '../item/types'
 import { TSliderItem } from '../item/item.class'
-import type { TSliderExtensionEvents } from './types'
+import type { TSliderExtensionEvents, TSliderProjection } from './types'
 
 class TSliderItemExtension extends TBaseItemExtension<
 	ISliderItem,
@@ -33,6 +33,7 @@ export class TSliderExtension extends TBaseOwnerItemExtension<
 	{ owner: ISlider }
 > {
 	readonly name = 'slider'
+	private _projection?: TSliderProjection
 
 	constructor() {
 		super(TSliderItemExtension)
@@ -44,58 +45,87 @@ export class TSliderExtension extends TBaseOwnerItemExtension<
 		const plain = plainOf(ctx)
 		const batch = batchOf(ctx)
 		const refresh = () => this._refresh()
-		const signals = [
-			'change:value',
-			'change:disabled',
-			'change:present',
-			'change:name',
-		] as const
-		const observe = (item: ISliderItem) => {
-			for (const signal of signals) item.events.on(signal, refresh)
-		}
-
-		batch?.items.forEach(observe)
-		plain?.events.on('item:added', ({ item }) => {
-			if (!(item instanceof TSliderItem)) return
-
-			observe(item)
-			this._inheritStyle(item)
-		})
-		plain?.events.on('item:removed', ({ item }) => {
-			for (const signal of signals) item.events.off(signal, refresh)
-		})
-		plain?.events.on('item:updated', ({ item }) => this._inheritStyle(item))
-		batch?.events.on('change:shown', refresh)
-
-		let previous: ISlider | undefined
 
 		ctx.options.watch('owner', (owner, scope) => {
-			if (previous && previous !== owner) previous.syncRanges?.([])
-			previous = owner
+			if (!owner) return
 
-			if (owner) {
-				const inheritStyle = () => batch?.items.forEach((item) => this._inheritStyle(item))
-
-				inheritStyle()
-				scope.on(owner.events, 'change:size', inheritStyle)
-				scope.on(owner.events, 'change:variant', inheritStyle)
-				scope.on(owner.events, 'change:inverted', refresh)
-				scope.on(owner.events, 'change:min', refresh)
-				scope.on(owner.events, 'change:max', refresh)
-				scope.on(owner.events, 'change:step', refresh)
+			const signals = [
+				'change:value',
+				'change:disabled',
+				'change:present',
+				'change:name',
+			] as const
+			const observe = (item: ISliderItem) => {
+				for (const signal of signals) item.events.on(signal, refresh)
 			}
+			const release = (item: ISliderItem) => {
+				for (const signal of signals) item.events.off(signal, refresh)
+			}
+
+			// Data items can outlive both their view and a privately created engine.
+			batch?.items.forEach(observe)
+			scope.add(() => {
+				batch?.items.forEach(release)
+
+				const previous = this._projection
+				this._projection = undefined
+
+				if (previous) owner.setProjection?.(undefined, previous)
+			})
+
+			if (plain) {
+				scope.on(plain.events, 'item:added', ({ item }) => {
+					if (!(item instanceof TSliderItem)) return
+
+					observe(item)
+					this._inheritStyle(item)
+				})
+				scope.on(plain.events, 'item:removed', ({ item }) => release(item))
+				scope.on(plain.events, 'item:updated', ({ item }) => this._inheritStyle(item))
+			}
+
+			if (batch) scope.on(batch.events, 'change:shown', refresh)
+
+			const inheritStyle = () => batch?.items.forEach((item) => this._inheritStyle(item))
+
+			inheritStyle()
+			scope.on(owner.events, 'change:size', inheritStyle)
+			scope.on(owner.events, 'change:variant', inheritStyle)
+			scope.on(owner.events, 'change:inverted', refresh)
+			scope.on(owner.events, 'change:min', refresh)
+			scope.on(owner.events, 'change:max', refresh)
+			scope.on(owner.events, 'change:step', refresh)
 
 			refresh()
 		})
 	}
 
+	/** Project in collection order and index fill styles by stable item identity. */
+	project(owner: ISlider): TSliderProjection {
+		const items: ISliderItem[] = []
+		const values: number[] = []
+		const styles = new Map<number, TSliderStyle>()
+
+		for (const item of batchOf(this._ctx)?.shown ?? []) {
+			if (!item.present) continue
+
+			const range = owner.projectInterval?.(item, values.at(-1))
+			if (!range) continue
+
+			items.push(item)
+			values.push(range.start, range.end)
+			styles.set(item.uid, range.style)
+		}
+
+		return { items, values, styles }
+	}
+
 	styleFor(item: ISliderItem): TSliderStyle {
-		return this._ctx.options.get('owner')?.styleForRange?.(item) ?? {}
+		return this._projection?.styles.get(item.uid) ?? {}
 	}
 
 	private _inheritStyle(item: ISliderItem): void {
 		const owner = this._ctx.options.get('owner')
-
 		if (!owner) return
 
 		item.size = owner.size
@@ -104,9 +134,11 @@ export class TSliderExtension extends TBaseOwnerItemExtension<
 
 	private _refresh(): void {
 		const owner = this._ctx.options.get('owner')
-		const shown = batchOf(this._ctx)?.shown ?? []
+		if (!owner) return
 
-		owner?.syncRanges?.(shown.filter((item) => item.present))
+		const previous = this._projection
+		this._projection = this.project(owner)
+		owner.setProjection?.(this._projection, previous)
 		this.events.emit('change:ranges')
 	}
 }

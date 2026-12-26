@@ -9,12 +9,12 @@
  * какой его задали.
  */
 
-import { describe, it, expect, afterEach } from 'vitest'
+import { vi, describe, it, expect, afterEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { hydrate, unmountHydrated } from './hydrate'
 import { renderToString } from 'vue/server-renderer'
-import { h, nextTick, ref } from 'vue'
-import { createEngineSlider, TSlider } from '@soxa-ui/core'
+import { createSSRApp, h, nextTick, ref } from 'vue'
+import { createEngineSlider, TSlider, TSliderItem } from '@soxa-ui/core'
 import type { ISliderProps, TSliderValue } from '@soxa-ui/core'
 import type { DescriptorSlots, SliderDescriptor } from '@soxa-ui/setup'
 import { Label, Slider } from '@soxa-ui/vue'
@@ -542,7 +542,118 @@ it('hydrates prepared Slider.Item declarations with the same fills and fields', 
 })
 
 it('rejects invalid prepared intervals before creating items', async () => {
-	await expect(
-		renderToString(h(Slider, { initial: { items: [{ value: [0, 1, 2] }] } })),
-	).rejects.toThrow('Slider initial value must contain two finite numbers.')
+	const errors: unknown[] = []
+	const app = createSSRApp({
+		render: () => h(Slider, { initial: { items: [{ value: [0, 1, 2] }] } }),
+	})
+
+	// Let Vue finish SSR setup so later client mounts still register their lifecycle hooks.
+	app.config.errorHandler = (error) => errors.push(error)
+	await renderToString(app)
+
+	expect(errors[0]).toEqual(new Error('Slider initial value must contain two finite numbers.'))
+})
+
+describe('interval ownership', () => {
+	it.each(['items', 'declarations', 'initial'])(
+		'retains %s across replacement with the same controller',
+		async (mode) => {
+			const key = ref(0)
+			const ctrl = new TSlider({ value: 12 })
+			const items: { value: [number, number] }[] = [{ value: [0, 30] }, { value: [70, 100] }]
+
+			wrapper = mount(
+				() => {
+					const props = { ctrl, key: key.value }
+
+					if (mode === 'items') return h(Slider, { ...props, items })
+					if (mode === 'initial')
+						return h(
+							Slider,
+							{ ...props, initial: { items } },
+							{
+								default: () =>
+									items.map((_, initial) => h(Slider.Item, { initial })),
+							},
+						)
+
+					return h(Slider, props, {
+						default: () => items.map(({ value }) => h(Slider.Item, { value })),
+					})
+				},
+				{ attachTo: document.body },
+			)
+
+			await nextTick()
+			await nextFrame()
+
+			key.value++
+			await nextTick()
+			await nextFrame()
+
+			expect(ctrl.value).toEqual([0, 30, 70, 100])
+			expect(all('.so-slider__range')).toHaveLength(2)
+
+			await press(field(1), 'ArrowRight')
+			expect(ctrl.value).toEqual([0, 31, 70, 100])
+		},
+	)
+
+	it('preserves fills and releases subscriptions for reactive controllers', async () => {
+		const left = new TSliderItem({ value: [0, 30] })
+		const right = new TSliderItem({ value: [70, 100] })
+		const items = ref([left, right])
+		const on = vi.spyOn(left.events, 'on')
+		const off = vi.spyOn(left.events, 'off')
+
+		for (let cycle = 0; cycle < 4; cycle++) {
+			wrapper = mount(() => h(Slider, { items: items.value }), { attachTo: document.body })
+			await nextTick()
+			expect(
+				all('.so-slider__range')[1].style.getPropertyValue('--so-slider-range-start'),
+			).toBe('70%')
+
+			wrapper.unmount()
+			wrapper = null
+		}
+
+		expect(on).toHaveBeenCalledWith('change:value', expect.any(Function))
+		for (const [event, callback] of on.mock.calls) {
+			expect(off).toHaveBeenCalledWith(event, callback)
+		}
+	})
+
+	it.each([true, false])(
+		'hydrates an external engine without a server-side owner (initial=%s)',
+		async (initial) => {
+			const items: { value: [number, number] }[] = [{ value: [0, 30] }, { value: [70, 100] }]
+			const engine = createEngineSlider({ items })
+			const ctrl = new TSlider({ value: 12 })
+			const { server, client, warnings } = await hydrate(
+				() =>
+					h(
+						Slider,
+						{ engine, ctrl, ...(initial ? { initial: { items } } : {}) },
+						initial
+							? {
+									default: () =>
+										items.map((_, initial) => h(Slider.Item, { initial })),
+								}
+							: {},
+					),
+				() => {
+					expect(engine.options.get('owner')).toBeUndefined()
+					expect(ctrl.value).toBe(12)
+				},
+			)
+
+			for (const root of [server, client]) {
+				expect(root.querySelectorAll('.so-slider__input')).toHaveLength(4)
+				const fills = root.querySelectorAll<HTMLElement>('.so-slider__range')
+				expect(fills).toHaveLength(2)
+				expect(fills[1].style.getPropertyValue('--so-slider-range-start')).toBe('70%')
+			}
+			expect(warnings).toEqual([])
+		},
+	)
 })

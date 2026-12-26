@@ -9,7 +9,7 @@ import type {
 	TPlainExtension,
 	TUniqueExtension,
 } from '../../../base/collection'
-import type { ISlider } from '../types'
+import type { ISlider, TSliderStyle } from '../types'
 import type { ISliderItem, ISliderItemProps } from '../item/types'
 import type { TSliderExtension } from './slider.extension'
 
@@ -37,4 +37,11 @@ export interface ISliderCollectionProps
 
 export type TSliderExtensionEvents = {
 	'change:ranges': () => void
+}
+
+/** One immutable projection of the visible batch, shared by the owner and its item facades. */
+export type TSliderProjection = {
+	readonly items: readonly ISliderItem[]
+	readonly values: readonly number[]
+	readonly styles: ReadonlyMap<number, TSliderStyle>
 }

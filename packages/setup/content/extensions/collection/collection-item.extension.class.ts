@@ -118,7 +118,7 @@ export class TCollectionItemExtension {
 		const itemContext = engine ? new TItemContext(item, engine.extensions) : undefined
 		const plain = plainOf<object>(engine)
 
-		if (itemContext) context.instance.setContext(itemContext)
+		if (itemContext) context.instance.setContext(itemContext, members?.owner)
 
 		// The item was removed from the collection while mounted
 		const removed = (e: TRemoveEvent<object>): void => {

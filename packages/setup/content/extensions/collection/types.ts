@@ -39,7 +39,7 @@ export interface ICollectionAdapterSetupOptions<
  * which takes the item context for the mount and lets it go at the end.
  */
 export type TCollectionItemFacade = {
-	setContext(context: TItemContext<any, any>): void
+	setContext(context: TItemContext<any, any>, owner?: TCollectionOwner): void
 	clearContext(): void
 }
 

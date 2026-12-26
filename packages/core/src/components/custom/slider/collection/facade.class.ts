@@ -20,6 +20,7 @@ import type {
 	TSliderCollectionExtensions,
 	TSliderCollectionEngine,
 	TSliderExtensionEvents,
+	TSliderProjection,
 } from './types'
 
 function sliderExtensions() {
@@ -38,6 +39,10 @@ export class TSliderCollectionFacade extends TBatchCollectionFacade<
 	ISliderItem,
 	TSliderCollectionExtensions
 > {
+	private readonly _slider?: ISlider
+	private _preview?: TSliderProjection
+	private _bound = false
+
 	constructor(
 		props: TCollectionFacadeProps<ISliderItem> = {},
 		options: TCollectionFacadeOptions<TSliderCollectionEngine, ISlider> = {},
@@ -47,8 +52,30 @@ export class TSliderCollectionFacade extends TBatchCollectionFacade<
 			{ engine: completeEngine(options.engine, sliderExtensions()), owner: options.owner },
 		)
 
-		if (!options.engine) this.bindOwner()
+		this._slider = options.owner
 		this.applyProps(props)
+	}
+
+	/** A draft can be discarded. Only attach may replace a controller's live projection. */
+	override bindOwner(): void {
+		this._bound = true
+		this._preview = undefined
+		super.bindOwner()
+	}
+
+	/** One read-only snapshot for an uncommitted render and its item facades. */
+	preview() {
+		if (this._bound || !this._slider) return
+
+		this._preview = this.extensions.slider.project(this._slider)
+
+		if (!this._preview.items.length && !this._slider.hasRanges) return
+
+		return this._slider.previewRanges?.(this._preview)
+	}
+
+	previewStyle(item: ISliderItem): TSliderStyle | undefined {
+		return this._preview?.styles.get(item.uid)
 	}
 }
 
@@ -58,12 +85,27 @@ export class TSliderItemCollectionFacade extends TOrderItemFacade<
 	TSliderCollectionExtensions,
 	TOrderItemFacadeEvents & TSliderExtensionEvents
 > {
-	override setContext(context: TItemContext<ISliderItem, TSliderCollectionExtensions>): void {
+	private _facade?: TSliderCollectionFacade
+
+	override setContext(
+		context: TItemContext<ISliderItem, TSliderCollectionExtensions>,
+		facade?: object,
+	): void {
+		this._facade = facade instanceof TSliderCollectionFacade ? facade : undefined
+
 		super.setContext(context)
 		this.events.relayAll(context.adapters.slider.events)
 	}
 
+	override clearContext(): void {
+		this._facade = undefined
+		super.clearContext()
+	}
+
 	get slider_rangeStyle(): TSliderStyle {
-		return this._context?.adapters.slider.style ?? {}
+		const context = this._context
+		if (!context) return {}
+
+		return this._facade?.previewStyle(context.owner) ?? context.adapters.slider.style
 	}
 }

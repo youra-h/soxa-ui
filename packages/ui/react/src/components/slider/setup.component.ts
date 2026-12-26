@@ -37,8 +37,8 @@ export function useSetupSlider(
 		return [adapter, collectionAdapter] as const
 	})
 
-	return {
-		...useCollectionAdapter(useAdapter(adapter, props), collectionAdapter, props),
-		layer,
-	}
+	const binding = useCollectionAdapter(useAdapter(adapter, props), collectionAdapter, props)
+	const preview = collectionAdapter.instance.preview()
+
+	return { ...binding, state: preview ? { ...binding.state, ...preview } : binding.state, layer }
 }

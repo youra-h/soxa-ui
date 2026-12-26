@@ -1,4 +1,5 @@
-import { getCurrentInstance, inject, toRaw, useId } from 'vue'
+import { getCurrentInstance, inject, ssrContextKey, toRaw, useId } from 'vue'
+import { TPluginMount } from '@soxa-ui/plugins'
 import {
 	createAdapterContext,
 	TCollectionPreparation,
@@ -7,6 +8,22 @@ import {
 } from '@soxa-ui/setup'
 import { LOCALE_KEY } from '../locale/key'
 import { VueElevatorFactory } from '../elevator/factory'
+
+/** Keep the owner and its parts uncommitted when reading an external collection on the server. */
+export function useServerPluginMount(): TPluginMount | undefined {
+	return inject(ssrContextKey, null) !== null ? new TPluginMount() : undefined
+}
+
+/** Pass the same raw controllers to the batch and to each child, including on prop replacement. */
+export function collectionInputs<T extends object>(props: T): T {
+	return new Proxy(props, {
+		get(target, key, receiver) {
+			const value = Reflect.get(target, key, receiver)
+
+			return key === 'items' ? toRaw(value) : value
+		},
+	})
+}
 
 /** Vue's generated Boolean defaults are not explicitly supplied model inputs. */
 function initialAssemblyProps<T extends object>(props: T): T {

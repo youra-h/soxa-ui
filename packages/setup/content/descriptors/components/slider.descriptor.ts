@@ -16,7 +16,6 @@ import {
 	TSliderItem,
 	TSliderItemCollectionFacade,
 } from '@soxa-ui/core'
-import { fieldOf } from '@soxa-ui/plugins'
 import {
 	ActionPluginDescriptor,
 	CollectionBundlesPluginDescriptor,
@@ -179,9 +178,11 @@ export const SliderDescriptor = defineDescriptor(() =>
 				},
 			}),
 			CollectionBundlesPluginDescriptor,
-			// Фокус держат поля ручек, а корень — дорожка вокруг: `focused = true`
-			// ставит фокус в поле первой ручки
-			ActionPluginDescriptor.with({ focusTarget: fieldOf }),
+			// The first interval may be disabled while later thumbs still accept focus.
+			ActionPluginDescriptor.with({
+				focusTarget: (root: Element) =>
+					root.querySelector(':scope > span > span > input[type="range"]:enabled'),
+			}),
 			SlidePointerPluginDescriptor,
 			SlideKeyboardPluginDescriptor,
 		],

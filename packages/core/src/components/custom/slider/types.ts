@@ -1,4 +1,4 @@
-import type { ISliderCollectionProps } from './collection/types'
+import type { ISliderCollectionProps, TSliderProjection } from './collection/types'
 import type { ISliderItem } from './item/types'
 import type { TThemeRegistry } from '../../../common'
 import type {
@@ -137,6 +137,8 @@ export type TSliderGesture = {
 	hi: number
 	/** Значение до жеста — для `commit` */
 	before: TSliderValue
+	/** Only a write by this gesture can commit a range. A sibling may move independently. */
+	edited?: boolean
 }
 
 export type TSliderEvents = TValueControlVariantEvents<TSliderValue, TSliderVariant | undefined> & {
@@ -193,10 +195,7 @@ export interface ISliderProps extends IValueControlProps<TSliderValue>, ISliderC
 	orientation?: TOrientation
 	/** Значение растёт в обратную сторону: справа налево или сверху вниз */
 	inverted?: boolean
-	/**
-	 * Откуда растёт заливка одной ручки. Не задано — от `min`; середина хода —
-	 * заливка от центра. У нескольких ручек заливка всегда между крайними.
-	 */
+	/** A single thumb fills from this point, defaulting to min. Multiple thumbs use their outer bounds. */
 	origin?: number
 	/** Метки на рельсе: точки шкалы (`true`) или свой список с подписями */
 	marks?: TSliderMarks
@@ -276,12 +275,21 @@ export interface ISlider
 	readonly rootAria: TAriaAttributes
 	/** Ручки — выход для разметки: с набором поля каждой ручки целиком */
 	readonly thumbs: TSliderThumb[]
-	/** Края заливки — `--so-slider-range-start` и `--so-slider-range-end` */
+	/** CSS offsets of the outer fill on the track. */
 	readonly rangeStyle: TSliderStyle
 	/** The collection supplies the fills when at least one interval is mounted. */
 	readonly hasRanges?: boolean
 	/** @internal Called by the collection extension when the visible batch changes. */
-	syncRanges?(items: readonly ISliderItem[]): void
+	setProjection?(projection?: TSliderProjection, previous?: TSliderProjection): void
+	/** @internal Resolve a pair on this scale without changing the model. */
+	projectInterval?(
+		item: ISliderItem,
+		previous?: number,
+	): { start: number; end: number; style: TSliderStyle }
+	/** @internal Initial render before the collection owns the live controller. */
+	previewRanges?(
+		projection: TSliderProjection,
+	): Pick<ISlider, 'thumbs' | 'rootAria' | 'hasRanges' | 'shownMarks' | 'rangeStyle'>
 	/** @internal CSS offsets for the item facade on this scale. */
 	styleForRange?(item: ISliderItem): TSliderStyle
 	/** Метки на рельсе — выход для разметки; меток нет — пусто */

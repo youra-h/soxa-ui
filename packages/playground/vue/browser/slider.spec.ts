@@ -21,7 +21,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { render, cleanup } from './render'
 import { commands, page, userEvent } from 'vitest/browser'
 import { defineComponent, h } from 'vue'
-import { TSlider } from '@soxa-ui/core'
+import { TSlider, TSliderItem } from '@soxa-ui/core'
 import type { ISliderProps, TComponentVariant, TSliderValue } from '@soxa-ui/core'
 import { COMPONENT_VARIANTS } from '@soxa-ui/playground-shared'
 import { Button, Label, Slider, Switch } from '@soxa-ui/vue'
@@ -1133,4 +1133,45 @@ describe('тень ручки', () => {
 			expect(shade(thumb), 'под наведением').toEqual(reference)
 		})
 	})
+})
+
+it('drags the enabled boundary under a disabled thumb', async () => {
+	const ctrl = await mount({ items: [{ value: [0, 40] }, { value: [40, 100], disabled: true }] })
+
+	await userEvent.dragAndDrop(track(), track(), {
+		sourcePosition: along(0.4),
+		targetPosition: along(0.2),
+	})
+
+	expect(ctrl.value).toEqual([0, 20, 40, 100])
+})
+
+it('focuses the first enabled interval', async () => {
+	const ctrl = await mount({ items: [{ value: [0, 40], disabled: true }, { value: [60, 100] }] })
+
+	ctrl.focused = true
+	await nextFrame()
+
+	expect(document.activeElement).toBe(field(2))
+})
+
+it('ignores a sibling update during a stationary press', async () => {
+	const left = new TSliderItem({ value: [0, 30] })
+	const right = new TSliderItem({ value: [70, 100] })
+	const ctrl = await mount({ items: [left, right] })
+	const commits: unknown[] = []
+	ctrl.events.on('commit', (event) => commits.push(event))
+	right.events.on('commit', (event) => commits.push(event))
+
+	await userEvent.hover(track(), { position: along(0.7) })
+	await commands.mouseDown()
+
+	try {
+		left.value = [0, 80]
+		await nextFrame()
+	} finally {
+		await commands.mouseUp()
+	}
+
+	expect(commits).toEqual([])
 })

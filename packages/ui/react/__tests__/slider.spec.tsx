@@ -14,10 +14,10 @@
  */
 
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { StrictMode, act, useState } from 'react'
+import { StrictMode, Suspense, startTransition, act, useState } from 'react'
 import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
-import { TSlider } from '@soxa-ui/core'
+import { TSlider, createEngineSlider } from '@soxa-ui/core'
 import type { TSliderValue, TValuePayload } from '@soxa-ui/core'
 import { Label, Slider, type SliderProps } from '@soxa-ui/react'
 import { find, mount, nextFrame, track } from './mount'
@@ -615,4 +615,86 @@ it('hydrates prepared interval declarations and retains their endpoints', async 
 	expect(onRecoverableError).not.toHaveBeenCalled()
 	press(field(1), 'ArrowRight')
 	expect(fields().map((input) => input.value)).toEqual(['0', '31', '70', '100'])
+})
+
+it.each([true, false])(
+	'renders a read-only external engine before hydration (initial=%s)',
+	async (initial) => {
+		const items: { value: [number, number] }[] = [{ value: [0, 30] }, { value: [70, 100] }]
+		const engine = createEngineSlider({ items })
+		const ctrl = new TSlider({ value: 12 })
+		const container = document.createElement('div')
+		const app = initial ? (
+			<Slider engine={engine} ctrl={ctrl} initial={{ items }}>
+				<Slider.Item initial={0} />
+				<Slider.Item initial={1} />
+			</Slider>
+		) : (
+			<Slider engine={engine} ctrl={ctrl} />
+		)
+
+		container.innerHTML = renderToString(app)
+
+		expect(ctrl.value).toBe(12)
+		expect(engine.options.get('owner')).toBeUndefined()
+		expect(container.querySelectorAll('.so-slider__input')).toHaveLength(4)
+		const fills = container.querySelectorAll<HTMLElement>('.so-slider__range')
+		expect(fills).toHaveLength(2)
+		expect(fills[1].style.getPropertyValue('--so-slider-range-start')).toBe('70%')
+
+		const onRecoverableError = vi.fn()
+		document.body.append(container)
+		act(() => {
+			track(hydrateRoot(container, app, { onRecoverableError }))
+		})
+		await nextFrame()
+
+		expect(onRecoverableError).not.toHaveBeenCalled()
+		press(field(1), 'ArrowRight')
+		expect(ctrl.value).toEqual([0, 31, 70, 100])
+	},
+)
+
+it('keeps the accepted controller untouched in a suspended replacement', async () => {
+	const ctrl = new TSlider({ value: 12 })
+	const items: SliderProps['items'] = [{ value: [0, 30] }, { value: [70, 100] }]
+	const hold = new Promise<never>(() => {})
+	const suspended = vi.fn()
+
+	function Wait(): never {
+		suspended(ctrl.value)
+		throw hold
+	}
+
+	const view = mount(
+		<Suspense fallback={null}>
+			<Slider key="old" ctrl={ctrl} items={items} />
+		</Suspense>,
+	)
+	await nextFrame()
+
+	const changes = vi.fn()
+	ctrl.events.on('change:value', changes)
+	startTransition(() =>
+		view.render(
+			<Suspense fallback={null}>
+				<Slider key="new" ctrl={ctrl} items={[{ value: [40, 50] }]} />
+				<Wait />
+			</Suspense>,
+		),
+	)
+	await nextFrame()
+
+	expect(suspended).toHaveBeenCalledWith([0, 30, 70, 100])
+	expect(changes).not.toHaveBeenCalled()
+	expect(ctrl.value).toEqual([0, 30, 70, 100])
+
+	view.render(
+		<Suspense fallback={null}>
+			<Slider key="accepted" ctrl={ctrl} items={items} />
+		</Suspense>,
+	)
+	await nextFrame()
+	press(field(1), 'ArrowRight')
+	expect(ctrl.value).toEqual([0, 31, 70, 100])
 })
