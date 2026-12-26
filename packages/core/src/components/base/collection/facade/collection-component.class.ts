@@ -5,18 +5,13 @@ import type { IExtension, TPlainExtension } from './../engine'
 import type { ICollectionComponentOptions, TCollectionComponentEvents } from './types'
 
 /**
- * Держатели привязки владельца по движку — фасады, которые привязали владельца
- * и ещё не сняли привязку, в порядке приёма. Владелец в опциях движка —
- * последнего из них. Список, а не один держатель: прежнее монтирование бывает
- * живо и после того, как снято новое, — Svelte, прервав уход ветки,
- * возобновляет прежнюю без нового приёма, и привязка должна вернуться к ней.
- *
- * Владельца список не хранит: он в опциях движка, а свой — у каждого фасада.
- * Запись отвечает не на вопрос «кто владелец», а на вопрос «чьи монтирования
- * держат привязку». В опциях её нет — их читают расширения, а держатели им не
- * нужны; в движке тоже — движок о фасадах не знает.
+ * The last active facade owns the engine. A previous mount may still be alive
+ * when its replacement leaves, for example when Svelte cancels a transition.
  */
-const holders = new WeakMap<object, TCollectionComponent<any, any, any>[]>()
+const holders = new WeakMap<
+	object,
+	{ original: unknown; list: TCollectionComponent<any, any, any>[] }
+>()
 
 /**
  * Фасад владельца коллекции.
@@ -74,53 +69,51 @@ export abstract class TCollectionComponent<
 		this.events.relayAll(this.engine.events)
 	}
 
-	/**
-	 * Забрать привязку: встать последним держателем и записать своего владельца
-	 * в опции движка. Движок у другого владельца — привязку забирает этот фасад:
-	 * прежний держатель остаётся в списке и получит её обратно, если этот снимут
-	 * раньше. Тот же владелец в опциях уже лежит — запись не нужна, а последним
-	 * держателем фасад становится всё равно: новое монтирование того же `ctrl`
-	 * забирает привязку у прежнего.
-	 */
+	/** Make this mount the current holder, preserving any owner it displaces. */
 	bindOwner(): void {
 		const owner = this._owner
 
 		if (!owner) return
 
-		const list = holders.get(this.engine) ?? []
+		const current: unknown = this.engine.options.get('owner')
+		let binding = holders.get(this.engine)
+
+		if (!binding) {
+			// A mount releases its own controller, including a calendar opened by DatePicker.
+			binding = { original: current === owner ? undefined : current, list: [] }
+			holders.set(this.engine, binding)
+		}
+
+		const { list } = binding
 		const index = list.indexOf(this)
 
 		if (index >= 0) list.splice(index, 1)
-
 		list.push(this)
-		holders.set(this.engine, list)
 
-		if (this.engine.options.get('owner') !== owner) this.engine.options.set({ owner })
+		if (current !== owner) this.engine.options.set({ owner })
 	}
 
 	/**
-	 * Отдать привязку: уйти из держателей. Не последний — привязка остаётся у
-	 * последнего, опции не тронуты. Последний — привязка переходит к
-	 * предыдущему живому держателю: в опции пишется его владелец, а держателей
-	 * не осталось — пустое значение. Пишется только смена и только поверх
-	 * своего: владельца, записанного в опции мимо фасадов, снятие не трогает.
-	 * Фасад, который ничего не привязывал (сборка, уничтоженная без приёма),
-	 * не трогает ничего.
+	 * Restore the previous live mount or the owner displaced by the first mount.
+	 * An explicit application change, including clearing the owner, takes precedence.
 	 */
 	releaseOwner(): void {
-		const list = holders.get(this.engine)
-		const index = list ? list.indexOf(this) : -1
+		const binding = holders.get(this.engine)
+		if (!binding) return
 
-		if (!list || index < 0) return
+		const { list } = binding
+		const index = list.indexOf(this)
+
+		if (index < 0) return
 
 		list.splice(index, 1)
 
 		if (list.length === 0) holders.delete(this.engine)
 
-		// Снят не последний: привязка — у последнего, как была
+		// Removing an earlier mount leaves the current holder in charge.
 		if (index < list.length) return
 
-		const owner = list.at(-1)?._owner
+		const owner = list.at(-1)?._owner ?? binding.original
 
 		if (this.engine.options.get('owner') === this._owner && owner !== this._owner) {
 			this.engine.options.set({ owner })

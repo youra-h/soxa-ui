@@ -308,11 +308,13 @@ describe('Vue SSR lifetime', () => {
 		const engine = createEngineTabs({ items: ITEMS })
 		const updates = vi.fn()
 
-		await renderToString(
-			createSSRApp({
-				render: () => h(Tabs, { engine, 'onUpdate:items': updates }),
-			}),
-		)
+		for (let i = 0; i < 3; i++) {
+			await renderToString(
+				createSSRApp({
+					render: () => h(Tabs, { engine, 'onUpdate:items': updates }),
+				}),
+			)
+		}
 
 		expect(engine.options.get('owner')).toBeUndefined()
 
@@ -359,6 +361,15 @@ describe('Vue SSR lifetime', () => {
 			expect(updates).not.toHaveBeenCalled()
 		},
 	)
+
+	it('keeps the engine owner when the server renders its own controller', async () => {
+		const ctrl = new TTabs()
+		const engine = createEngineTabs({ owner: ctrl, items: ITEMS })
+
+		await renderToString(createSSRApp({ render: () => h(Tabs, { ctrl, engine }) }))
+
+		expect(engine.options.get('owner')).toBe(ctrl)
+	})
 
 	it('restores the original owner when two renders overlap', async () => {
 		const owner = new TTabs()

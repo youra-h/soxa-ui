@@ -7,8 +7,8 @@
  * 2. Accepts the component: `adapter.attach()` in `setup()`
  * 3. Binds the root DOM element to `TElementPlugin` through the context
  * 4. Calls `adapter.detach()` when the unmount begins and `adapter.destroy()`
- *    when it ends. On the server, Vue stops the render's synchronous watcher
- *    after the last descendant and teleport have rendered.
+ *    when it ends. Server renders release the component when Vue stops its
+ *    synchronous watcher.
  *
  * The template gets a view of the binding (`./view.ts`): a component with
  * facades joins them with `joinBindings`, and adds its own values with
@@ -21,6 +21,7 @@ import {
 	ssrContextKey,
 	shallowReactive,
 	watch,
+	watchSyncEffect,
 	onBeforeUnmount,
 	onUnmounted,
 	onBeforeUpdate,
@@ -41,7 +42,6 @@ import { collectionInputs } from '../common/collectionInputs'
 import { VueProfile } from '../common/profile'
 import { bindingOf } from './view'
 import { useHydratedAttributes } from './hydrated-attributes'
-import { useServerLifetime } from './server-lifetime'
 
 /** The public properties and getters of the controller (`TInstance`), without its methods. */
 export type TExtractControllerState<TInstance> = {
@@ -101,7 +101,7 @@ function useAdapterParts<C extends IComponentContract, TProps extends object>(
 	emit?: (event: string, ...args: unknown[]) => void,
 ): TBindingState<C, TProps> {
 	const link = adapter.connect(VueProfile)
-	const server = inject<object | null>(ssrContextKey, null)
+	const server = inject(ssrContextKey, null) !== null
 
 	// Prepared membership exists before children. Its server snapshot needs no
 	// subscriptions or temporary engine owner.
@@ -110,7 +110,7 @@ function useAdapterParts<C extends IComponentContract, TProps extends object>(
 		return collectionInitialState(adapter, link.state).getSnapshot() as TBindingState<C, TProps>
 	}
 
-	// 1. Core → Vue: one shallow reactive record per context. The subscription
+	// 1. Core → Vue: one state record per context. The subscription
 	// hands over every property with triggers at once, through the same call a
 	// trigger uses: that is how the record gets all its keys before the first
 	// render.
@@ -132,10 +132,10 @@ function useAdapterParts<C extends IComponentContract, TProps extends object>(
 	// (benchmarks/pages/vue.md, 869fmjnaq). Defined, not assigned: assigning
 	// new keys turns a record of more than a dozen keys into a dictionary,
 	// while defining keeps it a fast object whose shape all mounts of the type
-	// share. A key the record already has is a change and goes through the
-	// proxy, which notifies whoever read it
+	// share. Client updates go through the proxy to notify readers. SSR only
+	// needs the values written before the template runs, including during attach.
 	const record: Record<string, unknown> = {}
-	const state = shallowReactive(record)
+	const state = server ? record : shallowReactive(record)
 
 	const unsubscribe = link.state.subscribe((name, value) => {
 		if (Object.hasOwn(record, name)) state[name] = value
@@ -177,8 +177,12 @@ function useAdapterParts<C extends IComponentContract, TProps extends object>(
 		unsubscribe()
 	})
 
-	if (server) useServerLifetime(server, adapter, props)
-	else {
+	if (server) {
+		// Vue skips unmount hooks on the server. The bundle owner destroys its facades too.
+		if (!adapter.bundle || adapter.bundle.getInstance() === adapter.instance) {
+			watchSyncEffect((onCleanup) => onCleanup(() => adapter.destroy()))
+		}
+	} else {
 		onBeforeUnmount(() => adapter.detach())
 		onUnmounted(() => adapter.destroy())
 	}

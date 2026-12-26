@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest'
-import { createEngine, TTabs, TTabsCollectionFacade, TTabsItem } from '@soxa-ui/core'
+import {
+	createEngine,
+	createEngineTabs,
+	TTabs,
+	TTabsCollectionFacade,
+	TTabsItem,
+} from '@soxa-ui/core'
 
 /**
  * Владелец — опция движка: движок переживает владельца (модалка с
@@ -9,6 +15,24 @@ describe('владелец Tabs — опция движка', () => {
 	function tabsOf(items: readonly unknown[]): TTabsItem[] {
 		return items.filter((item) => item instanceof TTabsItem)
 	}
+
+	it('restores the original engine owner after overlapping mounts leave', () => {
+		const owner = new TTabs({ size: 'sm' })
+		const engine = createEngineTabs({ owner, items: [{ value: 'a' }] })
+		const first = new TTabsCollectionFacade({}, { engine, owner: new TTabs() })
+		const second = new TTabsCollectionFacade({}, { engine, owner: new TTabs() })
+
+		first.bindOwner()
+		second.bindOwner()
+		first.releaseOwner()
+		second.releaseOwner()
+
+		expect(engine.options.get('owner')).toBe(owner)
+
+		owner.size = 'lg'
+
+		expect(engine.extensions.batch.items[0].size).toBe('lg')
+	})
 
 	it('модалка: владелец A → снятие → владелец B', () => {
 		const engine = createEngine({ items: [{ value: 'a' }, { value: 'b' }] })

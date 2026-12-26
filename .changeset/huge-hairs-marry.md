@@ -1,5 +1,6 @@
 ---
+'@soxa-ui/core': patch
 '@soxa-ui/vue': patch
 ---
 
-Release server-side Vue subscriptions after rendering so external controllers and collection engines no longer notify completed renders. Restore the original collection owner after SSR.
+Release Vue subscriptions after server rendering so external controllers and engines stop notifying completed renders. When a collection mount replaces an external engine owner, restore that owner after the last mount leaves unless the application changed it.

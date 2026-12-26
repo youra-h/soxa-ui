@@ -68,6 +68,10 @@ describe('Tabs · сервер и гидратация', () => {
 		expect(tabs.map((tab) => tab.getAttribute('aria-selected'))).toEqual(['false', 'true'])
 		expect(client.querySelector('[role=tabpanel]')?.textContent).toBe('Panel B')
 		expect(warnings).toEqual([])
+
+		unmountHydrated()
+
+		expect(engine.options.get('owner')).toBe(owner)
 	})
 
 	it('табы разметки, активный вторым: у таба выше вторая остановка Tab — цена сервера, см. «Цена»; гидратация её снимает', async () => {

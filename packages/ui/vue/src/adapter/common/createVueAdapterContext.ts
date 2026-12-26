@@ -1,4 +1,5 @@
-import { getCurrentInstance, inject, toRaw, useId } from 'vue'
+import { getCurrentInstance, inject, ssrContextKey, toRaw, useId } from 'vue'
+import { TCollectionEngine } from '@soxa-ui/core'
 import {
 	createAdapterContext,
 	TCollectionPreparation,
@@ -35,9 +36,22 @@ function initialAssemblyProps<T extends object>(props: T): T {
 	})
 }
 
-/** Снимает Vue-прокси со значений верхнего уровня объекта, не заглядывая внутрь. */
-function stripTopLevelProxies<T extends object>(value: T): T {
-	return Object.fromEntries(Object.entries(value).map(([key, v]) => [key, toRaw(v)])) as T
+/** Unwrap the top-level options before the core compares controller identities. */
+function adapterOptions(value: object): object {
+	const options: Record<string, unknown> = Object.fromEntries(
+		Object.entries(value).map(([key, v]) => [key, toRaw(v)]),
+	)
+
+	// A server render using the engine's own controller must not claim and then release it.
+	if (
+		options.engine instanceof TCollectionEngine &&
+		options.engine.options.get('owner') === options.owner &&
+		inject(ssrContextKey, null) !== null
+	) {
+		options.owner = undefined
+	}
+
+	return options
 }
 
 /**
@@ -56,8 +70,7 @@ export const createVueAdapterContext: typeof createAdapterContext = (descriptor,
 			...options,
 			ctrl: toRaw(options.ctrl),
 			props: options.props && collectionInputs(descriptor, options.props),
-			options:
-				options.options !== undefined ? stripTopLevelProxies(options.options) : undefined,
+			options: options.options !== undefined ? adapterOptions(options.options) : undefined,
 			mountId: options.mountId ?? useId(),
 			locale: options.locale ?? inject(LOCALE_KEY, undefined),
 		},
