@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import { StrictMode, type ReactElement } from 'react'
+import { StrictMode, act, type ReactElement } from 'react'
+import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import {
 	TButton,
@@ -12,7 +13,7 @@ import {
 	TTabsItem,
 } from '@soxa-ui/core'
 import { Button, CheckBox, Field, Input, ListBox, Switch, Tabs } from '@soxa-ui/react'
-import { find, mount } from './mount'
+import { find, mount, track } from './mount'
 import { transition } from './lifecycle-transition'
 
 function example<
@@ -94,18 +95,30 @@ function disabledInDom(node: Element) {
 }
 
 describe.each(cases)('$name with an external controller', ({ create }) => {
-	it('SSR renders the incoming disabled state without modifying the controller', () => {
+	it('renders disabled on the server and applies it once when hydrating the same node', () => {
 		const { read, render, node } = create()
 
 		expect(read()).toEqual({ disabled: false, events: 0 })
 
-		const html = renderToString(render(true))
-		const server = document.createElement('div')
-		server.innerHTML = html
+		const container = document.createElement('div')
+		const onRecoverableError = vi.fn()
 
-		expect(disabledInDom(node(server))).toBe(true)
+		container.innerHTML = renderToString(render(true))
+		document.body.append(container)
 
+		const original = node(container)
+
+		expect(disabledInDom(original)).toBe(true)
 		expect(read()).toEqual({ disabled: false, events: 0 })
+
+		act(() => {
+			track(hydrateRoot(container, render(true), { onRecoverableError }))
+		})
+
+		expect(onRecoverableError).not.toHaveBeenCalled()
+		expect(node(container)).toBe(original)
+		expect(disabledInDom(original)).toBe(true)
+		expect(read()).toEqual({ disabled: true, events: 1 })
 	})
 
 	it('only an accepted replacement disables the controller and its new node', async () => {
@@ -258,6 +271,7 @@ it('renders a pending field and its clear action without editing the input', () 
 	)
 
 	expect(find(server, 'input', HTMLElement).getAttribute('aria-invalid')).toBe('true')
+	expect(find(server, '.so-input', HTMLElement).dataset['invalid']).toBe('true')
 	expect(find(server, '.so-input__clear', HTMLElement).getAttribute('aria-label')).toContain(
 		'Next',
 	)
