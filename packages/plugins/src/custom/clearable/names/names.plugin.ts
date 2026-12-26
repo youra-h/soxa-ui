@@ -25,7 +25,13 @@ export class TClearableNamesPlugin<
 	TEvents extends TPluginEvents = TPluginEvents,
 > extends TNamesPlugin<TOwner, TEvents> {
 	protected override _name(owner: TOwner, translations: TTranslations): void {
-		owner.clearAria.add('aria-label', formatName(translations.field.clear, owner.name))
+		const name = this.pluginMount?.patches.props?.name
+
+		this._setName(
+			'clearAria',
+			owner.clearAria,
+			formatName(translations.field.clear, typeof name === 'string' ? name : owner.name),
+		)
 	}
 
 	protected override _watch(owner: TOwner, name: () => void): void {

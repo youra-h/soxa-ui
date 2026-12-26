@@ -23,7 +23,7 @@
 
 import type { TLine } from './line.class'
 import type { TTap } from './tap.class'
-import type { TStateListener, TStateSnapshot } from './types'
+import type { IFirstRead, TStateListener, TStateSnapshot } from './types'
 import { sameValue } from './value'
 
 export class TStateStore {
@@ -34,15 +34,24 @@ export class TStateStore {
 	private _snapshot: TStateSnapshot | null = null
 
 	/**
-	 * @param _lines линии с триггерами: значение `i` — линии `i`
-	 * @param _owners владельцы участников монтирования — по порядку состава
-	 * @param _tap слушатель участников, общий с событиями обмена
+	 * @param _lines — Readable properties in state order.
+	 * @param _owners — Members in assembly order.
+	 * @param _tap — Listener shared with the event port.
+	 * @param _first — Temporary values until the framework accepts an external controller.
 	 */
 	constructor(
 		private readonly _lines: readonly TLine[],
 		private readonly _owners: readonly object[],
 		private readonly _tap: TTap,
-	) {}
+		private _first?: IFirstRead,
+	) {
+		_first?.onAccept(() => {
+			this._first = undefined
+
+			// A rejected input emits no change. Reconcile even before the first subscription.
+			if (this._values) this._refresh()
+		})
+	}
 
 	subscribe(listener: TStateListener): () => void {
 		// Сначала подписка на триггеры, потом чтение: иначе изменение между ними теряется
@@ -119,7 +128,8 @@ export class TStateStore {
 	/** Перечитать свойство: сменилось — снимок устарел, подписчики получают новое значение. */
 	private _read(values: unknown[], index: number): void {
 		const line = this._lines[index]
-		const value = line.read(this._owners)
+		const live = line.read(this._owners)
+		const value = this._first ? this._first.read(line, live) : live
 
 		if (sameValue(values[index], value)) return
 

@@ -17,6 +17,7 @@ import { TBasePlugin, TPluginBundle } from '@soxa-ui/plugins'
 import type { TPluginEvents } from '@soxa-ui/plugins'
 import { definePlugin, usePlugins } from '@soxa-ui/setup'
 import { Button } from '@soxa-ui/react'
+import { transition } from './lifecycle-transition'
 
 type TStepEvents = TPluginEvents & {
 	'change:size': (size: number) => void
@@ -140,4 +141,39 @@ describe('плагин снаружи · pluginProps и onPluginEvent', () => {
 
 		expect(onPluginEvent).toHaveBeenCalledWith({ name: 'step:step', args: [3] })
 	})
+})
+
+it('installs registered plugins with the accepted controller inputs once', async () => {
+	const ctrl = new TButton()
+	const sizes: number[] = []
+	const installed = vi.spyOn(TStepPlugin.prototype, 'install')
+
+	dispose = usePlugins(TButton, [TStepPlugin])
+
+	const collect = (bundle: unknown) => {
+		if (bundle instanceof TPluginBundle) {
+			const plugin = bundle.get(TStepPlugin)
+
+			if (plugin) sizes.push(plugin.size)
+		}
+	}
+
+	try {
+		const states = await transition(
+			<Button key="a" ctrl={ctrl} pluginProps={{ step_size: 2 }} onBundleCreate={collect} />,
+			<Button key="b" ctrl={ctrl} pluginProps={{ step_size: 7 }} onBundleCreate={collect} />,
+			() => ({ calls: installed.mock.calls.length, sizes: [...sizes] }),
+		)
+
+		const live = { calls: 1, sizes: [2] }
+
+		expect(states).toEqual({
+			before: live,
+			suspended: live,
+			cancelled: live,
+			accepted: { calls: 2, sizes: [2, 7] },
+		})
+	} finally {
+		installed.mockRestore()
+	}
 })

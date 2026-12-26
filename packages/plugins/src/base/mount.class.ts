@@ -25,6 +25,8 @@ export class TPluginMount {
 	/**
 	 * Field values rendered before acceptance; empty once accepted. Foreign
 	 * subscriptions wait for acceptance, so the patches are fixed on assembly.
+	 * A controller projection starts with its constructor inputs under `props`.
+	 * The assembly updates those inputs before plugins derive localized names.
 	 */
 	get patches(): TMountPatches {
 		return this._patches

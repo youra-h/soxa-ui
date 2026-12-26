@@ -36,6 +36,7 @@ export class TAriaPlugin extends TBasePlugin<any, TAriaPluginEvents> {
 	private _links: IAriaLinks = NO_LINKS
 	private _parts: IAriaParts = NO_PARTS
 	private _role: string | undefined
+	private _deferred = false
 
 	override install(ctx: IPluginContext, options?: IAriaPluginOptions): void {
 		super.install(ctx, options)
@@ -43,7 +44,25 @@ export class TAriaPlugin extends TBasePlugin<any, TAriaPluginEvents> {
 		this._aria = options?.target?.(ctx) ?? ctx.getInstance<IComponentView>()?.aria ?? null
 		this._role = options?.role
 
-		this._apply()
+		const mount = this.pluginMount
+
+		if (!mount?.patches.props) {
+			this._apply()
+
+			return
+		}
+
+		// Leave names added by a later layout effect alone when this mount had nothing to clear.
+		const aria = this._aria
+
+		if (
+			aria?.has('aria-label') ||
+			aria?.has('aria-labelledby') ||
+			aria?.has('aria-describedby') ||
+			this._role
+		) {
+			this._apply()
+		}
 	}
 
 	get label(): string | undefined {
@@ -127,6 +146,32 @@ export class TAriaPlugin extends TBasePlugin<any, TAriaPluginEvents> {
 		const describedBy = [this._links.describedBy, this._parts.describedBy, this._describedBy]
 			.filter(Boolean)
 			.join(' ')
+
+		const mount = this.pluginMount
+
+		if (mount?.patches.props) {
+			if (!this._deferred) {
+				this._deferred = true
+				this._whenAccepted(() => {
+					this._deferred = false
+					this._apply()
+				})
+			}
+
+			mount.patch('aria', {
+				'aria-label': this._label || null,
+				'aria-labelledby': labelledBy || null,
+				'aria-describedby': describedBy || null,
+				...(this._role
+					? {
+							role: this.named ? this._role : null,
+							'aria-hidden': this.named ? null : 'true',
+						}
+					: {}),
+			})
+
+			return
+		}
 
 		aria.add('aria-label', this._label || null)
 		aria.add('aria-labelledby', labelledBy || null)

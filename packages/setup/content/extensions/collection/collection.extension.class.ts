@@ -89,6 +89,7 @@ export class TCollectionExtension {
 		const members = new TCollectionMembers()
 
 		elevator(COLLECTION_MEMBERS_ELEVATOR).down(members)
+		context.events.on('attach', () => members.accept())
 		context.events.on('detach', () => members.detach())
 
 		itemElevator.down((instance, bundle) => {

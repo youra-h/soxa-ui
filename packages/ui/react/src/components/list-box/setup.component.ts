@@ -8,7 +8,12 @@ import {
 	installCollectionAdapterExtensions,
 	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
-import { useAdapter, useAdapterContext, useCollectionAdapter } from '../../adapter'
+import {
+	controllerOptions,
+	useAdapter,
+	useAdapterContext,
+	useCollectionAdapter,
+} from '../../adapter'
 import type { ListBoxProps } from './base.component'
 
 export function useSetupListBox(
@@ -19,7 +24,7 @@ export function useSetupListBox(
 		contexts: [adapter, collectionAdapter],
 		layer,
 	} = useAdapterContext((create, elevator) => {
-		const adapter = create(ListBoxDescriptor(), { ctrl: props.ctrl, props })
+		const adapter = create(ListBoxDescriptor(), controllerOptions(props))
 
 		const collectionAdapter = create(
 			ListBoxCollectionDescriptor(),

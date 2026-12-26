@@ -1,12 +1,12 @@
 import { InputDescriptor, TFieldControlExtension } from '@soxa-ui/setup'
-import { useClickAction, useComponent } from '../../adapter'
+import { controllerOptions, useClickAction, useComponent } from '../../adapter'
 import type { InputProps } from './base.component'
 
 /** Поле формы `Field` над полем: ошибку и ссылки на части поле берёт от него лифтом. */
 export function useSetupInput(props: InputProps) {
 	const binding = useComponent(
 		(create, elevator) =>
-			create(InputDescriptor(), { ctrl: props.ctrl, props }).use(TFieldControlExtension, {
+			create(InputDescriptor(), controllerOptions(props)).use(TFieldControlExtension, {
 				elevator,
 			}),
 		props,

@@ -143,8 +143,19 @@ export class TTabsContentBindingExtension {
 				return
 			}
 
-			content.aria.add('id', idPlugin?.id ?? boundItem?.aria.get('aria-controls'))
-			content.aria.add('aria-labelledby', boundItem?.aria.get('id'))
+			const link = !attached && boundItem ? members?.aria(boundItem) : undefined
+			const panelId = link?.['aria-controls']
+			const tabId = link?.id
+
+			content.aria.add(
+				'id',
+				idPlugin?.id ??
+					(typeof panelId === 'string' ? panelId : boundItem?.aria.get('aria-controls')),
+			)
+			content.aria.add(
+				'aria-labelledby',
+				typeof tabId === 'string' ? tabId : boundItem?.aria.get('id'),
+			)
 		}
 
 		/** The tab's `aria-controls` no longer follows this panel: back to the formula. */

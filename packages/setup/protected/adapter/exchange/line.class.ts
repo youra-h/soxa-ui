@@ -34,6 +34,11 @@
 import type { TPropSpec } from '../../define'
 import { sameValue } from './value'
 
+/** A default supplied by the framework must preserve the controller's own value. */
+export function hasInitialValue(line: TLine, value: unknown): boolean {
+	return value !== undefined && !(line.spec.hasDefault && sameValue(value, line.spec.default))
+}
+
 export class TLine {
 	constructor(
 		readonly spec: TPropSpec,
@@ -70,9 +75,6 @@ export class TLine {
 	}
 
 	seed(owners: readonly object[], value: unknown): void {
-		if (value === undefined) return
-		if (this.spec.hasDefault && sameValue(value, this.spec.default)) return
-
-		this.write(owners, value)
+		if (hasInitialValue(this, value)) this.write(owners, value)
 	}
 }

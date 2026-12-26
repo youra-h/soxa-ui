@@ -27,6 +27,7 @@ import type { ICollectionTransaction } from '@soxa-ui/core'
 import { ElevatorContext, type TElevatorLayer } from '../elevator/layer'
 import { LocaleContext } from '../locale/context'
 import { TReactElevatorScope } from '../elevator/scope.class'
+import { controllerMount } from './controller-options'
 import { TDrafts } from './drafts.class'
 
 /** The context assembly the hook gives the factory: the signature of `createAdapterContext`. */
@@ -82,7 +83,9 @@ class TBuilt<T extends TAdapterContexts> {
 			for (const context of listOf(built.contexts)) context.detach()
 		},
 		release(built) {
-			if (built.scope.readsLayer) built._awaitReplay()
+			// StrictMode replays the same mount. Its accepted setters must not run again.
+			if (built.scope.readsLayer || controllerMount(listOf(built.contexts)[0]))
+				built._awaitReplay()
 			else built.destroy()
 		},
 	}

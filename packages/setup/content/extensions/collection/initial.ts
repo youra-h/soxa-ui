@@ -97,7 +97,14 @@ export function collectionInitialOwnerOptions<TInstance extends object>(
 			: options.props
 
 	return source
-		? { ...options, props, pluginMount: new TPluginMount() }
+		? {
+				...options,
+				props,
+				// The controller and the initial declaration must agree on one acceptance.
+				pluginMount: options.pluginMount?.patches.props
+					? options.pluginMount
+					: new TPluginMount(),
+			}
 		: props === options.props
 			? options
 			: { ...options, props }
@@ -263,7 +270,8 @@ export function collectionInitialState(
 	context: import('../../../protected').IAdapterContext,
 	state: TCollectionStatePort,
 ): TCollectionStatePort {
-	const mount = context.bundle?.get(TCollectionInitialPartPlugin)?.pluginMount
+	const part = context.bundle?.get(TCollectionInitialPartPlugin)
+	const mount = part?.prepared ? part.pluginMount : undefined
 
 	return mount && !mount.accepted ? new TCollectionAriaState(state, mount) : state
 }

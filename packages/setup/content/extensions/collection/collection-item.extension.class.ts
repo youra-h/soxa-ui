@@ -110,6 +110,11 @@ export class TCollectionItemExtension {
 		// The markup group above the item — if it is a group of its collection
 		const link = engine ? elevator(ITEM_GROUP_ELEVATOR).up() : undefined
 		const groupKey = link && link.engine === engine ? link.key : undefined
+		const part = context.bundle?.get(TCollectionInitialPartPlugin)
+		const aria = part?.pluginMount?.patches.aria
+
+		if (engine && aria && !part?.prepared) members?.prepare(item, aria)
+
 		const initial = collectionInitialSourceOf(elevator)
 		const declared = initial?.ordinal(item) !== undefined
 		const meta = declared ? {} : collectItemProps(context.descriptor.props, props)

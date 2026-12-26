@@ -25,6 +25,8 @@ export class TListItemPlugin extends TBasePlugin<any, TListItemPluginEvents> {
 
 		this._instance = ctx.getInstance<IComponentView>()
 		this._apply()
+
+		if (this.pluginMount?.patches.props) this._whenAccepted(() => this._apply())
 	}
 
 	get highlighted(): boolean {
@@ -43,6 +45,14 @@ export class TListItemPlugin extends TBasePlugin<any, TListItemPluginEvents> {
 	}
 
 	private _apply(): void {
+		const mount = this.pluginMount
+
+		if (mount?.patches.props) {
+			mount.patch('dataset', { 'data-highlighted': String(this._highlighted) })
+
+			return
+		}
+
 		this._instance?.dataset.add('highlighted', this._highlighted)
 	}
 

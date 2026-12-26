@@ -13,11 +13,22 @@
  * поэтому они не строятся на монтирование.
  */
 
-import type { IMemberSpec } from './types'
+import type { IFirstRead, IMemberSpec } from './types'
 
 export class TMember {
 	constructor(
 		readonly owner: object,
 		readonly spec: IMemberSpec,
 	) {}
+}
+
+/** The exchange still routes events and later writes to the original owner. */
+export class TPreparedMember extends TMember {
+	constructor(
+		owner: object,
+		spec: IMemberSpec,
+		readonly first: IFirstRead,
+	) {
+		super(owner, spec)
+	}
 }

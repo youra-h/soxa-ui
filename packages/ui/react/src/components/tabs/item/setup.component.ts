@@ -4,6 +4,7 @@ import {
 	TabsItemDescriptor,
 } from '@soxa-ui/setup'
 import {
+	controllerOptions,
 	useAdapter,
 	useAdapterContext,
 	useClickAction,
@@ -15,7 +16,7 @@ export function useSetupTabsItem(props: TabsItemProps) {
 	const {
 		contexts: [adapter, item],
 	} = useAdapterContext((create, elevator) => {
-		const adapter = create(TabsItemDescriptor(), { ctrl: props.ctrl, props })
+		const adapter = create(TabsItemDescriptor(), controllerOptions(props))
 
 		const item = create(
 			TabsCollectionItemDescriptor(),

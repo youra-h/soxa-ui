@@ -18,6 +18,26 @@ import type { IDetachable } from './types'
 export class TCollectionMembers {
 	private readonly _contexts = new Set<IDetachable>()
 	private _detached = false
+	private _accepted = false
+	private _links?: WeakMap<object, Readonly<Record<string, unknown>>>
+
+	/** Sibling panels can read the item's first link without writing into a shared model. */
+	prepare(item: object, aria: Readonly<Record<string, unknown>>): void {
+		if (this._accepted) return
+
+		this._links ??= new WeakMap()
+		this._links.set(item, aria)
+	}
+
+	aria(item: object): Readonly<Record<string, unknown>> | undefined {
+		return this._links?.get(item)
+	}
+
+	/** After the owner commits, the bound plugins supply live links. */
+	accept(): void {
+		this._accepted = true
+		this._links = undefined
+	}
 
 	/** Removal is immediate. The remaining members can receive new inputs in the same render. */
 	readonly afterUpdate = (effect: () => void): void => {

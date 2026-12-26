@@ -6,6 +6,12 @@ import type { TActionEvent } from '@soxa-ui/core'
 import type { TName, TPropSpec } from '../../define'
 import type { TLine } from './line.class'
 
+/** A pending assembly supplies a first read and releases it even when the real setter vetoes. */
+export interface IFirstRead {
+	read(line: TLine, value: unknown): unknown
+	onAccept(refresh: () => void): void
+}
+
 export type TSame<T> = (a: T, b: T) => boolean
 
 export type TCellListener<T> = (value: T) => void

@@ -28,6 +28,7 @@ import type {
 } from '@soxa-ui/setup'
 import type { IPluginBundle } from '@soxa-ui/plugins'
 import { ReactProfile } from '../common/profile'
+import { controllerMount } from './controller-options'
 import { isAccepting } from './useAdapterContext'
 import { TRootRef, consumerRefOf, type TRootSource } from './root-ref.class'
 
@@ -64,6 +65,7 @@ export type TCollectionBinding<
 /** Only a prepared collection has a temporary state port. Release it at acceptance. */
 function bind(adapter: IAdapterContext) {
 	const binding = adapter.connect(ReactProfile)
+	const controller = controllerMount(adapter)
 	let source = collectionInitialState(adapter, binding.state)
 	let handoff: { base: TStateSnapshot; snapshot: TStateSnapshot } | undefined
 	let current: object = {}
@@ -74,13 +76,27 @@ function bind(adapter: IAdapterContext) {
 			current = props
 		},
 		listen() {
-			const stop = binding.events.listen((name, args) => {
-				if (isAccepting(adapter)) return
-
+			const send = (name: string, args: readonly unknown[]) => {
 				const callback: unknown = Reflect.get(current, name)
 
 				if (typeof callback === 'function') callback(...args)
-			})
+			}
+			const release = controller?.listen(send)
+			const unsubscribe = binding.events.listen(
+				(name, args) => {
+					if (isAccepting(adapter)) controller?.deliver(name, args, false)
+					else send(name, args)
+				},
+				(name, args) => {
+					if (isAccepting(adapter)) controller?.deliver(name, args, true)
+					else send(name, args)
+				},
+			)
+
+			const stop = () => {
+				release?.()
+				unsubscribe()
+			}
 
 			adapter.events.on('detach', stop)
 

@@ -7,7 +7,12 @@ import {
 	installCollectionAdapterExtensions,
 	type ICollectionAdapterSetupOptions,
 } from '@soxa-ui/setup'
-import { useAdapter, useAdapterContext, useCollectionAdapter } from '../../adapter'
+import {
+	controllerOptions,
+	useAdapter,
+	useAdapterContext,
+	useCollectionAdapter,
+} from '../../adapter'
 import type { TabsProps } from './base.component'
 
 export function useSetupTabs(
@@ -18,7 +23,7 @@ export function useSetupTabs(
 		contexts: [adapter, collectionAdapter],
 		layer,
 	} = useAdapterContext((create, elevator) => {
-		const adapter = create(TabsDescriptor(), { ctrl: props.ctrl, props })
+		const adapter = create(TabsDescriptor(), controllerOptions(props))
 
 		const collectionAdapter = create(
 			TabsCollectionDescriptor(),

@@ -1,34 +1,23 @@
 /**
- * createAdapterContext — сборка компонента на монтирование: шесть шагов, сверху вниз.
+ * Assemble one mount in descriptor order. Owned models receive constructor
+ * inputs once. Existing controllers normally receive initial setters here.
+ * An adapter that provides the controller's constructor props on a private
+ * mount defers these setters until attach. Ordinary plugin gates keep their
+ * own acceptance policy.
  *
- * 1. Инстанс — `ctrl` или конструктор дескриптора.
- * 2–3. Набор плагинов: свой (`TOwnBundle`, с id монтирования `mountId` и
- *    локалью поддерева `locale`) или не свой (`TSharedBundle`).
- * 4. Участники обмена: инстанс, затем то, что даёт набор.
- * 5. Начальные значения — здесь и только здесь, одинаково для всех адаптеров:
- *    свой инстанс получил пропсы конструктором, и второй раз они не пишутся
- *    (сеттер `items` фасада пересоздал бы элементы); внешнему `ctrl` пишутся
- *    сеттерами; участникам набора — если набор свой. Порядок: инстанс, плагины
- *    дескриптора, связка — а плагины снаружи получают своё, когда встают.
- *    Обмен для этого не заводится: записи нужны только линии участников и
- *    пропсы сборки, а состояние, входы и события соберёт `connect()`.
- * 6. Завершение набора: плагины реестра и объявление наружу на микрозадаче.
- *
- * Шаги 2–6 идут над инстансом атомарно для остальных его монтирований
- * (`TAssembling`): их состояние перечитается после сборки, а не посреди неё.
- *
- * Имя пропа одно во всех фреймворках, поэтому профиль адаптера сборке не нужен:
- * начальные значения идут в общем формате имён (`CommonProfile`).
+ * Each mount owns its descriptor plugins and the registry announcement.
+ * Shared facades reuse that bundle and must never seed it a second time.
  */
 
 import { CommonProfile, PLUGIN_PROPS } from '../../naming'
 import type { IComponentDescriptor, IPluginsContract } from '../../define'
 import { assembling } from '../exchange/assembling.class'
 import { TInputPort } from '../exchange/input-port.class'
-import { TMember } from '../exchange/member.class'
+import { TMember, TPreparedMember } from '../exchange/member.class'
 import type { IMemberSpec } from '../exchange/types'
 import { TSurface } from '../surface'
 import { TAdapterContext } from './adapter-context.class'
+import { TControllerInputs } from './controller-inputs.class'
 import { TOwnBundle } from './own-bundle.class'
 import { TSharedBundle } from './shared-bundle.class'
 import type {
@@ -96,34 +85,37 @@ export function createAdapterContext<TInstance extends object, TPlugins extends 
 	const prepared = config.preparation?.prepare(descriptor, options, config)
 	options = prepared?.options ?? options
 
+	const mount = options.pluginMount
 	const props = options.props ?? {}
 	const embedded = embeddedOf(options)
 
-	// 1. Инстанс
 	const instance = options.ctrl ?? new descriptor.ctor(props, options.options ?? {})
 
-	// Остальные монтирования инстанса слышат итог сборки, а не каждый её шаг
+	// Existing mounts observe one assembly even when plugins write synchronously.
 	return assembling.run(instance, () => {
-		// 2–3. Набор: компоненту без своих плагинов реестр набора не создаёт
+		const owner = new TMember(instance, instanceSpecOf(descriptor))
+		const surface = TSurface.of(descriptor, CommonProfile)
+		const pending =
+			options.ctrl && mount?.patches.props
+				? new TControllerInputs(mount, descriptor, owner, surface, props)
+				: undefined
+
 		const tenancy: IBundleTenancy =
 			config.bundle === undefined && descriptor.plugins.length > 0
 				? new TOwnBundle(descriptor, instance, { embedded }, options)
 				: new TSharedBundle(descriptor, config.bundle ?? null)
 
-		// 4. Участники
-		const owner = new TMember(instance, instanceSpecOf(descriptor))
 		const own = tenancy.members()
-		const members = [owner, ...own]
+		const members = [
+			pending ? new TPreparedMember(instance, owner.spec, pending) : owner,
+			...own,
+		]
 
-		// 5. Начальные значения
-		const seeded = options.ctrl ? [owner, ...tenancy.seeded(own)] : tenancy.seeded(own)
+		const plugins = tenancy.seeded(own)
+		const seeded = options.ctrl && !pending ? [owner, ...plugins] : plugins
 
-		if (seeded.length > 0) {
-			TInputPort.seed(seeded, TSurface.of(descriptor, CommonProfile), props)
-		}
-
-		// 6. Плагины реестра и объявление набора
-		tenancy.complete()
+		if (seeded.length > 0) TInputPort.seed(seeded, surface, props)
+		if (!pending) tenancy.complete()
 
 		const context = new TAdapterContext<TContextContract<TInstance, TPlugins>>(
 			descriptor,
@@ -133,6 +125,16 @@ export function createAdapterContext<TInstance extends object, TPlugins extends 
 			props,
 			embedded,
 		)
+
+		if (pending) {
+			const accept = () => {
+				context.events.off('attach', accept)
+				pending.accept(instance)
+				tenancy.complete()
+			}
+
+			context.events.on('attach', accept)
+		}
 
 		try {
 			prepared?.complete?.(context)

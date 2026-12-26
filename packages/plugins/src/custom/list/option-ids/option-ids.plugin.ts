@@ -38,10 +38,16 @@ export class TOptionIdsPlugin extends TBasePlugin {
 		const idPlugin = ctx.get(TIdPlugin)
 		const mountId = ctx.createId('option')
 		const write = (): void => {
-			item.aria.add('id', idPlugin?.id ?? mountId)
+			const id = idPlugin?.id ?? mountId
+			const mount = this.pluginMount
+
+			if (mount?.patches.props) mount.patch('aria', { id })
+			else item.aria.add('id', id)
 		}
 
 		write()
+		if (this.pluginMount?.patches.props) this._whenAccepted(write)
+
 		idPlugin?.events.on('change:id', write)
 	}
 }

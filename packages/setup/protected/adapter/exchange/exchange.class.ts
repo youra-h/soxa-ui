@@ -50,7 +50,7 @@ import { assembling } from './assembling.class'
 import { TEventRelay } from './event-relay.class'
 import { TInputPort } from './input-port.class'
 import type { TLine } from './line.class'
-import type { TMember } from './member.class'
+import { TPreparedMember, type TMember } from './member.class'
 import { TRouting } from './routing.class'
 import { TStateStore } from './state-store.class'
 import { TTap } from './tap.class'
@@ -91,9 +91,11 @@ export class TExchange {
 			}
 		})
 
+		const first = members[0] instanceof TPreparedMember ? members[0].first : undefined
+
 		this.lines = routing.lines
 		this.owners = owners
-		this.state = new TStateStore(routing.readable, owners, tap)
+		this.state = new TStateStore(routing.readable, owners, tap, first)
 		this.inputs = new TInputPort(routing.writable, owners, buildProps)
 		this.events = new TEventRelay(owners, tap)
 	}

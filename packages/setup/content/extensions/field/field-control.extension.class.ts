@@ -83,7 +83,18 @@ export class TFieldControlExtension {
 		/** Контрол принят: связка его, на шины поля и контрола подписаны. */
 		let attached = false
 
+		const mount = aria?.pluginMount
+
 		const syncInvalid = (): void => {
+			if (mount?.patches.props) {
+				const invalid = field.invalid ? 'true' : null
+
+				mount.patch('aria', { 'aria-invalid': invalid })
+				mount.patch('dataset', { 'data-invalid': invalid })
+
+				return
+			}
+
 			control.invalid = field.invalid
 		}
 
@@ -155,8 +166,10 @@ export class TFieldControlExtension {
 			bind()
 		}
 
-		/** Всё, что связка записала контролу, — назад. */
+		/** Only an accepted field has written anything into a prepared controller. */
 		const release = (): void => {
+			if (mount?.patches.props) return
+
 			control.invalid = false
 
 			if (aria) aria.links = {}

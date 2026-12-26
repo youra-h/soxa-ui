@@ -15,7 +15,13 @@ import type { TTranslations } from '../../../locale/types'
  */
 export class TTabsItemNamesPlugin extends TNamesPlugin<ITabsItem> {
 	protected override _name(owner: ITabsItem, translations: TTranslations): void {
-		this._setName('closeAria', owner.closeAria, formatName(translations.tabs.close, owner.text))
+		const text = this.pluginMount?.patches.props?.text
+
+		this._setName(
+			'closeAria',
+			owner.closeAria,
+			formatName(translations.tabs.close, typeof text === 'string' ? text : owner.text),
+		)
 	}
 
 	protected override _watch(owner: ITabsItem, name: () => void): void {

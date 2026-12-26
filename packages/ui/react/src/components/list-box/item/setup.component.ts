@@ -4,6 +4,7 @@ import {
 	TCollectionItemExtension,
 } from '@soxa-ui/setup'
 import {
+	controllerOptions,
 	useAdapter,
 	useAdapterContext,
 	useClickAction,
@@ -15,7 +16,7 @@ export function useSetupListBoxItem(props: ListBoxItemProps) {
 	const {
 		contexts: [adapter, item],
 	} = useAdapterContext((create, elevator) => {
-		const adapter = create(ListBoxItemDescriptor(), { ctrl: props.ctrl, props })
+		const adapter = create(ListBoxItemDescriptor(), controllerOptions(props))
 
 		const item = create(
 			ListBoxCollectionItemDescriptor(),

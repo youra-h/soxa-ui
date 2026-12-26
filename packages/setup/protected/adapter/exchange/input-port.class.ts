@@ -28,7 +28,7 @@
  * (`delta`). Что делать с изменением, решает линия.
  */
 
-import type { TLine } from './line.class'
+import { hasInitialValue, type TLine } from './line.class'
 import type { TMember } from './member.class'
 import { TRouting } from './routing.class'
 import type { TSurface } from '../surface'
@@ -41,6 +41,23 @@ function pick(props: object, line: TLine): unknown {
 
 function has(props: object, line: TLine): boolean {
 	return line.name in props || line.spec.name.name in props
+}
+
+/** Capture only effective writes. Slot getters and unrelated attributes stay untouched. */
+export function initialWrites(
+	member: TMember,
+	surface: TSurface,
+	props: object,
+): Map<TLine, unknown> {
+	const writes = new Map<TLine, unknown>()
+
+	for (const line of TRouting.of(surface, [member]).writable) {
+		const value = pick(props, line)
+
+		if (hasInitialValue(line, value)) writes.set(line, value)
+	}
+
+	return writes
 }
 
 export class TInputPort {

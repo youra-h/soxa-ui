@@ -11,6 +11,7 @@ export {
 export { renderSlot, hasSlot, relaySlot, type TSlotContent } from './common/slots'
 export { roleIcon, type TRoleIconProps } from './common/icon'
 export { useAdapter, useCollectionAdapter } from './runtime/useAdapter'
+export { controllerOptions } from './runtime/controller-options'
 export { useAdapterContext } from './runtime/useAdapterContext'
 export { useComponent } from './runtime/useComponent'
 export { useRootElement } from './runtime/useRootElement'

@@ -354,26 +354,32 @@ async function renderSuspended(node: ReactNode): Promise<() => void> {
 	return unmount
 }
 
-it('releases the external controller when Suspense is removed without a retry', async () => {
+it('keeps a prepared button unsubscribed and releases an ordinary draft without a retry', async () => {
 	vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
 
 	try {
 		const ctrl = new TButton()
+		const field = new TNumberInput()
 		const live = watchBuses([ctrl.events])
+		const ordinary = watchBuses([field.events])
+
 		const unmount = await render(
 			<Suspense fallback="Waiting">
 				<Button ctrl={ctrl} />
+				<NumberInput ctrl={field} />
 				<Wait promise={new Promise<void>(() => {})} />
 			</Suspense>,
 		)
 
 		expect(document.body.textContent).toContain('Waiting')
-		expect(live()).toContain('change:focused')
+		expect(live()).toEqual([])
+		expect(ordinary()).toContain('change:focused')
 
 		unmount()
 		vi.advanceTimersByTime(1000)
 
 		expect(live()).toEqual([])
+		expect(ordinary()).toEqual([])
 	} finally {
 		vi.useRealTimers()
 	}
