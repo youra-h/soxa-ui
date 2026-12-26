@@ -35,7 +35,7 @@ export function setupSlider(
 		ctrl: props.ctrl,
 		props,
 		mountId,
-	}).use(TFieldControlExtension, { elevator })
+	})
 
 	const collectionAdapter = createSvelteAdapterContext(
 		SliderCollectionDescriptor(),
@@ -46,6 +46,8 @@ export function setupSlider(
 		},
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator })
+
+	adapter.use(TFieldControlExtension, { elevator })
 
 	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 

@@ -1076,3 +1076,21 @@ it('does not repeat a keyboard commit when a stationary pointer releases', () =>
 	expect(commit).toHaveBeenCalledTimes(1)
 	expect(owner.value).toEqual([0, 31, 70, 100])
 })
+
+it('moves retained interval controllers without removing their contexts', () => {
+	const owner = slider()
+	const { batch, plain } = createEngineSlider({
+		owner,
+		items: [{ value: [0, 15] }, { value: [20, 40] }, { value: [60, 80] }],
+	}).extensions
+	const [left, middle, right] = batch.items
+	const removed: unknown[] = []
+	plain.events.on('item:removed', ({ item }) => removed.push(item))
+
+	batch.items = [right, { value: [85, 90] }, left]
+
+	expect(removed).toEqual([middle])
+	expect(batch.items[0]).toBe(right)
+	expect(batch.items[2]).toBe(left)
+	expect(owner.value).toEqual([60, 80, 85, 90, 90, 90])
+})

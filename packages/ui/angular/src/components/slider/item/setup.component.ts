@@ -18,13 +18,14 @@ export function setupSliderItem(
 	props: object,
 ): TBinding<ISliderItem, TSliderItemCollectionFacade> {
 	const adapter = createAngularAdapterContext(SliderItemDescriptor(), { ctrl, props })
-	const owner = useAdapter(adapter)
 
 	const item = createAngularAdapterContext(
 		SliderCollectionItemDescriptor(),
 		{ props },
 		{ bundle: adapter.bundle },
 	).use(TCollectionItemExtension, { adapter, elevator: AngularElevatorFactory })
+
+	const owner = useAdapter(adapter)
 
 	return joinBindings(owner, useCollectionAdapter(item))
 }

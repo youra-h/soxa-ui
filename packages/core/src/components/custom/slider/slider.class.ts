@@ -682,6 +682,7 @@ export default class TSlider
 
 		return {
 			hasRanges,
+			labelable,
 			rootAria: this._rootAriaFor(labelable),
 			thumbs: this._thumbsFor(values, projection, labelable),
 			shownMarks: this._marksFor(values, hasRanges),

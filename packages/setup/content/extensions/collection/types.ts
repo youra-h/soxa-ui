@@ -12,6 +12,10 @@ import type { TElevatorFactory } from '../../../protected/adapter/elevator'
  * releases it.
  */
 export type TCollectionOwner = {
+	/** Render-only state until the facade attaches. */
+	preview?(): object | undefined
+	/** Data supplied before the parent commits its batch. */
+	ownsPendingItem?(item: object): boolean
 	readonly engine: TCollectionEngine<any, any>
 	bindOwner(): void
 	releaseOwner(): void
@@ -39,6 +43,7 @@ export interface ICollectionAdapterSetupOptions<
  * which takes the item context for the mount and lets it go at the end.
  */
 export type TCollectionItemFacade = {
+	preview?(): object | undefined
 	setContext(context: TItemContext<any, any>, owner?: TCollectionOwner): void
 	clearContext(): void
 }

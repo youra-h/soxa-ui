@@ -3,7 +3,7 @@
     "id": "slider-core-collection",
     "baseline": "6292be752d56ea84854ae4669380a07878020b4d06796b1f2ea51808bf669aa1",
     "impact": "compatible",
-    "reason": "The owner still accepts a number or a flat array. Collection props, projection hooks, the gesture edit flag, the extra protected method argument and per-thumb overrides are optional. The range notification updates derived view state. Existing commands and commit payloads keep their signatures.",
+    "reason": "The owner still accepts a number or a flat array. Collection props, projection hooks, the gesture edit flag, the extra protected method argument and per-thumb overrides are optional. The range notification updates derived view state. The first snapshot includes labelability for Field. Existing commands and commit payloads keep their signatures.",
     "guide": "docs/upgrade/slider-multiple-ranges.md",
     "changes": [
       "0060a1daf5d60e380cf001fe6c3d503dfaa5bed3ed0125b91c9f6956271ef37c",
@@ -11,7 +11,7 @@
       "592e27d12b97b843cde13025d920994599ba5ebf0f912ca414f545080145f20f",
       "b391b1306d4903bbf039512f6b4f759ab1a6eaca5c7bdab2cc2360b0cb9545e6",
       "4e7ed0f62018d3919182835411a0b0c051731f1efef1fad5599ad483347c537c",
-      "5d14f91fc5748ad0c6c121882b30bd290704beff4a304edcc2a59904e7d62052"
+      "c94218eefc82df0ae1026ea1855517d9996b64e8028d5e83f5547f6090323824"
     ]
   },
   {
@@ -55,12 +55,13 @@
     "id": "slider-collection-preparation",
     "baseline": "6292be752d56ea84854ae4669380a07878020b4d06796b1f2ea51808bf669aa1",
     "impact": "compatible",
-    "reason": "Slider adds collection inputs and a default slot while retaining the mark and thumb slots, outer rangeStyle and value bindings. The origin documentation was translated. Prepared item validation and the mount facade passed to setContext are optional. Existing item facades can keep accepting only the item context.",
+    "reason": "Slider adds collection inputs and a default slot while retaining the mark and thumb slots, outer rangeStyle and value bindings. The origin documentation was translated. Item validation, the mount facade passed to setContext, preview hooks and pending data membership are optional. Existing owner and item facades need no new methods.",
     "guide": "docs/upgrade/slider-multiple-ranges.md",
     "changes": [
       "6211799dc4bc46845296f62537d779dd0e7f7f73c73b1f3deeff05925066018f",
       "541fcb54faa53212a1a526189055f1ade84982f103c1145094220558a72f3b05",
-      "cb1dfdff5dc34825e30bb98183ba111e622e72a91503de5d96e3396f86054a58",
+      "063f585cef495e66e06dc6d159edc958cc70fc76a598b2a53b6d9553a3862960",
+      "c5d49255c2c1a99f6202477bd99b15d93a00815b3cc5a5d00f9827a8c861b0b5",
       "12f0991a43731e0ee2e55d6532facc8609135abcb19cb5e4a033c8cc1f972995",
       "9f4cf93ee8047840cad2202e14f1b8828ea82351517ba49995037d58c31a702e",
       "662918862479cd697d13c5e47e89e0dbcee07396cc5a17e684617e5f293fefd2",

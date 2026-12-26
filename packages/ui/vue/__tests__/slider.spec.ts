@@ -17,7 +17,7 @@ import { createSSRApp, h, nextTick, ref } from 'vue'
 import { createEngineSlider, TSlider, TSliderItem } from '@soxa-ui/core'
 import type { ISliderProps, TSliderValue } from '@soxa-ui/core'
 import type { DescriptorSlots, SliderDescriptor } from '@soxa-ui/setup'
-import { Label, Slider } from '@soxa-ui/vue'
+import { Field, Label, Slider } from '@soxa-ui/vue'
 
 type TMarkScope = DescriptorSlots<typeof SliderDescriptor>['mark']
 type TThumbScope = DescriptorSlots<typeof SliderDescriptor>['thumb']
@@ -656,4 +656,73 @@ describe('interval ownership', () => {
 			expect(warnings).toEqual([])
 		},
 	)
+})
+
+it('retains the mounted interval when its sibling is removed', async () => {
+	const left = new TSliderItem({ value: [0, 30] })
+	const right = new TSliderItem({ value: [70, 100] })
+	const ctrl = new TSlider({ value: 12 })
+	const items = ref([left, right])
+
+	wrapper = mount(() => h(Slider, { ctrl, items: items.value }), { attachTo: document.body })
+	await nextTick()
+
+	items.value = [right]
+	await nextTick()
+
+	expect(right.rendered).toBe(true)
+	expect(ctrl.value).toEqual([70, 100])
+	expect(fields()).toHaveLength(2)
+
+	right.value = [75, 100]
+	await nextTick()
+
+	expect(ctrl.value).toEqual([75, 100])
+	expect(field(0).value).toBe('75')
+})
+
+it('keeps the active engine unchanged while rendering other inputs on the server', async () => {
+	const items: { value: [number, number] }[] = [{ value: [0, 30] }, { value: [70, 100] }]
+	const ctrl = new TSlider({ value: 12 })
+	const engine = createEngineSlider({ items, owner: ctrl })
+	const [left, right] = engine.extensions.batch.items
+	const changes = vi.fn()
+	ctrl.events.on('change:value', changes)
+
+	const html = await renderToString(h(Slider, { engine, items: [{ value: [40, 50] }] }))
+
+	expect(changes).not.toHaveBeenCalled()
+	expect(ctrl.value).toEqual([0, 30, 70, 100])
+	expect(engine.extensions.batch.items[0]).toBe(left)
+	expect(engine.extensions.batch.items[1]).toBe(right)
+	expect(html).toContain('--so-slider-range-start:40%')
+})
+
+it('names the interval group from Field on the server', async () => {
+	const items: { value: [number, number] }[] = [{ value: [0, 30] }, { value: [70, 100] }]
+	const html = await renderToString(
+		h(Field, { label: 'Price' }, { default: () => h(Slider, { items }) }),
+	)
+
+	const page = document.createElement('div')
+	page.innerHTML = html
+
+	const id = page.querySelector('label')?.id
+
+	expect(id).toBeTruthy()
+	expect(page.querySelector('.so-slider')?.getAttribute('aria-labelledby')).toBe(id)
+})
+
+it('inherits the owner size before hydration without changing external items', async () => {
+	const items: { value: [number, number] }[] = [{ value: [0, 30] }, { value: [70, 100] }]
+	const engine = createEngineSlider({ items })
+	const { server, warnings } = await hydrate(
+		() => h(Slider, { size: 'lg', engine }),
+		() => {
+			expect(engine.extensions.batch.items[0].size).toBe('normal')
+		},
+	)
+
+	expect(server.querySelectorAll('.so-slider-item--size-lg')).toHaveLength(2)
+	expect(warnings).toEqual([])
 })

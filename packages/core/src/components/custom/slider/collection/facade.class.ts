@@ -1,3 +1,4 @@
+import { TClasses } from '../../../../common'
 import { TBatchCollectionFacade, TOrderItemFacade } from '../../../base/collection'
 import type {
 	TCollectionFacadeOptions,
@@ -11,6 +12,7 @@ import {
 	completeEngine,
 	createComponentEngine,
 } from '../../../base/collection/create/internal'
+import TSlider from '../slider.class'
 import type { ISlider, TSliderStyle } from '../types'
 import type { ISliderItem } from '../item/types'
 import { TSliderItem } from '../item/item.class'
@@ -40,12 +42,21 @@ export class TSliderCollectionFacade extends TBatchCollectionFacade<
 	TSliderCollectionExtensions
 > {
 	private readonly _slider?: ISlider
+	private _draft?: TSlider
 	private _preview?: TSliderProjection
 	private _bound = false
+	private _pending?: {
+		shown: readonly ISliderItem[]
+		members: ReadonlySet<object>
+		sources: NonNullable<TCollectionFacadeProps<ISliderItem, ISliderItem>['items']>
+	}
+	private _trackBy?: TCollectionFacadeProps<ISliderItem>['trackBy']
 
 	constructor(
-		props: TCollectionFacadeProps<ISliderItem> = {},
-		options: TCollectionFacadeOptions<TSliderCollectionEngine, ISlider> = {},
+		props: TCollectionFacadeProps<ISliderItem, ISliderItem> = {},
+		options: TCollectionFacadeOptions<TSliderCollectionEngine, ISlider> & {
+			deferredInputs?: object
+		} = {},
 	) {
 		super(
 			{},
@@ -53,13 +64,68 @@ export class TSliderCollectionFacade extends TBatchCollectionFacade<
 		)
 
 		this._slider = options.owner
-		this.applyProps(props)
+
+		// Only explicit model overrides need a private scale. The full input port writes them on commit.
+		if (this._slider && options.deferredInputs) {
+			const { deferredInputs } = options
+			const defaults = this._slider.getProps()
+			const overrides = Object.keys(defaults).filter(
+				(key) => Reflect.get(deferredInputs, key) !== undefined,
+			)
+
+			if (overrides.length) {
+				const inputs = Object.fromEntries(
+					overrides.map((key) => [key, Reflect.get(deferredInputs, key)]),
+				)
+				this._draft = new TSlider({ ...defaults, ...inputs })
+			}
+		}
+
+		if (!options.engine) {
+			this.applyProps(props)
+			return
+		}
+
+		// A pending render may read an external engine, but only the accepted mount writes it.
+		this._trackBy = props.trackBy
+
+		if (props.items) {
+			const shown = props.items.map((source) =>
+				source instanceof TSliderItem ? source : this.extensions.factory.create(source),
+			)
+
+			this._pending = { shown, members: new Set(shown), sources: props.items }
+		}
+	}
+
+	override get shown(): readonly ISliderItem[] {
+		return this._pending?.shown ?? super.shown
+	}
+
+	/** React accepts children before the owner. Staged data must not register as markup. */
+	ownsPendingItem(item: object): boolean {
+		return this._pending?.members.has(item) ?? false
 	}
 
 	/** A draft can be discarded. Only attach may replace a controller's live projection. */
 	override bindOwner(): void {
 		this._bound = true
+		this._draft = undefined
 		this._preview = undefined
+
+		const pending = this._pending
+		this._pending = undefined
+
+		if (this._trackBy) this.trackBy = this._trackBy
+
+		// A keyed patch must receive source properties, never a copy of a controller's internals.
+		if (pending) {
+			this.items =
+				this.trackBy || pending.sources.some((source) => '_' in source)
+					? pending.sources
+					: pending.shown
+		}
+
 		super.bindOwner()
 	}
 
@@ -67,11 +133,46 @@ export class TSliderCollectionFacade extends TBatchCollectionFacade<
 	preview() {
 		if (this._bound || !this._slider) return
 
-		this._preview = this.extensions.slider.project(this._slider)
+		const owner = this._draft ?? this._slider
+		this._preview ??= this.extensions.slider.project(owner, this.shown)
 
-		if (!this._preview.items.length && !this._slider.hasRanges) return
+		if (!this._draft && !this._preview.items.length && !this._slider.hasRanges) return
 
-		return this._slider.previewRanges?.(this._preview)
+		if (this._draft) {
+			// Field resolves the label after the initial shape is known.
+			for (const [key, value] of Object.entries(this._slider.aria.toObject())) {
+				if (key !== 'aria-orientation') this._draft.aria.add(key, value)
+			}
+
+			return {
+				...this._draft.previewRanges(this._preview),
+				classes: this._draft.classes.toArray(),
+				dataset: this._draft.dataset.toObject(),
+				disabled: this._draft.disabled,
+				name: this._draft.name,
+				tag: this._draft.tag,
+				tooltipRendered: this._draft.tooltipRendered,
+			}
+		}
+
+		return owner.previewRanges?.(this._preview)
+	}
+
+	previewItem(item: ISliderItem) {
+		const owner = this._draft ?? this._slider
+		if (!owner || this._bound || (item.size === owner.size && item.variant === owner.variant))
+			return
+
+		// Mirror inherited classes without changing a controller another mount may still own.
+		const classes = new TClasses(item.classes.base, item.classes.toArray().slice(1))
+
+		if (item.size !== owner.size)
+			classes.swap({ prefix: '--size-', oldValue: item.size, newValue: owner.size })
+
+		if (item.variant !== owner.variant)
+			classes.swap({ prefix: '--variant-', oldValue: item.variant, newValue: owner.variant })
+
+		return { classes: classes.toArray() }
 	}
 
 	previewStyle(item: ISliderItem): TSliderStyle | undefined {
@@ -100,6 +201,10 @@ export class TSliderItemCollectionFacade extends TOrderItemFacade<
 	override clearContext(): void {
 		this._facade = undefined
 		super.clearContext()
+	}
+
+	preview() {
+		return this._context ? this._facade?.previewItem(this._context.owner) : undefined
 	}
 
 	get slider_rangeStyle(): TSliderStyle {

@@ -3,11 +3,13 @@ import type { TCollectionEngineItemSource } from '../../types'
 import type { TBatchEvents, IBatchExtension } from './types'
 import {
 	TInsertCommand,
+	TMoveCommand,
 	TRemoveCommand,
 	TClearCommand,
 	TPatchCommand,
 	TQueryCommand,
 } from '../../commands'
+import { factoryOf } from '../neighbours'
 import { TBaseExtension } from '../base-extension.class'
 
 /**
@@ -67,12 +69,8 @@ export class TBatchExtension<TItem extends object>
 	}
 
 	/**
-	 * Заменить состав, если он другой. Те же экземпляры тем же порядком — не
-	 * смена: без `trackBy` замена — это `clear()` + `set()`, и состав,
-	 * вернувшийся тем же (эхо `update:items` у `v-model`), пересобрал бы
-	 * коллекцию и сбросил выбор. Сверяет сеттер, а не `update`: операция
-	 * перевставляет что дали — так `TFactoryExtension` догоняет сырые объекты
-	 * тем же составом.
+	 * Preserve mounted controllers supplied again by identity. Plain sources still require
+	 * trackBy for reuse. An explicit update can rebuild the same sources during factory setup.
 	 */
 	set items(items: ReadonlyArray<TCollectionEngineItemSource<TItem>>) {
 		const stored = this.items
@@ -84,7 +82,55 @@ export class TBatchExtension<TItem extends object>
 			return
 		}
 
+		if (!this._trackBy && stored.length && items.length) {
+			const factory = factoryOf(this._ctx)
+			const incoming = new Set(items)
+
+			if (factory && stored.some((item) => incoming.has(item) && !factory.isSource(item))) {
+				this._reconcile(stored, items, incoming)
+				return
+			}
+		}
+
 		this.update(items)
+	}
+
+	/** A remove event destroys the mounted item context, even if a later insert uses the same object. */
+	private _reconcile(
+		stored: readonly TItem[],
+		items: readonly TCollectionEngineItemSource<TItem>[],
+		incoming: ReadonlySet<TCollectionEngineItemSource<TItem>>,
+	): void {
+		const retained = new Map<TCollectionEngineItemSource<TItem>, TItem>()
+		for (const item of stored) {
+			if (incoming.has(item)) retained.set(item, item)
+		}
+
+		const removed = stored.filter((item) => !retained.has(item))
+		const added: TCollectionEngineItemSource<TItem>[] = []
+
+		this._ctx.batch(() => {
+			this.remove(removed)
+
+			const remaining = retained.values()
+			let reordered = false
+
+			items.forEach((source, index) => {
+				const item = retained.get(source)
+
+				if (item) {
+					// Insertions and removals alone leave the retained subsequence in its original order.
+					reordered ||= remaining.next().value !== item
+					if (reordered) this._ctx.execute(new TMoveCommand(item, index))
+					return
+				}
+
+				this._ctx.execute(new TInsertCommand<TItem>(source, index))
+				added.push(source)
+			})
+		})
+
+		if (added.length) this.events.emit('items:added', added)
 	}
 
 	/**

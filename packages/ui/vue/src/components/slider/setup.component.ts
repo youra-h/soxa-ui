@@ -12,7 +12,6 @@ import {
 	useServerPluginMount,
 	collectionInputs,
 	joinBindings,
-	extendBinding,
 	useAdapter,
 	useCollectionAdapter,
 	useExpose,
@@ -31,22 +30,21 @@ export function useSetupSlider(
 		ctrl: props.ctrl,
 		props,
 		pluginMount: useServerPluginMount(),
-	}).use(TFieldControlExtension, { elevator: VueElevatorFactory })
+	})
 	const collectionAdapter = createVueAdapterContext(
 		SliderCollectionDescriptor(),
 		{ props: inputs, options: { owner: adapter.instance, engine: props.engine } },
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator: VueElevatorFactory })
 
+	adapter.use(TFieldControlExtension, { elevator: VueElevatorFactory })
+
 	installCollectionAdapterExtensions(collectionAdapter, VueElevatorFactory, options)
 
 	const collectionBinding = useCollectionAdapter(collectionAdapter, inputs, emit)
 	const ownerBinding = useAdapter(adapter, props, emit)
 
-	const binding = joinBindings(ownerBinding, collectionBinding)
-	const preview = collectionAdapter.instance.preview()
-
-	return preview ? extendBinding(binding, preview) : binding
+	return joinBindings(ownerBinding, collectionBinding)
 }
 
 export default {

@@ -12,8 +12,8 @@
 			<!-- Keep sliderTemplate usable with its original imports. Only projected declarations need the item component. -->
 			@if (item.present) {
 				<span
-					[class]="item.classes.toArray()"
-					[style]="instance()?.styleForRange?.(item)"
+					[class]="facade()?.previewItem(item)?.classes ?? item.classes.toArray()"
+					[style]="facade()?.previewStyle(item) ?? instance()?.styleForRange?.(item)"
 					[so-attributes]="item.dataset.toObject()"
 				></span>
 			}

@@ -22,11 +22,7 @@ export function setupSlider(
 	engine?: ISliderProps['engine'],
 	options?: ICollectionAdapterSetupOptions<TSliderCollectionFacade>,
 ): TBinding<ISlider, TSliderCollectionFacade> {
-	const adapter = createAngularAdapterContext(SliderDescriptor(), { ctrl, props }).use(
-		TFieldControlExtension,
-		{ elevator: AngularElevatorFactory },
-	)
-	const owner = useAdapter(adapter)
+	const adapter = createAngularAdapterContext(SliderDescriptor(), { ctrl, props })
 
 	const collectionAdapter = createAngularAdapterContext(
 		SliderCollectionDescriptor(),
@@ -34,7 +30,11 @@ export function setupSlider(
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator: AngularElevatorFactory })
 
+	adapter.use(TFieldControlExtension, { elevator: AngularElevatorFactory })
+
 	installCollectionAdapterExtensions(collectionAdapter, AngularElevatorFactory, options)
+
+	const owner = useAdapter(adapter)
 
 	return joinBindings(owner, useCollectionAdapter(collectionAdapter))
 }

@@ -59,6 +59,7 @@
 
 import { TAriaPlugin, TIdPlugin } from '@soxa-ui/plugins'
 import type { TInstanceContext } from '../../../protected/adapter/context'
+import { previewLabelable } from '../collection/preview'
 import { FIELD_ELEVATOR } from './keys'
 import type { IFieldControl, IFieldControlExtensionOptions } from './types'
 
@@ -83,6 +84,11 @@ export class TFieldControlExtension {
 		/** Контрол принят: связка его, на шины поля и контрола подписаны. */
 		let attached = false
 
+		// A pending collection can render a group before its controller owns the intervals.
+		const initialLabelable = previewLabelable(context.bundle)
+		const labelable = () =>
+			attached ? control.labelable : (initialLabelable ?? control.labelable)
+
 		const syncInvalid = (): void => {
 			control.invalid = field.invalid
 		}
@@ -92,7 +98,7 @@ export class TFieldControlExtension {
 
 			const { labelledBy, describedBy } = ids.links
 
-			aria.links = { labelledBy: control.labelable ? undefined : labelledBy, describedBy }
+			aria.links = { labelledBy: labelable() ? undefined : labelledBy, describedBy }
 		}
 
 		/** `id` от поля — назад; `id` приложения не трогается. */
@@ -113,7 +119,7 @@ export class TFieldControlExtension {
 		 * если контрол перестал быть labelable.
 		 */
 		const syncId = (): void => {
-			if (!control.labelable) {
+			if (!labelable()) {
 				releaseId()
 
 				return

@@ -21,10 +21,7 @@ export function setupSlider(
 	options?: ICollectionAdapterSetupOptions<TSliderCollectionFacade>,
 ) {
 	const { elevator, layer } = useElevator()
-	const adapter = createSolidAdapterContext(SliderDescriptor(), { ctrl: props.ctrl, props }).use(
-		TFieldControlExtension,
-		{ elevator },
-	)
+	const adapter = createSolidAdapterContext(SliderDescriptor(), { ctrl: props.ctrl, props })
 
 	const collectionAdapter = createSolidAdapterContext(
 		SliderCollectionDescriptor(),
@@ -34,6 +31,8 @@ export function setupSlider(
 		},
 		{ bundle: adapter.bundle },
 	).use(TCollectionExtension, { elevator })
+
+	adapter.use(TFieldControlExtension, { elevator })
 
 	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
 

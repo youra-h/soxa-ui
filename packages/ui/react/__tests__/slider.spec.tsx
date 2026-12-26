@@ -17,9 +17,9 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 import { StrictMode, Suspense, startTransition, act, useState } from 'react'
 import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
-import { TSlider, createEngineSlider } from '@soxa-ui/core'
+import { TSlider, TSliderItem, createEngineSlider } from '@soxa-ui/core'
 import type { TSliderValue, TValuePayload } from '@soxa-ui/core'
-import { Label, Slider, type SliderProps } from '@soxa-ui/react'
+import { Field, Label, Slider, type SliderProps } from '@soxa-ui/react'
 import { find, mount, nextFrame, track } from './mount'
 
 afterEach(() => {
@@ -663,6 +663,8 @@ it('keeps the accepted controller untouched in a suspended replacement', async (
 
 	function Wait(): never {
 		suspended(ctrl.value)
+
+		if (suspended.mock.calls.length > 5) throw new Error('Repeated suspended render')
 		throw hold
 	}
 
@@ -678,13 +680,14 @@ it('keeps the accepted controller untouched in a suspended replacement', async (
 	startTransition(() =>
 		view.render(
 			<Suspense fallback={null}>
-				<Slider key="new" ctrl={ctrl} items={[{ value: [40, 50] }]} />
+				<Slider key="new" ctrl={ctrl} max={50} items={[{ value: [40, 50] }]} />
 				<Wait />
 			</Suspense>,
 		),
 	)
 	await nextFrame()
 
+	expect(ctrl.max).toBe(100)
 	expect(suspended).toHaveBeenCalledWith([0, 30, 70, 100])
 	expect(changes).not.toHaveBeenCalled()
 	expect(ctrl.value).toEqual([0, 30, 70, 100])
@@ -697,4 +700,99 @@ it('keeps the accepted controller untouched in a suspended replacement', async (
 	await nextFrame()
 	press(field(1), 'ArrowRight')
 	expect(ctrl.value).toEqual([0, 31, 70, 100])
+})
+
+it('retains the mounted interval when its sibling is removed', async () => {
+	const left = new TSliderItem({ value: [0, 30] })
+	const right = new TSliderItem({ value: [70, 100] })
+	const ctrl = new TSlider({ value: 12 })
+	const view = mount(<Slider ctrl={ctrl} items={[left, right]} />)
+	await nextFrame()
+
+	view.render(<Slider ctrl={ctrl} items={[right]} />)
+	await nextFrame()
+
+	expect(right.rendered).toBe(true)
+	expect(ctrl.value).toEqual([70, 100])
+	expect(fields()).toHaveLength(2)
+
+	act(() => {
+		right.value = [75, 100]
+	})
+
+	expect(ctrl.value).toEqual([75, 100])
+	expect(field(0).value).toBe('75')
+})
+
+it('keeps the active engine unchanged while rendering other inputs on the server', () => {
+	const items: { value: [number, number] }[] = [{ value: [0, 30] }, { value: [70, 100] }]
+	const ctrl = new TSlider({ value: 12 })
+	const engine = createEngineSlider({ items, owner: ctrl })
+	const [left, right] = engine.extensions.batch.items
+	const changes = vi.fn()
+	ctrl.events.on('change:value', changes)
+
+	const html = renderToString(<Slider engine={engine} items={[{ value: [40, 50] }]} />)
+
+	expect(changes).not.toHaveBeenCalled()
+	expect(ctrl.value).toEqual([0, 30, 70, 100])
+	expect(engine.extensions.batch.items[0]).toBe(left)
+	expect(engine.extensions.batch.items[1]).toBe(right)
+	expect(html).toContain('--so-slider-range-start:40%')
+})
+
+it('names the interval group from Field on the server', () => {
+	const items: { value: [number, number] }[] = [{ value: [0, 30] }, { value: [70, 100] }]
+	const html = renderToString(
+		<Field label="Price">
+			<Slider items={items} />
+		</Field>,
+	)
+
+	const page = document.createElement('div')
+	page.innerHTML = html
+
+	const id = page.querySelector('label')?.id
+
+	expect(id).toBeTruthy()
+	expect(page.querySelector('.so-slider')?.getAttribute('aria-labelledby')).toBe(id)
+})
+
+it('applies the accepted scale and data to external instances once', async () => {
+	const ctrl = new TSlider({ value: 12 })
+	const engine = createEngineSlider({ items: [{ value: [0, 20] }] })
+	const changes = vi.fn()
+	ctrl.events.on('change:max', changes)
+
+	mount(
+		<Slider
+			ctrl={ctrl}
+			engine={engine}
+			max={50}
+			items={[{ value: [30, 70], name: 'price' }]}
+		/>,
+	)
+	await nextFrame()
+
+	expect(changes).toHaveBeenCalledTimes(1)
+	expect(engine.extensions.batch.items).toHaveLength(1)
+	expect(ctrl.value).toEqual([30, 50])
+	expect(fields().map((input) => input.value)).toEqual(['30', '50'])
+
+	press(field(0), 'ArrowRight')
+
+	expect(engine.extensions.batch.items[0].value).toEqual([31, 50])
+})
+
+it('renders pending scale overrides without seeding the live controller', () => {
+	const ctrl = new TSlider({ value: 12 })
+	const page = document.createElement('div')
+	page.innerHTML = renderToString(
+		<Slider ctrl={ctrl} max={50} size="lg" items={[{ value: [30, 70] }]} />,
+	)
+
+	expect(ctrl.max).toBe(100)
+	expect(ctrl.value).toBe(12)
+	expect(page.querySelectorAll('.so-slider-item--size-lg')).toHaveLength(1)
+	expect([...page.querySelectorAll('input')].map((input) => input.value)).toEqual(['30', '50'])
 })

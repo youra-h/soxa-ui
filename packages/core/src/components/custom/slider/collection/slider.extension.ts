@@ -101,12 +101,12 @@ export class TSliderExtension extends TBaseOwnerItemExtension<
 	}
 
 	/** Project in collection order and index fill styles by stable item identity. */
-	project(owner: ISlider): TSliderProjection {
+	project(owner: ISlider, shown = batchOf(this._ctx)?.shown ?? []): TSliderProjection {
 		const items: ISliderItem[] = []
 		const values: number[] = []
 		const styles = new Map<number, TSliderStyle>()
 
-		for (const item of batchOf(this._ctx)?.shown ?? []) {
+		for (const item of shown) {
 			if (!item.present) continue
 
 			const range = owner.projectInterval?.(item, values.at(-1))
