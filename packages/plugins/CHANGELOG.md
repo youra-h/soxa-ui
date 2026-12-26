@@ -1,5 +1,12 @@
 # @soxa-ui/plugins
 
+## 1.4.2
+
+### Patch Changes
+
+- Updated dependencies [5ee7955]
+  - @soxa-ui/core@1.4.2
+
 ## 1.4.1
 
 ### Patch Changes

@@ -1,5 +1,17 @@
 # @soxa-ui/angular
 
+## 1.4.2
+
+### Patch Changes
+
+- d919d6f: Angular: prevent MenuButton from rendering a projected trigger and keep its arrow icon in sync with the button size.
+- 5ee7955: Slider supports `rangeMode="multiple"` to fill consecutive pairs of thumbs and highlight only the marks within those ranges.
+- 3de7d9e: Keep the published MenuButton declaration intact when rendering its built-in trigger.
+- Updated dependencies [5ee7955]
+  - @soxa-ui/core@1.4.2
+  - @soxa-ui/setup@1.4.2
+  - @soxa-ui/plugins@1.4.2
+
 ## 1.4.1
 
 ### Patch Changes
