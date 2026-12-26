@@ -13,8 +13,8 @@ render it in Vue, React, Angular, Svelte, Solid and Web Components.**
 [![npm](https://img.shields.io/npm/v/@soxa-ui/core?label=npm)](https://www.npmjs.com/org/soxa-ui)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-> **Soxa UI 1.4.1** adds ButtonGroup and MenuButton across all six adapters.
-> Combine independent actions and an action menu in one group, or use MenuButton on its own.
+> **Soxa UI 1.4.2** adds multiple selected ranges to Slider across all six adapters.
+> Set `rangeMode="multiple"` to fill each pair of thumbs separately on one track.
 > Sidebar, Tree, Guide, Stepper, Splitter and FileUpload are included across all six adapters.
 > Every released component in [the component table](#components) is available in all six adapters:
 > Vue, React, Angular, Svelte, Solid and Web Components. The public API has been frozen since the first beta;
@@ -100,9 +100,9 @@ dependency on that same version. A theme and an icon pack have versions of their
 the range of library versions they work with, which npm checks on install. Then plug in the theme
 and the icons at the application entry point, as shown below.
 
-The stable release includes component packages at `1.4.1`, Theme Base `0.8.2`,
-Oren `0.8.3`, Burg `0.5.2` and both icon packs at `0.3.6`. See the
-[1.4.1 upgrade guide](docs/upgrade/1.4.1.md).
+The stable release includes component packages at `1.4.2`, Theme Base `0.8.6`,
+Oren `0.8.7`, Burg `0.5.6` and both icon packs at `0.3.6`. See the
+[1.4.2 upgrade guide](docs/upgrade/1.4.2.md).
 
 ## Add components with the CLI
 
@@ -329,7 +329,7 @@ release that includes the component in at least one adapter. `0.3.0` is the firs
 | CheckBox        | Checkbox with a third, indeterminate state                                                                    | *          | 0.3.0   |
 | Switch          | Switch: the same value as a checkbox, a different metaphor                                                    | *          | 0.3.0   |
 | Label           | Control label: clicking the text toggles the control, and the text is its accessible name                     | *          | 0.3.0   |
-| Slider          | Slider: a number or a range, set by dragging, with keys or with a screen reader gesture                       | *          | 0.3.0   |
+| Slider          | Select a number or multiple ranges by dragging, using keys or making a screen reader gesture                  | *          | 0.3.0   |
 | Rating          | Rating with stars: set by click, drag or arrow keys, halves, hover preview, read-only display                 | *          | 0.3.0   |
 | RadioGroup      | One option out of several: native radio buttons sharing a `name`                                              | *          | 0.3.0   |
 | Select          | Select field: an input plus a list in an overlay, the Combobox pattern                                        | *          | 0.3.0   |

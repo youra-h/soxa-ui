@@ -1,5 +1,15 @@
 # @soxa-ui/webc
 
+## 1.4.2
+
+### Patch Changes
+
+- 5ee7955: Slider supports `rangeMode="multiple"` to fill consecutive pairs of thumbs and highlight only the marks within those ranges.
+- Updated dependencies [5ee7955]
+  - @soxa-ui/core@1.4.2
+  - @soxa-ui/setup@1.4.2
+  - @soxa-ui/plugins@1.4.2
+
 ## 1.4.1
 
 ### Patch Changes

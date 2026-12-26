@@ -7,6 +7,7 @@ compatibility ranges in their manifests.
 
 | Upgrade                                    | Status                                                                 | Guide                                      |
 | ------------------------------------------ | ---------------------------------------------------------------------- | ------------------------------------------ |
+| Components 1.4.2                           | Slider ranges, Angular MenuButton and Vue hydration                    | [Upgrade guide](./1.4.2.md)                |
 | Slider multiple ranges                     | Optional paired fills on one track                                     | [Guide](./slider-multiple-ranges.md)       |
 | Base 0.8.6, Oren 0.8.7 and Burg 0.5.6      | CodeBlock line number spacing and file tab navigation                  | [Upgrade guide](./theme-base-0.8.6.md)     |
 | Burg 0.5.5, Base 0.8.5 and Oren 0.8.6      | CodeBlock line numbers and file tabs                                   | [Upgrade guide](./theme-burg-0.5.5.md)     |

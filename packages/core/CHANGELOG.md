@@ -1,5 +1,11 @@
 # @soxa-ui/core
 
+## 1.4.2
+
+### Patch Changes
+
+- 5ee7955: Slider supports `rangeMode="multiple"` to fill consecutive pairs of thumbs and highlight only the marks within those ranges.
+
 ## 1.4.1
 
 ### Patch Changes
