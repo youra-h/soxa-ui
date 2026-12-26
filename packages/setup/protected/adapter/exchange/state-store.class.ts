@@ -26,8 +26,12 @@ import type { TTap } from './tap.class'
 import type { IFirstRead, TStateListener, TStateSnapshot } from './types'
 import { sameValue } from './value'
 
-/** Attach a projection before the exchange exposes its store to the adapter. */
-export let prepareState: (store: TStateStore, first: IFirstRead) => void
+/** The first read belongs to one exchange, even when several share a controller. */
+const pending = new WeakMap<TStateStore, IFirstRead>()
+
+export function prepareState(store: TStateStore, first: IFirstRead): void {
+	pending.set(store, first)
+}
 
 export class TStateStore {
 	private _first?: IFirstRead
@@ -47,20 +51,6 @@ export class TStateStore {
 		private readonly _owners: readonly object[],
 		private readonly _tap: TTap,
 	) {}
-
-	// Keep projection access private to the exchange and off the adapter's state port.
-	static {
-		prepareState = (store, first) => {
-			store._first = first
-
-			first.onAccept(() => {
-				store._first = undefined
-
-				// A rejected input emits no change. Reconcile even before the first subscription.
-				if (store._values) store._refresh()
-			})
-		}
-	}
 
 	subscribe(listener: TStateListener): () => void {
 		// Сначала подписка на триггеры, потом чтение: иначе изменение между ними теряется
@@ -125,7 +115,26 @@ export class TStateStore {
 		if (this._listeners !== undefined) this._refresh()
 	}
 
+	/** Take the projection once, before populating the store or notifying any subscribers. */
+	private _prepare(): void {
+		const first = pending.get(this)
+
+		if (!first) return
+
+		pending.delete(this)
+		this._first = first
+
+		first.onAccept(() => {
+			this._first = undefined
+
+			// A rejected input emits no change. Reconcile even before the first subscription.
+			if (this._values) this._refresh()
+		})
+	}
+
 	private _refresh(): unknown[] {
+		if (!this._values) this._prepare()
+
 		// `map`, а не `new Array(n)`: список без дыр и ровно по числу линий
 		const values = (this._values ??= this._lines.map(() => undefined))
 

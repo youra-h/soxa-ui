@@ -72,29 +72,32 @@ it('keeps two snapshots independent of each other and the live controller', asyn
 	}
 })
 
-it('reports a rewritten value on acceptance even without a state subscription', () => {
-	const ctrl = new TButton({ text: 'Previous' })
-	const before = vi.fn()
+it.each([true, false])(
+	'reads a rewritten value without a subscription, read before acceptance=%s',
+	(readBefore) => {
+		const ctrl = new TButton({ text: 'Previous' })
+		const before = vi.fn()
 
-	ctrl.events.on('change:text:before', (event) => {
-		before()
-		event.value = 'Normalized'
-	})
+		ctrl.events.on('change:text:before', (event) => {
+			before()
+			event.value = 'Normalized'
+		})
 
-	const { context, link } = attempt(ctrl, { text: 'Incoming' })
+		const { context, link } = attempt(ctrl, { text: 'Incoming' })
 
-	try {
-		expect(link.state.getSnapshot().text).toBe('Incoming')
-		expect(before).not.toHaveBeenCalled()
+		try {
+			if (readBefore) expect(link.state.getSnapshot().text).toBe('Incoming')
+			expect(before).not.toHaveBeenCalled()
 
-		context.attach()
+			context.attach()
 
-		expect(before).toHaveBeenCalledTimes(1)
-		expect(link.state.getSnapshot().text).toBe('Normalized')
-	} finally {
-		context.destroy()
-	}
-})
+			expect(before).toHaveBeenCalledTimes(1)
+			expect(link.state.getSnapshot().text).toBe('Normalized')
+		} finally {
+			context.destroy()
+		}
+	},
+)
 
 it('leaves acceptance of a plain plugin gate to its existing preparation policy', () => {
 	const ctrl = new TButton()
