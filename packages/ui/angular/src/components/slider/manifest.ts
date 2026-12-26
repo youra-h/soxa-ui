@@ -1,1 +1,4 @@
-export { SliderDescriptor as descriptor } from '@soxa-ui/setup'
+export {
+	SliderDescriptor as descriptor,
+	SliderCollectionDescriptor as facade,
+} from '@soxa-ui/setup'

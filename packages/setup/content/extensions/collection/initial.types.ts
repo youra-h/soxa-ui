@@ -21,6 +21,8 @@ export interface ICollectionInitialOptions {
 	readonly items?: unknown
 	readonly engine?: TCollectionEngine<any, any>
 	readonly panelDefaultValue?: string | number
+	/** Item models with structured values validate their own serialized input. */
+	readonly validateItemValue?: (value: unknown) => void
 }
 
 export type TCollectionInitialMount = Pick<IPluginBundle, 'createId'>

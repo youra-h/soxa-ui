@@ -44,7 +44,6 @@ import {
 	SKELETON_ANIMATIONS,
 	SKELETON_SHAPES,
 	SLIDE_SNAPS,
-	SLIDER_RANGE_MODES,
 	SLIDER_TOOLTIPS,
 	SPLITTER_VIEWS,
 	TABLE_COLUMN_FITS,
@@ -407,7 +406,6 @@ const OWN: Record<string, Record<string, string>> = {
 		orientation: 'Ось хода: вдоль строки или снизу вверх',
 		inverted: 'Значение растёт в обратную сторону: справа налево или сверху вниз',
 		origin: 'Откуда растёт заливка одной ручки. Пусто — от min, середина хода — от центра',
-		rangeMode: 'Заливка между крайними ручками или отдельно для каждой пары',
 		marks: 'Метки на рельсе — точки шкалы. Список с подписями задаётся кодом',
 		minStepsBetweenThumbs: 'Наименьший зазор между соседними ручками — в шагах шкалы',
 		snap: 'Щелчок: как метки притягивают ручку, которую тянут. magnet — в радиусе метки ручка на ней, plateau — метка занимает два радиуса хода, settle — отпущенная рядом доезжает до метки, hold — стоит на пересечённой метке и догоняет указатель',
@@ -653,7 +651,7 @@ const OPTIONS: Record<string, Record<string, readonly string[]>> = {
 	sidebar: { side: ['left', 'right'], collapse: ['icon', 'offcanvas'] },
 	menu: { placement: MENU_PLACEMENTS, openOn: MENU_OPEN_ONS },
 	tooltip: { placement: TOOLTIP_PLACEMENTS, type: TOOLTIP_TYPES },
-	slider: { rangeMode: SLIDER_RANGE_MODES, snap: SLIDE_SNAPS, tooltip: SLIDER_TOOLTIPS },
+	slider: { snap: SLIDE_SNAPS, tooltip: SLIDER_TOOLTIPS },
 	splitter: { view: SPLITTER_VIEWS },
 	calendar: { mode: CALENDAR_MODES },
 	'date-input': { kind: DATE_INPUT_KINDS, timePrecision: TIME_PRECISIONS },
@@ -885,7 +883,6 @@ export const PRESETS: Record<string, Record<string, Record<string, unknown>>> = 
 		groupSeparators: GROUPED,
 	},
 	slider: {
-		rangeMode: { value: [0, 30, 70, 100], minStepsBetweenThumbs: 1 },
 		// Зазор — между соседями, а у одной ручки соседей нет
 		minStepsBetweenThumbs: { value: [20, 80] },
 		// Точки шкалы с шагом 1 — сотня точек впритык: рельс выглядел бы

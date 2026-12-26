@@ -1,3 +1,2 @@
-/** Application API for this element entry. */
-export { TSliderElement } from './Slider.element'
-export type { TSliderElementProps } from './Slider.element'
+export { TSliderElement, type TSliderElementProps } from './Slider.element'
+export { TSliderItemElement, type TSliderItemElementProps } from './item/SliderItem.element'

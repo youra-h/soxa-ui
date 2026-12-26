@@ -70,7 +70,7 @@ function sliderOf(root: ParentNode): TSliderElementProps {
  */
 async function mount(
 	html: string,
-	props: Partial<Pick<TSliderElementProps, 'marks'>> = {},
+	props: Partial<Pick<TSliderElementProps, 'marks' | 'items'>> = {},
 ): Promise<TSliderElementProps> {
 	const host = markup(html)
 	const slider = sliderOf(host)
@@ -274,30 +274,6 @@ describe('разметка', () => {
 		expect(field().step).toBe('any')
 	})
 
-	it('fills each thumb pair and leaves marks in the gap unselected', async () => {
-		const root = await mount(
-			'<span is="so-slider" value="[0,30,70,100]" range-mode="multiple"></span>',
-			{ marks: [{ value: 50 }] },
-		)
-
-		const ranges = all('.so-slider__range')
-
-		expect(ranges).toHaveLength(2)
-		expect(ranges[0].style.getPropertyValue('--so-slider-range-end')).toBe('30%')
-		expect(ranges[1].style.getPropertyValue('--so-slider-range-start')).toBe('70%')
-		expect(all('.so-slider__mark')[0].dataset.inRange).toBe('false')
-		expect(ranges[1].nextElementSibling).toBe(all('.so-slider__marks')[0])
-
-		const second = field(1)
-
-		root.rangeMode = 'continuous'
-		await flush()
-
-		expect(all('.so-slider__range')).toHaveLength(1)
-		expect(all('.so-slider__mark')[0].dataset.inRange).toBe('true')
-		expect(field(1)).toBe(second)
-	})
-
 	it('позиции — CSS-переменными: ручка, заливка, метки', async () => {
 		await mount('<span is="so-slider" value="[20,70]"></span>', { marks: [{ value: 50 }] })
 
@@ -324,7 +300,7 @@ describe('разметка', () => {
 		expect(fields().map((node) => node.hasAttribute('title'))).toEqual([false, false])
 	})
 
-	it('шаблон объявляет ровно те слоты, что и дескриптор, — образцами', () => {
+	it('appends interval declarations and samples mark and thumb slots', () => {
 		const root = document.createElement('span')
 		const targets = sliderTemplate.create(root, bareContext(root)).slots
 
@@ -333,7 +309,11 @@ describe('разметка', () => {
 				.slots.map((slot) => slot.name)
 				.sort(),
 		)
-		expect(Object.values(targets).map((target) => target.mode)).toEqual(['sample', 'sample'])
+		expect(Object.values(targets).map((target) => target.mode)).toEqual([
+			'append',
+			'sample',
+			'sample',
+		])
 	})
 })
 
@@ -698,4 +678,34 @@ describe('в подписи Label', () => {
 
 		expect(label.control).toBe(field(0))
 	})
+})
+
+it('renders two intervals and stops at the next item', async () => {
+	await mount('<span is="so-slider" min-steps-between-thumbs="1"></span>', {
+		items: [{ value: [0, 30] }, { value: [70, 100] }],
+	})
+
+	expect(fields().map((input) => input.value)).toEqual(['0', '30', '70', '100'])
+	expect(document.querySelectorAll('.so-slider__range')).toHaveLength(2)
+
+	await press(field(1), 'End')
+
+	expect(fields().map((input) => input.value)).toEqual(['0', '69', '70', '100'])
+})
+
+it('registers declarative interval elements on the same track', async () => {
+	const host = markup(
+		'<span is="so-slider"><span is="so-slider-item"></span><span is="so-slider-item"></span></span>',
+	)
+	const [left, right] = all('[is="so-slider-item"]', host)
+	Object.assign(left, { value: [0, 30] })
+	Object.assign(right, { value: [70, 100] })
+
+	document.body.append(host)
+	await nextFrame()
+
+	expect(all('.so-slider__track > .so-slider__range')).toEqual([left, right])
+	expect(fields().map((input) => input.value)).toEqual(['0', '30', '70', '100'])
+	await press(field(1), 'ArrowRight')
+	expect(Reflect.get(left, 'value')).toEqual([0, 31])
 })

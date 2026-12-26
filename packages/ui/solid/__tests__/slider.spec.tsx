@@ -185,17 +185,6 @@ describe('разметка', () => {
 		expect(field().step).toBe('any')
 	})
 
-	it('fills each thumb pair and leaves marks in the gap unselected', async () => {
-		await render([0, 30, 70, 100], { rangeMode: 'multiple', marks: [{ value: 50 }] })
-
-		const ranges = all('.so-slider__range')
-
-		expect(ranges).toHaveLength(2)
-		expect(ranges[0].style.getPropertyValue('--so-slider-range-end')).toBe('30%')
-		expect(ranges[1].style.getPropertyValue('--so-slider-range-start')).toBe('70%')
-		expect(all('.so-slider__mark')[0].dataset.inRange).toBe('false')
-	})
-
 	it('позиции — CSS-переменными: ручка, заливка, метки', async () => {
 		await render([20, 70], { marks: [{ value: 50 }] })
 
@@ -541,4 +530,21 @@ describe('в подписи Label', () => {
 
 		expect(find(document, 'label', HTMLLabelElement).control).toBe(field(0))
 	})
+})
+
+it('renders two intervals and stops at the next item', async () => {
+	mount(() => (
+		<Slider minStepsBetweenThumbs={1}>
+			<Slider.Item value={[0, 30]} />
+			<Slider.Item value={[70, 100]} />
+		</Slider>
+	))
+	await nextFrame()
+
+	expect(fields().map((input) => input.value)).toEqual(['0', '30', '70', '100'])
+	expect(document.querySelectorAll('.so-slider__range')).toHaveLength(2)
+
+	press(field(1), 'End')
+
+	expect(fields().map((input) => input.value)).toEqual(['0', '69', '70', '100'])
 })

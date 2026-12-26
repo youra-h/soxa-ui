@@ -9,6 +9,7 @@ import type {
 	IFileUpload,
 	INumberInput,
 	IPagination,
+	ISlider,
 	IStepper,
 	IStepperItem,
 	TTree,
@@ -35,6 +36,7 @@ import {
 	TFileUploadSurface,
 	TNumberInputSurface,
 	TPaginationSurface,
+	TSliderSurface,
 	TStepperItemSurface,
 	TStepperSurface,
 	TTreeSurface,
@@ -53,6 +55,8 @@ import {
 	setupFileUpload,
 	setupNumberInput,
 	setupPagination,
+	setupSlider,
+	sliderTemplate,
 	setupStepper,
 	setupStepperItem,
 	setupTree,
@@ -211,5 +215,18 @@ export class AuthoredTree extends TTreeSurface<TTree> {
 			strategy: 'host',
 			sets: ['attrs', 'aria', 'dataset'],
 		})
+	}
+}
+
+/** Existing authoring imports must still compile when no interval is declared. */
+@Component({
+	selector: 'app-authored-slider',
+	imports: [NgTemplateOutlet, AttributesDirective, FieldTextDirective, TextPipe],
+	providers: [provideElevator()],
+	template: sliderTemplate,
+})
+export class AuthoredSlider extends TSliderSurface<ISlider> {
+	constructor() {
+		super(setupSlider, { strategy: 'host', aria: 'rootAria' })
 	}
 }

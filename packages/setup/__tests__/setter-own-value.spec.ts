@@ -28,8 +28,11 @@ import {
 	TToggleGroupCollectionFacade,
 	TAccordionItemCollectionFacade,
 	TToggleGroupItemCollectionFacade,
+	TSlider,
 	TStepper,
+	TSliderCollectionFacade,
 	TStepperCollectionFacade,
+	TSliderItemCollectionFacade,
 	TStepperItemCollectionFacade,
 	TBreadcrumbs,
 	TBreadcrumbsCollectionFacade,
@@ -177,8 +180,16 @@ const COLLECTIONS: Readonly<Record<string, readonly [string | null, () => TMount
 			return withItem(facade, new TToggleGroupItemCollectionFacade())
 		},
 	],
-	// Состав дней кладёт вид календаря сам, а выбор и фокус дню пишут
-	// расширения — у фасада дня входов нет
+	SliderCollectionDescriptor: [
+		null,
+		() => {
+			const facade = new TSliderCollectionFacade({}, { owner: new TSlider() })
+
+			facade.items = [{ value: [0, 30] }, { value: [70, 100] }]
+
+			return withItem(facade, new TSliderItemCollectionFacade())
+		},
+	],
 	StepperCollectionDescriptor: [
 		null,
 		() => {
@@ -199,6 +210,7 @@ const COLLECTIONS: Readonly<Record<string, readonly [string | null, () => TMount
 			return withItem(facade, new TBreadcrumbsItemCollectionFacade())
 		},
 	],
+	// Calendar populates its own days. The collection manages selection and focus.
 	CalendarCollectionDescriptor: [
 		null,
 		() => {

@@ -201,3 +201,6 @@ export { virtualTemplate } from './components/virtual/virtual.template'
 
 export { setupPinInput } from './components/pin-input/setup.component'
 export { pinInputTemplate } from './components/pin-input/pin-input.template'
+
+export { setupSliderItem } from './components/slider/item/setup.component'
+export { sliderItemTemplate } from './components/slider/item/slider-item.template'

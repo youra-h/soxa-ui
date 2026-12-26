@@ -17,7 +17,12 @@ export { FieldDescriptor } from './field.descriptor'
 export { PopoverDescriptor } from './popover.descriptor'
 export { TooltipDescriptor } from './tooltip.descriptor'
 export { ScrollerDescriptor } from './scroller.descriptor'
-export { SliderDescriptor } from './slider.descriptor'
+export {
+	SliderDescriptor,
+	SliderCollectionDescriptor,
+	SliderItemDescriptor,
+	SliderCollectionItemDescriptor,
+} from './slider.descriptor'
 export { RatingDescriptor } from './rating.descriptor'
 export { InputDescriptor } from './input.descriptor'
 export { NumberInputDescriptor } from './number-input.descriptor'

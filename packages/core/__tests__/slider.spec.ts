@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { TSlider } from '@soxa-ui/core'
+import { TSlider, TSliderItem, createEngineSlider } from '@soxa-ui/core'
 import type { ISliderProps, TSliderValue } from '@soxa-ui/core'
 
 /**
@@ -881,84 +881,6 @@ describe('подсказка', () => {
 	})
 })
 
-describe('rangeMode', () => {
-	const fill = (start: number, end: number) => ({
-		'--so-slider-range-start': `${start}%`,
-		'--so-slider-range-end': `${end}%`,
-	})
-
-	it('switches fills without changing the model or committing', () => {
-		const instance = slider({ value: [0, 30, 70, 100], marks: [{ value: 50 }] })
-		const changes = vi.fn()
-		const events = record(instance)
-
-		instance.events.on('change:rangeMode', changes)
-
-		expect(instance.rangeMode).toBe('continuous')
-		expect(instance.rangeStyles).toEqual([fill(0, 100)])
-		expect(instance.shownMarks[0].dataset['data-in-range']).toBe('true')
-
-		instance.rangeMode = 'multiple'
-		instance.rangeMode = 'multiple'
-
-		expect(instance.getProps().rangeMode).toBe('multiple')
-		expect(instance.rangeStyle).toEqual(fill(0, 100))
-		expect(instance.rangeStyles).toEqual([fill(0, 30), fill(70, 100)])
-		expect(instance.shownMarks[0].dataset['data-in-range']).toBe('false')
-		expect(changes).toHaveBeenCalledTimes(1)
-		expect(changes.mock.calls[0][0]).toEqual({ oldValue: 'continuous', newValue: 'multiple' })
-		expect(events).toEqual({ values: [], commits: [] })
-	})
-
-	it('pairs sorted endpoints and includes both edges of each inverted fill', () => {
-		const instance = slider({
-			value: [95, 10, 0, 50, 40, 70],
-			rangeMode: 'multiple',
-			inverted: true,
-			marks: [0, 10, 25, 45, 50, 60, 70, 95, 100].map((value) => ({ value })),
-		})
-
-		expect(instance.rangeStyles).toEqual([fill(90, 100), fill(50, 60), fill(5, 30)])
-		expect(
-			instance.shownMarks
-				.filter((mark) => mark.dataset['data-in-range'] === 'true')
-				.map((mark) => mark.value),
-		).toEqual([0, 10, 45, 50, 70, 95])
-	})
-
-	it('keeps an unpaired thumb and preserves the single-thumb origin', () => {
-		const instance = slider({ value: [10, 40, 80], origin: 20, rangeMode: 'multiple' })
-
-		expect(instance.thumbs).toHaveLength(3)
-		expect(instance.rangeStyles).toEqual([fill(10, 40)])
-
-		instance.value = 80
-
-		expect(instance.rangeStyles).toEqual([fill(20, 80)])
-	})
-
-	it('keeps adjacent pairs ordered on an irregular scale with a short last step', () => {
-		const instance = slider({
-			value: [0, 20, 80, 95],
-			max: 95,
-			step: 20,
-			rangeMode: 'multiple',
-			minStepsBetweenThumbs: 1,
-		})
-
-		instance.grab(1, 20 / 95)
-		instance.drag(1)
-		instance.release()
-
-		expect(instance.value).toEqual([0, 60, 80, 95])
-		expect(instance.thumbs[2].min).toBe(80)
-
-		instance.shift(2, -10)
-
-		expect(instance.value).toEqual([0, 60, 80, 95])
-	})
-})
-
 describe('getProps', () => {
 	it('отдаёт свои пропсы', () => {
 		const props = slider({
@@ -993,6 +915,105 @@ describe('getProps', () => {
 			snap: 'plateau',
 			snapRadius: 12,
 			tooltip: 'auto',
+		})
+	})
+})
+
+describe('Slider collection', () => {
+	it('edits one interval and stops at the next item', () => {
+		const owner = slider({ minStepsBetweenThumbs: 1 })
+		const left = new TSliderItem({ value: [0, 30] })
+		const right = new TSliderItem({ value: [70, 100] })
+		const commit = vi.fn()
+		left.events.on('commit', commit)
+		createEngineSlider({ owner, items: [left, right] })
+
+		expect(owner.value).toEqual([0, 30, 70, 100])
+		expect(owner.grab(1, 0.3)).toBe(true)
+		owner.drag(0.9)
+		owner.release()
+
+		expect(left.value).toEqual([0, 69])
+		expect(right.value).toEqual([70, 100])
+		expect(commit).toHaveBeenCalledExactlyOnceWith({ oldValue: [0, 30], newValue: [0, 69] })
+		expect(owner.thumbs[2].min).toBe(70)
+	})
+	it('keeps interval identity on overlap, rescale and removal', () => {
+		const owner = slider({ value: 40, marks: [{ value: 50 }] })
+		const left = new TSliderItem({ value: [30, 0] })
+		const right = new TSliderItem({ value: [10, 90], disabled: true })
+		const { batch } = createEngineSlider({ owner, items: [left, right] }).extensions
+
+		expect(owner.value).toEqual([0, 30, 30, 90])
+		expect(owner.grab(2, 0.3)).toBe(false)
+		owner.shift(3, 1)
+		expect(right.value).toEqual([10, 90])
+
+		left.value = [0, 5]
+		owner.max = 80
+
+		expect(owner.value).toEqual([0, 5, 10, 80])
+		expect(owner.grab(1, 5 / 80)).toBe(true)
+		batch.items = [right]
+		owner.drag(0.6)
+		owner.release()
+
+		expect(owner.value).toEqual([10, 80])
+		expect(right.value).toEqual([10, 90])
+
+		batch.items = []
+		expect(owner.value).toBe(40)
+	})
+
+	it('keeps three paired fills on an inverted scale including the shorter last step', () => {
+		const owner = slider({
+			step: 10,
+			max: 95,
+			inverted: true,
+			minStepsBetweenThumbs: 1,
+			marks: [{ value: 20 }, { value: 30 }, { value: 40 }],
+		})
+		const { batch } = createEngineSlider({
+			owner,
+			items: [{ value: [0, 20] }, { value: [40, 50] }, { value: [80, 95] }],
+		}).extensions
+
+		expect(owner.shownMarks.map((mark) => mark.dataset['data-in-range'])).toEqual([
+			'true',
+			'false',
+			'true',
+		])
+		expect(owner.styleForRange(batch.items[2])['--so-slider-range-start']).toBe('0%')
+
+		owner.moveToEdge(3, 'end')
+		owner.shift(4, -10)
+
+		expect(owner.value).toEqual([0, 20, 40, 70, 80, 95])
+		expect(batch.items[1].value).toEqual([40, 70])
+		expect(batch.items[2].value).toEqual([80, 95])
+	})
+
+	it('commits only the dragged item when a sibling changes during the gesture', () => {
+		const owner = slider()
+		const { batch } = createEngineSlider({
+			owner,
+			items: [{ value: [0, 20] }, { value: [70, 100] }],
+		}).extensions
+		const [left, right] = batch.items
+		const leftCommit = vi.fn()
+		const rightCommit = vi.fn()
+		left.events.on('commit', leftCommit)
+		right.events.on('commit', rightCommit)
+
+		owner.grab(2, 0.7)
+		left.value = [0, 25]
+		owner.drag(0.6)
+		owner.release()
+
+		expect(leftCommit).not.toHaveBeenCalled()
+		expect(rightCommit).toHaveBeenCalledExactlyOnceWith({
+			oldValue: [70, 100],
+			newValue: [60, 100],
 		})
 	})
 })

@@ -1,33 +1,44 @@
-import { SliderDescriptor, TFieldControlExtension } from '@soxa-ui/setup'
+import type { TSliderCollectionFacade } from '@soxa-ui/core'
 import {
+	installCollectionAdapterExtensions,
+	TFieldControlExtension,
+	type ICollectionAdapterSetupOptions,
+	SliderCollectionDescriptor,
+	SliderDescriptor,
+	TCollectionExtension,
+} from '@soxa-ui/setup'
+import {
+	createVueAdapterContext,
+	joinBindings,
 	useAdapter,
+	useCollectionAdapter,
 	useExpose,
 	VueElevatorFactory,
-	createVueAdapterContext,
 	type SetupContext,
 } from '../../adapter'
 import BaseSlider, { type SliderProps } from './base.component'
 
-/**
- * Логики здесь нет: нажатия и протяжку ведёт `TSlidePointerPlugin`, клавиши и
- * жест скринридера — `TSlideKeyboardPlugin`, позиции и состояния ручек, меток
- * и заливки считает ядро, связку с полем формы `Field` — его расширение.
- * Разметка раскладывает то, что они отдали.
- *
- * Разделения атрибутов между корнем и полем (`useSplitAttrs`, как у CheckBox)
- * нет: полей столько, сколько ручек, и атрибут потребителя достаётся корню.
- * Имя одной ручке даёт подпись `Label`, подпись поля формы `Field` или проп
- * `aria_label`. У нескольких ручек корень — группа: её называют подпись поля
- * формы и `aria_label`, а имя каждой ручки, первой тоже, — `thumbLabels`,
- * полностью: в подписи `Label` значение второго поля вошло бы в имя первого.
- */
-export function useSetupSlider(props: SliderProps, { emit }: Pick<SetupContext, 'emit'>) {
-	const adapter = createVueAdapterContext(SliderDescriptor(), {
-		ctrl: props.ctrl,
-		props,
-	}).use(TFieldControlExtension, { elevator: VueElevatorFactory })
+export function useSetupSlider(
+	props: SliderProps,
+	{ emit }: Pick<SetupContext, 'emit'>,
+	options?: ICollectionAdapterSetupOptions<TSliderCollectionFacade>,
+) {
+	const adapter = createVueAdapterContext(SliderDescriptor(), { ctrl: props.ctrl, props }).use(
+		TFieldControlExtension,
+		{ elevator: VueElevatorFactory },
+	)
+	const collectionAdapter = createVueAdapterContext(
+		SliderCollectionDescriptor(),
+		{ props, options: { owner: adapter.instance, engine: props.engine } },
+		{ bundle: adapter.bundle },
+	).use(TCollectionExtension, { elevator: VueElevatorFactory })
 
-	return useAdapter(adapter, props, emit)
+	installCollectionAdapterExtensions(collectionAdapter, VueElevatorFactory, options)
+
+	const collectionBinding = useCollectionAdapter(collectionAdapter, props, emit)
+	const ownerBinding = useAdapter(adapter, props, emit)
+
+	return joinBindings(ownerBinding, collectionBinding)
 }
 
 export default {

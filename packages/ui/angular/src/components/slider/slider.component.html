@@ -4,9 +4,21 @@
 	находят прямыми детьми: `__thumb` — дорожки, `input` — ручки.
 -->
 <span class="so-slider__track">
-	@for (style of state()['rangeStyles'] ?? []; track $index) {
-		<span class="so-slider__range" [style]="style"></span>
+	@if (!state()['hasRanges']) {
+		<span class="so-slider__range" [style]="state()['rangeStyle']"></span>
 	}
+	<ng-content select="[so-slider-item]">
+		@for (item of state()['shown'] ?? []; track item.uid) {
+			<!-- Keep sliderTemplate usable with its original imports. Only projected declarations need the item component. -->
+			@if (item.present) {
+				<span
+					[class]="item.classes.toArray()"
+					[style]="instance()?.styleForRange?.(item)"
+					[so-attributes]="item.dataset.toObject()"
+				></span>
+			}
+		}
+	</ng-content>
 	<!--
 		Метки под `aria-hidden`: в подписи `Label` их текст вошёл бы в имя поля. Подпись
 		без текста — узел без детей: тема прячет её по `:empty`.
@@ -45,8 +57,8 @@
 				[max]="thumb.max"
 				[step]="thumb.step"
 				[so-field-text]="thumb.value | soText"
-				[attr.name]="state()['name'] ?? null"
-				[disabled]="state()['disabled'] === true"
+				[attr.name]="thumb.name ?? state()['name'] ?? null"
+				[disabled]="state()['disabled'] === true || thumb.disabled === true"
 				[so-attributes]="thumb.aria"
 			/>
 			@if (state()['tooltipRendered']) {

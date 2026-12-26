@@ -35,6 +35,7 @@ export {
 	TCheckBoxComponent,
 	TSwitchComponent,
 	TSliderComponent,
+	TSliderItemComponent,
 	TRatingComponent,
 	TListBoxComponent,
 	TListBoxItemComponent,
@@ -228,7 +229,9 @@ export { setupToggleGroupItem as ɵsetupToggleGroupItem } from './components/tog
 export { TStepperSurface as ɵTStepperSurface } from './generated/stepper.metadata'
 export { setupStepper as ɵsetupStepper } from './components/stepper/setup.component'
 export { TStepperItemSurface as ɵTStepperItemSurface } from './generated/stepper-item.metadata'
+export { TSliderItemSurface as ɵTSliderItemSurface } from './generated/slider-item.metadata'
 export { setupStepperItem as ɵsetupStepperItem } from './components/stepper/item/setup.component'
+export { setupSliderItem as ɵsetupSliderItem } from './components/slider/item/setup.component'
 export { TStepperContentSurface as ɵTStepperContentSurface } from './generated/stepper-content.metadata'
 export { setupStepperContent as ɵsetupStepperContent } from './components/stepper/content/setup.component'
 export { TToastsSurface as ɵTToastsSurface } from './generated/toasts.metadata'
@@ -291,6 +294,7 @@ export {
 	guideTemplate as ɵguideTemplate,
 	stepperTemplate as ɵstepperTemplate,
 	stepperItemTemplate as ɵstepperItemTemplate,
+	sliderItemTemplate as ɵsliderItemTemplate,
 	stepperContentTemplate as ɵstepperContentTemplate,
 	toastsTemplate as ɵtoastsTemplate,
 	treeTemplate as ɵtreeTemplate,

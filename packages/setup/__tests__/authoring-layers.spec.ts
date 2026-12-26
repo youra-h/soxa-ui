@@ -22,6 +22,7 @@ const COMPONENTS = [
 	'NumberInput',
 	'PinInput',
 	'Slider',
+	'SliderItem',
 	'Rating',
 	'FileUpload',
 	'ProgressLinear',
@@ -100,6 +101,7 @@ const COLLECTION_OWNERS = [
 	'Calendar',
 	'Pagination',
 	'ToggleGroup',
+	'Slider',
 	'Stepper',
 	'Toasts',
 	'Tree',
@@ -119,6 +121,7 @@ const COLLECTION_PATHS: Readonly<Record<string, string>> = {
 	Pagination: 'pagination',
 	ToggleGroup: 'toggle-group',
 	Stepper: 'stepper',
+	Slider: 'slider',
 	Toasts: 'toasts',
 	Tree: 'tree',
 }

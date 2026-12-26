@@ -18,6 +18,9 @@ import { setupSlider } from './setup.component'
 })
 export class TSliderComponent extends TSliderSurface<ISlider> {
 	constructor() {
-		super(setupSlider, { strategy: 'host', aria: 'rootAria' })
+		super((ctrl, inputs) => setupSlider(ctrl, inputs, this.engine), {
+			strategy: 'host',
+			aria: 'rootAria',
+		})
 	}
 }

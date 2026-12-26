@@ -303,3 +303,5 @@ export type { ButtonGroupItemProps } from './components/button-group/item/base.c
 
 export { MenuButton } from './components/menu-button'
 export type { MenuButtonProps } from './components/menu-button/base.component'
+
+export { SliderItem, type SliderItemProps } from './components/slider'

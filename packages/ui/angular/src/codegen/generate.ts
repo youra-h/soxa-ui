@@ -436,6 +436,7 @@ async function generate(): Promise<void> {
 		['guideTemplate', 'guide/guide.component.html'],
 		['stepperTemplate', 'stepper/stepper.component.html'],
 		['stepperItemTemplate', 'stepper/item/stepper-item.component.html'],
+		['sliderItemTemplate', 'slider/item/slider-item.component.html'],
 		['stepperContentTemplate', 'stepper/content/stepper-content.component.html'],
 		['toastsTemplate', 'toasts/toasts.component.html'],
 		['treeTemplate', 'tree/tree.component.html'],

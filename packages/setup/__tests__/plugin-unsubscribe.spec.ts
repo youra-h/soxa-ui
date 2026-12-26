@@ -27,6 +27,7 @@ import { describe, it, expect } from 'vitest'
 import {
 	TAccordion,
 	TToggleGroup,
+	TSlider,
 	TStepper,
 	TBreadcrumbs,
 	TCalendar,
@@ -43,6 +44,7 @@ import {
 	TToasts,
 	createEngineAccordion,
 	createEngineToggleGroup,
+	createEngineSlider,
 	createEngineStepper,
 	createEngineBreadcrumbs,
 	createEngineCalendar,
@@ -99,6 +101,11 @@ const ENGINES: Readonly<Record<string, () => TOwnedEngine>> = {
 		const owner = new TToggleGroup()
 
 		return { owner, engine: createEngineToggleGroup({ owner }) }
+	},
+	SliderDescriptor: () => {
+		const owner = new TSlider()
+
+		return { owner, engine: createEngineSlider({ owner }) }
 	},
 	StepperDescriptor: () => {
 		const owner = new TStepper()

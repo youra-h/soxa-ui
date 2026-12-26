@@ -44,9 +44,13 @@ import {
 import type { TCollectionEngine } from '@soxa-ui/core'
 import { TCollectionBundlesPlugin } from '@soxa-ui/plugins'
 import {
+	SliderDescriptor,
 	StepperDescriptor,
+	SliderCollectionDescriptor,
 	StepperCollectionDescriptor,
+	SliderItemDescriptor,
 	StepperItemDescriptor,
+	SliderCollectionItemDescriptor,
 	StepperCollectionItemDescriptor,
 	BreadcrumbsDescriptor,
 	BreadcrumbsCollectionDescriptor,
@@ -250,6 +254,11 @@ type TCollectionKit = {
 
 /** Коллекции экспорта — ключ по дескриптору фасада элемента. */
 const COLLECTIONS: Readonly<Record<string, TCollectionKit>> = {
+	SliderCollectionItemDescriptor: {
+		list: (items) => mountList(SliderDescriptor(), SliderCollectionDescriptor(), items),
+		item: (elevator, source) =>
+			mountItem(SliderItemDescriptor(), SliderCollectionItemDescriptor(), elevator, source),
+	},
 	StepperCollectionItemDescriptor: {
 		list: (items) => mountList(StepperDescriptor(), StepperCollectionDescriptor(), items),
 		item: (elevator, source) =>

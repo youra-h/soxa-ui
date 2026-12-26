@@ -1,14 +1,44 @@
-import { SliderDescriptor, TFieldControlExtension } from '@soxa-ui/setup'
-import { useComponent } from '../../adapter'
+import type { TSliderCollectionFacade } from '@soxa-ui/core'
+import {
+	installCollectionAdapterExtensions,
+	TFieldControlExtension,
+	type ICollectionAdapterSetupOptions,
+	TCollectionExtension,
+	SliderCollectionDescriptor,
+	SliderDescriptor,
+} from '@soxa-ui/setup'
+import { useAdapter, useAdapterContext, useCollectionAdapter } from '../../adapter'
 import type { SliderProps } from './base.component'
 
-/** Поле формы `Field` над ползунком: ошибку и ссылки на части ползунок берёт от него лифтом. */
-export function useSetupSlider(props: SliderProps) {
-	return useComponent(
-		(create, elevator) =>
-			create(SliderDescriptor(), { ctrl: props.ctrl, props }).use(TFieldControlExtension, {
-				elevator,
-			}),
-		props,
-	)
+export function useSetupSlider(
+	props: SliderProps,
+	options?: ICollectionAdapterSetupOptions<TSliderCollectionFacade>,
+) {
+	const {
+		contexts: [adapter, collectionAdapter],
+		layer,
+	} = useAdapterContext((create, elevator) => {
+		const adapter = create(SliderDescriptor(), { ctrl: props.ctrl, props }).use(
+			TFieldControlExtension,
+			{ elevator },
+		)
+
+		const collectionAdapter = create(
+			SliderCollectionDescriptor(),
+			{
+				props,
+				options: { owner: adapter.instance, engine: props.engine },
+			},
+			{ bundle: adapter.bundle },
+		).use(TCollectionExtension, { elevator })
+
+		installCollectionAdapterExtensions(collectionAdapter, elevator, options)
+
+		return [adapter, collectionAdapter] as const
+	})
+
+	return {
+		...useCollectionAdapter(useAdapter(adapter, props), collectionAdapter, props),
+		layer,
+	}
 }

@@ -1,23 +1,67 @@
 [
   {
-    "id": "slider-multiple-ranges",
+    "id": "slider-core-collection",
     "baseline": "6292be752d56ea84854ae4669380a07878020b4d06796b1f2ea51808bf669aa1",
     "impact": "compatible",
-    "reason": "Slider adds an optional rangeMode input and its change event. TSlider supplies the new mode and rangeStyles output. Existing single and multi-thumb bindings retain the continuous fill, rangeStyle, flat value and commit payloads. Angular and Vue expose the new bindings. The Angular template renders one fill by default. Only the description of origin changed.",
+    "reason": "The owner still accepts a number or a flat array. Its collection props, projection hooks, and per-thumb name and disabled overrides are optional. The new range notification updates derived view state. Existing commands and commit payloads keep their signatures.",
     "guide": "docs/upgrade/slider-multiple-ranges.md",
     "changes": [
-      "bed18954b95611e2c19ea3091cc62eec4e9e01dad4bb724e2d6ef52f78bbd97b",
-      "6d547ec31e43e4897c3d194e9b228a7057000ed211f62c35901157d7a6782356",
-      "22120043589454cdb2564ab936ccb2285dda6c854dd158489b5c981488d13938",
-      "60121413c19c96109eeb32096cc77bda0b5820fb038eee5bf3e0ece99d6748bd",
-      "d187c0ff75ab40b7153989aea514cd46ad889f693734ef915cb4d7b614a8a7de",
-      "d9a50cbec503d7aef75027a47f2e611c912553c92a96d8b1219ce4526a8a988d",
-      "daec9fca6c75f5b22adaeb3ab2ee7b90bf8631e66d636eb2226cab021f35e096",
-      "cb5b02b74ffbcbb811f22b2631eb3b6e007f25e4d68924496c9793d9a8250ef0",
-      "99bcac875bd1c695dddd84d91d0fe5a3e819cf5afe04e59d5998cb9e577ec79d",
-      "6539bc7058479df9a4aab99b4c48e687520129b051352138521f21676f7d8216",
-      "3f0e418dc25f3b40b996c8616ce836333c9ac73d047f4c342bc3df4f24eac59b",
-      "da01a39619d211902aab5f50077575cce454258b0bcd1275f9dcb66d5e8aceb2"
+      "0060a1daf5d60e380cf001fe6c3d503dfaa5bed3ed0125b91c9f6956271ef37c",
+      "592e27d12b97b843cde13025d920994599ba5ebf0f912ca414f545080145f20f",
+      "b391b1306d4903bbf039512f6b4f759ab1a6eaca5c7bdab2cc2360b0cb9545e6",
+      "58e88d35bed637b69ed366746d65b101c01574c41db6f5118393d40c955dbaa7",
+      "3b61e6d48852c75fb2745bddc951d22b3e12dd75eb82987ea583721ef5b273b1"
+    ]
+  },
+  {
+    "id": "slider-adapter-collection",
+    "baseline": "6292be752d56ea84854ae4669380a07878020b4d06796b1f2ea51808bf669aa1",
+    "impact": "compatible",
+    "reason": "Slider remains available under its original name and retains its props, ref and template. The compound export adds Item. Some generated declarations now inline the former re-export or private template import. Collection state and additional setup arguments are additive. The Angular authoring fixture compiles sliderTemplate with the original imports and two-argument setup.",
+    "guide": "docs/upgrade/slider-multiple-ranges.md",
+    "changes": [
+      "93698f39136a19334d9194829a8c584af4db04506478bf1d089db51cf9318021",
+      "9a9daa3be0e9ef62dafc3ba215c098daa2598dacbce975c53f8132b5b3b5ddf3",
+      "5573b62a6a5dbc4e991c7e7fe5941b3ab13da5021f2581575f63c8208ac05740",
+      "6792bbd7a20d874168d1d61955157f8804ff6e7ba075b892ccdda55f85d4e6f6",
+      "d71391bd1c248f09a31e91b55278c84dbef9201367f871dfa492097e86eaf2f0",
+      "efaad40b6e36c8766d3321f236cf852fdcfbf8ae327f4e7bbcc2195a3c3b7fec",
+      "121f330a87a7374bb70c6fe057dacd81b5e9cceb09a0bd51da8e474331af9046",
+      "6d8be752205827b8789733b2d22b9c9714fb86c3dd3ed5d0135a2625e559c2ca",
+      "454c83c5dad050a6cc48c1ccda29a54e3d47cd4c8a8db16e974b836f67c17706",
+      "fc1e325347e3cb641bb0dd5844e0abff35a7c79e5260084fcff7bf94ec607d44",
+      "8ecbb643e9cec3a5ec47fb8a8160414d654c0558789c10d47d9bcd3fce7e5d64",
+      "af70ca028cf8e08891f54703382edd8f12d87ab937f16ff8bf8b7f502a09f896",
+      "d2a060665b9325ff4985e64a094a52585b1a1db98b6dee0de82e934b87b69a38",
+      "2a1a5c6d43553205c51589c33782fd97889be0ca902d024631ea3595197d40b1",
+      "568a157cddccdc1c99903c81a5cbf3a57843a2f93fca65bc5ebe107f83633fa7",
+      "18c2799e8bc8c90b9bae77f7f5bf4d5f32bdd30a15e5a7b2001371d2f8231ddb",
+      "82ed27444f03137dee104a16e4a7f036657dd0f3be4b219152256aa1c08a1c17",
+      "86ade2ebe64d2c32abf7f7f322934538c692ad315fa01824e3988847ca84b856",
+      "5af0172a7cf3f8a5817206b445705335a7a080ebc88d4269c470cc150562992f",
+      "5afc28ededfb66f101e3e457ef8bbddf5662bff13988497f7458ed71307befa0",
+      "212f43c5d9a0c8fbe11a4ef33ee31e631b65fbf8586d23adf90b57e10863dbfa",
+      "18ba1ff6b51ab3260ecbeb7b5166d84d883282d6d0a66b94b9e5b61457cfbc83",
+      "a30201489286195c074349a18af6204a9afd55c34e89bb7a1e04541507cc0eb9",
+      "d9af26005242b275a3466c5d74f051b403838335fa1e2acc0f83b122072aa106",
+      "6ad8f3cef4477f283a28c8b354db237f609cbcb0442c4192cc064e3484b438b8",
+      "2097abcab8d0299de2b05584cb255703682ae7a01b10ee52598f2041e19d837c",
+      "0d6ce7db4664a699c5aa8a05badf7907649cfb4442d1ffe3389d96df5ab0362b",
+      "04db350eeac77ae56f989197699a9c1e49424987b248467d7d449bc93f74912e"
+    ]
+  },
+  {
+    "id": "slider-collection-preparation",
+    "baseline": "6292be752d56ea84854ae4669380a07878020b4d06796b1f2ea51808bf669aa1",
+    "impact": "compatible",
+    "reason": "Slider adds collection inputs and a default slot while retaining the mark and thumb slots, outer rangeStyle and value bindings. Prepared item validation is optional and supplied only by Slider. The default initial value and panel rules remain unchanged.",
+    "guide": "docs/upgrade/slider-multiple-ranges.md",
+    "changes": [
+      "6211799dc4bc46845296f62537d779dd0e7f7f73c73b1f3deeff05925066018f",
+      "541fcb54faa53212a1a526189055f1ade84982f103c1145094220558a72f3b05",
+      "12f0991a43731e0ee2e55d6532facc8609135abcb19cb5e4a033c8cc1f972995",
+      "9f4cf93ee8047840cad2202e14f1b8828ea82351517ba49995037d58c31a702e",
+      "f1c0115fb24530ef6b83139dab71880f9114b5ff37c4812fdd59b708862af2bc"
     ]
   }
 ]

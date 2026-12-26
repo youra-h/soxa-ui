@@ -411,3 +411,7 @@ export { default as VirtualTemplate } from './components/virtual/VirtualTemplate
 export type { PinInputProps } from './components/pin-input/base.component'
 export { setupPinInput, type TPinInputBinding } from './components/pin-input/setup.component'
 export { default as PinInputTemplate } from './components/pin-input/PinInputTemplate.svelte'
+
+export type { SliderItemProps } from './components/slider/item/base.component'
+export { setupSliderItem, type TSliderItemBinding } from './components/slider/item/setup.component'
+export { default as SliderItemTemplate } from './components/slider/item/SliderItemTemplate.svelte'

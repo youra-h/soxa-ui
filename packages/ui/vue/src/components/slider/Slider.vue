@@ -1,7 +1,8 @@
 <script lang="ts">
 import SetupSlider from './setup.component'
+import SliderItem from './item/Item.vue'
 
-export default { ...SetupSlider }
+export default { ...SetupSlider, components: { SliderItem } }
 </script>
 
 <template>
@@ -32,12 +33,9 @@ export default { ...SetupSlider }
 			своего узла у него нет.
 		-->
 		<span class="so-slider__track">
-			<span
-				v-for="(style, index) in rangeStyles"
-				:key="index"
-				class="so-slider__range"
-				:style="style"
-			></span>
+			<!-- Each item draws its own fill. A plain value uses the shared outer bounds. -->
+			<span v-if="!hasRanges" class="so-slider__range" :style="rangeStyle"></span>
+			<slot><SliderItem v-for="item in shown" :key="item.uid" :ctrl="item" /></slot>
 
 			<!--
 				Метки — только если они заданы: точками шкалы или списком. Каждая
@@ -99,8 +97,8 @@ export default { ...SetupSlider }
 					:max="thumb.max"
 					:step="thumb.step"
 					:value="thumb.value"
-					:name="name"
-					:disabled="disabled"
+					:name="thumb.name ?? name"
+					:disabled="disabled || thumb.disabled"
 					v-bind="thumb.aria"
 				/>
 				<!--

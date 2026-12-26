@@ -1,13 +1,15 @@
-import { Index, Show, type Accessor, type JSX } from 'solid-js'
+import { For, Index, Show, type Accessor, type JSX } from 'solid-js'
 import type { TSliderShownMark, TSliderThumb } from '@soxa-ui/core'
 import {
 	Elevate,
+	ResolvedSlot,
 	Root,
 	createPartProps,
 	createRootProps,
 	fieldText,
 	resolveSlot,
 } from '../../adapter'
+import { SliderItem } from './item'
 import { setupSlider } from './setup.component'
 import type { SliderProps } from './base.component'
 
@@ -75,8 +77,8 @@ export function renderSlider(binding: TSliderBinding, props: SliderProps): JSX.E
 					min={entry().min}
 					max={entry().max}
 					step={entry().step}
-					name={state.name}
-					disabled={state.disabled}
+					name={entry().name ?? state.name}
+					disabled={state.disabled || entry().disabled}
 					{...aria()}
 					{...value}
 				/>
@@ -91,9 +93,15 @@ export function renderSlider(binding: TSliderBinding, props: SliderProps): JSX.E
 				<Elevate layer={binding.layer}>
 					{/* Дорожка — ход центров ручек, её мерит плагин; рельс рисует тема. */}
 					<span class="so-slider__track">
-						<Index each={state.rangeStyles}>
-							{(style) => <span class="so-slider__range" style={style()} />}
-						</Index>
+						<Show when={!state.hasRanges}>
+							<span class="so-slider__range" style={state.rangeStyle} />
+						</Show>
+						<ResolvedSlot
+							content={props.children}
+							fallback={
+								<For each={state.shown}>{(item) => <SliderItem ctrl={item} />}</For>
+							}
+						/>
 						<Show when={(state.shownMarks?.length ?? 0) > 0}>
 							<span class="so-slider__marks" aria-hidden="true">
 								<Index each={state.shownMarks}>{mark}</Index>

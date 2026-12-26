@@ -40,13 +40,8 @@ const BASES = new Set([
 	'TextableDescriptor',
 ])
 
-/**
- * DOM-фокус не переносится: он живёт не в компоненте. Опция Select — часть
- * комбобокса, а у него фокус всегда на поле, и подсвеченную опцию объявляет
- * `aria-activedescendant` (patterns.md, «Select»). Без правила плагин ставит
- * фокус на корень опции, а остановки у него нет — фокус остаётся на месте.
- */
-const FOCUS_STAYS_ELSEWHERE = new Set(['SelectItemDescriptor'])
+/** Select keeps focus on its combobox. Slider owns both native inputs for each interval. */
+const FOCUS_STAYS_ELSEWHERE = new Set(['SelectItemDescriptor', 'SliderItemDescriptor'])
 
 /** Списки решений: имя в одном из них — решение без правила. */
 const LISTED = [ROOT_HOLDS_FOCUS, BASES, FOCUS_STAYS_ELSEWHERE]

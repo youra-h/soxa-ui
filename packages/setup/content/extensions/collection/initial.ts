@@ -24,6 +24,7 @@ import { TCollectionInitialSource } from './initial-source.class'
 export function createCollectionInitialSource(
 	props: object,
 	panelDefaultValue?: string | number,
+	validateItemValue?: (value: unknown) => void,
 ): TCollectionInitialSource | undefined {
 	const initial: unknown = Reflect.get(props, 'initial')
 
@@ -40,6 +41,7 @@ export function createCollectionInitialSource(
 		items: Reflect.get(props, 'items'),
 		engine,
 		panelDefaultValue,
+		validateItemValue,
 	})
 }
 

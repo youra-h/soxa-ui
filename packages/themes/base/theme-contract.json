@@ -344,6 +344,12 @@
       "scope": "so-slider"
     },
     {
+      "name": "so-slider-item",
+      "sources": ["packages/core/src/components/custom/slider/item/item.class.ts"],
+      "description": "Root of one interval on the shared slider track. The same element carries the range class.",
+      "scope": "so-slider-item"
+    },
+    {
       "name": "so-splitter",
       "sources": ["packages/core/src/components/custom/splitter/splitter.class.ts"],
       "description": "Root of the layout that distributes space among Splitter panels.",
@@ -3185,6 +3191,7 @@
     {
       "name": "so-slider__range",
       "sources": [
+        "packages/core/src/components/custom/slider/item/item.class.ts",
         "packages/ui/angular/src/components/slider/slider.component.html",
         "packages/ui/react/src/components/slider/Slider.tsx",
         "packages/ui/solid/src/components/slider/Slider.tsx",

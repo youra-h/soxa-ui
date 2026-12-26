@@ -53,8 +53,9 @@ async function mount(
 	props: Partial<ISliderProps> = {},
 	{ dir = 'ltr', label = false, before = false }: THarness = {},
 ) {
-	const ctrl = new TSlider(props)
-	const slider = () => h(Slider, { ctrl })
+	const { items, ...options } = props
+	const ctrl = new TSlider(options)
+	const slider = () => h(Slider, { ctrl, items })
 
 	render(
 		defineComponent({
@@ -188,8 +189,7 @@ afterEach(() => {
 describe('раскладка', () => {
 	it('keeps the gap between pairs during a drag and keyboard navigation', async () => {
 		const ctrl = await mount({
-			value: [0, 30, 70, 100],
-			rangeMode: 'multiple',
+			items: [{ value: [0, 30] }, { value: [70, 100] }],
 			minStepsBetweenThumbs: 1,
 		})
 
