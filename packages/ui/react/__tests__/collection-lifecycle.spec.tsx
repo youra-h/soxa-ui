@@ -1,9 +1,43 @@
 import { describe, expect, it } from 'vitest'
+import { act } from 'react'
 import { renderToString } from 'react-dom/server'
-import { createEngine, createEngineListBox, createEngineTabs, TListBox, TTabs } from '@soxa-ui/core'
+import {
+	createEngine,
+	createEngineListBox,
+	createEngineTabs,
+	TListBox,
+	TTabs,
+	TTabsItem,
+} from '@soxa-ui/core'
 import { ListBox, Tabs } from '@soxa-ui/react'
 import { Example, initial } from './initial-collection.helpers'
 import { transition } from './lifecycle-transition'
+import { mount } from './mount'
+
+it('keeps the active controller and its node when a sibling leaves or moves', () => {
+	const a = new TTabsItem({ value: 'a', text: 'A' })
+	const b = new TTabsItem({ value: 'b', text: 'B' })
+	const engine = createEngineTabs()
+	const view = mount(<Tabs engine={engine} items={[a, b]} />)
+	const tab = view.container.querySelectorAll<HTMLElement>('[role=tab]')[1]
+
+	act(() => {
+		engine.extensions.activation.activate(b)
+		tab.focus()
+	})
+
+	view.render(<Tabs engine={engine} items={[b, a]} />)
+	view.render(<Tabs engine={engine} items={[b]} />)
+	act(() => {
+		b.text = 'Edited'
+	})
+
+	expect(engine.extensions.activation.activeItem).toBe(b)
+	expect(view.container.querySelector('[role=tab]')).toBe(tab)
+	expect(tab.textContent).toBe('Edited')
+	expect(document.activeElement).toBe(tab)
+	expect(a.rendered).toBe(false)
+})
 
 const items = [{ value: 'a', text: 'Original' }]
 const next = [{ value: 'b', text: 'Replacement' }]

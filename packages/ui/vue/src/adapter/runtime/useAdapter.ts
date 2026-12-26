@@ -23,9 +23,11 @@ import {
 	onBeforeUnmount,
 	onUnmounted,
 	onBeforeUpdate,
+	onUpdated,
 	getCurrentInstance,
 	type Ref,
 } from 'vue'
+import { TBatchCollectionFacade } from '@soxa-ui/core'
 import { TElementPlugin } from '@soxa-ui/plugins'
 import {
 	collectionInitialInputs,
@@ -36,6 +38,7 @@ import {
 	type TInstanceState,
 } from '@soxa-ui/setup'
 import type { IPluginBundle } from '@soxa-ui/plugins'
+import { collectionProps } from '../common/createVueAdapterContext'
 import { VueProfile } from '../common/profile'
 import { bindingOf } from './view'
 import { useHydratedAttributes } from './hydrated-attributes'
@@ -158,7 +161,9 @@ function useAdapterParts<C extends IComponentContract, TProps extends object>(
 		if (!instance || instance.vnode === vnode) return
 
 		vnode = instance.vnode
-		link.inputs.full(collectionInitialInputs(adapter, props))
+		link.inputs.full(
+			collectionProps(collectionInitialInputs(adapter, props), adapter.descriptor.ctor),
+		)
 	})
 
 	// 3. Register cleanup before acceptance. A failed attachment may leave
@@ -290,6 +295,34 @@ export function useCollectionAdapter<C extends IComponentContract, TProps extend
 	emit?: (event: string, ...args: unknown[]) => void,
 ): TCollectionBinding<C, TProps> {
 	const state = useAdapterParts(adapter, props, emit)
+
+	if (adapter.instance instanceof TBatchCollectionFacade && 'shown' in state) {
+		let shown = state.shown
+		let focused: Element | null = null
+
+		// Vue may detach the focused node while reordering keyed children.
+		onBeforeUpdate(() => {
+			if (state.shown === shown) return
+
+			shown = state.shown
+
+			const root = adapter.bundle?.get(TElementPlugin)?.element
+			const active = root?.ownerDocument.activeElement
+
+			if (active && root?.contains(active)) focused = active
+		})
+
+		onUpdated(() => {
+			const node = focused
+			focused = null
+
+			if (!node?.isConnected || node.ownerDocument.activeElement !== node.ownerDocument.body)
+				return
+
+			if (node instanceof HTMLElement || node instanceof SVGElement)
+				node.focus({ preventScroll: true })
+		})
+	}
 
 	return bindingOf({ plugins: adapter.bundle }, state)
 }

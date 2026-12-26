@@ -1,4 +1,5 @@
-import { getCurrentInstance, inject, toRaw, useId } from 'vue'
+import { getCurrentInstance, inject, isProxy, toRaw, useId } from 'vue'
+import { TBatchCollectionFacade, TComponent } from '@soxa-ui/core'
 import {
 	createAdapterContext,
 	TCollectionPreparation,
@@ -7,6 +8,27 @@ import {
 } from '@soxa-ui/setup'
 import { LOCALE_KEY } from '../locale/key'
 import { VueElevatorFactory } from '../elevator/factory'
+
+/** Preserve controller identity when a Vue ref wraps an array or a copy contains proxies. */
+export function collectionProps(props: object, ctor: { prototype: unknown }): object {
+	if (!(ctor.prototype instanceof TBatchCollectionFacade)) return props
+
+	const items: unknown = Reflect.get(props, 'items')
+	if (!Array.isArray(items)) return props
+
+	// Inspect the raw array first so an ordinary data source creates no Vue dependencies.
+	const raw: unknown[] = toRaw(items)
+	const wrapped = raw !== items
+	const hasProxy = raw.some((item) => item instanceof TComponent && (wrapped || isProxy(item)))
+
+	if (!hasProxy) return props
+
+	const models = items.map((item: unknown) => (item instanceof TComponent ? toRaw(item) : item))
+
+	return new Proxy(props, {
+		get: (target, key) => (key === 'items' ? models : Reflect.get(target, key)),
+	})
+}
 
 /** Vue's generated Boolean defaults are not explicitly supplied model inputs. */
 function initialAssemblyProps<T extends object>(props: T): T {
@@ -72,6 +94,7 @@ export const createVueAdapterContext: typeof createAdapterContext = (descriptor,
 		descriptor,
 		{
 			...options,
+			props: options.props && collectionProps(options.props, descriptor.ctor),
 			ctrl: toRaw(options.ctrl),
 			options:
 				options.options !== undefined ? stripTopLevelProxies(options.options) : undefined,

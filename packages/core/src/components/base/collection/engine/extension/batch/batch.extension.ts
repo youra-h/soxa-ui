@@ -8,6 +8,8 @@ import {
 	TPatchCommand,
 	TQueryCommand,
 } from '../../commands'
+import { factoryOf } from '../neighbours'
+import { TReconcileCommand } from '../../commands/reconcile-command.class'
 import { TBaseExtension } from '../base-extension.class'
 
 /**
@@ -67,12 +69,8 @@ export class TBatchExtension<TItem extends object>
 	}
 
 	/**
-	 * Заменить состав, если он другой. Те же экземпляры тем же порядком — не
-	 * смена: без `trackBy` замена — это `clear()` + `set()`, и состав,
-	 * вернувшийся тем же (эхо `update:items` у `v-model`), пересобрал бы
-	 * коллекцию и сбросил выбор. Сверяет сеттер, а не `update`: операция
-	 * перевставляет что дали — так `TFactoryExtension` догоняет сырые объекты
-	 * тем же составом.
+	 * Keep mounted controllers that appear again by identity. Plain data needs a key
+	 * for reuse. An explicit update can still rebuild the same input during factory setup.
 	 */
 	set items(items: ReadonlyArray<TCollectionEngineItemSource<TItem>>) {
 		const stored = this.items
@@ -84,7 +82,30 @@ export class TBatchExtension<TItem extends object>
 			return
 		}
 
-		this.update(items)
+		const factory = this._trackBy || !stored.length ? undefined : factoryOf(this._ctx)
+
+		if (!factory || !items.some((item) => !factory.isSource(item))) {
+			this.update(items)
+			return
+		}
+
+		const incoming = new Set(items)
+		const retained = new Map<TCollectionEngineItemSource<TItem>, TItem>()
+
+		for (const item of stored) {
+			if (incoming.has(item) && !factory.isSource(item)) retained.set(item, item)
+		}
+
+		if (!retained.size) {
+			this.update(items)
+			return
+		}
+
+		const command = new TReconcileCommand(items, retained, stored)
+		this._ctx.execute(command)
+
+		if (command.removed.length) this.events.emit('items:removed', command.removed)
+		if (command.added) this.events.emit('items:added', items)
 	}
 
 	/**

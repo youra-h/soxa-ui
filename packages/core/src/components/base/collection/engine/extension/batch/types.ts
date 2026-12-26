@@ -49,10 +49,7 @@ export interface IBatchExtension<TItem extends object = any> extends IExtension<
 	/** Принимает источник (сырые props + meta `_`) или готовый инстанс. */
 	trackBy?: (item: TCollectionEngineItemSource<TItem> | TItem) => unknown
 
-	/**
-	 * Состав хранилища — реальные данные. Отбор сюда не вмешивается. Запись —
-	 * `update`, если состав другой.
-	 */
+	/** Unfiltered storage. Assignments preserve repeated models by identity or patch by trackBy. */
 	get items(): ReadonlyArray<TItem>
 	set items(items: ReadonlyArray<TCollectionEngineItemSource<TItem>>)
 
