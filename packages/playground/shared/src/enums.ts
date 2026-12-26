@@ -27,6 +27,7 @@ import type {
 	TOrientation,
 	TSlideSnap,
 	TSplitterView,
+	TSliderRangeMode,
 	TSliderTooltip,
 	TTabsAlignment,
 	TTabsPosition,
@@ -128,6 +129,8 @@ export const ORIENTATIONS = enumOf<TOrientation>()(['horizontal', 'vertical'])
 
 /** Щелчок к меткам: как метки притягивают ручку, которую тянут указателем. */
 export const SLIDE_SNAPS = enumOf<TSlideSnap>()(['none', 'magnet', 'plateau', 'settle', 'hold'])
+
+export const SLIDER_RANGE_MODES = enumOf<TSliderRangeMode>()(['continuous', 'multiple'])
 
 /** Подсказка со значением у ручки ползунка: нет, пока с ручкой работают, всегда. */
 export const SLIDER_TOOLTIPS = enumOf<TSliderTooltip>()(['none', 'auto', 'always'])

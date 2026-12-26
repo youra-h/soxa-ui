@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "id": "slider-multiple-ranges",
+    "baseline": "6292be752d56ea84854ae4669380a07878020b4d06796b1f2ea51808bf669aa1",
+    "impact": "compatible",
+    "reason": "Slider adds an optional rangeMode input and its change event. TSlider supplies the new mode and rangeStyles output. Existing single and multi-thumb bindings retain the continuous fill, rangeStyle, flat value and commit payloads. Angular and Vue expose the new bindings. The Angular template renders one fill by default. Only the description of origin changed.",
+    "guide": "docs/upgrade/slider-multiple-ranges.md",
+    "changes": [
+      "bed18954b95611e2c19ea3091cc62eec4e9e01dad4bb724e2d6ef52f78bbd97b",
+      "6d547ec31e43e4897c3d194e9b228a7057000ed211f62c35901157d7a6782356",
+      "22120043589454cdb2564ab936ccb2285dda6c854dd158489b5c981488d13938",
+      "60121413c19c96109eeb32096cc77bda0b5820fb038eee5bf3e0ece99d6748bd",
+      "d187c0ff75ab40b7153989aea514cd46ad889f693734ef915cb4d7b614a8a7de",
+      "d9a50cbec503d7aef75027a47f2e611c912553c92a96d8b1219ce4526a8a988d",
+      "daec9fca6c75f5b22adaeb3ab2ee7b90bf8631e66d636eb2226cab021f35e096",
+      "cb5b02b74ffbcbb811f22b2631eb3b6e007f25e4d68924496c9793d9a8250ef0",
+      "99bcac875bd1c695dddd84d91d0fe5a3e819cf5afe04e59d5998cb9e577ec79d",
+      "6539bc7058479df9a4aab99b4c48e687520129b051352138521f21676f7d8216",
+      "3f0e418dc25f3b40b996c8616ce836333c9ac73d047f4c342bc3df4f24eac59b",
+      "da01a39619d211902aab5f50077575cce454258b0bcd1275f9dcb66d5e8aceb2"
+    ]
+  }
+]

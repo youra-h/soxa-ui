@@ -4,7 +4,9 @@
 	находят прямыми детьми: `__thumb` — дорожки, `input` — ручки.
 -->
 <span class="so-slider__track">
-	<span class="so-slider__range" [style]="state()['rangeStyle']"></span>
+	@for (style of state()['rangeStyles'] ?? []; track $index) {
+		<span class="so-slider__range" [style]="style"></span>
+	}
 	<!--
 		Метки под `aria-hidden`: в подписи `Label` их текст вошёл бы в имя поля. Подпись
 		без текста — узел без детей: тема прячет её по `:empty`.

@@ -32,12 +32,12 @@ export default { ...SetupSlider }
 			своего узла у него нет.
 		-->
 		<span class="so-slider__track">
-			<!--
-				Заливка — одна на ползунок: от начала или от `origin` до ручки, у
-				нескольких ручек — между крайними. Края приходят переменными
-				(`--so-slider-range-start`, `--so-slider-range-end`).
-			-->
-			<span class="so-slider__range" :style="rangeStyle"></span>
+			<span
+				v-for="(style, index) in rangeStyles"
+				:key="index"
+				class="so-slider__range"
+				:style="style"
+			></span>
 
 			<!--
 				Метки — только если они заданы: точками шкалы или списком. Каждая

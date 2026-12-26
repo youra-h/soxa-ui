@@ -4,7 +4,7 @@
  * требует подпись `Label`. docs/architecture.md, Layer 8d, «Поле».
  */
 
-import type { ISlider, TSliderShownMark, TSliderThumb } from '@soxa-ui/core'
+import type { ISlider, TSliderShownMark, TSliderStyle, TSliderThumb } from '@soxa-ui/core'
 import {
 	TKeyedLoop,
 	bind,
@@ -27,7 +27,8 @@ type TPlaced<T> = {
 
 type TSliderParts = {
 	readonly track: HTMLElement
-	readonly range: HTMLElement
+	readonly rangeEnd: Comment
+	readonly rangeLoop: TKeyedLoop<TPlaced<TSliderStyle>, number, HTMLElement>
 	readonly marks: HTMLElement
 	readonly markLoop: TKeyedLoop<TPlaced<TSliderShownMark>, number, HTMLElement>
 	readonly thumbLoop: TKeyedLoop<TPlaced<TSliderThumb>, number, HTMLElement>
@@ -160,20 +161,25 @@ export const sliderTemplate: ITemplate<ISlider> = {
 	create: (root) => {
 		const { ownerDocument } = root
 		const track = ownerDocument.createElement('span')
-		const range = ownerDocument.createElement('span')
+		// Keep fills before the optional marks and the focusable thumbs as the pair count changes.
+		const rangeEnd = ownerDocument.createComment('ranges')
 		const marks = ownerDocument.createElement('span')
 
 		track.className = 'so-slider__track'
-		range.className = 'so-slider__range'
 		marks.className = 'so-slider__marks'
 		// Шкала зрительная: значение и границы объявляет поле
 		marks.setAttribute('aria-hidden', 'true')
-		track.appendChild(range)
+		track.appendChild(rangeEnd)
 		root.appendChild(track)
 
 		parts.set(root, {
 			track,
-			range,
+			rangeEnd,
+			rangeLoop: new TKeyedLoop(
+				track,
+				rangeEnd,
+				(range: TPlaced<TSliderStyle>) => range.index,
+			),
 			marks,
 			markLoop: new TKeyedLoop(marks, null, (mark: TPlaced<TSliderShownMark>) => mark.index),
 			// Ручки — в конце дорожки, за заливкой и блоком меток
@@ -189,10 +195,19 @@ export const sliderTemplate: ITemplate<ISlider> = {
 	},
 
 	bindings: [
-		bind('rangeStyle', ({ root, state }) => {
-			const range = parts.get(root)?.range
+		bind('rangeStyles', ({ root, state }) => {
+			parts.get(root)?.rangeLoop.draw(
+				placed(state.rangeStyles),
+				({ entry }) => {
+					const range = root.ownerDocument.createElement('span')
 
-			if (range) ownerStyles(range, state.rangeStyle)
+					range.className = 'so-slider__range'
+					ownerStyles(range, entry)
+
+					return range
+				},
+				(range, { entry }) => ownerStyles(range, entry),
+			)
 		}),
 
 		bind('shownMarks', (ctx) => {
@@ -218,7 +233,7 @@ export const sliderTemplate: ITemplate<ISlider> = {
 			if (shown.length === 0) {
 				own.marks.remove()
 			} else if (own.marks.parentNode !== own.track) {
-				own.range.after(own.marks)
+				own.rangeEnd.after(own.marks)
 			}
 		}),
 

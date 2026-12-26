@@ -182,6 +182,17 @@ describe('разметка', () => {
 		expect(field().step).toBe('any')
 	})
 
+	it('fills each thumb pair and leaves marks in the gap unselected', async () => {
+		await render({ value: [0, 30, 70, 100], rangeMode: 'multiple', marks: [{ value: 50 }] })
+
+		const ranges = all('.so-slider__range')
+
+		expect(ranges).toHaveLength(2)
+		expect(ranges[0].style.getPropertyValue('--so-slider-range-end')).toBe('30%')
+		expect(ranges[1].style.getPropertyValue('--so-slider-range-start')).toBe('70%')
+		expect(all('.so-slider__mark')[0].dataset.inRange).toBe('false')
+	})
+
 	it('позиции — CSS-переменными: ручка, заливка, метки', async () => {
 		await render({ value: [20, 70], marks: [{ value: 50 }] })
 

@@ -18,7 +18,9 @@
 	attach={binding.attachElement}
 >
 	<span class="so-slider__track">
-		<span class="so-slider__range" style={toStyleText(binding.state.rangeStyle)}></span>{#if binding.state.shownMarks && binding.state.shownMarks.length > 0}<span
+		{#each binding.state.rangeStyles ?? [] as style, index (index)}
+			<span class="so-slider__range" style={toStyleText(style)}></span>
+		{/each}{#if binding.state.shownMarks && binding.state.shownMarks.length > 0}<span
 				class="so-slider__marks"
 				aria-hidden="true"
 			>
