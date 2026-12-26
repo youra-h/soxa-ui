@@ -28,6 +28,7 @@ import {
 	COLLECTION_MEMBERS_ELEVATOR,
 	COLLECTION_INITIAL_ELEVATOR,
 } from './keys'
+import { registerPreview } from './preview'
 import { TCollectionMembers } from './members.class'
 import { collectionPreparedSource } from './preparation.class'
 import { TCollectionInitialExtension } from './initial.extension.class'
@@ -52,6 +53,8 @@ export class TCollectionExtension {
 			if (source) context.use(TCollectionInitialExtension, { source, elevator })
 			else elevator(COLLECTION_INITIAL_ELEVATOR).down(null)
 		}
+
+		registerPreview(context)
 
 		// The facade itself writes the owner into the engine's options: it knows
 		// what is there. Here only the moment: accepted — bind, destroyed — release
@@ -86,7 +89,7 @@ export class TCollectionExtension {
 		const itemElevator = elevator(COLLECTION_ENGINE_ELEVATOR)
 
 		// The collection comes down with its owner, and its members with it
-		const members = new TCollectionMembers()
+		const members = new TCollectionMembers(context.instance)
 
 		elevator(COLLECTION_MEMBERS_ELEVATOR).down(members)
 		context.events.on('detach', () => members.detach())
@@ -105,7 +108,8 @@ export class TCollectionExtension {
 			// a data submenu with items in `item-content` keeps them on the menu's
 			// patch, though its nested data list is `[]`
 			const batch = batchOf<object>(engine)
-			const owned = !batch?.items.includes(instance)
+			const owned =
+				!context.instance.ownsPendingItem?.(instance) && !batch?.items.includes(instance)
 
 			// Mount order seeds the list. Later keyed moves keep the same registration.
 			if (owned) plainOf<object>(engine)?.push(instance)

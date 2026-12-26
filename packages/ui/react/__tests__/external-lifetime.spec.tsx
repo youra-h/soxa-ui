@@ -59,6 +59,7 @@ import {
 	TSeparator,
 	TSkeleton,
 	TSlider,
+	TSliderItem,
 	TSidebar,
 	TSidebarItem,
 	TStepper,
@@ -1031,6 +1032,19 @@ const COMPONENTS: Readonly<Record<string, Readonly<Record<string, TCase>>>> = {
 		),
 	},
 	Slider: {
+		'owner and interval with external ctrl': () => {
+			const ctrl = new TSlider()
+			const item = new TSliderItem({ value: [20, 80] })
+
+			return {
+				node: (
+					<Slider ctrl={ctrl}>
+						<Slider.Item ctrl={item} />
+					</Slider>
+				),
+				buses: [ctrl.events, item.events],
+			}
+		},
 		ctrl: overCtrl(
 			() => new TSlider({ value: [20, 80] }),
 			(ctrl) => <Slider ctrl={ctrl} />,

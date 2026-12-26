@@ -1,14 +1,40 @@
-import { SliderDescriptor, TFieldControlExtension } from '@soxa-ui/setup'
-import type { ISlider } from '@soxa-ui/core'
-import { AngularElevatorFactory, createAngularAdapterContext, useAdapter } from '../../adapter'
+import {
+	installCollectionAdapterExtensions,
+	TFieldControlExtension,
+	type ICollectionAdapterSetupOptions,
+	TCollectionExtension,
+	SliderCollectionDescriptor,
+	SliderDescriptor,
+} from '@soxa-ui/setup'
+import type { ISlider, ISliderProps, TSliderCollectionFacade } from '@soxa-ui/core'
+import {
+	AngularElevatorFactory,
+	createAngularAdapterContext,
+	joinBindings,
+	useAdapter,
+	useCollectionAdapter,
+} from '../../adapter'
 import type { TBinding } from '../../adapter'
 
-/** Поле формы `Field` над ползунком связывает расширение `TFieldControlExtension`. */
-export function setupSlider(ctrl: ISlider | undefined, props: object): TBinding<ISlider> {
-	const adapter = createAngularAdapterContext(SliderDescriptor(), { ctrl, props }).use(
-		TFieldControlExtension,
-		{ elevator: AngularElevatorFactory },
-	)
+export function setupSlider(
+	ctrl: ISlider | undefined,
+	props: object,
+	engine?: ISliderProps['engine'],
+	options?: ICollectionAdapterSetupOptions<TSliderCollectionFacade>,
+): TBinding<ISlider, TSliderCollectionFacade> {
+	const adapter = createAngularAdapterContext(SliderDescriptor(), { ctrl, props })
 
-	return useAdapter(adapter)
+	const collectionAdapter = createAngularAdapterContext(
+		SliderCollectionDescriptor(),
+		{ props, options: { owner: adapter.instance, engine: engine } },
+		{ bundle: adapter.bundle },
+	).use(TCollectionExtension, { elevator: AngularElevatorFactory })
+
+	adapter.use(TFieldControlExtension, { elevator: AngularElevatorFactory })
+
+	installCollectionAdapterExtensions(collectionAdapter, AngularElevatorFactory, options)
+
+	const owner = useAdapter(adapter)
+
+	return joinBindings(owner, useCollectionAdapter(collectionAdapter))
 }

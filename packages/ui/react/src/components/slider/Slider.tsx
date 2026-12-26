@@ -1,12 +1,14 @@
 import type { ElementType, ReactElement } from 'react'
 import {
 	NativeInput,
+	hasSlot,
 	elevated,
 	renderSlot,
 	toAriaProps,
 	toReactStyle,
 	toRootProps,
 } from '../../adapter'
+import { SliderItem } from './item'
 import { useSetupSlider } from './setup.component'
 import type { SliderProps } from './base.component'
 
@@ -34,7 +36,7 @@ export function renderSlider(
 		disabled,
 		thumbs,
 		shownMarks,
-		rangeStyles,
+		rangeStyle,
 		tooltipRendered,
 	} = state
 
@@ -45,9 +47,15 @@ export function renderSlider(
 	return (
 		<Tag {...toRootProps(ref, state, [attrs, rootAria, dataset], forwardProps)}>
 			<span className="so-slider__track">
-				{rangeStyles?.map((style, index) => (
-					<span key={index} className="so-slider__range" style={toReactStyle(style)} />
-				))}
+				{!state.hasRanges ? (
+					<span className="so-slider__range" style={toReactStyle(rangeStyle)} />
+				) : null}
+				{elevated(
+					layer,
+					hasSlot(props.children)
+						? renderSlot(props.children)
+						: state.shown?.map((item) => <SliderItem key={item.uid} ctrl={item} />),
+				)}
 
 				{shownMarks && shownMarks.length > 0 ? (
 					<span className="so-slider__marks" aria-hidden="true">
@@ -85,8 +93,8 @@ export function renderSlider(
 							min={thumb.min}
 							max={thumb.max}
 							step={thumb.step}
-							name={name}
-							disabled={disabled}
+							name={thumb.name ?? name}
+							disabled={disabled || thumb.disabled}
 							{...toAriaProps(thumb.aria)}
 							live={{ value: thumb.value }}
 						/>

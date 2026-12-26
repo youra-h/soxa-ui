@@ -341,3 +341,7 @@ export { renderVirtual, type TVirtualBinding } from './components/virtual/Virtua
 export type { PinInputProps } from './components/pin-input/base.component'
 export { setupPinInput } from './components/pin-input/setup.component'
 export { renderPinInput, type TPinInputBinding } from './components/pin-input/PinInput'
+
+export type { SliderItemProps } from './components/slider/item/base.component'
+export { setupSliderItem } from './components/slider/item/setup.component'
+export { renderSliderItem, type TSliderItemBinding } from './components/slider/item/Item'

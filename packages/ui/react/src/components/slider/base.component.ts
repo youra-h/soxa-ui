@@ -1,8 +1,15 @@
+import type { HTMLAttributes } from 'react'
 import type { ISlider } from '@soxa-ui/core'
-import type { SliderDescriptor } from '@soxa-ui/setup'
-import type { EventProps, UseDomProps } from '../../types'
+import type { SliderCollectionDescriptor, SliderDescriptor } from '@soxa-ui/setup'
+import type { EventProps, TDomAttributes, UseDomProps } from '../../types'
 
-export type SliderEventProps = EventProps<typeof SliderDescriptor>
+export type SliderEventProps = EventProps<typeof SliderDescriptor> &
+	EventProps<typeof SliderCollectionDescriptor>
 
-/** Пропсы Slider: атрибуты — корню целиком, полей столько, сколько ручек. */
+export type SliderAttributes = TDomAttributes<
+	typeof SliderDescriptor,
+	HTMLAttributes<HTMLElement>,
+	SliderEventProps
+>
+
 export type SliderProps = UseDomProps<typeof SliderDescriptor, ISlider, SliderEventProps>

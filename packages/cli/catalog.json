@@ -1738,6 +1738,34 @@
       }
     }
   },
+  "slider-item": {
+    "name": "SliderItem",
+    "frameworks": {
+      "vue": {
+        "exportName": "SliderItem"
+      },
+      "react": {
+        "exportName": "SliderItem"
+      },
+      "angular": {
+        "exportName": "TSliderItemComponent",
+        "selector": "span[so-slider-item], [so-slider-item]",
+        "owner": "slider"
+      },
+      "solid": {
+        "exportName": "SliderItem"
+      },
+      "svelte": {
+        "exportName": "SliderItem"
+      },
+      "webc": {
+        "exportName": "TSliderItemElement",
+        "selector": "span[is=\"so-slider-item\"]",
+        "subpath": "/slider",
+        "typeName": "TSliderItemElementProps"
+      }
+    }
+  },
   "splitter": {
     "name": "Splitter",
     "frameworks": {

@@ -1,2 +1,7 @@
 export * from './types'
 export { default as TSlider } from './slider.class'
+export * from './item/types'
+export * from './item/item.class'
+export * from './collection/types'
+export * from './collection/facade.class'
+export * from './collection/slider.extension'

@@ -26,13 +26,17 @@ import {
 	type TDirection,
 	type TSlideOrientation,
 	type TSliderMarks,
-	type TSliderRangeMode,
 	type TSliderStep,
 	type TSliderTooltip,
 	type TSliderValue,
 	type TValuePayload,
 } from '@soxa-ui/core'
-import { SlotDirective, TLabelComponent, TSliderComponent } from '@soxa-ui/angular'
+import {
+	SlotDirective,
+	TLabelComponent,
+	TSliderComponent,
+	TSliderItemComponent,
+} from '@soxa-ui/angular'
 import { find, findIn, mountHost, nextFrame } from './mount'
 
 /** Входы ползунка, которые задают сценарии, кроме значения. */
@@ -40,7 +44,6 @@ type TProps = {
 	readonly min?: number
 	readonly max?: number
 	readonly step?: TSliderStep
-	readonly rangeMode?: TSliderRangeMode
 	readonly name?: string
 	readonly orientation?: TSlideOrientation
 	readonly minStepsBetweenThumbs?: number
@@ -67,7 +70,6 @@ type TProps = {
 		[min]="props().min"
 		[max]="props().max"
 		[step]="props().step"
-		[rangeMode]="props().rangeMode"
 		[name]="props().name"
 		[orientation]="props().orientation"
 		[minStepsBetweenThumbs]="props().minStepsBetweenThumbs"
@@ -346,20 +348,6 @@ describe('разметка', () => {
 		const fixture = await render(5, { step: [1, 5, 10] })
 
 		expect(field(fixture).step).toBe('any')
-	})
-
-	it('fills each thumb pair and leaves marks in the gap unselected', async () => {
-		const fixture = await render([0, 30, 70, 100], {
-			rangeMode: 'multiple',
-			marks: [{ value: 50 }],
-		})
-
-		const ranges = all(fixture, '.so-slider__range')
-
-		expect(ranges).toHaveLength(2)
-		expect(ranges[0].style.getPropertyValue('--so-slider-range-end')).toBe('30%')
-		expect(ranges[1].style.getPropertyValue('--so-slider-range-start')).toBe('70%')
-		expect(all(fixture, '.so-slider__mark')[0].dataset.inRange).toBe('false')
 	})
 
 	it('позиции — CSS-переменными: ручка, заливка, метки', async () => {
@@ -684,4 +672,55 @@ describe('в подписи Label', () => {
 
 		expect(findIn(fixture, 'label', HTMLLabelElement).control).toBe(field(fixture))
 	})
+})
+
+@Component({
+	selector: 'probe-slider-items',
+	imports: [TSliderComponent, TSliderItemComponent],
+	template: `<span so-slider [minStepsBetweenThumbs]="1"
+		><span so-slider-item [value]="[0, 30]"></span
+		><span so-slider-item [value]="[70, 100]"></span
+	></span>`,
+})
+class IntervalHost {}
+
+it('renders two intervals and stops at the next item', async () => {
+	const fixture = mountHost(IntervalHost)
+	await nextFrame()
+	fixture.detectChanges()
+
+	expect(fields(fixture).map((input) => input.value)).toEqual(['0', '30', '70', '100'])
+	expect(document.querySelectorAll('.so-slider__range')).toHaveLength(2)
+
+	press(field(fixture, 1), 'End')
+	fixture.detectChanges()
+
+	expect(fields(fixture).map((input) => input.value)).toEqual(['0', '69', '70', '100'])
+})
+
+@Component({
+	selector: 'probe-slider-data',
+	imports: [TSliderComponent],
+	template: `<span so-slider [items]="items"></span>`,
+})
+class IntervalDataHost {
+	readonly items = [
+		{ value: [0, 30] as [number, number] },
+		{ value: [70, 100] as [number, number] },
+	]
+}
+
+it('draws data intervals using the shared scale without requiring a projected item', async () => {
+	const fixture = mountHost(IntervalDataHost)
+	await nextFrame()
+	fixture.detectChanges()
+
+	const ranges = document.querySelectorAll<HTMLElement>('.so-slider__range')
+	expect(ranges).toHaveLength(2)
+	expect(ranges[1].style.getPropertyValue('--so-slider-range-start')).toBe('70%')
+
+	press(field(fixture, 1), 'ArrowRight')
+	fixture.detectChanges()
+
+	expect(ranges[0].style.getPropertyValue('--so-slider-range-end')).toBe('31%')
 })

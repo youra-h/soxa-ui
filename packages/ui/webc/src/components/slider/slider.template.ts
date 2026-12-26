@@ -4,9 +4,16 @@
  * требует подпись `Label`. docs/architecture.md, Layer 8d, «Поле».
  */
 
-import type { ISlider, TSliderShownMark, TSliderStyle, TSliderThumb } from '@soxa-ui/core'
+import type {
+	ISlider,
+	ISliderItem,
+	TSliderCollectionFacade,
+	TSliderShownMark,
+	TSliderThumb,
+} from '@soxa-ui/core'
 import {
 	TKeyedLoop,
+	createItem,
 	bind,
 	ownerAttributes,
 	ownerStyles,
@@ -15,6 +22,7 @@ import {
 	type ITemplateContext,
 	patch,
 } from '../../adapter'
+import { TSliderItemElement } from './item/SliderItem.element'
 
 /**
  * Ключ петли — номер: записи `thumbs` и `shownMarks` новые на каждую смену, а
@@ -27,14 +35,15 @@ type TPlaced<T> = {
 
 type TSliderParts = {
 	readonly track: HTMLElement
+	readonly ranges?: TKeyedLoop<ISliderItem, number>
 	readonly rangeEnd: Comment
-	readonly rangeLoop: TKeyedLoop<TPlaced<TSliderStyle>, number, HTMLElement>
+	readonly range: HTMLElement
 	readonly marks: HTMLElement
 	readonly markLoop: TKeyedLoop<TPlaced<TSliderShownMark>, number, HTMLElement>
 	readonly thumbLoop: TKeyedLoop<TPlaced<TSliderThumb>, number, HTMLElement>
 }
 
-type TSliderContext = ITemplateContext<ISlider>
+type TSliderContext = ITemplateContext<ISlider, TSliderCollectionFacade>
 
 const parts = new WeakMap<HTMLElement, TSliderParts>()
 
@@ -128,10 +137,11 @@ function applyField(ctx: TSliderContext, field: HTMLInputElement, entry: TSlider
 
 	patch(field, { value })
 
-	if (state.name === undefined) field.removeAttribute('name')
-	else field.name = state.name
+	const name = entry.name ?? state.name
+	if (name === undefined) field.removeAttribute('name')
+	else field.name = name
 
-	field.disabled = state.disabled === true
+	field.disabled = state.disabled === true || entry.disabled === true
 	ownerAttributes(field, entry.aria)
 }
 
@@ -157,29 +167,30 @@ function applyThumb(ctx: TSliderContext, thumb: HTMLElement, entry: TSliderThumb
 	if (tooltip.parentNode !== thumb) thumb.appendChild(tooltip)
 }
 
-export const sliderTemplate: ITemplate<ISlider> = {
-	create: (root) => {
+export const sliderTemplate: ITemplate<ISlider, TSliderCollectionFacade> = {
+	create: (root, { hasSlot }) => {
 		const { ownerDocument } = root
 		const track = ownerDocument.createElement('span')
-		// Keep fills before the optional marks and the focusable thumbs as the pair count changes.
-		const rangeEnd = ownerDocument.createComment('ranges')
+		const range = ownerDocument.createElement('span')
 		const marks = ownerDocument.createElement('span')
 
 		track.className = 'so-slider__track'
+		range.className = 'so-slider__range'
 		marks.className = 'so-slider__marks'
 		// Шкала зрительная: значение и границы объявляет поле
 		marks.setAttribute('aria-hidden', 'true')
-		track.appendChild(rangeEnd)
+		const rangeEnd = ownerDocument.createComment('')
+
+		track.append(range, rangeEnd)
 		root.appendChild(track)
 
 		parts.set(root, {
-			track,
 			rangeEnd,
-			rangeLoop: new TKeyedLoop(
-				track,
-				rangeEnd,
-				(range: TPlaced<TSliderStyle>) => range.index,
-			),
+			ranges: hasSlot('default')
+				? undefined
+				: new TKeyedLoop(track, rangeEnd, (item: ISliderItem) => item.uid),
+			track,
+			range,
 			marks,
 			markLoop: new TKeyedLoop(marks, null, (mark: TPlaced<TSliderShownMark>) => mark.index),
 			// Ручки — в конце дорожки, за заливкой и блоком меток
@@ -188,6 +199,7 @@ export const sliderTemplate: ITemplate<ISlider> = {
 
 		return {
 			slots: {
+				default: { mode: 'append', node: track },
 				mark: { mode: 'sample' },
 				thumb: { mode: 'sample' },
 			},
@@ -195,19 +207,27 @@ export const sliderTemplate: ITemplate<ISlider> = {
 	},
 
 	bindings: [
-		bind('rangeStyles', ({ root, state }) => {
-			parts.get(root)?.rangeLoop.draw(
-				placed(state.rangeStyles),
-				({ entry }) => {
-					const range = root.ownerDocument.createElement('span')
+		bind('hasRanges', ({ root, state }) => {
+			const own = parts.get(root)
 
-					range.className = 'so-slider__range'
-					ownerStyles(range, entry)
+			if (!own) return
 
-					return range
-				},
-				(range, { entry }) => ownerStyles(range, entry),
-			)
+			if (state.hasRanges) own.range.remove()
+			else if (!own.range.parentNode) own.rangeEnd.before(own.range)
+		}),
+		bind('shown', ({ root, state }) => {
+			parts.get(root)?.ranges?.draw(state.shown ?? [], (item) => {
+				const range = createItem(root.ownerDocument, TSliderItemElement)
+
+				range.ctrl = item
+
+				return range
+			})
+		}),
+		bind('rangeStyle', ({ root, state }) => {
+			const range = parts.get(root)?.range
+
+			if (range) ownerStyles(range, state.rangeStyle)
 		}),
 
 		bind('shownMarks', (ctx) => {

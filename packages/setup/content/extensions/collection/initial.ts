@@ -1,6 +1,7 @@
 /**
  * Shared initial-source capture and part resolution before component assembly.
  */
+import { hasPreview, previewState } from './preview'
 import { TCollectionAriaState } from './aria-state.class'
 import type { TCollectionStatePort } from './aria-state.types'
 import {
@@ -24,6 +25,7 @@ import { TCollectionInitialSource } from './initial-source.class'
 export function createCollectionInitialSource(
 	props: object,
 	panelDefaultValue?: string | number,
+	validateItemValue?: (value: unknown) => void,
 ): TCollectionInitialSource | undefined {
 	const initial: unknown = Reflect.get(props, 'initial')
 
@@ -40,6 +42,7 @@ export function createCollectionInitialSource(
 		items: Reflect.get(props, 'items'),
 		engine,
 		panelDefaultValue,
+		validateItemValue,
 	})
 }
 
@@ -265,15 +268,21 @@ export function collectionInitialState(
 ): TCollectionStatePort {
 	const mount = context.bundle?.get(TCollectionInitialPartPlugin)?.pluginMount
 
-	return mount && !mount.accepted ? new TCollectionAriaState(state, mount) : state
+	return previewState(
+		context,
+		mount && !mount.accepted ? new TCollectionAriaState(state, mount) : state,
+	)
 }
 
 /** Prepared assembly can render its full source before the native mount accepts it. */
 export function collectionInitialPrepared(
 	context: import('../../../protected').IAdapterContext,
 ): boolean {
-	return Boolean(
-		context.bundle?.get(TCollectionInitialPlugin)?.pluginMount ??
-		context.bundle?.get(TCollectionInitialPartPlugin)?.pluginMount,
+	return (
+		hasPreview(context.bundle) ||
+		Boolean(
+			context.bundle?.get(TCollectionInitialPlugin)?.pluginMount ??
+			context.bundle?.get(TCollectionInitialPartPlugin)?.pluginMount,
+		)
 	)
 }

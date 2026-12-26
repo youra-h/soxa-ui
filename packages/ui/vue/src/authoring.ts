@@ -814,3 +814,15 @@ export {
 } from './components/pin-input/base.component'
 export { default as SetupPinInput, useSetupPinInput } from './components/pin-input/setup.component'
 export { PinInput as PinInputTemplate } from './components/pin-input'
+
+export {
+	default as BaseSliderItem,
+	propsSliderItem,
+	emitsSliderItem,
+	type SliderItemProps,
+} from './components/slider/item/base.component'
+export {
+	default as SetupSliderItem,
+	useSetupSliderItem,
+} from './components/slider/item/setup.component'
+export { SliderItem as SliderItemTemplate } from './components/slider'

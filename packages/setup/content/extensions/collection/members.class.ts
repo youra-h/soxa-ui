@@ -13,11 +13,14 @@
  * adapter: the consumer hears nothing from then on.
  */
 
-import type { IDetachable } from './types'
+import type { IDetachable, TCollectionOwner } from './types'
 
 export class TCollectionMembers {
 	private readonly _contexts = new Set<IDetachable>()
 	private _detached = false
+
+	/** The facade of this mount can provide a snapshot before its engine is attached. */
+	constructor(readonly owner?: TCollectionOwner) {}
 
 	/** Removal is immediate. The remaining members can receive new inputs in the same render. */
 	readonly afterUpdate = (effect: () => void): void => {

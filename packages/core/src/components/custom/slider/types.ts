@@ -1,3 +1,5 @@
+import type { ISliderCollectionProps, TSliderProjection } from './collection/types'
+import type { ISliderItem } from './item/types'
 import type { TThemeRegistry } from '../../../common'
 import type {
 	IValueControl,
@@ -31,9 +33,6 @@ export type TSliderValue = number | number[]
  * (неравный шаг, вроде `1, 2, 5, 10, 20, 50`).
  */
 export type TSliderStep = number | number[]
-
-/** Fill between the outer thumbs or between each consecutive pair of thumbs. */
-export type TSliderRangeMode = 'continuous' | 'multiple'
 
 /** Метка шкалы, заданная списком: значение и необязательная подпись. */
 export type TSliderMark = {
@@ -80,6 +79,9 @@ export type TSliderStyle = Record<`--${string}`, string>
  * или слот»).
  */
 export type TSliderThumb = {
+	/** Item overrides for the native field when a range owns the thumb. */
+	disabled?: boolean
+	name?: string
 	/** Значение ручки — `value` её поля */
 	value: number
 	/**
@@ -135,9 +137,13 @@ export type TSliderGesture = {
 	hi: number
 	/** Значение до жеста — для `commit` */
 	before: TSliderValue
+	/** Only a write by this gesture can commit a range. A sibling may move independently. */
+	edited?: boolean
 }
 
 export type TSliderEvents = TValueControlVariantEvents<TSliderValue, TSliderVariant | undefined> & {
+	/** The range membership or an item's field state changed. */
+	'change:ranges': () => void
 	/** change:min */
 	'change:min': (payload: TValuePayload<number>) => void
 	/** change:max */
@@ -152,8 +158,6 @@ export type TSliderEvents = TValueControlVariantEvents<TSliderValue, TSliderVari
 	'change:inverted': (payload: TValuePayload<boolean>) => void
 	/** change:origin */
 	'change:origin': (payload: TValuePayload<number | undefined>) => void
-	/** Emitted when the fill mode changes. */
-	'change:rangeMode': (payload: TValuePayload<TSliderRangeMode>) => void
 	/** change:marks */
 	'change:marks': (payload: TValuePayload<TSliderMarks>) => void
 	/** change:minStepsBetweenThumbs */
@@ -177,7 +181,7 @@ export type TSliderEvents = TValueControlVariantEvents<TSliderValue, TSliderVari
 	commit: (payload: TValuePayload<TSliderValue>) => void
 }
 
-export interface ISliderProps extends IValueControlProps<TSliderValue> {
+export interface ISliderProps extends IValueControlProps<TSliderValue>, ISliderCollectionProps {
 	variant?: TSliderVariant
 	/** Начало хода */
 	min?: number
@@ -191,15 +195,8 @@ export interface ISliderProps extends IValueControlProps<TSliderValue> {
 	orientation?: TOrientation
 	/** Значение растёт в обратную сторону: справа налево или сверху вниз */
 	inverted?: boolean
-	/** Start of the fill for a single thumb. Defaults to `min`. */
+	/** A single thumb fills from this point, defaulting to min. Multiple thumbs use their outer bounds. */
 	origin?: number
-	/**
-	 * With multiple thumbs, `continuous` (default) fills between the outer thumbs.
-	 * `multiple` fills consecutive pairs of sorted values, e.g. [0, 30, 70, 100].
-	 * An unpaired last thumb stays interactive without extending the fill.
-	 * Use `minStepsBetweenThumbs` to keep adjacent thumbs apart during interaction.
-	 */
-	rangeMode?: TSliderRangeMode
 	/** Метки на рельсе: точки шкалы (`true`) или свой список с подписями */
 	marks?: TSliderMarks
 	/** Минимальный зазор между соседними ручками — в шагах шкалы */
@@ -246,8 +243,6 @@ export interface ISlider
 	inverted: boolean
 	/** Откуда растёт заливка одной ручки; `undefined` — от `min` */
 	origin: number | undefined
-	/** How multiple thumbs define the filled portions of the track. */
-	rangeMode: TSliderRangeMode
 	/** Метки на рельсе */
 	marks: TSliderMarks
 	/** Минимальный зазор между соседними ручками — в шагах шкалы */
@@ -280,10 +275,23 @@ export interface ISlider
 	readonly rootAria: TAriaAttributes
 	/** Ручки — выход для разметки: с набором поля каждой ручки целиком */
 	readonly thumbs: TSliderThumb[]
-	/** Outer bounds of the continuous fill, independent of the selected mode. */
+	/** CSS offsets of the outer fill on the track. */
 	readonly rangeStyle: TSliderStyle
-	/** One style per visible fill in thumb order. */
-	readonly rangeStyles: TSliderStyle[]
+	/** The collection supplies the fills when at least one interval is mounted. */
+	readonly hasRanges?: boolean
+	/** @internal Called by the collection extension when the visible batch changes. */
+	setProjection?(projection?: TSliderProjection, previous?: TSliderProjection): void
+	/** @internal Resolve a pair on this scale without changing the model. */
+	projectInterval?(
+		item: ISliderItem,
+		previous?: number,
+	): { start: number; end: number; style: TSliderStyle }
+	/** @internal Initial render before the collection owns the live controller. */
+	previewRanges?(
+		projection: TSliderProjection,
+	): Pick<ISlider, 'thumbs' | 'rootAria' | 'hasRanges' | 'shownMarks' | 'rangeStyle'>
+	/** @internal CSS offsets for the item facade on this scale. */
+	styleForRange?(item: ISliderItem): TSliderStyle
 	/** Метки на рельсе — выход для разметки; меток нет — пусто */
 	readonly shownMarks: TSliderShownMark[]
 }

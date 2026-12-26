@@ -5,8 +5,8 @@
  * Layer 8d, «Поле».
  */
 
-import { SliderDescriptor } from '@soxa-ui/setup'
-import type { ISlider } from '@soxa-ui/core'
+import { SliderDescriptor, SliderCollectionDescriptor } from '@soxa-ui/setup'
+import type { ISlider, TSliderCollectionFacade } from '@soxa-ui/core'
 import { ElementBase, defineElement } from '../../adapter'
 import type { TElementClassOf, TElementType } from '../../adapter'
 import { sliderTemplate } from './slider.template'
@@ -15,9 +15,11 @@ import { setupSlider } from './setup.component'
 export const TSliderElement: TElementClassOf<
 	typeof HTMLSpanElement,
 	typeof SliderDescriptor,
-	ISlider
+	ISlider,
+	TSliderCollectionFacade
 > = ElementBase(HTMLSpanElement, {
 	descriptor: SliderDescriptor,
+	facade: SliderCollectionDescriptor,
 	template: sliderTemplate,
 	root: { strategy: 'host', aria: 'rootAria' },
 	setup: setupSlider,

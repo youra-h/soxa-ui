@@ -300,8 +300,8 @@ describe('содержимое — только слот default', () => {
 	 * scope (`thumb`, `mark`, `icon`, `item`); содержимого у полосы нет вовсе.
 	 * Лента — наоборот: её содержимое и есть слот по умолчанию.
 	 */
-	it('у Slider, Rating, ProgressLinear и Pagination children нет, у Scroller — есть', () => {
-		expectTypeOf<SliderProps>().not.toHaveProperty('children')
+	it('Slider and Scroller accept children while Rating, ProgressLinear and Pagination omit them', () => {
+		expectTypeOf<SliderProps>().toHaveProperty('children')
 		expectTypeOf<RatingProps>().not.toHaveProperty('children')
 		expectTypeOf<ProgressLinearProps>().not.toHaveProperty('children')
 		expectTypeOf<PaginationProps>().not.toHaveProperty('children')

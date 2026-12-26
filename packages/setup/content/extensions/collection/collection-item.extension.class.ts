@@ -67,6 +67,7 @@ import {
 } from '../../../protected/adapter/elevator/keys'
 import { ITEM_GROUP_ELEVATOR } from '../item-group/keys'
 import { COLLECTION_MEMBERS_ELEVATOR } from './keys'
+import { registerPreview } from './preview'
 import { collectItemProps } from './item-props'
 import { collectionInitialSourceOf } from './initial'
 import type { ICollectionItemExtensionOptions, TCollectionItemFacade } from './types'
@@ -118,7 +119,10 @@ export class TCollectionItemExtension {
 		const itemContext = engine ? new TItemContext(item, engine.extensions) : undefined
 		const plain = plainOf<object>(engine)
 
-		if (itemContext) context.instance.setContext(itemContext)
+		if (itemContext) {
+			context.instance.setContext(itemContext, members?.owner)
+			registerPreview(context)
+		}
 
 		// The item was removed from the collection while mounted
 		const removed = (e: TRemoveEvent<object>): void => {

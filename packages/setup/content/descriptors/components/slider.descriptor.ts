@@ -10,13 +10,21 @@
  */
 
 import { defineComponent, defineDescriptor, defineType } from '../../../protected/define'
-import { TSlider } from '@soxa-ui/core'
-import { fieldOf } from '@soxa-ui/plugins'
+import {
+	TSlider,
+	TSliderCollectionFacade,
+	TSliderItem,
+	TSliderItemCollectionFacade,
+} from '@soxa-ui/core'
 import {
 	ActionPluginDescriptor,
+	CollectionBundlesPluginDescriptor,
+	CollectionInitialPluginDescriptor,
+	CollectionInitialPartPluginDescriptor,
 	SlideKeyboardPluginDescriptor,
 	SlidePointerPluginDescriptor,
 } from '../plugins'
+import { CollectionDescriptor } from './collection'
 import { ValueControlDescriptor } from './value-control.descriptor'
 
 /**
@@ -24,7 +32,13 @@ import { ValueControlDescriptor } from './value-control.descriptor'
  * хода и сторона оси. Шаг меняет позицию только через значение, и его
  * `change:value` уже в списке.
  */
-const POSITION_TRIGGERS = ['change:value', 'change:min', 'change:max', 'change:inverted'] as const
+const POSITION_TRIGGERS = [
+	'change:value',
+	'change:ranges',
+	'change:min',
+	'change:max',
+	'change:inverted',
+] as const
 
 export const SliderDescriptor = defineDescriptor(() =>
 	defineComponent({
@@ -33,12 +47,8 @@ export const SliderDescriptor = defineDescriptor(() =>
 		extends: ValueControlDescriptor(),
 
 		contribution: {
-			/**
-			 * Ручки и метки — разметка, а не части-компоненты: потребитель их не
-			 * адресует, число ручек задаёт значение. Их содержимое — слоты со
-			 * scope элемента.
-			 */
 			slots: {
+				default: { description: 'Declarative Slider.Item intervals in track order' },
 				mark: {
 					scope: {
 						value: defineType<number>(Number),
@@ -68,7 +78,6 @@ export const SliderDescriptor = defineDescriptor(() =>
 				orientation: { type: String, triggers: ['change:orientation'] },
 				inverted: { type: Boolean, triggers: ['change:inverted'] },
 				origin: { type: Number, triggers: ['change:origin'] },
-				rangeMode: { type: String, triggers: ['change:rangeMode'] },
 				marks: { type: [Boolean, Array], triggers: ['change:marks'] },
 				minStepsBetweenThumbs: { type: Number, triggers: ['change:minStepsBetweenThumbs'] },
 				thumbLabels: { type: Array, triggers: ['change:thumbLabels'] },
@@ -91,10 +100,11 @@ export const SliderDescriptor = defineDescriptor(() =>
 				 * её полю (`thumbs`). Решает ядро по числу ручек — форме значения,
 				 * — поэтому набор перечитывается на смену `aria` и значения.
 				 */
+				hasRanges: { type: Boolean, protected: true, triggers: ['change:ranges'] },
 				rootAria: {
 					type: Object,
 					protected: true,
-					triggers: ['change:aria', 'change:value'],
+					triggers: ['change:aria', 'change:value', 'change:ranges'],
 				},
 				/**
 				 * Ручки: значение, ход и шаг поля, позиция, `data-dragging` и набор
@@ -121,11 +131,6 @@ export const SliderDescriptor = defineDescriptor(() =>
 					protected: true,
 					triggers: [...POSITION_TRIGGERS, 'change:origin'],
 				},
-				rangeStyles: {
-					type: Array,
-					protected: true,
-					triggers: [...POSITION_TRIGGERS, 'change:origin', 'change:rangeMode'],
-				},
 				/**
 				 * Метки на рельсе: позиция, подпись, `data-in-range` и
 				 * `data-current`. Точки шкалы зависят и от шага.
@@ -138,7 +143,6 @@ export const SliderDescriptor = defineDescriptor(() =>
 						'change:step',
 						'change:marks',
 						'change:origin',
-						'change:rangeMode',
 					],
 				},
 			},
@@ -151,7 +155,6 @@ export const SliderDescriptor = defineDescriptor(() =>
 				'change:orientation',
 				'change:inverted',
 				'change:origin',
-				'change:rangeMode',
 				'change:marks',
 				'change:minStepsBetweenThumbs',
 				'change:thumbLabels',
@@ -163,11 +166,59 @@ export const SliderDescriptor = defineDescriptor(() =>
 		},
 
 		plugins: [
-			// Фокус держат поля ручек, а корень — дорожка вокруг: `focused = true`
-			// ставит фокус в поле первой ручки
-			ActionPluginDescriptor.with({ focusTarget: fieldOf }),
+			CollectionInitialPluginDescriptor.with({
+				validateItemValue(value: unknown) {
+					if (
+						!Array.isArray(value) ||
+						value.length !== 2 ||
+						!value.every(Number.isFinite)
+					) {
+						throw new Error('Slider initial value must contain two finite numbers.')
+					}
+				},
+			}),
+			CollectionBundlesPluginDescriptor,
+			// The first interval may be disabled while later thumbs still accept focus.
+			ActionPluginDescriptor.with({
+				focusTarget: (root: Element) =>
+					root.querySelector(':scope > span > span > input[type="range"]:enabled'),
+			}),
 			SlidePointerPluginDescriptor,
 			SlideKeyboardPluginDescriptor,
 		],
+	}),
+)
+
+export const SliderCollectionDescriptor = defineDescriptor(() =>
+	defineComponent({
+		ctor: TSliderCollectionFacade,
+		extends: CollectionDescriptor(),
+	}),
+)
+
+export const SliderItemDescriptor = defineDescriptor(() =>
+	defineComponent({
+		ctor: TSliderItem,
+		extends: ValueControlDescriptor(),
+		plugins: [CollectionInitialPartPluginDescriptor],
+		contribution: {
+			props: { value: { type: Array, triggers: ['change:value'] } },
+			events: ['commit'],
+		},
+	}),
+)
+
+export const SliderCollectionItemDescriptor = defineDescriptor(() =>
+	defineComponent({
+		ctor: TSliderItemCollectionFacade,
+		contribution: {
+			props: {
+				slider_rangeStyle: {
+					type: Object,
+					protected: true,
+					triggers: ['change:ranges', 'change:order'],
+				},
+			},
+		},
 	}),
 )

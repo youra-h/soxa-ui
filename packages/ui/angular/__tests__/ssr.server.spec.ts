@@ -19,7 +19,7 @@
 
 import { describe, it, expect, afterEach, vi } from 'vitest'
 import { Component, signal, viewChild, type ApplicationRef, type Type } from '@angular/core'
-import { TButton, type TComponentSize } from '@soxa-ui/core'
+import { createEngineSlider, TButton, type TComponentSize } from '@soxa-ui/core'
 import { TBasePlugin, TElementPlugin, type IPluginContext } from '@soxa-ui/plugins'
 import { getIcon, usePlugins } from '@soxa-ui/setup'
 import {
@@ -42,6 +42,7 @@ import {
 	TScrollerComponent,
 	TSkeletonComponent,
 	TSliderComponent,
+	TSliderItemComponent,
 	TToastsComponent,
 	TTooltipComponent,
 	useToasts,
@@ -1273,4 +1274,37 @@ describe('Avatar server hydration', () => {
 		]).toEqual(nodes)
 		expect(document.querySelector('.so-avatar img')).toBeNull()
 	})
+})
+
+@Component({
+	selector: 'app-root',
+	imports: [TSliderComponent, TSliderItemComponent],
+	template: `<span so-slider [items]="initial.items" size="lg"></span>
+		@for (engine of engines; track $index) {
+			<span so-slider [initial]="initial" [engine]="engine" size="lg"
+				><span so-slider-item [initial]="0"></span><span so-slider-item [initial]="1"></span
+			></span>
+		}`,
+})
+class SliderInitialPage {
+	readonly initial = {
+		items: [{ value: [0, 30] as [number, number] }, { value: [70, 100] as [number, number] }],
+	}
+	readonly engines = [undefined, createEngineSlider(this.initial)]
+}
+
+it('renders prepared intervals on the server with either engine', async () => {
+	const page = await serverPage(SliderInitialPage)
+	const sliders = page.querySelectorAll('[so-slider]')
+
+	expect(sliders).toHaveLength(3)
+
+	for (const slider of sliders) {
+		const fills = slider.querySelectorAll<HTMLElement>('.so-slider__range')
+
+		expect(slider.querySelectorAll('.so-slider__input')).toHaveLength(4)
+		expect(fills).toHaveLength(2)
+		expect(fills[1].style.getPropertyValue('--so-slider-range-start')).toBe('70%')
+		expect(slider.querySelectorAll('.so-slider-item--size-lg')).toHaveLength(2)
+	}
 })

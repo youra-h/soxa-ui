@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Dynamic, toRootProps, toStyleText } from '../../adapter'
+	import SliderItem from './item/Item.svelte'
 	import type { SliderProps } from './base.component'
 	import type { TSliderBinding } from './setup.component'
 
@@ -18,9 +19,15 @@
 	attach={binding.attachElement}
 >
 	<span class="so-slider__track">
-		{#each binding.state.rangeStyles ?? [] as style, index (index)}
-			<span class="so-slider__range" style={toStyleText(style)}></span>
-		{/each}{#if binding.state.shownMarks && binding.state.shownMarks.length > 0}<span
+		{#if !binding.state.hasRanges}
+			<span class="so-slider__range" style={toStyleText(binding.state.rangeStyle)}></span>
+		{/if}{#if props.children}
+			{@render props.children()}
+		{:else}
+			{#each binding.state.shown ?? [] as item (item.uid)}
+				<SliderItem ctrl={item} />
+			{/each}
+		{/if}{#if binding.state.shownMarks && binding.state.shownMarks.length > 0}<span
 				class="so-slider__marks"
 				aria-hidden="true"
 			>
@@ -45,8 +52,8 @@
 					max={thumb.max}
 					step={thumb.step}
 					value={thumb.value}
-					name={binding.state.name}
-					disabled={binding.state.disabled}
+					name={thumb.name ?? binding.state.name}
+					disabled={binding.state.disabled || thumb.disabled}
 					{...thumb.aria}
 				/>{#if binding.state.tooltipRendered}<span class="so-slider__tooltip" aria-hidden="true">
 						{#if props.thumb}

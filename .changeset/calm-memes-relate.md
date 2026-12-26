@@ -9,4 +9,4 @@
 '@soxa-ui/angular': patch
 ---
 
-Slider supports `rangeMode="multiple"` to fill consecutive pairs of thumbs and highlight only the marks within those ranges.
+Slider accepts independent ranges through `Slider.Item` and `items`. Each item owns its endpoints and supports two-way binding. Existing numeric and flat array values keep their continuous fill.

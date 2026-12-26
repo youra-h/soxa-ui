@@ -210,3 +210,5 @@ export type {
 
 export { TMenuButtonElement } from './components/menu-button'
 export type { TMenuButtonElementProps } from './components/menu-button'
+
+export { TSliderItemElement, type TSliderItemElementProps } from './components/slider'

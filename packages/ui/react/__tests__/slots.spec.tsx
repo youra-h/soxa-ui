@@ -227,8 +227,8 @@ describe('содержимое — только слот default', () => {
 		expectTypeOf<ToastsProps['children']>().toEqualTypeOf<ReactNode>()
 	})
 
-	it('у Slider, Rating, Pagination и ProgressLinear children нет, у Scroller — есть', () => {
-		expectTypeOf<SliderProps>().not.toHaveProperty('children')
+	it('Slider and Scroller accept children while Rating, ProgressLinear and Pagination omit them', () => {
+		expectTypeOf<SliderProps>().toHaveProperty('children')
 		expectTypeOf<RatingProps>().not.toHaveProperty('children')
 		expectTypeOf<PaginationProps>().not.toHaveProperty('children')
 		expectTypeOf<ProgressLinearProps>().not.toHaveProperty('children')

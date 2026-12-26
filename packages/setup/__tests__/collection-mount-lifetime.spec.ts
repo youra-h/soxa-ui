@@ -31,7 +31,9 @@
 
 import { describe, it, expect } from 'vitest'
 import {
+	TSlider,
 	TStepper,
+	createEngineSlider,
 	createEngineStepper,
 	createEngineTree,
 	TTree,
@@ -67,7 +69,9 @@ import {
 } from '@soxa-ui/core'
 import type { TCollectionEngine } from '@soxa-ui/core'
 import {
+	SliderDescriptor,
 	StepperDescriptor,
+	SliderCollectionDescriptor,
 	StepperCollectionDescriptor,
 	TreeCollectionDescriptor,
 	TreeDescriptor,
@@ -193,6 +197,17 @@ const COLLECTIONS: Readonly<Record<string, TCollectionKit>> = {
 			owner,
 			engine,
 			mount: (ctrl) => mountOver(TreeDescriptor(), TreeCollectionDescriptor(), ctrl, engine),
+		}
+	},
+	SliderCollectionDescriptor: () => {
+		const owner = new TSlider()
+		const engine = createEngineSlider()
+
+		return {
+			owner,
+			engine,
+			mount: (ctrl) =>
+				mountOver(SliderDescriptor(), SliderCollectionDescriptor(), ctrl, engine),
 		}
 	},
 	StepperCollectionDescriptor: () => {

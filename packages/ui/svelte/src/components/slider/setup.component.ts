@@ -1,7 +1,17 @@
-import { SliderDescriptor, TFieldControlExtension } from '@soxa-ui/setup'
+import type { TSliderCollectionFacade } from '@soxa-ui/core'
+import {
+	installCollectionAdapterExtensions,
+	TFieldControlExtension,
+	type ICollectionAdapterSetupOptions,
+	TCollectionExtension,
+	SliderCollectionDescriptor,
+	SliderDescriptor,
+} from '@soxa-ui/setup'
 import {
 	createSvelteAdapterContext,
+	joinBindings,
 	useAdapter,
+	useCollectionAdapter,
 	useElevator,
 	type TRootReceiver,
 } from '../../adapter'
@@ -12,13 +22,37 @@ export type TSliderBinding = Pick<
 	'state' | 'forwardProps' | 'attachElement'
 >
 
-export function setupSlider(getProps: () => SliderProps, mountId: string, receive: TRootReceiver) {
+export function setupSlider(
+	getProps: () => SliderProps,
+	mountId: string,
+	receive: TRootReceiver,
+	options?: ICollectionAdapterSetupOptions<TSliderCollectionFacade>,
+) {
 	const elevator = useElevator()
-	const adapter = createSvelteAdapterContext(SliderDescriptor(), {
-		ctrl: getProps().ctrl,
-		props: getProps(),
-		mountId,
-	}).use(TFieldControlExtension, { elevator })
+	const props = getProps()
 
-	return useAdapter(adapter, getProps, receive)
+	const adapter = createSvelteAdapterContext(SliderDescriptor(), {
+		ctrl: props.ctrl,
+		props,
+		mountId,
+	})
+
+	const collectionAdapter = createSvelteAdapterContext(
+		SliderCollectionDescriptor(),
+		{
+			props,
+			mountId,
+			options: { owner: adapter.instance, engine: props.engine },
+		},
+		{ bundle: adapter.bundle },
+	).use(TCollectionExtension, { elevator })
+
+	adapter.use(TFieldControlExtension, { elevator })
+
+	installCollectionAdapterExtensions(collectionAdapter, elevator, options)
+
+	const collectionBinding = useCollectionAdapter(collectionAdapter, getProps)
+	const owner = useAdapter(adapter, getProps, receive)
+
+	return joinBindings(owner, collectionBinding)
 }
