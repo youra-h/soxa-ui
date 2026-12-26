@@ -26,6 +26,7 @@ import {
 	type TDirection,
 	type TSlideOrientation,
 	type TSliderMarks,
+	type TSliderRangeMode,
 	type TSliderStep,
 	type TSliderTooltip,
 	type TSliderValue,
@@ -39,6 +40,7 @@ type TProps = {
 	readonly min?: number
 	readonly max?: number
 	readonly step?: TSliderStep
+	readonly rangeMode?: TSliderRangeMode
 	readonly name?: string
 	readonly orientation?: TSlideOrientation
 	readonly minStepsBetweenThumbs?: number
@@ -65,6 +67,7 @@ type TProps = {
 		[min]="props().min"
 		[max]="props().max"
 		[step]="props().step"
+		[rangeMode]="props().rangeMode"
 		[name]="props().name"
 		[orientation]="props().orientation"
 		[minStepsBetweenThumbs]="props().minStepsBetweenThumbs"
@@ -343,6 +346,20 @@ describe('разметка', () => {
 		const fixture = await render(5, { step: [1, 5, 10] })
 
 		expect(field(fixture).step).toBe('any')
+	})
+
+	it('fills each thumb pair and leaves marks in the gap unselected', async () => {
+		const fixture = await render([0, 30, 70, 100], {
+			rangeMode: 'multiple',
+			marks: [{ value: 50 }],
+		})
+
+		const ranges = all(fixture, '.so-slider__range')
+
+		expect(ranges).toHaveLength(2)
+		expect(ranges[0].style.getPropertyValue('--so-slider-range-end')).toBe('30%')
+		expect(ranges[1].style.getPropertyValue('--so-slider-range-start')).toBe('70%')
+		expect(all(fixture, '.so-slider__mark')[0].dataset.inRange).toBe('false')
 	})
 
 	it('позиции — CSS-переменными: ручка, заливка, метки', async () => {

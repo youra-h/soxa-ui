@@ -91,7 +91,9 @@ export function renderSlider(binding: TSliderBinding, props: SliderProps): JSX.E
 				<Elevate layer={binding.layer}>
 					{/* Дорожка — ход центров ручек, её мерит плагин; рельс рисует тема. */}
 					<span class="so-slider__track">
-						<span class="so-slider__range" style={state.rangeStyle} />
+						<Index each={state.rangeStyles}>
+							{(style) => <span class="so-slider__range" style={style()} />}
+						</Index>
 						<Show when={(state.shownMarks?.length ?? 0) > 0}>
 							<span class="so-slider__marks" aria-hidden="true">
 								<Index each={state.shownMarks}>{mark}</Index>

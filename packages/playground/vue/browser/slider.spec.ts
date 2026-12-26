@@ -186,6 +186,35 @@ afterEach(() => {
 })
 
 describe('раскладка', () => {
+	it('keeps the gap between pairs during a drag and keyboard navigation', async () => {
+		const ctrl = await mount({
+			value: [0, 30, 70, 100],
+			rangeMode: 'multiple',
+			minStepsBetweenThumbs: 1,
+		})
+
+		const ranges = all('.so-slider__range')
+
+		expect(ranges).toHaveLength(2)
+		expect(ranges[0].getBoundingClientRect().right).toBeCloseTo(centerX(thumbs()[1]), 0)
+		expect(ranges[1].getBoundingClientRect().left).toBeCloseTo(centerX(thumbs()[2]), 0)
+
+		await userEvent.dragAndDrop(track(), track(), {
+			sourcePosition: along(0.3),
+			targetPosition: along(0.9),
+		})
+
+		expect(ctrl.value).toEqual([0, 69, 70, 100])
+		expect(field(1).max).toBe('69')
+		expect(ranges[0].style.getPropertyValue('--so-slider-range-end')).toBe('69%')
+
+		field(2).focus()
+		await userEvent.keyboard('{Home}')
+
+		expect(ctrl.value).toEqual([0, 69, 70, 100])
+		expect(document.activeElement).toBe(field(2))
+	})
+
 	it('центр ручки — на своей доле дорожки; в RTL — от правого края', async () => {
 		await mount({ value: 25 })
 

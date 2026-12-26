@@ -34,7 +34,7 @@ export function renderSlider(
 		disabled,
 		thumbs,
 		shownMarks,
-		rangeStyle,
+		rangeStyles,
 		tooltipRendered,
 	} = state
 
@@ -45,7 +45,9 @@ export function renderSlider(
 	return (
 		<Tag {...toRootProps(ref, state, [attrs, rootAria, dataset], forwardProps)}>
 			<span className="so-slider__track">
-				<span className="so-slider__range" style={toReactStyle(rangeStyle)} />
+				{rangeStyles?.map((style, index) => (
+					<span key={index} className="so-slider__range" style={toReactStyle(style)} />
+				))}
 
 				{shownMarks && shownMarks.length > 0 ? (
 					<span className="so-slider__marks" aria-hidden="true">

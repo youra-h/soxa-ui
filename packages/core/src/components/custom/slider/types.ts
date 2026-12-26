@@ -32,6 +32,9 @@ export type TSliderValue = number | number[]
  */
 export type TSliderStep = number | number[]
 
+/** Fill between the outer thumbs or between each consecutive pair of thumbs. */
+export type TSliderRangeMode = 'continuous' | 'multiple'
+
 /** Метка шкалы, заданная списком: значение и необязательная подпись. */
 export type TSliderMark = {
 	/** Где стоит метка — значение шкалы */
@@ -149,6 +152,8 @@ export type TSliderEvents = TValueControlVariantEvents<TSliderValue, TSliderVari
 	'change:inverted': (payload: TValuePayload<boolean>) => void
 	/** change:origin */
 	'change:origin': (payload: TValuePayload<number | undefined>) => void
+	/** Emitted when the fill mode changes. */
+	'change:rangeMode': (payload: TValuePayload<TSliderRangeMode>) => void
 	/** change:marks */
 	'change:marks': (payload: TValuePayload<TSliderMarks>) => void
 	/** change:minStepsBetweenThumbs */
@@ -186,11 +191,15 @@ export interface ISliderProps extends IValueControlProps<TSliderValue> {
 	orientation?: TOrientation
 	/** Значение растёт в обратную сторону: справа налево или сверху вниз */
 	inverted?: boolean
-	/**
-	 * Откуда растёт заливка одной ручки. Не задано — от `min`; середина хода —
-	 * заливка от центра. У нескольких ручек заливка всегда между крайними.
-	 */
+	/** Start of the fill for a single thumb. Defaults to `min`. */
 	origin?: number
+	/**
+	 * With multiple thumbs, `continuous` (default) fills between the outer thumbs.
+	 * `multiple` fills consecutive pairs of sorted values, e.g. [0, 30, 70, 100].
+	 * An unpaired last thumb stays interactive without extending the fill.
+	 * Use `minStepsBetweenThumbs` to keep adjacent thumbs apart during interaction.
+	 */
+	rangeMode?: TSliderRangeMode
 	/** Метки на рельсе: точки шкалы (`true`) или свой список с подписями */
 	marks?: TSliderMarks
 	/** Минимальный зазор между соседними ручками — в шагах шкалы */
@@ -237,6 +246,8 @@ export interface ISlider
 	inverted: boolean
 	/** Откуда растёт заливка одной ручки; `undefined` — от `min` */
 	origin: number | undefined
+	/** How multiple thumbs define the filled portions of the track. */
+	rangeMode: TSliderRangeMode
 	/** Метки на рельсе */
 	marks: TSliderMarks
 	/** Минимальный зазор между соседними ручками — в шагах шкалы */
@@ -269,8 +280,10 @@ export interface ISlider
 	readonly rootAria: TAriaAttributes
 	/** Ручки — выход для разметки: с набором поля каждой ручки целиком */
 	readonly thumbs: TSliderThumb[]
-	/** Края заливки — `--so-slider-range-start` и `--so-slider-range-end` */
+	/** Outer bounds of the continuous fill, independent of the selected mode. */
 	readonly rangeStyle: TSliderStyle
+	/** One style per visible fill in thumb order. */
+	readonly rangeStyles: TSliderStyle[]
 	/** Метки на рельсе — выход для разметки; меток нет — пусто */
 	readonly shownMarks: TSliderShownMark[]
 }

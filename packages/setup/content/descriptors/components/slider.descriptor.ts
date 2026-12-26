@@ -68,6 +68,7 @@ export const SliderDescriptor = defineDescriptor(() =>
 				orientation: { type: String, triggers: ['change:orientation'] },
 				inverted: { type: Boolean, triggers: ['change:inverted'] },
 				origin: { type: Number, triggers: ['change:origin'] },
+				rangeMode: { type: String, triggers: ['change:rangeMode'] },
 				marks: { type: [Boolean, Array], triggers: ['change:marks'] },
 				minStepsBetweenThumbs: { type: Number, triggers: ['change:minStepsBetweenThumbs'] },
 				thumbLabels: { type: Array, triggers: ['change:thumbLabels'] },
@@ -120,6 +121,11 @@ export const SliderDescriptor = defineDescriptor(() =>
 					protected: true,
 					triggers: [...POSITION_TRIGGERS, 'change:origin'],
 				},
+				rangeStyles: {
+					type: Array,
+					protected: true,
+					triggers: [...POSITION_TRIGGERS, 'change:origin', 'change:rangeMode'],
+				},
 				/**
 				 * Метки на рельсе: позиция, подпись, `data-in-range` и
 				 * `data-current`. Точки шкалы зависят и от шага.
@@ -132,6 +138,7 @@ export const SliderDescriptor = defineDescriptor(() =>
 						'change:step',
 						'change:marks',
 						'change:origin',
+						'change:rangeMode',
 					],
 				},
 			},
@@ -144,6 +151,7 @@ export const SliderDescriptor = defineDescriptor(() =>
 				'change:orientation',
 				'change:inverted',
 				'change:origin',
+				'change:rangeMode',
 				'change:marks',
 				'change:minStepsBetweenThumbs',
 				'change:thumbLabels',

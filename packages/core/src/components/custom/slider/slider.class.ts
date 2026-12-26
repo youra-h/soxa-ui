@@ -12,6 +12,7 @@ import type {
 	TSliderGesture,
 	TSliderMark,
 	TSliderMarks,
+	TSliderRangeMode,
 	TSliderShownMark,
 	TSliderStep,
 	TSliderStyle,
@@ -104,6 +105,7 @@ export default class TSlider
 			| 'largeStep'
 			| 'orientation'
 			| 'inverted'
+			| 'rangeMode'
 			| 'marks'
 			| 'minStepsBetweenThumbs'
 			| 'snap'
@@ -123,6 +125,7 @@ export default class TSlider
 		orientation: 'horizontal',
 		inverted: false,
 		origin: undefined,
+		rangeMode: 'continuous',
 		marks: false,
 		minStepsBetweenThumbs: 0,
 		thumbLabels: undefined,
@@ -143,6 +146,7 @@ export default class TSlider
 	protected _orientation!: TOrientation
 	protected _inverted: boolean
 	protected _origin: number | undefined
+	protected _rangeMode: TSliderRangeMode
 	protected _marks: TSliderMarks
 	protected _minStepsBetweenThumbs: number
 	protected _thumbLabels: string[] | undefined
@@ -165,6 +169,7 @@ export default class TSlider
 		this._largeStep = props.largeStep ?? ctor.defaultValues.largeStep
 		this._inverted = props.inverted ?? ctor.defaultValues.inverted
 		this._origin = props.origin ?? ctor.defaultValues.origin
+		this._rangeMode = props.rangeMode ?? ctor.defaultValues.rangeMode
 		this._marks = props.marks ?? ctor.defaultValues.marks
 		this._minStepsBetweenThumbs =
 			props.minStepsBetweenThumbs ?? ctor.defaultValues.minStepsBetweenThumbs
@@ -308,6 +313,19 @@ export default class TSlider
 
 		this._origin = value
 		this.events.emit('change:origin', { newValue: value, oldValue: oldOrigin })
+	}
+
+	get rangeMode(): TSliderRangeMode {
+		return this._rangeMode
+	}
+
+	set rangeMode(value: TSliderRangeMode) {
+		const oldValue = this._rangeMode
+
+		if (oldValue === value) return
+
+		this._rangeMode = value
+		this.events.emit('change:rangeMode', { newValue: value, oldValue })
 	}
 
 	/**
@@ -587,16 +605,13 @@ export default class TSlider
 		})
 	}
 
-	/** Края заливки — начало не дальше конца, от начала оси. */
+	/** Keep the outer bounds available to consumers of the original single-fill output. */
 	get rangeStyle(): TSliderStyle {
-		const [from, to] = this._range(this.values)
-		const start = this._axis(from)
-		const end = this._axis(to)
+		return this._rangeStyle(...this._range(this.values))
+	}
 
-		return {
-			'--so-slider-range-start': percent(Math.min(start, end)),
-			'--so-slider-range-end': percent(Math.max(start, end)),
-		}
+	get rangeStyles(): TSliderStyle[] {
+		return this._ranges(this.values).map(([from, to]) => this._rangeStyle(from, to))
 	}
 
 	/**
@@ -605,14 +620,14 @@ export default class TSlider
 	 */
 	get shownMarks(): TSliderShownMark[] {
 		const values = this.values
-		const [from, to] = this._range(values)
+		const ranges = this._ranges(values)
 
 		return this._markList().map(({ value, label }) => ({
 			value,
 			label,
 			style: { '--so-slider-position': this._position(value) },
 			dataset: {
-				'data-in-range': String(value >= from && value <= to),
+				'data-in-range': String(ranges.some(([from, to]) => value >= from && value <= to)),
 				'data-current': String(values.includes(value)),
 			},
 		}))
@@ -755,6 +770,30 @@ export default class TSlider
 		return nearest
 	}
 
+	/** Pair normalized thumbs so fills and marks agree even when the input was unsorted. */
+	protected _ranges(values: readonly number[]): [number, number][] {
+		if (this._rangeMode !== 'multiple' || values.length < 2) return [this._range(values)]
+
+		const ranges: [number, number][] = []
+
+		for (let index = 0; index + 1 < values.length; index += 2) {
+			ranges.push([values[index], values[index + 1]])
+		}
+
+		return ranges
+	}
+
+	/** Inversion reverses the endpoints on screen while the CSS offsets stay ordered. */
+	protected _rangeStyle(from: number, to: number): TSliderStyle {
+		const start = this._axis(from)
+		const end = this._axis(to)
+
+		return {
+			'--so-slider-range-start': percent(Math.min(start, end)),
+			'--so-slider-range-end': percent(Math.max(start, end)),
+		}
+	}
+
 	/** Края заливки значениями: у одной ручки — от `origin`, у нескольких — между крайними. */
 	protected _range(values: readonly number[]): [number, number] {
 		if (values.length > 1) return [values[0], values[values.length - 1]]
@@ -825,6 +864,7 @@ export default class TSlider
 			orientation: this._orientation,
 			inverted: this._inverted,
 			origin: this._origin,
+			rangeMode: this._rangeMode,
 			marks: this._marks,
 			minStepsBetweenThumbs: this._minStepsBetweenThumbs,
 			thumbLabels: this._thumbLabels,

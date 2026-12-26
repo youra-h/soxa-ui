@@ -34,6 +34,7 @@ export const SliderInputNames = [
 	'orientation',
 	'inverted',
 	'origin',
+	'rangeMode',
 	'marks',
 	'minStepsBetweenThumbs',
 	'thumbLabels',
@@ -59,6 +60,7 @@ export const SliderOutputNames = [
 	'soChangeOrientation',
 	'soChangeInverted',
 	'soChangeOrigin',
+	'soChangeRangeMode',
 	'soChangeMarks',
 	'soChangeMinStepsBetweenThumbs',
 	'soChangeThumbLabels',
@@ -86,6 +88,7 @@ export const SliderOutputNames = [
 	'orientationChange',
 	'invertedChange',
 	'originChange',
+	'rangeModeChange',
 	'marksChange',
 	'minStepsBetweenThumbsChange',
 	'thumbLabelsChange',
@@ -117,6 +120,7 @@ export const SliderOutputNames = [
 		'orientation',
 		{ name: 'inverted', transform: booleanInput },
 		'origin',
+		'rangeMode',
 		'marks',
 		'minStepsBetweenThumbs',
 		'thumbLabels',
@@ -167,6 +171,7 @@ export abstract class TSliderSurface<TInstance extends IEntity> extends TViewSur
 	declare orientation: TInputValue<typeof descriptor, 'orientation'>
 	declare inverted: TInputValue<typeof descriptor, 'inverted'>
 	declare origin: TInputValue<typeof descriptor, 'origin'>
+	declare rangeMode: TInputValue<typeof descriptor, 'rangeMode'>
 	declare marks: TInputValue<typeof descriptor, 'marks'>
 	declare minStepsBetweenThumbs: TInputValue<typeof descriptor, 'minStepsBetweenThumbs'>
 	declare thumbLabels: TInputValue<typeof descriptor, 'thumbLabels'>
@@ -201,6 +206,7 @@ export abstract class TSliderSurface<TInstance extends IEntity> extends TViewSur
 	declare readonly soChangeOrientation: TOutputEmitter<typeof descriptor, 'change:orientation'>
 	declare readonly soChangeInverted: TOutputEmitter<typeof descriptor, 'change:inverted'>
 	declare readonly soChangeOrigin: TOutputEmitter<typeof descriptor, 'change:origin'>
+	declare readonly soChangeRangeMode: TOutputEmitter<typeof descriptor, 'change:rangeMode'>
 	declare readonly soChangeMarks: TOutputEmitter<typeof descriptor, 'change:marks'>
 	declare readonly soChangeMinStepsBetweenThumbs: TOutputEmitter<
 		typeof descriptor,
@@ -243,6 +249,7 @@ export abstract class TSliderSurface<TInstance extends IEntity> extends TViewSur
 	declare readonly orientationChange: TModelEmitter<typeof descriptor, 'orientation'>
 	declare readonly invertedChange: TModelEmitter<typeof descriptor, 'inverted'>
 	declare readonly originChange: TModelEmitter<typeof descriptor, 'origin'>
+	declare readonly rangeModeChange: TModelEmitter<typeof descriptor, 'rangeMode'>
 	declare readonly marksChange: TModelEmitter<typeof descriptor, 'marks'>
 	declare readonly minStepsBetweenThumbsChange: TModelEmitter<
 		typeof descriptor,

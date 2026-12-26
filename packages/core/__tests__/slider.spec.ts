@@ -881,6 +881,84 @@ describe('подсказка', () => {
 	})
 })
 
+describe('rangeMode', () => {
+	const fill = (start: number, end: number) => ({
+		'--so-slider-range-start': `${start}%`,
+		'--so-slider-range-end': `${end}%`,
+	})
+
+	it('switches fills without changing the model or committing', () => {
+		const instance = slider({ value: [0, 30, 70, 100], marks: [{ value: 50 }] })
+		const changes = vi.fn()
+		const events = record(instance)
+
+		instance.events.on('change:rangeMode', changes)
+
+		expect(instance.rangeMode).toBe('continuous')
+		expect(instance.rangeStyles).toEqual([fill(0, 100)])
+		expect(instance.shownMarks[0].dataset['data-in-range']).toBe('true')
+
+		instance.rangeMode = 'multiple'
+		instance.rangeMode = 'multiple'
+
+		expect(instance.getProps().rangeMode).toBe('multiple')
+		expect(instance.rangeStyle).toEqual(fill(0, 100))
+		expect(instance.rangeStyles).toEqual([fill(0, 30), fill(70, 100)])
+		expect(instance.shownMarks[0].dataset['data-in-range']).toBe('false')
+		expect(changes).toHaveBeenCalledTimes(1)
+		expect(changes.mock.calls[0][0]).toEqual({ oldValue: 'continuous', newValue: 'multiple' })
+		expect(events).toEqual({ values: [], commits: [] })
+	})
+
+	it('pairs sorted endpoints and includes both edges of each inverted fill', () => {
+		const instance = slider({
+			value: [95, 10, 0, 50, 40, 70],
+			rangeMode: 'multiple',
+			inverted: true,
+			marks: [0, 10, 25, 45, 50, 60, 70, 95, 100].map((value) => ({ value })),
+		})
+
+		expect(instance.rangeStyles).toEqual([fill(90, 100), fill(50, 60), fill(5, 30)])
+		expect(
+			instance.shownMarks
+				.filter((mark) => mark.dataset['data-in-range'] === 'true')
+				.map((mark) => mark.value),
+		).toEqual([0, 10, 45, 50, 70, 95])
+	})
+
+	it('keeps an unpaired thumb and preserves the single-thumb origin', () => {
+		const instance = slider({ value: [10, 40, 80], origin: 20, rangeMode: 'multiple' })
+
+		expect(instance.thumbs).toHaveLength(3)
+		expect(instance.rangeStyles).toEqual([fill(10, 40)])
+
+		instance.value = 80
+
+		expect(instance.rangeStyles).toEqual([fill(20, 80)])
+	})
+
+	it('keeps adjacent pairs ordered on an irregular scale with a short last step', () => {
+		const instance = slider({
+			value: [0, 20, 80, 95],
+			max: 95,
+			step: 20,
+			rangeMode: 'multiple',
+			minStepsBetweenThumbs: 1,
+		})
+
+		instance.grab(1, 20 / 95)
+		instance.drag(1)
+		instance.release()
+
+		expect(instance.value).toEqual([0, 60, 80, 95])
+		expect(instance.thumbs[2].min).toBe(80)
+
+		instance.shift(2, -10)
+
+		expect(instance.value).toEqual([0, 60, 80, 95])
+	})
+})
+
 describe('getProps', () => {
 	it('отдаёт свои пропсы', () => {
 		const props = slider({
