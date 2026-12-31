@@ -16,7 +16,13 @@
 import { describe, it, expect, afterEach, afterAll, beforeAll, vi } from 'vitest'
 import { TTable, createEngineTable } from '@soxa-ui/core'
 import type { TTableCollection } from '@soxa-ui/core'
-import { TCollectionBundlesPlugin, TElementPlugin, TPluginBundle, TTableLayoutPlugin } from '../src'
+import {
+	TCollectionBundlesPlugin,
+	TElementPlugin,
+	TPluginBundle,
+	TPluginMount,
+	TTableLayoutPlugin,
+} from '../src'
 import type { IPlugin, IPluginConstructor } from '../src'
 
 const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve))
@@ -96,14 +102,21 @@ const observing = (element: Element) => observers.some((observer) => observer.ob
  * шириной `select` (без неё — `undefined`) и заголовок колонки. Движок —
  * снаружи, с одной гибкой колонкой; узел корня объявлен плагинам.
  */
-async function mount(options: { select?: number; viewport?: boolean; bind?: boolean } = {}) {
+async function mount(
+	options: {
+		select?: number
+		viewport?: boolean
+		bind?: boolean
+		pluginMount?: TPluginMount
+	} = {},
+) {
 	const { select, viewport = true, bind = true } = options
 	const owner = new TTable()
 	const engine = createEngineTable({ owner })
 
 	engine.extensions.columns.columns = [{ field: 'name', text: 'Имя' }]
 
-	const bundle = new TPluginBundle(owner)
+	const bundle = new TPluginBundle(owner, undefined, undefined, options.pluginMount)
 		.use(TElementPlugin)
 		.use(TCollectionBundlesPlugin)
 		.use(TTableLayoutPlugin)
@@ -147,6 +160,72 @@ async function mount(options: { select?: number; viewport?: boolean; bind?: bool
 
 /** Ширина единственной колонки — по месту, которое отдал плагин. */
 const nameWidth = (engine: TTableCollection) => engine.extensions.columns.shownColumns[0].width
+
+describe('first measurement', () => {
+	it.each([
+		{ width: '600.75px', client: 620, expected: 552 },
+		{ width: '600.75px', client: 606, expected: 537 },
+		{ width: 'auto', client: 620, expected: 551 },
+	])(
+		'measures $width with clientWidth $client before the next frame',
+		async ({ width, client, expected }) => {
+			const { owner, engine, bundle, view, root } = await mount({ select: 48.5 })
+			const element = pluginOf(bundle, TElementPlugin)
+
+			element.element = null
+			owner.columnFit = 'contain'
+			view.style.cssText = `width: ${width}; padding: 0 10px`
+			vi.spyOn(view, 'clientWidth', 'get').mockReturnValue(client)
+
+			element.element = root
+			await Promise.resolve()
+
+			expect(nameWidth(engine)).toBe(expected)
+		},
+	)
+
+	it.each([
+		{ width: 'auto', expected: 551 },
+		{ width: '600.75px', expected: 552 },
+	])(
+		'treats missing padding and border widths as zero for $width',
+		async ({ width, expected }) => {
+			const { engine, bundle, view, root } = await mount({ select: 48.5 })
+			const element = pluginOf(bundle, TElementPlugin)
+
+			element.element = null
+			view.style.cssText = `box-sizing: border-box; width: ${width}`
+			vi.spyOn(view, 'clientWidth', 'get').mockReturnValue(600)
+
+			// Simulate a DOM implementation that leaves unset lengths empty.
+			const style = vi.spyOn(window, 'getComputedStyle').mockReturnValueOnce(view.style)
+
+			try {
+				element.element = root
+				await Promise.resolve()
+
+				expect(nameWidth(engine)).toBe(expected)
+			} finally {
+				style.mockRestore()
+			}
+		},
+	)
+
+	it('picks up a root bound before the prepared mount accepts subscriptions', async () => {
+		const pluginMount = new TPluginMount()
+		const { engine, view } = await mount({ pluginMount })
+
+		vi.spyOn(view, 'clientWidth', 'get').mockReturnValue(600)
+
+		expect(observing(view)).toBe(false)
+
+		pluginMount.accept()
+		await Promise.resolve()
+
+		expect(observing(view)).toBe(true)
+		expect(nameWidth(engine)).toBe(600)
+	})
+})
 
 describe('место', () => {
 	it('внутренняя ширина окна — кадром позже уведомления: в колбэке наблюдателя плагин не пишет', async () => {
@@ -251,13 +330,41 @@ describe('место', () => {
 		await nextFrame()
 
 		pluginOf(bundle, TCollectionBundlesPlugin).bindEngine(engine)
-		await nextFrame()
+		await Promise.resolve()
 
 		expect(nameWidth(engine)).toBe(600)
 	})
 })
 
 describe('снятие', () => {
+	it('ignores a discarded binding and clears an early measurement before ready', async () => {
+		const { engine, bundle, view, root, notify } = await mount({ select: 48.5 })
+		const element = pluginOf(bundle, TElementPlugin)
+
+		element.element = null
+		view.style.cssText = 'width: 600.75px; padding: 0 10px'
+		vi.spyOn(view, 'clientWidth', 'get').mockReturnValue(621)
+		notify.mockClear()
+
+		element.element = root
+		element.element = null
+		await Promise.resolve()
+
+		expect(notify).not.toHaveBeenCalled()
+		expect(observing(view)).toBe(false)
+
+		element.element = root
+		await Promise.resolve()
+
+		expect(nameWidth(engine)).toBe(552)
+		expect(observing(view)).toBe(true)
+
+		element.element = null
+
+		expect(nameWidth(engine)).toBeUndefined()
+		expect(observing(view)).toBe(false)
+	})
+
 	it('корень сняли — место неизвестно, наблюдение снято', async () => {
 		const { owner, engine, bundle, view, root, notify } = await mount()
 
