@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createRenderEffect, createRoot } from 'solid-js'
+import { createComputed, createRenderEffect, createRoot } from 'solid-js'
 import { TAlertDialog, type TActionEvent } from '@soxa-ui/core'
 import { setupAlertDialog } from '../../src/authoring'
 import { ConsumerEvent, ConsumerState, ConsumerStream } from './consumer'
@@ -84,6 +84,40 @@ describe('Consumer JSX using native Solid control flow', () => {
 		expect(earlier.at(-1)).toBe(false)
 		expect(later.at(-1)).toBe(false)
 		expect(events).toEqual([false, true, false])
+	})
+
+	it('keeps state and events queued by an island hydrating during an update', () => {
+		const ctrl = new TAlertDialog({ visible: true })
+		const events: boolean[] = []
+		const values: unknown[] = []
+		const island = serve('')
+
+		const dispose = createRoot((dispose) => {
+			const { state } = setupAlertDialog({
+				ctrl,
+				onChangeVisible: ({ newValue }) => events.push(newValue),
+			})
+
+			createComputed(() => {
+				values.push(state.visible)
+				if (state.visible) return
+
+				hydrateServed(island, () => {
+					ctrl.visible = true
+					return null
+				})
+			})
+
+			// The island's mount effects wait until the outer root finishes.
+			ctrl.visible = false
+
+			return dispose
+		})
+
+		dispose()
+
+		expect(events).toEqual([false, true])
+		expect(values).toEqual([true, false, true])
 	})
 
 	it('drains events from a callback after those that were queued first', () => {

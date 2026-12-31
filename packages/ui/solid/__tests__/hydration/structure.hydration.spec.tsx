@@ -41,6 +41,52 @@ it('delivers queued events once when a computed writes back during hydration', (
 	expect(values).toEqual([0, 1, 2])
 })
 
+it('clears queued notifications after a dirty publish throws', () => {
+	const original = new Error('dirty publish failed')
+	const events: string[] = []
+	let binding: TBindingState | undefined
+
+	const publish = () => {
+		throw original
+	}
+
+	expect(() =>
+		hydrateServed(serve(''), () => {
+			binding = new TBindingState()
+			binding.notify(() => events.push('stale'))
+
+			// Fail the publisher itself before Solid runs any reactive readers.
+			Reflect.set(binding, '_dirty', new Set([publish]))
+
+			return null
+		}),
+	).toThrow(original)
+
+	binding?.notify(() => events.push('next'))
+	expect(events).toEqual(['next'])
+})
+
+it('clears queued notifications after a callback throws', () => {
+	const original = new Error('notification failed')
+	const events: string[] = []
+	let binding: TBindingState | undefined
+
+	expect(() =>
+		hydrateServed(serve(''), () => {
+			binding = new TBindingState()
+			binding.notify(() => {
+				events.push('throw')
+				throw original
+			})
+
+			return null
+		}),
+	).toThrow(original)
+
+	binding?.notify(() => events.push('next'))
+	expect(events).toEqual(['throw', 'next'])
+})
+
 /** Строки с ролью `role` — по порядку. */
 const rowsOf = (scope: ParentNode, role: string) => [...scope.querySelectorAll(`[role="${role}"]`)]
 
