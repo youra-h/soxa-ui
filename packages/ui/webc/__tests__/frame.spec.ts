@@ -30,7 +30,7 @@ import { TPluginBundle } from '@soxa-ui/plugins'
  * `playground/vue/browser/webc-frame.spec.ts`.
  */
 
-import { describe, it, expect, expectTypeOf, afterEach } from 'vitest'
+import { describe, it, expect, expectTypeOf, afterEach, onTestFinished, vi } from 'vitest'
 import { TButton, TComponentView, TFrame } from '@soxa-ui/core'
 import { TAnchorPlugin, TBasePlugin, ruRU, zhCN, type IPluginContext } from '@soxa-ui/plugins'
 import { FrameDescriptor, usePlugins } from '@soxa-ui/setup'
@@ -808,6 +808,171 @@ describe('Frame · снятие и место', () => {
 		expect(node.isConnected).toBe(false)
 		expect(node.parentNode).toBeNull()
 		expect(frames()).toEqual([])
+	})
+})
+
+describe('Frame · наблюдение за местом', () => {
+	function shadowIn(parent: Element | ShadowRoot): ShadowRoot {
+		const host = document.createElement('div')
+		parent.append(host)
+
+		return host.attachShadow({ mode: 'open' })
+	}
+
+	/** Read registrations without replacing the browser's delivery or disconnect behavior. */
+	function trackObservers() {
+		const observe = vi.spyOn(MutationObserver.prototype, 'observe')
+		onTestFinished(() => observe.mockRestore())
+
+		return (scope: Document | ShadowRoot) => {
+			const index = observe.mock.calls.findIndex(
+				([target, options]) => target === scope && options?.childList && options.subtree,
+			)
+			const observer = observe.mock.contexts[index]
+
+			if (!(observer instanceof MutationObserver)) throw new Error('Missing place observer')
+
+			return observer
+		}
+	}
+
+	it('снимает наблюдение за общим теневым корнем после последней панели в нём', async () => {
+		const observerFor = trackObservers()
+		const keep = create()
+		mountElement(keep)
+
+		const scope = shadowIn(document.body)
+		const first = create()
+		const second = create()
+		scope.append(first, second)
+		await flush()
+
+		expect(anchors(scope)).toHaveLength(2)
+
+		const shadowWatch = observerFor(scope)
+		const documentWatch = observerFor(document)
+
+		first.remove()
+		await flush()
+
+		scope.append('one anchor')
+		expect(shadowWatch.takeRecords()).toHaveLength(1)
+
+		second.remove()
+		await flush()
+
+		scope.append('no anchors')
+		expect(shadowWatch.takeRecords()).toHaveLength(0)
+		expect(keep.parentNode).toBe(document.body)
+
+		keep.remove()
+		await flush()
+
+		document.body.append('no panels')
+		expect(documentWatch.takeRecords()).toHaveLength(0)
+
+		scope.append(first)
+		await flush()
+
+		scope.replaceChildren()
+		await flush()
+
+		expect(first.parentNode).toBeNull()
+	})
+
+	it('возвращает панель при снятии внутреннего и внешнего теневого хоста', async () => {
+		const outer = shadowIn(document.body)
+		const inner = shadowIn(outer)
+		const panel = create()
+		inner.append(panel)
+
+		expect(panel.parentNode).toBe(document.body)
+
+		inner.host.remove()
+		await flush()
+
+		expect(panel.parentNode).toBe(inner)
+
+		outer.append(inner.host)
+		expect(panel.parentNode).toBe(document.body)
+
+		outer.host.remove()
+		await flush()
+
+		expect(panel.parentNode).toBe(inner)
+		expect(anchors(inner)).toHaveLength(0)
+	})
+
+	it.each([true, false])(
+		'следит за местом вложенной панели при переносе родителя через границу тени, contained=%s',
+		async (contained) => {
+			const scope = shadowIn(document.body)
+			const parent = create()
+			parent.contained = !contained
+			scope.append(parent)
+
+			const place = document.createElement('section')
+			const child = create()
+			parent.append(place)
+			place.append(child)
+			await flush()
+
+			parent.contained = contained
+			await flush()
+
+			expect(parent.parentNode).toBe(contained ? scope : document.body)
+			expect(child.parentNode).toBe(document.body)
+
+			place.remove()
+			await flush()
+
+			expect(child.parentNode).toBe(place)
+		},
+	)
+
+	it('меняет подписки при перестановке контейнера между теневыми корнями', async () => {
+		const observerFor = trackObservers()
+		const from = shadowIn(document.body)
+		const to = shadowIn(document.body)
+		const place = document.createElement('section')
+		const panel = create()
+		from.append(place)
+		place.append(panel)
+		await flush()
+
+		const previous = observerFor(from)
+
+		to.append(place)
+		await flush()
+
+		expect(panel.parentNode).toBe(document.body)
+		from.append('no anchors')
+		expect(previous.takeRecords()).toHaveLength(0)
+
+		place.remove()
+		await flush()
+
+		expect(panel.parentNode).toBe(place)
+	})
+
+	it('пропускает проверку якоря для пачки одних добавлений', async () => {
+		const panel = create()
+		const place = mountElement(panel)
+		await flush()
+
+		const connected = vi.spyOn(anchors(place)[0], 'isConnected', 'get')
+		onTestFinished(() => connected.mockRestore())
+
+		document.body.append('one', 'two')
+		await flush()
+
+		expect(connected).not.toHaveBeenCalled()
+
+		place.remove()
+		await flush()
+
+		expect(connected).toHaveBeenCalled()
+		expect(panel.parentNode).toBe(place)
 	})
 })
 
