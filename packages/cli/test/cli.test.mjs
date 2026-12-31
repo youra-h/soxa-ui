@@ -26,7 +26,7 @@ async function fixture(t, ...frameworks) {
 }
 
 for (const [framework, filename, identifier] of [
-	['vue', 'AppButton.vue', '<component :is="BaseButton"'],
+	['vue', 'AppButton.vue', 'h(BaseButton, attrs,'],
 	['react', 'AppButton.tsx', 'function AppButtonTemplate'],
 	['solid', 'AppButton.tsx', 'function AppButtonTemplate'],
 	['svelte', 'AppButton.svelte', '<BaseButton'],
@@ -100,7 +100,9 @@ test('creates a local export of a compound component', async (t) => {
 	const source = await readFile(join(cwd, 'src/shared/ui/AppTabs.vue'), 'utf8')
 	assert.match(source, /import \{ Tabs as BaseTabs \} from '@soxa-ui\/vue'/)
 	assert.match(source, /export \{ BaseTabs as AppTabs \}/)
-	assert.match(source, /<component :is="BaseTabs"/)
+	assert.match(source, /h\(BaseTabs, attrs,/)
+	assert.match(source, /Pick<InstanceType<typeof BaseTabs>, '\$props' \| '\$emit' \| '\$slots'>/)
+	assert.match(source, /inheritAttrs: false/)
 })
 
 test('Angular keeps the native component available and names its separately installed parts', async (t) => {

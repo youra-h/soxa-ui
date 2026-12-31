@@ -202,6 +202,13 @@ async function prepare(project) {
 		statements.push(`import './${specifier}'`)
 	}
 	await writeFile(join(src, 'generated.ts'), statements.join('\n') + '\n')
+	if (project === 'vue') {
+		const examples = join(root, 'tools/cli-package/vue')
+
+		for (const file of await readdir(examples)) {
+			await copyFile(join(examples, file), join(src, file))
+		}
+	}
 	if (project === 'angular') {
 		await copyFile(join(from, 'src/index.html'), join(src, 'index.html'))
 		await writeFile(join(src, 'styles.css'), '')
@@ -257,6 +264,15 @@ try {
 		const src = join(cwd, sourceFolder(project))
 		if (!local)
 			execFileSync(process.execPath, [cli, 'add', 'button'], { cwd, stdio: 'inherit' })
+		if (project === 'vue') {
+			// Run the repository's test runner against the clean app and its installed adapter.
+			execFileSync(
+				process.execPath,
+				[join(root, 'node_modules/vitest/vitest.mjs'), 'run', '--environment', 'jsdom'],
+				{ cwd, stdio: 'inherit' },
+			)
+		}
+
 		const cases = project === 'next' ? [''] : ['', ...Object.keys(themes)]
 		for (const theme of cases) {
 			console.log(`Soxa CLI consumer: ${project}, ${theme || 'without a theme'}`)
