@@ -11,17 +11,17 @@ export function isToastRender(value: unknown): value is TToastRender {
 }
 
 /**
- * API тостов ближайшего `<so-toasts>` выше узла, как `useToasts()` у
- * фреймворков: контекста компонента у платформы нет, и место называет узел.
- * Узел в увезённой панели ищет от её якоря. Менеджера нет — ошибка: молчаливый
- * `show` спрятал бы забытый `<so-toasts>`.
+ * Returns the toast API for the nearest `<so-toasts>` above the given node.
+ * The node supplies the context that framework adapters get from `useToasts()`.
+ * For a node in a teleported panel, lookup follows the panel's anchor.
+ * Throws if the manager is missing so a call to `show` cannot silently fail.
  */
 export function toastsOf(node: Element): IToastsApi<TToastRender> {
 	const api = createWebcElevator(node)(TOASTS_ELEVATOR).up()
 
 	if (!api) {
 		throw new Error(
-			'toastsOf(): выше узла нет <so-toasts>. Оберните приложение менеджером и зовите toastsOf у узла внутри него: <so-toasts>…</so-toasts>',
+			'toastsOf(): No ancestor <so-toasts> found. Wrap the app in <so-toasts>…</so-toasts> and pass a descendant to toastsOf().',
 		)
 	}
 

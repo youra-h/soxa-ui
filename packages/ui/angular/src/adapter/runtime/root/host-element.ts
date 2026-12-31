@@ -43,21 +43,21 @@ function isElement(node: Node): node is Element {
 }
 
 /**
- * Хост компонента с шаблоном — элемент, который держит содержимое. В
- * продакшене компонент на `<ng-container>` Angular не проверяет, и без этой
- * ошибки он упал бы на первой записи в узел без подсказки.
+ * Requires a host element that can render the component template.
+ * Angular skips the `<ng-container>` check in production, so report the
+ * invalid host before the first write to the node fails.
  */
 export function assertTemplateHost(node: Node): asserts node is Element {
 	if (!isElement(node)) {
 		throw new Error(
-			`@soxa-ui/angular: компонент на <ng-container> — у контейнера нет своего узла, а корню компонента нужен элемент: на него ложится всё, что написано на компоненте. Пишите компонент на элементе: по умолчанию это тег из селектора компонента (<div so-toasts>, <button so-button>).`,
+			'@soxa-ui/angular: <ng-container> has no element to receive the component attributes. Use a host element from the component selector, such as <div so-toasts> or <button so-button>.',
 		)
 	}
 
 	if (!NO_TEMPLATE_HOSTS.has(node.localName)) return
 
 	throw new Error(
-		`@soxa-ui/angular: <${node.localName}> не может быть корнем компонента — его шаблон в этот элемент не отрисуется. Пишите компонент на элементе, который держит содержимое: по умолчанию это тег из селектора компонента (<div so-input>, <span so-check-box>).`,
+		`@soxa-ui/angular: <${node.localName}> cannot render the component template. Use a host that can contain children, such as the default in the component selector (<div so-input>, <div so-textarea> or <span so-check-box>).`,
 	)
 }
 
@@ -72,8 +72,8 @@ export function hostElement(): Element {
 }
 
 /**
- * Реестр рендерера адаптера. Проверяется подмена рендерера, а не найденный
- * реестр; без неё — ошибка всегда: молча компонент работал бы наполовину.
+ * Requires the registry used by the application renderer. A provider in a
+ * child injector can supply a registry without enabling binding forwarding.
  */
 export function forwardRegistry(host: Element): TForwardRegistry {
 	const registry = inject(TForwardRegistry, { optional: true })
@@ -81,7 +81,7 @@ export function forwardRegistry(host: Element): TForwardRegistry {
 	if (registry?.served) return registry
 
 	throw new Error(
-		`@soxa-ui/angular: компонент на <${host.localName}> отдаёт привязки ([attr.x], [title]) и слушатели ((focus)) своему внутреннему узлу, а донести их может только provideAttrs(). Подключите provideAttrs() из @soxa-ui/angular в providers приложения (appConfig) — и в браузере, и на сервере: в провайдерах маршрута или компонента он рендерер не подменит.`,
+		`@soxa-ui/angular: The component on <${host.localName}> needs provideAttrs() to forward bindings such as [attr.x] and [title] and listeners such as (focus) to its inner element. Add provideAttrs() from @soxa-ui/angular to appConfig.providers for both browser and server. A route or component provider cannot replace the application renderer.`,
 	)
 }
 

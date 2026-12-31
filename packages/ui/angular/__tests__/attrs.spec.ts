@@ -802,12 +802,14 @@ describe('хост, в который шаблон не отрисуется', (
 	class TextareaHostProbe {}
 
 	it('<input so-input> — ошибка', () => {
-		expect(() => mountHost(VoidInputProbe)).toThrow(/<input> не может быть корнем компонента/)
+		expect(() => mountHost(VoidInputProbe)).toThrow(
+			/^@soxa-ui\/angular: <input>.*template.*<div so-input>/,
+		)
 	})
 
 	it('<textarea so-textarea> — ошибка', () => {
 		expect(() => mountHost(TextareaHostProbe)).toThrow(
-			/<textarea> не может быть корнем компонента/,
+			/^@soxa-ui\/angular: <textarea>.*template.*<div so-textarea>/,
 		)
 	})
 
@@ -818,7 +820,7 @@ describe('хост, в который шаблон не отрисуется', (
 	 */
 	it('хост без узла (<ng-container>) — ошибка с подсказкой: пишите на элементе', () => {
 		expect(() => assertTemplateHost(document.createComment('container'))).toThrow(
-			/<ng-container>.*<div so-toasts>/,
+			/^@soxa-ui\/angular: <ng-container>.*element.*<div so-toasts>.*<button so-button>/,
 		)
 	})
 })
