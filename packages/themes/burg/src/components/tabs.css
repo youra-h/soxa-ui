@@ -240,7 +240,92 @@
 		}
 	}
 
-	:where(.so-tabs--view-outline:not(.so-code-block__tabs))
+	:where(.so-tabs--view-outline.so-tabs--orientation-horizontal:not(.so-code-block__tabs))
+		> :where(.so-tabs__bar) {
+		border-radius: var(--so-burg-tabs-radius) var(--so-burg-tabs-radius) 0 0;
+		background-color: color-mix(
+			in oklab,
+			var(--so-place-surface),
+			var(--so-neutral-500) var(--so-component-fill)
+		);
+		box-shadow: inset 0 0 0 1px var(--so-neutral-200);
+
+		/* Keep the curves inside the scroll range and the bar's side borders visible. */
+		& > :where(.so-tabs__list) {
+			overflow: clip;
+			clip-path: inset(0 1px);
+
+			@media (forced-colors: active) {
+				clip-path: none;
+			}
+
+			& > :where(.so-tabs-item) {
+				border: 1px solid transparent;
+				border-block-end: 0;
+				padding-block-end: 1px;
+				border-radius: var(--so-burg-tabs-radius) var(--so-burg-tabs-radius) 0 0;
+
+				& > :where(.so-button:not(.so-tabs-item__close)) {
+					padding-inline: calc(var(--so-burg-tabs-space) * 3.5);
+					font-weight: 400;
+
+					/* Forced colors expose both transparent Button borders inside the tab outline. */
+					@media (forced-colors: active) {
+						border: 0;
+
+						&::after {
+							content: none;
+						}
+					}
+				}
+			}
+
+			&
+				> :where(.so-tabs-item:not([data-selected='true']))
+				+ :where(.so-tabs-item:not([data-selected='true']))::before {
+				content: '';
+				position: absolute;
+				inset-inline-start: calc(-1px - var(--so-tabs-gap) / 2);
+				inset-block: 25%;
+				inline-size: 1px;
+				background-color: var(--so-neutral-300);
+				pointer-events: none;
+			}
+
+			& > :where(.so-tabs-item[data-selected='true']) {
+				border-color: var(--so-neutral-200);
+				background-color: var(--so-place-surface);
+
+				@media (forced-colors: active) {
+					text-decoration: underline;
+				}
+
+				/* Turn both side borders into the baseline, leaving the panel side open. */
+				&::after {
+					--so-burg-tabs-curve: min(var(--so-burg-tabs-radius), 0.5rem);
+					--so-burg-tabs-arc:
+						transparent calc(100% - 1.5px), var(--so-neutral-200) calc(100% - 1px),
+						var(--so-neutral-200) calc(100% - 0.5px), var(--so-place-surface) 100%;
+
+					content: '';
+					position: absolute;
+					inset-block-end: 0;
+					inset-inline: calc(-1 * var(--so-burg-tabs-curve));
+					block-size: var(--so-burg-tabs-curve);
+					background:
+						radial-gradient(circle farthest-side at top left, var(--so-burg-tabs-arc))
+							left bottom,
+						radial-gradient(circle farthest-side at top right, var(--so-burg-tabs-arc))
+							right bottom;
+					background-size: var(--so-burg-tabs-curve) 100%;
+					background-repeat: no-repeat;
+					pointer-events: none;
+				}
+			}
+		}
+	}
+
+	:where(.so-tabs--view-outline.so-tabs--orientation-vertical:not(.so-code-block__tabs))
 		> :where(.so-tabs__bar)
 		> :where(.so-tabs__list)
 		> :where(.so-tabs-item) {

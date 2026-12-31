@@ -186,11 +186,11 @@ it('reveals a keyboard target that barely fits the CodeBlock file list', async (
 	expect(list.scrollLeft).toBe(0)
 })
 
-const mountStretchTabs = (width: number) =>
+const mountStretchTabs = (width: number, view: 'line' | 'outline' = 'line') =>
 	render({
 		render: () =>
 			h('div', { 'data-so-theme': 'burg', style: { width: width + 'px' } }, [
-				h(Tabs, { view: 'line', size: 'sm', alignment: 'stretch' }, () => [
+				h(Tabs, { view, size: 'sm', alignment: 'stretch' }, () => [
 					h(TabsItem, { value: 'properties', text: 'Свойства', active: true }),
 					h(TabsItem, { value: 'scenarios', text: 'Сценарии' }),
 				]),
@@ -299,6 +299,42 @@ it.each([
 )
 
 it.each(['burg', 'burg-dark'])(
+	'opens the selected outline tab toward the panel and divides only adjacent inactive tabs in %s',
+	async (theme) => {
+		const scene = mountTabs('outline', { theme })
+		const bar = find('.so-tabs__bar', scene)
+		const [first, second, third] = scene.querySelectorAll('.so-tabs-item')
+		const surface = style(first).backgroundColor
+		const positions = () =>
+			[first, second, third].map((tab) => tab.getBoundingClientRect().left)
+
+		const initial = positions()
+		expect(surface).not.toBe(style(bar).backgroundColor)
+		expect(style(first).borderBottomWidth).toBe('0px')
+		expect(style(first).borderTopColor).not.toBe(style(second).borderTopColor)
+		expect(style(second, '::before').content).toBe('none')
+		expect(style(third, '::before').content).not.toBe('none')
+
+		await page.getByRole('tab', { name: labels[1] }).click()
+
+		expect(style(second).backgroundColor).toBe(surface)
+		expect(style(first).backgroundColor).toBe(style(third).backgroundColor)
+		expect(style(third, '::before').content).toBe('none')
+		expect(positions()).toEqual(initial)
+	},
+)
+
+it('keeps the outline curves inside a stretched bar when the last tab is selected', async () => {
+	const scene = mountStretchTabs(256.75, 'outline')
+	const bar = find('.so-tabs__bar', scene)
+
+	await page.getByRole('tab').last().click()
+
+	expect(bar.offsetHeight).toBe(bar.clientHeight)
+	expect(bar.scrollWidth).toBe(bar.clientWidth)
+})
+
+it.each(['burg', 'burg-dark'])(
 	'fits the contained track and slides the card on keyboard selection in %s',
 	async (theme) => {
 		const scene = mountTabs('contained', { theme })
@@ -353,6 +389,16 @@ it('keeps an overflowing contained track scrollable', async () => {
 	await userEvent.keyboard('{End}')
 	await expect.element(page.getByRole('tab', { name: 'Settings' })).toHaveFocus()
 	await expect.poll(() => bar.scrollLeft).toBeGreaterThan(0)
+})
+
+it('distinguishes the selected outline tab without relying on color in forced colors', async () => {
+	await forcedColors('active')
+	const scene = mountTabs('outline')
+	const [first, second] = scene.querySelectorAll('.so-tabs-item')
+
+	expect(style(first).textDecorationLine).toBe('underline')
+	expect(style(second).textDecorationLine).toBe('none')
+	expect(style(first).borderTopColor).toBe(systemColor('Highlight'))
 })
 
 it('outlines the selected contained tab in forced colors', async () => {
