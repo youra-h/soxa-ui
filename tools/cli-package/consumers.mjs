@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
-import { copyFile, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { copyFile, cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -181,6 +181,15 @@ async function prepare(project) {
 		'@soxa-ui/setup': dependency('@soxa-ui/setup', catalogAdapterVersion),
 	}
 	manifest.dependencies = dependencies
+
+	if (project === 'svelte') {
+		const { vitest, jsdom } = readManifest('.').devDependencies
+		Object.assign(manifest.devDependencies, { vitest, jsdom })
+		manifest.scripts.test = 'vitest run'
+
+		await cp(new URL('./svelte/', import.meta.url), cwd, { recursive: true })
+	}
+
 	await writeFile(join(cwd, 'package.json'), JSON.stringify(manifest))
 
 	const config = {
@@ -257,6 +266,9 @@ try {
 		const src = join(cwd, sourceFolder(project))
 		if (!local)
 			execFileSync(process.execPath, [cli, 'add', 'button'], { cwd, stdio: 'inherit' })
+
+		if (project === 'svelte') npm(cwd, 'run', 'test')
+
 		const cases = project === 'next' ? [''] : ['', ...Object.keys(themes)]
 		for (const theme of cases) {
 			console.log(`Soxa CLI consumer: ${project}, ${theme || 'without a theme'}`)

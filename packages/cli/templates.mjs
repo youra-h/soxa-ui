@@ -3,6 +3,8 @@ import catalog from './catalog.json' with { type: 'json' }
 
 export { catalog }
 
+const svelteWithoutRef = new Set(['drag-and-drop', 'locale-provider', 'virtual'])
+
 const filenames = {
 	vue: '{name}.vue',
 	react: '{name}.tsx',
@@ -73,8 +75,8 @@ export async function renderComponent(id, framework, { componentPrefix, importPr
 	const template =
 		framework === 'vue'
 			? ({ 'check-box': 'checkbox', 'locale-provider': 'locale-provider' }[id] ?? 'component')
-			: framework === 'svelte' && id === 'button'
-				? 'button'
+			: framework === 'svelte' && svelteWithoutRef.has(id)
+				? 'without-ref'
 				: 'component'
 	const url = new URL(`./templates/${framework}/${template}.template`, import.meta.url)
 	const filename =
