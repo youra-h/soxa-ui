@@ -31,8 +31,8 @@ import {
 	destroyPlatform,
 	provideZonelessChangeDetection,
 	reflectComponentType,
+	type ApplicationConfig,
 	type ApplicationRef,
-	type EnvironmentProviders,
 	type Provider,
 	type Type,
 } from '@angular/core'
@@ -44,19 +44,16 @@ import {
 import { provideServerRendering, renderApplication } from '@angular/platform-server'
 import { provideAttrs } from '@soxa-ui/angular'
 
+type TRendererProviders = () => ApplicationConfig['providers']
+
 /**
- * Провайдеры приложения, общие для сервера и браузера, — `appConfig`:
- * гидратация, режим без Zone.js, в котором работает адаптер, и рендерер
- * адаптера (`provideAttrs()`), без которого поля и коллекции не собираются.
- *
- * Функция, а не список, собранный при загрузке модуля: состав провайдеров
- * гидратации зависит от того, где их собирают, — сервер они узнают по флагу,
- * который ставит его платформа (у приложения его ставит сборка серверного
- * бандла). Собранные в браузере, на сервере они запускали бы повтор событий
- * браузера.
+ * Build providers on each platform. Hydration and async animations read the
+ * server flag during registration, before Angular creates the injector.
  */
-function appProviders(): EnvironmentProviders[] {
-	return [provideClientHydration(), provideZonelessChangeDetection(), provideAttrs()]
+function appProviders(
+	renderers: TRendererProviders = () => [provideAttrs()],
+): ApplicationConfig['providers'] {
+	return [provideClientHydration(), provideZonelessChangeDetection(), ...renderers()]
 }
 
 /** Страница сервера: в `body` — только корень приложения, по его селектору. */
@@ -112,13 +109,13 @@ let rendering = 0
 let restoreGlobals: () => void = () => {}
 
 /**
- * Серверный рендер приложения `app`: вся страница, как её отдаёт сервер.
- * `providers` — свои у запроса, поверх провайдеров приложения: так спек
- * отдаёт странице данные запроса (язык страницы).
+ * Render a full HTML response with optional request data (e.g. the locale).
+ * Pass the same renderer provider factory to hydrate to reproduce the app configuration.
  */
 export async function renderOnServer(
 	app: Type<unknown>,
 	providers: Provider[] = [],
+	renderers?: TRendererProviders,
 ): Promise<string> {
 	if (rendering++ === 0) restoreGlobals = keepGlobals()
 
@@ -127,7 +124,13 @@ export async function renderOnServer(
 			(context: BootstrapContext) =>
 				bootstrapApplication(
 					app,
-					{ providers: [provideServerRendering(), ...appProviders(), ...providers] },
+					{
+						providers: [
+							provideServerRendering(),
+							...appProviders(renderers),
+							...providers,
+						],
+					},
 					context,
 				),
 			{ document: pageOf(app) },
@@ -155,14 +158,14 @@ export function loadPage(page: string): void {
 	document.body.innerHTML = bodyOf(page)
 }
 
-/**
- * Гидратация страницы, которую `loadPage` положил в документ, приложением
- * `app` на свежей платформе браузера (см. шапку).
- */
-export function hydrate(app: Type<unknown>): Promise<ApplicationRef> {
+/** Bootstrap a fresh browser platform over the markup installed by loadPage. */
+export function hydrate(
+	app: Type<unknown>,
+	renderers?: TRendererProviders,
+): Promise<ApplicationRef> {
 	destroyPlatform()
 
-	return bootstrapApplication(app, { providers: appProviders() })
+	return bootstrapApplication(app, { providers: appProviders(renderers) })
 }
 
 /** После гидратации: снять платформу браузера вместе с приложением и очистить документ. */
