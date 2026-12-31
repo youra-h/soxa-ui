@@ -140,63 +140,69 @@ test('Angular keeps the native component available and names its separately inst
 	assert.match(source, /<div so-tabs><ng-content \/><\/div>/)
 })
 
-test('accepts a trailing directory separator and checks the installed adapter before writing', async (t) => {
-	const { cwd, run, configure } = await fixture(t, 'vue')
-	await configure({ componentsDir: 'src/ui/' })
-	const installed = join(cwd, 'node_modules/@soxa-ui/vue')
-	await mkdir(installed, { recursive: true })
-	const manifest = join(installed, 'package.json')
-	const install = (version) =>
-		writeFile(
-			manifest,
-			JSON.stringify({
-				name: '@soxa-ui/vue',
-				version,
-				exports: './index.js',
-			}),
-		)
-	await writeFile(join(installed, 'index.js'), '')
-	await install('1.2.0')
-	const rejected = run('add', 'pin-input')
-	assert.equal(rejected.status, 1)
-	assert.match(rejected.stderr, /requires \^1\.3\.0/)
-	assert.equal(existsSync(join(cwd, 'src')), false)
-	await install('1.3.0')
-	const added = run('add', 'pin-input')
-	assert.equal(added.status, 0, added.stderr)
-	assert.ok(existsSync(join(cwd, 'src/ui/PinInput.vue')))
-
-	for (const [component, filename] of [
-		['button-group', 'ButtonGroup.vue'],
-		['button-group-item', 'ButtonGroupItem.vue'],
-		['menu-button', 'MenuButton.vue'],
-	]) {
-		await install('1.4.0')
-		const older = run('add', component)
-		assert.equal(older.status, 1)
-		assert.match(older.stderr, /requires \^1\.4\.1/)
-		assert.equal(existsSync(join(cwd, 'src/ui', filename)), false)
-
-		await install('1.4.1')
-		const supported = run('add', component)
-		assert.equal(supported.status, 0, supported.stderr)
-		assert.ok(existsSync(join(cwd, 'src/ui', filename)))
-	}
-
-	await install('1.4.1')
-	const slider = run('add', 'slider')
-	assert.equal(slider.status, 0, slider.stderr)
-
-	const rejectedItem = run('add', 'slider-item')
-	assert.equal(rejectedItem.status, 1)
-	assert.match(rejectedItem.stderr, /requires \^1\.4\.2/)
-	assert.equal(existsSync(join(cwd, 'src/ui/SliderItem.vue')), false)
-
-	await install('1.4.2')
-	const addedItem = run('add', 'slider-item')
-	assert.equal(addedItem.status, 0, addedItem.stderr)
-	assert.ok(existsSync(join(cwd, 'src/ui/SliderItem.vue')))
+test('includes adapter minimums for entries with and without a descriptor or Web Component', () => {
+	assert.equal(catalog['locale-provider'].minAdapterVersion, '1.3.0')
+	assert.equal(catalog['item-row'].minAdapterVersion, '1.3.0')
 })
+
+for (const [component, filename, older, minimum] of [
+	['pin-input', 'PinInput.vue', '1.2.9', '1.3.0'],
+	['slider', 'Slider.vue', '1.2.9', '1.3.0'],
+	['button-group', 'ButtonGroup.vue', '1.4.0', '1.4.1'],
+	['button-group-item', 'ButtonGroupItem.vue', '1.4.0', '1.4.1'],
+	['menu-button', 'MenuButton.vue', '1.4.0', '1.4.1'],
+	['slider-item', 'SliderItem.vue', '1.4.1', '1.4.2'],
+]) {
+	test(`checks the adapter for ${component} before writing to a path with a trailing separator`, async (t) => {
+		assert.equal(catalog[component].minAdapterVersion, minimum)
+
+		const { cwd, run, configure } = await fixture(t, 'vue')
+		await configure({ componentsDir: 'src/ui/' })
+
+		const installed = join(cwd, 'node_modules/@soxa-ui/vue')
+		await mkdir(installed, { recursive: true })
+		await writeFile(join(installed, 'index.js'), '')
+
+		const install = (version) =>
+			writeFile(
+				join(installed, 'package.json'),
+				JSON.stringify({ name: '@soxa-ui/vue', version, exports: './index.js' }),
+			)
+
+		await install(older)
+		const rejected = run('add', component)
+
+		assert.equal(rejected.status, 1)
+		assert.ok(rejected.stderr.includes(`requires ^${minimum}`), rejected.stderr)
+		assert.equal(existsSync(join(cwd, 'src')), false)
+
+		await install(minimum)
+		const added = run('add', component)
+
+		assert.equal(added.status, 0, added.stderr)
+		assert.equal(added.stderr, '')
+		assert.ok(existsSync(join(cwd, 'src/ui', filename)))
+
+		await install('1.10.0')
+		await configure({ componentsDir: 'src/newer' })
+		const newer = run('add', component)
+
+		assert.equal(newer.status, 0, newer.stderr)
+		assert.equal(newer.stderr, '')
+		assert.ok(existsSync(join(cwd, 'src/newer', filename)))
+	})
+
+	test(`warns with the minimum for ${component} when the declared adapter is missing`, async (t) => {
+		const { cwd, run } = await fixture(t, 'vue')
+
+		const result = run('add', component)
+
+		assert.equal(result.status, 0, result.stderr)
+		assert.match(result.stderr, /Could not verify @soxa-ui\/vue/)
+		assert.ok(result.stderr.includes(`satisfies ^${minimum}`), result.stderr)
+		assert.ok(existsSync(join(cwd, 'src/components/ui', filename)))
+	})
+}
 
 test('uses the Web Components entry that exports the requested part', async (t) => {
 	const { cwd, run, configure } = await fixture(t, 'webc')

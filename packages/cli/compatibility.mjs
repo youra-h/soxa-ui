@@ -2,18 +2,24 @@ import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { readJson } from './config.mjs'
 
-const adapterVersion = '1.3.0'
-export const catalogAdapterVersion = '1.4.2'
-const minimumVersions = new Map([
-	['button-group', '1.4.1'],
-	['button-group-item', '1.4.1'],
-	['menu-button', '1.4.1'],
-	['slider-item', '1.4.2'],
-])
+/** Checks a stable installed version against the template's caret range. */
+export function satisfiesAdapterVersion(installed, minimum) {
+	const match = /^(\d+)\.(\d+)\.(\d+)(?:\+[\w.-]+)?$/.exec(installed)
+	if (!match) return false
 
-export async function checkAdapterVersion(framework, component) {
-	const minimum = minimumVersions.get(component) ?? adapterVersion
 	const [major, minor, patch] = minimum.split('.').map(Number)
+	const [installedMajor, installedMinor, installedPatch] = match.slice(1).map(Number)
+
+	if (installedMajor !== major) return false
+
+	// Below 1.0, a caret locks the minor too, and ^0.0.x locks the patch.
+	if (installedMinor !== minor) return major > 0 && installedMinor > minor
+	if (major === 0 && minor === 0) return installedPatch === patch
+
+	return installedPatch >= patch
+}
+
+export async function checkAdapterVersion(framework, minimum) {
 	const name = `@soxa-ui/${framework}`
 	const require = createRequire(resolve('package.json'))
 	let entry
@@ -31,16 +37,8 @@ export async function checkAdapterVersion(framework, component) {
 	for (;;) {
 		const manifest = await readJson(resolve(directory, 'package.json'), null)
 		if (manifest?.name === name) {
-			const match = /^(\d+)\.(\d+)\.(\d+)(?:\+[\w.-]+)?$/.exec(manifest.version)
-			if (match) {
-				const [installedMajor, installedMinor, installedPatch] = match.slice(1).map(Number)
-				if (
-					installedMajor === major &&
-					(installedMinor > minor ||
-						(installedMinor === minor && installedPatch >= patch))
-				)
-					return
-			}
+			if (satisfiesAdapterVersion(manifest.version, minimum)) return
+
 			throw new Error(
 				`${name}@${manifest.version} is installed. This CLI requires ^${minimum}.`,
 			)

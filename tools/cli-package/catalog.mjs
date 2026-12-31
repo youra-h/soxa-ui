@@ -1,6 +1,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { validateAdapterVersions } from './adapter-versions.mjs'
 
 const root = new URL('../../', import.meta.url)
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, root), 'utf8'))
@@ -11,9 +12,10 @@ if (args.length > Number(checking)) {
 	throw new Error('Usage: npm run generate:cli -- [--check]')
 }
 
-const [api, publicApi] = await Promise.all([
+const [api, publicApi, minimums] = await Promise.all([
 	readJson('docs/api/generated/contract.json'),
 	readJson('tools/public-api/exports.json'),
+	readJson('tools/cli-package/min-adapter-versions.json'),
 ])
 // LocaleProvider belongs to the adapter context and has no component descriptor.
 const localeProvider = {
@@ -28,6 +30,9 @@ const localeProvider = {
 		webc: { exportName: 'TLocaleProviderElement', selector: 'so-locale-provider' },
 	},
 }
+
+const components = [...api.components, localeProvider]
+validateAdapterVersions(components, minimums)
 
 const webcPaths = new Map(
 	Object.entries(publicApi.webc.subpaths).flatMap(([path, { values }]) =>
@@ -61,11 +66,13 @@ for (const file of angularFolders) {
 }
 
 const catalog = Object.fromEntries(
-	[...api.components, localeProvider]
+	components
 		.sort((a, b) => a.id.localeCompare(b.id, 'en'))
 		.map(({ id, name, frameworks }) => {
+			const minAdapterVersion = minimums[id]
+
 			const webc = frameworks.webc
-			if (!webc) return [id, { name, frameworks }]
+			if (!webc) return [id, { name, minAdapterVersion, frameworks }]
 			const subpath = webcPaths.get(webc.exportName)
 			const selector = webc.selector ?? webcSelectors.get(webc.exportName)
 			if (!selector)
@@ -76,6 +83,7 @@ const catalog = Object.fromEntries(
 				id,
 				{
 					name,
+					minAdapterVersion,
 					frameworks: {
 						...frameworks,
 						...(owners.has(id) && frameworks.angular

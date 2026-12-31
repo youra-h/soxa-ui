@@ -1,6 +1,7 @@
 {
   "accordion": {
     "name": "Accordion",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Accordion"
@@ -28,6 +29,7 @@
   },
   "accordion-item": {
     "name": "AccordionItem",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "AccordionItem"
@@ -56,6 +58,7 @@
   },
   "alert": {
     "name": "Alert",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Alert"
@@ -83,6 +86,7 @@
   },
   "alert-dialog": {
     "name": "AlertDialog",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "AlertDialog"
@@ -110,6 +114,7 @@
   },
   "avatar": {
     "name": "Avatar",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Avatar"
@@ -137,6 +142,7 @@
   },
   "avatar-group": {
     "name": "AvatarGroup",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "AvatarGroup"
@@ -165,6 +171,7 @@
   },
   "badge": {
     "name": "Badge",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Badge"
@@ -192,6 +199,7 @@
   },
   "breadcrumbs": {
     "name": "Breadcrumbs",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Breadcrumbs"
@@ -219,6 +227,7 @@
   },
   "breadcrumbs-item": {
     "name": "BreadcrumbsItem",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "BreadcrumbsItem"
@@ -247,6 +256,7 @@
   },
   "button": {
     "name": "Button",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Button"
@@ -274,6 +284,7 @@
   },
   "button-group": {
     "name": "ButtonGroup",
+    "minAdapterVersion": "1.4.1",
     "frameworks": {
       "vue": {
         "exportName": "ButtonGroup"
@@ -301,6 +312,7 @@
   },
   "button-group-item": {
     "name": "ButtonGroupItem",
+    "minAdapterVersion": "1.4.1",
     "frameworks": {
       "vue": {
         "exportName": "ButtonGroupItem"
@@ -329,6 +341,7 @@
   },
   "calendar": {
     "name": "Calendar",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Calendar"
@@ -356,6 +369,7 @@
   },
   "calendar-item": {
     "name": "CalendarItem",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "CalendarItem"
@@ -384,6 +398,7 @@
   },
   "check-box": {
     "name": "CheckBox",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "CheckBox"
@@ -411,6 +426,7 @@
   },
   "code-block": {
     "name": "CodeBlock",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "CodeBlock"
@@ -438,6 +454,7 @@
   },
   "component": {
     "name": "Component",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "angular": {
         "exportName": "TComponentComponent",
@@ -447,6 +464,7 @@
   },
   "component-view": {
     "name": "ComponentView",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "ComponentView"
@@ -474,6 +492,7 @@
   },
   "date-input": {
     "name": "DateInput",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "DateInput"
@@ -501,6 +520,7 @@
   },
   "date-picker": {
     "name": "DatePicker",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "DatePicker"
@@ -528,6 +548,7 @@
   },
   "dialog": {
     "name": "Dialog",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Dialog"
@@ -555,6 +576,7 @@
   },
   "drag-and-drop": {
     "name": "DragAndDrop",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "DragAndDrop"
@@ -582,6 +604,7 @@
   },
   "drawer": {
     "name": "Drawer",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Drawer"
@@ -609,6 +632,7 @@
   },
   "field": {
     "name": "Field",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Field"
@@ -636,6 +660,7 @@
   },
   "file-upload": {
     "name": "FileUpload",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "FileUpload"
@@ -663,6 +688,7 @@
   },
   "frame": {
     "name": "Frame",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Frame"
@@ -690,6 +716,7 @@
   },
   "guide": {
     "name": "Guide",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Guide"
@@ -717,6 +744,7 @@
   },
   "icon": {
     "name": "Icon",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Icon"
@@ -744,6 +772,7 @@
   },
   "input": {
     "name": "Input",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Input"
@@ -771,6 +800,7 @@
   },
   "item-row": {
     "name": "ItemRow",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "angular": {
         "exportName": "TItemRowComponent",
@@ -780,6 +810,7 @@
   },
   "label": {
     "name": "Label",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Label"
@@ -807,6 +838,7 @@
   },
   "list-box": {
     "name": "ListBox",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "ListBox"
@@ -834,6 +866,7 @@
   },
   "list-box-group": {
     "name": "ListBoxGroup",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "ListBoxGroup"
@@ -862,6 +895,7 @@
   },
   "list-box-item": {
     "name": "ListBoxItem",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "ListBoxItem"
@@ -890,6 +924,7 @@
   },
   "list-box-separator": {
     "name": "ListBoxSeparator",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "ListBoxSeparator"
@@ -918,6 +953,7 @@
   },
   "locale-provider": {
     "name": "LocaleProvider",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "LocaleProvider"
@@ -944,6 +980,7 @@
   },
   "menu": {
     "name": "Menu",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Menu"
@@ -971,6 +1008,7 @@
   },
   "menu-button": {
     "name": "MenuButton",
+    "minAdapterVersion": "1.4.1",
     "frameworks": {
       "vue": {
         "exportName": "MenuButton"
@@ -998,6 +1036,7 @@
   },
   "menu-checkbox-item": {
     "name": "MenuCheckboxItem",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "MenuCheckboxItem"
@@ -1026,6 +1065,7 @@
   },
   "menu-group": {
     "name": "MenuGroup",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "MenuGroup"
@@ -1054,6 +1094,7 @@
   },
   "menu-item": {
     "name": "MenuItem",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "MenuItem"
@@ -1082,6 +1123,7 @@
   },
   "menu-popover-item": {
     "name": "MenuPopoverItem",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "MenuPopoverItem"
@@ -1110,6 +1152,7 @@
   },
   "menu-radio-group": {
     "name": "MenuRadioGroup",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "MenuRadioGroup"
@@ -1138,6 +1181,7 @@
   },
   "menu-radio-item": {
     "name": "MenuRadioItem",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "MenuRadioItem"
@@ -1166,6 +1210,7 @@
   },
   "menu-separator": {
     "name": "MenuSeparator",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "MenuSeparator"
@@ -1194,6 +1239,7 @@
   },
   "menu-submenu": {
     "name": "MenuSubmenu",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "MenuSubmenu"
@@ -1222,6 +1268,7 @@
   },
   "number-input": {
     "name": "NumberInput",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "NumberInput"
@@ -1249,6 +1296,7 @@
   },
   "pagination": {
     "name": "Pagination",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Pagination"
@@ -1276,6 +1324,7 @@
   },
   "pin-input": {
     "name": "PinInput",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "PinInput"
@@ -1303,6 +1352,7 @@
   },
   "popover": {
     "name": "Popover",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Popover"
@@ -1330,6 +1380,7 @@
   },
   "progress-linear": {
     "name": "ProgressLinear",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "ProgressLinear"
@@ -1357,6 +1408,7 @@
   },
   "progress-spinner": {
     "name": "ProgressSpinner",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "ProgressSpinner"
@@ -1384,6 +1436,7 @@
   },
   "radio-group": {
     "name": "RadioGroup",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "RadioGroup"
@@ -1411,6 +1464,7 @@
   },
   "radio-group-item": {
     "name": "RadioGroupItem",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "RadioGroupItem"
@@ -1439,6 +1493,7 @@
   },
   "rating": {
     "name": "Rating",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Rating"
@@ -1466,6 +1521,7 @@
   },
   "scroller": {
     "name": "Scroller",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Scroller"
@@ -1493,6 +1549,7 @@
   },
   "select": {
     "name": "Select",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Select"
@@ -1520,6 +1577,7 @@
   },
   "select-group": {
     "name": "SelectGroup",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "SelectGroup"
@@ -1548,6 +1606,7 @@
   },
   "select-item": {
     "name": "SelectItem",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "SelectItem"
@@ -1576,6 +1635,7 @@
   },
   "select-separator": {
     "name": "SelectSeparator",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "SelectSeparator"
@@ -1604,6 +1664,7 @@
   },
   "separator": {
     "name": "Separator",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Separator"
@@ -1631,6 +1692,7 @@
   },
   "sidebar": {
     "name": "Sidebar",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Sidebar"
@@ -1658,6 +1720,7 @@
   },
   "sidebar-item": {
     "name": "SidebarItem",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "SidebarItem"
@@ -1686,6 +1749,7 @@
   },
   "skeleton": {
     "name": "Skeleton",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Skeleton"
@@ -1713,6 +1777,7 @@
   },
   "slider": {
     "name": "Slider",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Slider"
@@ -1740,6 +1805,7 @@
   },
   "slider-item": {
     "name": "SliderItem",
+    "minAdapterVersion": "1.4.2",
     "frameworks": {
       "vue": {
         "exportName": "SliderItem"
@@ -1768,6 +1834,7 @@
   },
   "splitter": {
     "name": "Splitter",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Splitter"
@@ -1795,6 +1862,7 @@
   },
   "splitter-handle": {
     "name": "SplitterHandle",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "SplitterHandle"
@@ -1823,6 +1891,7 @@
   },
   "splitter-panel": {
     "name": "SplitterPanel",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "SplitterPanel"
@@ -1851,6 +1920,7 @@
   },
   "stepper": {
     "name": "Stepper",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Stepper"
@@ -1878,6 +1948,7 @@
   },
   "stepper-content": {
     "name": "StepperContent",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "StepperContent"
@@ -1906,6 +1977,7 @@
   },
   "stepper-item": {
     "name": "StepperItem",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "StepperItem"
@@ -1934,6 +2006,7 @@
   },
   "switch": {
     "name": "Switch",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Switch"
@@ -1961,6 +2034,7 @@
   },
   "table": {
     "name": "Table",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Table"
@@ -1988,6 +2062,7 @@
   },
   "table-column": {
     "name": "TableColumn",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "TableColumn"
@@ -2016,6 +2091,7 @@
   },
   "table-row": {
     "name": "TableRow",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "TableRow"
@@ -2044,6 +2120,7 @@
   },
   "tabs": {
     "name": "Tabs",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Tabs"
@@ -2071,6 +2148,7 @@
   },
   "tabs-content": {
     "name": "TabsContent",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "TabsContent"
@@ -2099,6 +2177,7 @@
   },
   "tabs-item": {
     "name": "TabsItem",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "TabsItem"
@@ -2127,6 +2206,7 @@
   },
   "tags": {
     "name": "Tags",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Tags"
@@ -2154,6 +2234,7 @@
   },
   "tags-item": {
     "name": "TagsItem",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "TagsItem"
@@ -2182,6 +2263,7 @@
   },
   "textarea": {
     "name": "Textarea",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Textarea"
@@ -2209,6 +2291,7 @@
   },
   "toasts": {
     "name": "Toasts",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Toasts"
@@ -2236,6 +2319,7 @@
   },
   "toggle-button": {
     "name": "ToggleButton",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "ToggleButton"
@@ -2263,6 +2347,7 @@
   },
   "toggle-group": {
     "name": "ToggleGroup",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "ToggleGroup"
@@ -2290,6 +2375,7 @@
   },
   "toggle-group-item": {
     "name": "ToggleGroupItem",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "ToggleGroupItem"
@@ -2318,6 +2404,7 @@
   },
   "tooltip": {
     "name": "Tooltip",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Tooltip"
@@ -2345,6 +2432,7 @@
   },
   "tree": {
     "name": "Tree",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Tree"
@@ -2372,6 +2460,7 @@
   },
   "virtual": {
     "name": "Virtual",
+    "minAdapterVersion": "1.3.0",
     "frameworks": {
       "vue": {
         "exportName": "Virtual"
