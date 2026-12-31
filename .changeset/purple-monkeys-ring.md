@@ -2,4 +2,4 @@
 '@soxa-ui/plugins': patch
 ---
 
-Table: measure contained columns before the first paint to prevent temporary text wrapping and page scrollbars.
+Table: measure the available width before the first paint to prevent temporary text wrapping and page scrollbars with flexible columns.

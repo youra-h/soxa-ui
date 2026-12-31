@@ -219,7 +219,7 @@ afterEach(async () => {
 /**
  * The core lays out the column widths — by the place of the table's window and
  * its `columnFit` (`core/__tests__/table-layout.spec.ts`); the plugin measures
- * the place before paint for `contain` and on resize for all modes. The theme
+ * the place after mounting and on subsequent resizes. The theme
  * puts the widths into the headers and, once all are known, makes the table as
  * wide as their sum.
  */
@@ -400,45 +400,48 @@ describe('раскладка колонок', () => {
 		return first
 	}
 
-	it('contain keeps the first four-column layout and row heights stable', async () => {
-		const columns = [
-			{ field: 'name', text: 'name', minWidth: 250 },
-			{ field: 'family', text: 'family', minWidth: 130 },
-			{ field: 'plan', text: 'plan', minWidth: 112 },
-			{ field: 'docs', text: 'docs', minWidth: 100 },
-		]
-		const items = Array.from({ length: 10 }, (_, index) => ({
-			data: {
-				name: 'Component package number ' + index,
-				family: 'Charts',
-				plan: 'Free',
-				docs: 'Docs',
-			},
-		}))
+	it.each([undefined, 'contain'] as const)(
+		'keeps the first layout and row heights stable with columnFit=%s',
+		async (columnFit) => {
+			const columns = [
+				{ field: 'name', text: 'name', minWidth: 250 },
+				{ field: 'family', text: 'family', minWidth: 130 },
+				{ field: 'plan', text: 'plan', minWidth: 112 },
+				{ field: 'docs', text: 'docs', minWidth: 100 },
+			]
+			const items = Array.from({ length: 10 }, (_, index) => ({
+				data: {
+					name: 'Component package number ' + index,
+					family: 'Charts',
+					plan: 'Free',
+					docs: 'Docs',
+				},
+			}))
 
-		// Mount during a frame so waiting for the next one would expose the narrow table.
-		await new Promise((resolve) => requestAnimationFrame(resolve))
-		render(
-			defineComponent({
-				render: () =>
-					h('main', { style: 'width: 1098px; margin: auto' }, [
-						h(Table, {
-							items,
-							columns,
-							columnFit: 'contain',
-							size: 'sm',
-							mode: 'none',
-							grid: false,
-						}),
-					]),
-			}),
-		)
+			// Mount during a frame so waiting for the next one would expose the narrow table.
+			await new Promise((resolve) => requestAnimationFrame(resolve))
+			render(
+				defineComponent({
+					render: () =>
+						h('main', { style: 'width: 1098px; margin: auto' }, [
+							h(Table, {
+								items,
+								columns,
+								columnFit,
+								size: 'sm',
+								mode: 'none',
+								grid: false,
+							}),
+						]),
+				}),
+			)
 
-		const first = await expectStableLayout()
+			const first = await expectStableLayout()
 
-		expect(first.width).toBe(1098)
-		expect(first.columns).toEqual([275, 275, 274, 274])
-	})
+			expect(first.width).toBe(1098)
+			expect(first.columns).toEqual([275, 275, 274, 274])
+		},
+	)
 
 	it('contain reserves the selection and fixed columns inside a padded viewport before paint', async () => {
 		const engine = engineOf([NAME_FLEX, CITY_FLEX, AGE])

@@ -23,8 +23,11 @@ function contentWidth(viewport: Element): number {
 	const width = parseFloat(style.width)
 	const inner = style.boxSizing === 'border-box' ? width - border - padding : width
 
-	// clientWidth is integral and excludes any reserved scrollbar gutter.
-	const gutter = Math.max(0, Math.round(inner + padding) - client)
+	if (!Number.isFinite(inner)) return Math.max(0, client - padding)
+
+	// A one-pixel difference can be rounding alone. Only deduct a larger gutter.
+	const diff = Math.round(inner + padding) - client
+	const gutter = diff > 1 ? diff : 0
 
 	return Math.max(0, inner - gutter)
 }
@@ -33,7 +36,7 @@ function contentWidth(viewport: Element): number {
  * Measures the space available to the core's column layout, excluding the
  * selection header. A missing viewport leaves flexible widths to the theme.
  *
- * A contained table needs its first measurement before paint so wrapped cells
+ * The table needs its first measurement before paint so wrapped cells
  * do not briefly increase the page height. Subsequent measurements run once
  * per frame outside ResizeObserver because column widths affect row heights
  * and can resize both observed elements.
@@ -58,23 +61,28 @@ export class TTableLayoutPlugin extends TBasePlugin<ITable, TTableLayoutPluginEv
 
 		const element = ctx.get(TElementPlugin)
 
-		element?.events.on('bind', (node) => {
+		const bind = () => {
 			if (this._root) this._detach()
 
-			if (!node || this._owner?.columnFit !== 'contain') return
+			const node = element?.element
+
+			if (!node) return
 
 			// Bind can precede insertion. Wait for the mount to finish, even inside a frame.
 			queueMicrotask(() => {
 				if (element.element === node) this._attach(node)
 			})
-		})
+		}
 
-		element?.events.on('ready', (node) => this._attach(node))
+		this._listenTo(element?.events, 'bind', bind)
 
-		// Коллекция привязывается после install — ждём момент привязки
-		ctx.get(TCollectionBundlesPlugin)?.events.on('engine:bound', (engine) => {
+		// A prepared mount may already have a root when its subscriptions start.
+		this._whenAccepted(bind)
+
+		this._listenTo(ctx.get(TCollectionBundlesPlugin)?.events, 'engine:bound', (engine) => {
 			this._engine = engine
-			this._schedule()
+
+			if (this._inner > 0) this._measure()
 		})
 	}
 
@@ -101,8 +109,6 @@ export class TTableLayoutPlugin extends TBasePlugin<ITable, TTableLayoutPluginEv
 
 		observer.observe(viewport)
 		observer.observe(root)
-
-		if (this._owner.columnFit !== 'contain') return
 
 		this._inner = contentWidth(viewport)
 
