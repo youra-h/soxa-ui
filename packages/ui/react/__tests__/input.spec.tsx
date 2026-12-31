@@ -16,7 +16,7 @@
  */
 
 import { describe, it, expect, expectTypeOf, vi, afterEach } from 'vitest'
-import { StrictMode, act, createRef, type ReactElement } from 'react'
+import { StrictMode, act, createRef, useLayoutEffect, type ReactElement } from 'react'
 import { hydrateRoot } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
 import { TInput, type IInput, type TValuePayload } from '@soxa-ui/core'
@@ -364,10 +364,11 @@ describe('Input · серверный рендер', () => {
 		expect(find(container, 'input', HTMLInputElement).getAttribute('value')).toBe('abc')
 	})
 
-	/** Сервер и браузер в одном процессе: рендер сервера и гидратация — одна разметка. */
+	/** Hydrate the server markup and keep the same root for subsequent parent updates. */
 	function hydrate(element: ReactElement): {
 		container: HTMLElement
 		onRecoverableError: ReturnType<typeof vi.fn>
+		render: (next: ReactElement) => void
 	} {
 		const container = document.createElement('div')
 		const onRecoverableError = vi.fn()
@@ -375,12 +376,61 @@ describe('Input · серверный рендер', () => {
 		container.innerHTML = renderToString(element)
 		document.body.append(container)
 
+		let root: ReturnType<typeof hydrateRoot>
+
 		act(() => {
-			track(hydrateRoot(container, element, { onRecoverableError }))
+			root = hydrateRoot(container, element, { onRecoverableError })
+			track(root)
 		})
 
-		return { container, onRecoverableError }
+		return {
+			container,
+			onRecoverableError,
+			render: (next) => act(() => root.render(next)),
+		}
 	}
+
+	it('applies changed props during layout and preserves local edits after StrictMode hydration', async () => {
+		const events: string[] = []
+
+		function Parent({ value }: { value: string }) {
+			useLayoutEffect(() => {
+				events.push('layout')
+			})
+
+			return (
+				<Input
+					value={value}
+					onChangeValue={({ newValue }) => events.push(String(newValue))}
+				/>
+			)
+		}
+
+		const view = (value: string) => (
+			<StrictMode>
+				<Parent value={value} />
+			</StrictMode>
+		)
+
+		const { container, onRecoverableError, render } = hydrate(view('initial'))
+		const input = field(container)
+
+		await nextFrame()
+
+		expect(onRecoverableError).not.toHaveBeenCalled()
+		expect(input.value).toBe('initial')
+
+		type(input, 'local')
+		render(view('initial'))
+
+		expect(input.value).toBe('local')
+
+		events.length = 0
+		render(view('updated'))
+
+		expect(events).toEqual(['updated', 'layout'])
+		expect(input.value).toBe('updated')
+	})
 
 	const idsOf = (container: HTMLElement) =>
 		[...container.querySelectorAll('input')].map((input) => input.id)
