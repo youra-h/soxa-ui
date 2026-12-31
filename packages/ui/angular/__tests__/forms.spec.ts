@@ -557,10 +557,15 @@ describe('form lifecycle', () => {
 			blur(outside)
 			expect(onTouched).toHaveBeenCalledTimes(1)
 
-			const latestTouched = vi.fn()
 			const onChange = vi.fn()
 			accessor.registerOnChange(onChange)
+			outputOf('valueChange')?.emit('first')
+			expect(onChange).toHaveBeenCalledExactlyOnceWith('first')
+
+			const latestTouched = vi.fn()
+			const latestChange = vi.fn()
 			accessor.registerOnTouched(latestTouched)
+			accessor.registerOnChange(latestChange)
 			accessor.writeValue('from form')
 
 			blur(outside)
@@ -569,7 +574,8 @@ describe('form lifecycle', () => {
 			expect(syncEvents).toHaveBeenCalledTimes(1)
 			expect(onTouched).toHaveBeenCalledTimes(1)
 			expect(latestTouched).toHaveBeenCalledTimes(1)
-			expect(onChange).toHaveBeenCalledExactlyOnceWith('typed')
+			expect(onChange).toHaveBeenCalledTimes(1)
+			expect(latestChange).toHaveBeenCalledExactlyOnceWith('typed')
 
 			fixture.destroy()
 			blur(outside)
@@ -578,6 +584,7 @@ describe('form lifecycle', () => {
 			expect(stop).toHaveBeenCalledTimes(1)
 			expect(latestTouched).toHaveBeenCalledTimes(1)
 			expect(onChange).toHaveBeenCalledTimes(1)
+			expect(latestChange).toHaveBeenCalledTimes(1)
 		},
 	)
 
