@@ -523,6 +523,12 @@ useIcons(material)
 useTheme(oren)
 ```
 
+Register the pack first, then call `useIcons` for any overrides before Angular creates the
+components. For SSR, register the same icons before server rendering and client hydration.
+FileUpload chooses `upload` when available and falls back to `arrowUpward`. Stepper.Item chooses
+`step` for the active indicator and falls back to `arrowRight`. Each instance makes this choice
+once. A later `useIcons` call affects new instances and leaves existing ones on their chosen roles.
+
 The theme's stylesheet goes into the global styles, `src/styles.css` — the file listed in `styles`
 of `angular.json`:
 
