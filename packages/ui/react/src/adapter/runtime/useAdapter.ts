@@ -5,14 +5,7 @@
  * AGENTS.md (React), «Связка и состояние».
  */
 
-import {
-	useEffect,
-	useInsertionEffect,
-	useLayoutEffect,
-	useMemo,
-	useRef,
-	useSyncExternalStore,
-} from 'react'
+import { useInsertionEffect, useLayoutEffect, useMemo, useRef, useSyncExternalStore } from 'react'
 import {
 	TCollectionAriaState,
 	collectionInitialInputs,
@@ -128,8 +121,9 @@ function useExchange(
 
 	useInsertionEffect(() => update(props), [update, props])
 
-	// Replaying unchanged inputs must preserve changes made by the model.
-	useEffect(() => {
+	// A passive effect can leave the previous snapshot on screen for one frame.
+	// The input port skips unchanged props so local edits survive a parent render.
+	useLayoutEffect(() => {
 		binding.inputs.full(collectionInitialInputs(adapter, props))
 	}, [props, binding])
 
