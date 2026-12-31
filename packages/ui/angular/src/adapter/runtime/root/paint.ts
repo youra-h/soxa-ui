@@ -40,7 +40,7 @@ const HIDDEN_ROOT: object = Object.freeze({ display: 'none' })
 const COMPANION_SHOWN: TRootStyles = new Map()
 const COMPANION_HIDDEN: TRootStyles = new Map([['display', 'none']])
 
-/** Эффект записи в узел, когда он есть. */
+/** Runs the write effect only while the target node exists. */
 export function onNode(target: TNode, write: (node: Element) => void): void {
 	effect(() => {
 		const node = target()
@@ -49,7 +49,7 @@ export function onNode(target: TNode, write: (node: Element) => void): void {
 	})
 }
 
-/** Эффект раскладки с памятью прошлой записи — своей у каждого узла. */
+/** Reuses the last paint result until the target node changes. */
 function paintOn<TApplied>(
 	target: TNode,
 	empty: TApplied,
@@ -193,7 +193,7 @@ export function paintRoot(
 	})
 }
 
-/** Спутник слоя (подложка) прячется тем же значением, что корень. */
+/** The layer companion (backdrop) shares the root's hidden signal. */
 export function hideCompanion(companion: TNode, hidden: Signal<boolean>): void {
 	paintOn(companion, NO_APPLIED_STYLES, (node, applied) =>
 		applyStyles(node, hidden() ? COMPANION_HIDDEN : COMPANION_SHOWN, applied),

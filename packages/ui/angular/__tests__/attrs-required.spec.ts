@@ -70,7 +70,7 @@ describe('без provideAttrs()', () => {
 		const { injector } = await bare()
 
 		expect(() => assemble(component, injector)).toThrow(
-			/provideAttrs\(\).*providers приложения \(appConfig\)/,
+			/^@soxa-ui\/angular: .*<div>.*provideAttrs\(\).*appConfig\.providers.*browser.*server/,
 		)
 	})
 
@@ -84,7 +84,7 @@ describe('без provideAttrs()', () => {
 		const { injector } = await bare()
 		const route = createEnvironmentInjector([provideAttrs()], injector)
 
-		expect(() => assemble(TInputComponent, route)).toThrow(/provideAttrs\(\)/)
+		expect(() => assemble(TInputComponent, route)).toThrow(/provideAttrs\(\).*route.*component/)
 
 		route.destroy()
 	})

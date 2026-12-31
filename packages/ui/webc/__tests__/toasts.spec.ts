@@ -193,13 +193,13 @@ describe('менеджер и API', () => {
 	it('toastsOf() без менеджера выше — ошибка', () => {
 		const orphan = document.body.appendChild(document.createElement('button'))
 
-		expect(() => toastsOf(orphan)).toThrow(/<so-toasts>/)
+		expect(() => toastsOf(orphan)).toThrow(/^toastsOf\(\): .*<so-toasts>.*descendant/)
 	})
 
 	it('toastsOf() у самого менеджера — ошибка: API у узлов под ним', async () => {
 		const manager = await render()
 
-		expect(() => toastsOf(manager)).toThrow(/<so-toasts>/)
+		expect(() => toastsOf(manager)).toThrow(/^toastsOf\(\): .*<so-toasts>.*descendant/)
 	})
 
 	it('предел видимых: показаны первые max, остальные ждут', async () => {

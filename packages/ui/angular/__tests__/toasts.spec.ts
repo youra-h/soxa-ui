@@ -437,7 +437,9 @@ describe('Toasts · менеджер и API', () => {
 	it('show без менеджера выше — ошибка с подсказкой', () => {
 		const fixture = render(OrphanPage)
 
-		expect(() => fixture.componentInstance.toasts.show('Сохранено')).toThrow(/<div so-toasts>/)
+		expect(() => fixture.componentInstance.toasts.show('Сохранено')).toThrow(
+			/^useToasts\(\): .*<div so-toasts><router-outlet \/><\/div>.*inside/,
+		)
 	})
 
 	it('предел видимых: показаны первые max, остальные ждут', () => {

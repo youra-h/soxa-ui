@@ -468,7 +468,7 @@ describe('база · свой атрибут элемента', () => {
 					attributes: [name],
 					setup: setupIcon,
 				}),
-			).toThrow(`Свой атрибут «${toAttributeName(name)}»`)
+			).toThrow(`[soxa] Attribute "${toAttributeName(name)}" is already in use`)
 		},
 	)
 })

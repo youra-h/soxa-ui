@@ -1,7 +1,7 @@
 /**
- * Стратегии корня (`TRootSpec`): что делать с элементом потребителя и где
- * корень. Зовутся из конструктора базы — эффектам, `inject` и
- * `HostAttributeToken` нужен контекст инъекции компонента.
+ * Root strategies (`TRootSpec`) determine how to use the host element and where
+ * to find the root. The base calls them in its constructor because effects,
+ * `inject` and `HostAttributeToken` need the component's injection context.
  */
 
 import { computed, signal, type Signal } from '@angular/core'
@@ -28,25 +28,25 @@ export type TRootContext = {
 	readonly state: TStateRead
 	/** The outer node of the component is hidden. */
 	readonly hidden: Signal<boolean>
-	/** Узлы шаблона `#root`, `#control`, `#companion`. */
+	/** Template nodes for `#root`, `#control` and `#companion`. */
 	readonly root: TNode
 	readonly control: TNode
 	readonly companion: TNode
 }
 
-/** Что стратегия отдаёт базе. */
+/** Root information returned to the base by the selected strategy. */
 export type TRoot = {
-	/** Тег корня-хоста для ядра; у корня в шаблоне — умолчание ядра. */
+	/** Host tag passed to core. Template roots use the core default. */
 	readonly tag: string | undefined
-	/** Узел корня для плагинов и шаблона. */
+	/** Root node for plugins and the template. */
 	readonly node: TNode
 	readonly placed: Signal<boolean>
-	/** Видимость прячет внешний узел. */
+	/** Whether visibility controls the outer node. */
 	readonly hides: boolean
-	/** Внешний узел прячет стиль корня, а не привязка хоста `[style.display]`. */
+	/** The root style handles hiding in place of the host binding `[style.display]`. */
 	readonly hidesRoot: boolean
 	readonly shownBy: string | undefined
-	/** Корень уезжает в слой и прячется по признаку поддерева предка. */
+	/** A root in a layer follows the visibility of its ancestor subtree. */
 	readonly layer: boolean
 }
 
@@ -65,7 +65,7 @@ export function createRoot(spec: TRootSpec, ctx: TRootContext): TRoot {
 	}
 }
 
-/** Корень — сам элемент потребителя. */
+/** Uses the consumer's host element as the root. */
 function hostRoot(spec: TRootHost, ctx: TRootContext): TRoot {
 	const host = hostElement()
 
@@ -76,7 +76,7 @@ function hostRoot(spec: TRootHost, ctx: TRootContext): TRoot {
 		}
 	}
 
-	// Без рендерера адаптера поле не собирается — до всего остального
+	// Fail before moving attributes or painting the root if the control lacks a renderer.
 	const registry = spec.control ? forwardRegistry(host) : null
 	const target = (): Element => host
 	const placed = spec.teleport ? teleport(target, spec.teleport, ctx) : IN_PLACE
@@ -97,7 +97,7 @@ function hostRoot(spec: TRootHost, ctx: TRootContext): TRoot {
 	}
 }
 
-/** Корень — `#root` внутри обёртки (окно таблицы): класс и стиль — обёртке, остальное — корню. */
+/** The wrapper (table viewport) keeps class and style. Other attributes go to `#root`. */
 function wrappedRoot(spec: Extract<TRootSpec, { strategy: 'wrapped' }>, ctx: TRootContext): TRoot {
 	const wrapper = hostElement()
 	const registry = forwardRegistry(wrapper)
@@ -129,8 +129,8 @@ function wrappedRoot(spec: Extract<TRootSpec, { strategy: 'wrapped' }>, ctx: TRo
 }
 
 /**
- * Корень внутри обёртки уезжает в слой (регион тостов): обёртка — место без
- * своей коробки, и всё написанное на ней, класс и стиль тоже, — корню.
+ * The wrapped root (toast region) moves to a layer. The wrapper keeps its place
+ * without a layout box and forwards all attributes, including class and style, to the root.
  */
 function layeredRoot(names: TRootTeleport, ctx: TRootContext): TRoot {
 	const wrapper = hostElement()

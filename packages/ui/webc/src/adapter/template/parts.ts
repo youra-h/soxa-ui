@@ -28,19 +28,21 @@ export type TDetailOptions = {
 /** Слот владельца (`item-leading`) → слот элемента (`leading`). */
 export type TItemSlots = Readonly<Record<string, string>>
 
-/** Элемент коллекции из данных. Незарегистрированная часть — ошибка, а не обычный узел. */
+/** Creates a collection item from data. Throws if the part is unregistered or has the wrong class. */
 export function createItem<T extends HTMLElement>(owner: Document, part: TPartClass<T>): T {
 	const registration = registrationOf(part)
 
 	if (!registration) {
-		throw new Error('[soxa] Класс элемента не зарегистрирован: модуль элемента не загружен')
+		throw new Error(
+			'[soxa] The element class is not registered. Import the module that registers it.',
+		)
 	}
 
 	const element = owner.createElement(registration.tag, { is: registration.name })
 
 	if (!(element instanceof part)) {
 		throw new Error(
-			`[soxa] <${registration.tag} is="${registration.name}"> не элемент своего класса`,
+			`[soxa] <${registration.tag} is="${registration.name}"> is not an instance of the expected element class.`,
 		)
 	}
 

@@ -4,9 +4,9 @@ import { TAngularElevator } from '../elevator/elevator.class'
 import type { TToastRender } from './render'
 
 /**
- * API тостов ближайшего `<div so-toasts>`. Звать в поле или конструкторе
- * компонента под менеджером: слой берётся при вызове, а API — на каждый
- * `show`. Менеджера нет — `show` бросает, чтобы не спрятать забытый менеджер.
+ * Returns the toast API for the nearest ancestor `<div so-toasts>`.
+ * Call this in a field initializer or constructor of a component inside the manager.
+ * Each `show` reads the API from the layer captured here and throws if no manager is available.
  *
  * ```ts
  * private readonly toasts = useToasts()
@@ -21,7 +21,7 @@ export function useToasts(): IToastsApi<TToastRender> {
 
 			if (!toasts) {
 				throw new Error(
-					'useToasts(): выше по дереву нет <div so-toasts>. Оберните приложение менеджером: <div so-toasts><router-outlet /></div>, — и зовите useToasts() в компоненте внутри него',
+					'useToasts(): No ancestor <div so-toasts> found. Wrap the app in <div so-toasts><router-outlet /></div> and call useToasts() from a component inside it.',
 				)
 			}
 

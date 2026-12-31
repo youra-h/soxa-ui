@@ -1,12 +1,12 @@
 /**
- * Лифт одного ключа поверх слоя DI (`provideElevator()` владельца), как
- * `provide`/`inject` у Vue. Зовётся в контексте инъекции, который даёт сборке
- * база. AGENTS.md (Angular), «Лифт — слой DI на владельца».
+ * Resolves one key through the owner's DI layer (`provideElevator()`), like
+ * Vue's `provide` and `inject`. The base supplies the injection context during setup.
+ * See AGENTS.md (Angular), «Лифт — слой DI на владельца».
  *
- * - `down` пишет в свой слой; слоя нет — ошибка: значение ушло бы соседям;
- * - `up` читает слой над компонентом;
- * - `upLater` — слой сейчас, значение при вызове (API тостов: компонент в
- *   `<div so-toasts>` создаётся раньше, чем менеджер опускает API).
+ * - `down` writes to the local layer and throws if it is missing to avoid leaking values to siblings.
+ * - `up` reads from the parent layer.
+ * - `upLater` captures the parent layer now and reads the value on demand.
+ *   Children of `<div so-toasts>` are created before the manager provides its API.
  */
 
 import { inject } from '@angular/core'
@@ -19,7 +19,7 @@ export class TAngularElevator<T = unknown> extends TElevator<T> {
 
 		if (!layer) {
 			throw new Error(
-				`Лифт «${this._key.description}»: у компонента нет своего слоя — владелец подключает его провайдером provideElevator()`,
+				`Elevator "${this._key.description}": The component has no local layer. Add providers: [provideElevator()] to the owning component.`,
 			)
 		}
 

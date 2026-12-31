@@ -156,7 +156,9 @@ describe('слой лифта', () => {
 		})
 		class OrphanHost {}
 
-		expect(() => TestBed.createComponent(OrphanHost)).toThrow(/provideElevator/)
+		expect(() => TestBed.createComponent(OrphanHost)).toThrow(
+			/^Elevator "test:probe".*providers.*provideElevator\(\)/,
+		)
 	})
 })
 

@@ -86,9 +86,13 @@ function attributesOf(
 	return map
 }
 
-/** The root spec names a node the template didn't build: nowhere to carry it. */
+/** A required node must exist before the base can forward attributes to it. */
 function built(node: HTMLElement | undefined, what: string): HTMLElement {
-	if (!node) throw new Error(`[soxa] Описание корня объявляет ${what}, а шаблон его не построил`)
+	if (!node) {
+		throw new Error(
+			`[soxa] The root spec requires ${what}. Return it from the template's create() method.`,
+		)
+	}
 
 	return node
 }
@@ -226,7 +230,9 @@ export function ElementBase<
 	const attributes = attributesOf(descriptors)
 
 	if (plan.fieldId && !attributes.has(ID)) {
-		throw new Error('[soxa] Описание корня объявляет id поля, а у дескриптора пропа id нет')
+		throw new Error(
+			'[soxa] The root spec enables fieldId, but the descriptor has no "id" prop.',
+		)
 	}
 
 	// The field's `id` is not an input of the root and is not in the prop map:
@@ -479,7 +485,8 @@ export function ElementBase<
 			const parts = spec.template.create(this, this._view)
 
 			if (fieldId) this._takeFieldId()
-			if (plan.wrapped) this._root = built(parts.root, 'обёртку')
+			if (plan.wrapped)
+				this._root = built(parts.root, 'a "root" node for the wrapped strategy')
 
 			const field = this._receiverOf(parts)
 
@@ -499,7 +506,7 @@ export function ElementBase<
 		/** Who gets the markup's statics: the root's field or the root inside the wrapper. */
 		private _receiverOf(parts: TTemplateParts): HTMLElement | undefined {
 			if (plan.wrapped) return this._root
-			if (plan.control) return built(parts.control, 'поле')
+			if (plan.control) return built(parts.control, 'a "control" node')
 
 			return undefined
 		}
@@ -528,7 +535,7 @@ export function ElementBase<
 			if (plan.layer === undefined) {
 				if (companion) {
 					throw new Error(
-						'[soxa] Шаблон построил спутник корня, а описание корня слоя не объявляет',
+						'[soxa] The template returned a companion, but the root spec does not declare a teleport layer.',
 					)
 				}
 
@@ -706,7 +713,7 @@ export function ElementBase<
 					property in this.prototype
 				) {
 					throw new Error(
-						`[soxa] Свой атрибут «${attribute}» занят: это имя уже у пропа, класса элемента или нативного элемента`,
+						`[soxa] Attribute "${attribute}" is already in use. Choose a name that does not conflict with a prop, the element class or the native element.`,
 					)
 				}
 
