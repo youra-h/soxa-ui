@@ -4,6 +4,7 @@ tools/bench-collections/results/
 tools/bench-collections/*.html
 tools/bench-collections/angular/before.ts
 tools/bench-collections/angular/after.ts
+tools/bench-headless/.cache/
 dist/
 dist-ssr/
 dist-prof/
