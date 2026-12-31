@@ -51,8 +51,10 @@ Angular exposes both `AppButtonTemplateComponent` and the original
 `AppButtonComponent`. Use the latter on `<button so-button>` for all native
 inputs, outputs and projected slots. Angular lists available parts to add
 when you generate a compound owner such as `tabs`. Web Components exposes a
-`createAppButton` factory where you can configure the element and append
-content, plus the original `AppButtonElement`.
+`createAppButton` factory and the original `AppButtonElement`. The factory
+runs the optional configuration callback before appending DOM nodes and
+strings in order. Strings are added as plain text, so you can write
+`createAppButton(undefined, 'Save')`.
 
 The default directory is `src/components/ui` or `src/app/components/ui` for
 Angular. Choose a directory relative to the project. The default component
