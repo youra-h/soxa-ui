@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { ESLint } from 'eslint'
 import { resolve } from 'node:path'
+import { allowedSolidImports, solidMechanisms } from './solid-imports'
 
 const eslint = new ESLint({ cwd: resolve(__dirname, '../../..') })
 
@@ -19,25 +20,22 @@ async function ruleIds(code: string, filePath = COMPONENT_TSX): Promise<string[]
 }
 
 describe('Solid component imports', () => {
-	it.each(['createSignal', 'createMemo', 'createEffect', 'onMount', 'onCleanup', 'createRoot'])(
-		'keeps %s in the adapter',
-		async (name) => {
-			const code = 'import { ' + name + " } from 'solid-js'\nexport const x = " + name
+	it.each(solidMechanisms)(
+		'keeps $name from $module in the adapter',
+		async ({ name, module }) => {
+			const code = `import { ${name} as local } from '${module}'\nexport const x = local`
+
 			expect(await ruleIds(code)).toContain(RULE)
 			expect(await ruleIds(code, COMPONENT_TS)).toContain(RULE)
 			expect(await ruleIds(code, ADAPTER)).not.toContain(RULE)
 		},
 	)
 
-	it('allows native control flow and type imports', async () => {
-		const code =
-			"import { Show, For, Index, type JSX } from 'solid-js'\nexport const x = [Show, For, Index]"
+	it.each(allowedSolidImports)('allows %s', async (code) => {
 		expect(await ruleIds(code)).not.toContain(RULE)
 	})
 
-	it('rejects namespace imports', async () => {
-		expect(
-			await ruleIds("import * as Solid from 'solid-js'\nexport const x = Solid.createSignal"),
-		).toContain(RULE)
+	it.each(['solid-js', 'solid-js/store'])('rejects namespace imports from %s', async (module) => {
+		expect(await ruleIds(`import * as Solid from '${module}'`)).toContain(RULE)
 	})
 })

@@ -1,36 +1,16 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, resolve, relative } from 'node:path'
+import { allowedSolidImports, solidMechanisms } from '../../../tools/eslint/__tests__/solid-imports'
 
 /**
- * Сторож правила «механизмы фреймворка — только в адаптерном слое»
- * (см. AGENTS.md). В `packages/ui/<fw>/src/components/**` не должно быть
- * внутренних механизмов реактивности/жизненного цикла фреймворка — они живут
- * только в `src/adapter/**`. Vue стережёт eslint-блок
- * `soxa/vue-components-no-framework`; здесь — Solid, Svelte, Angular и Web
- * Components, для которых такого блока нет.
+ * Components delegate reactivity, lifecycle and context to the adapter.
+ * This scan complements the ESLint rules for Vue, React and Solid. It checks
+ * named imports before aliasing, Svelte runes and Angular lifecycle hooks.
  *
- * Сканируется исходный текст файлов `src/components/**` каждого пакета на
- * слова из таблицы AGENTS.md. Ловится имя, а не смысл (как и в
- * `driver-access.spec.ts`) — переименованный импорт под тем же alias всё
- * равно распознаётся по оригинальному имени в списке специфаеров импорта.
- *
- * У Svelte, Solid и Angular тот же сторож держит и сборку: контекст
- * компонента собирает обёртка адаптера — `createSvelteAdapterContext`,
- * `createSolidAdapterContext` (id монтирования и локаль поддерева) и
- * `createAngularAdapterContext` (локаль поддерева), а не
- * `createAdapterContext` напрямую — как eslint-блок у Vue. `$props.id()`
- * механизмом здесь не считается: это id монтирования, который компилятор
- * пускает только в компонент (AGENTS.md, там же). У Solid id монтирования
- * (`createUniqueId`) берёт сама обёртка, а слот разворачивает помощник
- * адаптера поверх `children`, — в компонентах их нет. У Angular локаль
- * обёртка берёт из DI (`inject`) в контексте инъекции, который даёт сборке
- * база компонента, — `inject` в компонентах нет.
- *
- * У Web Components фреймворка нет, и механизмов, которые компонент мог бы
- * завести сам, тоже: сторож держит только сборку. Контекст собирает
- * `createWebcAdapterContext` — с локалью ближайшего `<so-locale-provider>`
- * вверх от элемента.
+ * The adapter wrappers supply the mount ID or subtree locale. All four adapters
+ * below must use their wrapper instead of importing createAdapterContext directly.
+ * Svelte still reads $props.id() in the component as required by the compiler.
  */
 
 const ROOT = resolve(__dirname, '../../..')
@@ -80,6 +60,10 @@ const SOLID_FORBIDDEN = [
 	'createSignal',
 	'createMemo',
 	'createEffect',
+	'createRenderEffect',
+	'createComputed',
+	'createRoot',
+	'createResource',
 	'onMount',
 	'onCleanup',
 	'useContext',
@@ -87,12 +71,33 @@ const SOLID_FORBIDDEN = [
 	'createUniqueId',
 ]
 
-const SVELTE_IMPORT_FORBIDDEN = ['onMount', 'onDestroy', 'getContext', 'setContext']
-const SVELTE_RUNE_RE = /\$state\(|\$derived\b|\$effect\(/g
+const SOLID_STORE_FORBIDDEN = [
+	'createStore',
+	'createMutable',
+	'modifyMutable',
+	'produce',
+	'reconcile',
+	'unwrap',
+]
+const SOLID_NAMESPACE_RE = /\bimport\s*\*\s*as\s+[\w$]+\s+from\s*['"]solid-js(?:\/store)?['"]/
 
-const ANGULAR_CALL_FORBIDDEN = ['signal', 'computed', 'effect', 'inject']
+const SVELTE_IMPORT_FORBIDDEN = ['onMount', 'onDestroy', 'getContext', 'setContext']
+const SVELTE_RUNE_RE = /(?<![\w$])\$(?:state|derived|effect)\b(?=\s*[.(<])/
+
+const ANGULAR_CALL_FORBIDDEN = [
+	'signal',
+	'computed',
+	'effect',
+	'inject',
+	'linkedSignal',
+	'resource',
+	'rxResource',
+	'afterRenderEffect',
+	'afterEveryRender',
+	'afterNextRender',
+]
 const ANGULAR_HOOK_RE =
-	/\bng(OnChanges|OnInit|DoCheck|AfterContentInit|AfterContentChecked|AfterViewInit|AfterViewChecked|OnDestroy)\b/g
+	/\bng(OnChanges|OnInit|DoCheck|AfterContentInit|AfterContentChecked|AfterViewInit|AfterViewChecked|OnDestroy)\b/
 
 const GUARDS: TGuard[] = [
 	{
@@ -100,8 +105,14 @@ const GUARDS: TGuard[] = [
 		dir: 'packages/ui/solid/src/components',
 		extensions: /\.tsx?$/,
 		test(source) {
-			const names = importedNames(source, /^solid-js/)
-			const found = SOLID_FORBIDDEN.filter((name) => names.has(name))
+			const names = importedNames(source, /^solid-js(?:\/|$)/)
+			const store = importedNames(source, /^solid-js\/store$/)
+			const found = [
+				...SOLID_FORBIDDEN.filter((name) => names.has(name)),
+				...SOLID_STORE_FORBIDDEN.filter((name) => store.has(name)),
+			]
+
+			if (SOLID_NAMESPACE_RE.test(source)) found.push('Solid namespace import')
 
 			// Сборка мимо `createSolidAdapterContext` теряет id монтирования
 			// (`createUniqueId`) и локаль поддерева — как мимо
@@ -139,7 +150,7 @@ const GUARDS: TGuard[] = [
 		dir: 'packages/ui/angular/src/components',
 		extensions: /\.ts$/,
 		test(source) {
-			const names = importedNames(source, /^@angular\/core$/)
+			const names = importedNames(source, /^@angular\/core(?:\/rxjs-interop)?$/)
 			const found = ANGULAR_CALL_FORBIDDEN.filter((name) => names.has(name))
 
 			if (ANGULAR_HOOK_RE.test(source)) found.push('ngOn*/ngAfter*/ngDoCheck хуки')
@@ -185,6 +196,95 @@ function collectFiles(dir: string, extensions: RegExp, files: string[] = []): st
 function toRelative(file: string): string {
 	return relative(ROOT, file).split('\\').join('/')
 }
+
+function guardFor(framework: string) {
+	const guard = GUARDS.find((entry) => entry.framework === framework)
+
+	if (!guard) throw new Error(`Missing component guard for ${framework}`)
+
+	return guard.test
+}
+
+describe('framework mechanisms in component fixtures', () => {
+	it.each([
+		{ framework: 'Svelte', violation: '$state(0)', allowed: 'const id = $props.id()' },
+		{ framework: 'Angular', violation: 'ngOnInit() {}', allowed: 'ngOnInitHelper() {}' },
+	])(
+		'$framework detects both files in either order on every scan',
+		({ framework, violation, allowed }) => {
+			const scan = guardFor(framework)
+			const late = ' '.repeat(200) + violation
+
+			for (const files of [
+				[late, violation],
+				[violation, late],
+			]) {
+				const scans = [...files, ...files].map((source) => scan(source).length)
+
+				expect(scans).toEqual([1, 1, 1, 1])
+				expect(scan(allowed)).toEqual([])
+			}
+		},
+	)
+
+	it.each([
+		'$state(0)',
+		'$state<number>(0)',
+		'$state.raw({})',
+		'$state.snapshot(value)',
+		'const copy = { ...$state.snapshot(value) }',
+		'$derived(value)',
+		'$derived.by(() => value)',
+		'$effect(() => {})',
+		'$effect.pre(() => {})',
+		'$effect.root(() => {})',
+	])('detects the Svelte rune %s', (source) => {
+		expect(guardFor('Svelte')(source)).toContain('$state/$derived/$effect')
+	})
+
+	it('allows Svelte component props and identifiers that resemble runes', () => {
+		const source = 'const { ref = $bindable() } = $props()\n$stateful()'
+
+		expect(guardFor('Svelte')(source)).toEqual([])
+	})
+
+	it('allows Angular component metadata and unrelated resource imports', () => {
+		const source = `import { Component } from '@angular/core'
+			import { resource } from './resource'`
+
+		expect(guardFor('Angular')(source)).toEqual([])
+	})
+
+	it.each([
+		'linkedSignal',
+		'resource',
+		'afterRenderEffect',
+		'afterEveryRender',
+		'afterNextRender',
+		'rxResource',
+	])('detects the Angular import %s before aliasing', (name) => {
+		const module = name === 'rxResource' ? '@angular/core/rxjs-interop' : '@angular/core'
+		const source = `import { ${name} as local } from '${module}'`
+
+		expect(guardFor('Angular')(source)).toEqual([name])
+	})
+
+	it.each(solidMechanisms)('detects $name from $module before aliasing', ({ name, module }) => {
+		const source = `import { ${name} as local } from '${module}'`
+
+		expect(guardFor('Solid')(source)).toEqual([name])
+	})
+
+	it.each(['solid-js', 'solid-js/store'])('rejects namespace imports from %s', (module) => {
+		expect(guardFor('Solid')(`import * as Solid from '${module}'`)).toEqual([
+			'Solid namespace import',
+		])
+	})
+
+	it.each(allowedSolidImports)('allows %s', (source) => {
+		expect(guardFor('Solid')(source)).toEqual([])
+	})
+})
 
 describe('framework mechanisms guard (components)', () => {
 	for (const guard of GUARDS) {
