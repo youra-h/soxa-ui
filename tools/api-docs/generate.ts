@@ -9,7 +9,8 @@ import {
 } from '@soxa-ui/setup'
 import { surfaceOf } from '../../packages/ui/angular/src/codegen/surface'
 import ts from 'typescript'
-import { discoverManifests, filesIn } from './discover'
+import { adapterMetadata, registrations } from './adapter-metadata'
+import { discoverManifests, filesIn, root } from './discover'
 import { frameworks } from './frameworks'
 import { TypeReader } from './type-reader'
 import type {
@@ -174,9 +175,13 @@ export function contractOf(
 }
 
 function angularSelector(manifest: string): string {
-	for (const file of filesIn(dirname(manifest)).filter(
-		(file) => dirname(file) === dirname(manifest) && file.endsWith('.component.ts'),
-	)) {
+	const files = manifest.endsWith('.directive.ts')
+		? [manifest]
+		: filesIn(dirname(manifest)).filter(
+				(file) => dirname(file) === dirname(manifest) && file.endsWith('.component.ts'),
+			)
+
+	for (const file of files) {
 		const source = ts.createSourceFile(
 			file,
 			readFileSync(file, 'utf8'),
@@ -208,35 +213,6 @@ function angularSelector(manifest: string): string {
 	throw new Error(`Missing Angular selector: ${manifest}`)
 }
 
-function webcSelector(manifest: string, exportName: string): string | undefined {
-	const directory = resolve(dirname(manifest).replace(/[\\/]angular[\\/]/, '/webc/'))
-	let selector: string | undefined
-	for (const file of filesIn(directory).filter(
-		(file) => dirname(file) === directory && file.endsWith('.element.ts'),
-	)) {
-		const source = ts.createSourceFile(
-			file,
-			readFileSync(file, 'utf8'),
-			ts.ScriptTarget.Latest,
-			true,
-		)
-		const visit = (node: ts.Node): void => {
-			if (ts.isCallExpression(node) && node.expression.getText(source) === 'defineElement') {
-				const [name, ctor, tag] = node.arguments
-				if (name && ts.isStringLiteral(name) && ctor?.getText(source) === exportName) {
-					selector =
-						tag && ts.isStringLiteral(tag)
-							? `${tag.text}[is="${name.text}"]`
-							: name.text
-				}
-			}
-			ts.forEachChild(node, visit)
-		}
-		visit(source)
-	}
-	return selector
-}
-
 function unique<T>(items: readonly T[], key: (item: T) => string): T[] {
 	const result = new Map<string, T>()
 	for (const item of items) if (!result.has(key(item))) result.set(key(item), item)
@@ -258,21 +234,25 @@ export async function generateApi(): Promise<TApi> {
 	const exports = new Map(
 		frameworkNames.map((framework) => [framework, reader.exports(framework)]),
 	)
+	const elements = registrations()
 	const components: TComponent[] = []
 	const contracts: Record<string, TContract> = {}
 
 	for (const manifest of manifests) {
+		const directory = resolve(dirname(manifest.file).replace(/[\\/]angular[\\/]/, '/webc/'))
 		const available: TComponent['frameworks'] = {}
 		for (const framework of frameworkNames) {
 			const exportName = frameworks[framework].exportName(manifest.name)
+			const registration = elements.get(exportName)
+
 			if (exports.get(framework)?.has(exportName))
 				available[framework] = {
 					exportName,
 					...(framework === 'angular'
 						? { selector: angularSelector(manifest.file) }
 						: {}),
-					...(framework === 'webc'
-						? { selector: webcSelector(manifest.file, exportName) }
+					...(framework === 'webc' && registration?.localDirectory === directory
+						? { selector: registration.selector }
 						: {}),
 				}
 		}
@@ -324,6 +304,18 @@ export async function generateApi(): Promise<TApi> {
 		schemaVersion: 1,
 		typeContext: 'library-without-theme',
 		components,
+		adapterMetadata: adapterMetadata(
+			components,
+			manifests,
+			exports,
+			elements,
+			angularSelector(
+				resolve(
+					root,
+					'packages/ui/angular/src/adapter/locale/locale-provider.directive.ts',
+				),
+			),
+		),
 		contracts,
 		plugins: Object.fromEntries(
 			plugins

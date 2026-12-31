@@ -66,6 +66,14 @@ without manually editing generated documentation.
 | `contracts[id].frameworks` | Syntax for props, events, models and slots, keyed by canonical names.                                               |
 | `plugins`                  | Publicly exported built-in plugin definitions, in the same contract format.                                         |
 
+The optional schema 1 field `adapterMetadata` describes public adapter entry points.
+Older packages omit it. Read `adapterOnly` alongside `components` for exports such as
+LocaleProvider without a descriptor or contract. `componentExports` lists public component
+value names per adapter. `angularOwners` maps part IDs to owner IDs. For each Web Components
+export, `webc[exportName]` supplies the registration selector, the import suffix (including
+the leading slash) and the optional props type exported from that subpath.
+For example, TTabsItemElement and TTabsItemElementProps both come from @soxa-ui/webc/tabs.
+
 Properties have `name` (the shared public prop name), `canonicalName` (the descriptor's name),
 `type`, `required` and `hasDefault`. If a default exists, `default` is its **display expression**,
 not an executable value: `false`, `undefined`, `""`, arrays and objects remain distinct.

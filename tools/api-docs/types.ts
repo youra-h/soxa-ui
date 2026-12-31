@@ -75,6 +75,12 @@ export type TApi = {
 	schemaVersion: 1
 	typeContext: 'library-without-theme'
 	components: TComponent[]
+	adapterMetadata: {
+		adapterOnly: Pick<TComponent, 'id' | 'name' | 'frameworks'>[]
+		componentExports: Record<TFramework, string[]>
+		angularOwners: Record<string, string>
+		webc: Record<string, { selector: string; subpath: string; typeName?: string }>
+	}
 	contracts: Record<string, TContract>
 	plugins: Record<string, TContract>
 }
