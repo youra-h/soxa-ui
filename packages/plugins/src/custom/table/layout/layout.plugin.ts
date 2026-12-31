@@ -11,6 +11,9 @@ function childOf(node: Element, className: string): Element | null {
 	return Array.from(node.children).find((child) => child.classList.contains(className)) ?? null
 }
 
+/** Unset padding and borders can be empty in a simulated DOM. */
+const px = (value: string): number => parseFloat(value) || 0
+
 /** Preserve fractional CSS pixels until the selection width has been deducted. */
 function contentWidth(viewport: Element): number {
 	const client = viewport.clientWidth
@@ -18,8 +21,8 @@ function contentWidth(viewport: Element): number {
 	if (!client) return 0
 
 	const style = getComputedStyle(viewport)
-	const padding = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight)
-	const border = parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth)
+	const padding = px(style.paddingLeft) + px(style.paddingRight)
+	const border = px(style.borderLeftWidth) + px(style.borderRightWidth)
 	const width = parseFloat(style.width)
 	const inner = style.boxSizing === 'border-box' ? width - border - padding : width
 

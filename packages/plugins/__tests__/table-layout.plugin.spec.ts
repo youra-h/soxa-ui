@@ -184,11 +184,37 @@ describe('first measurement', () => {
 		},
 	)
 
+	it.each([
+		{ width: 'auto', expected: 551 },
+		{ width: '600.75px', expected: 552 },
+	])(
+		'treats missing padding and border widths as zero for $width',
+		async ({ width, expected }) => {
+			const { engine, bundle, view, root } = await mount({ select: 48.5 })
+			const element = pluginOf(bundle, TElementPlugin)
+
+			element.element = null
+			view.style.cssText = `box-sizing: border-box; width: ${width}`
+			vi.spyOn(view, 'clientWidth', 'get').mockReturnValue(600)
+
+			// Simulate a DOM implementation that leaves unset lengths empty.
+			const style = vi.spyOn(window, 'getComputedStyle').mockReturnValueOnce(view.style)
+
+			try {
+				element.element = root
+				await Promise.resolve()
+
+				expect(nameWidth(engine)).toBe(expected)
+			} finally {
+				style.mockRestore()
+			}
+		},
+	)
+
 	it('picks up a root bound before the prepared mount accepts subscriptions', async () => {
 		const pluginMount = new TPluginMount()
 		const { engine, view } = await mount({ pluginMount })
 
-		view.style.cssText = 'width: 600px; padding: 0'
 		vi.spyOn(view, 'clientWidth', 'get').mockReturnValue(600)
 
 		expect(observing(view)).toBe(false)
@@ -311,12 +337,11 @@ describe('место', () => {
 })
 
 describe('снятие', () => {
-	it('contain ignores a discarded binding and clears an early measurement before ready', async () => {
-		const { owner, engine, bundle, view, root, notify } = await mount({ select: 48.5 })
+	it('ignores a discarded binding and clears an early measurement before ready', async () => {
+		const { engine, bundle, view, root, notify } = await mount({ select: 48.5 })
 		const element = pluginOf(bundle, TElementPlugin)
 
 		element.element = null
-		owner.columnFit = 'contain'
 		view.style.cssText = 'width: 600.75px; padding: 0 10px'
 		vi.spyOn(view, 'clientWidth', 'get').mockReturnValue(621)
 		notify.mockClear()
