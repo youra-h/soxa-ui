@@ -17,7 +17,16 @@
  */
 
 import { describe, it, expect, afterEach } from 'vitest'
-import { Component, signal, type ApplicationRef } from '@angular/core'
+import {
+	ANIMATION_MODULE_TYPE,
+	Component,
+	inject,
+	signal,
+	type ApplicationRef,
+} from '@angular/core'
+import { trigger } from '@angular/animations'
+import { provideAnimations } from '@angular/platform-browser/animations'
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async'
 import type { TTableColumnSource } from '@soxa-ui/core'
 import {
 	TAccordionComponent,
@@ -35,6 +44,7 @@ import {
 	TTabsComponent,
 	TTabsItemComponent,
 	TTextareaComponent,
+	provideAttrs,
 } from '@soxa-ui/angular'
 import { find } from './mount'
 import { hydrate, leavePage, loadPage, renderOnServer } from './server'
@@ -178,4 +188,64 @@ describe.each(CASES)('%s · гидратация', (_name, root, node) => {
 
 		expect(page.focused).toEqual(['focus'])
 	})
+})
+
+@Component({
+	selector: 'probe-animated-page',
+	imports: [TInputComponent],
+	// A state change emits a real completion event without a timed Web Animation in jsdom.
+	animations: [trigger('probe', [])],
+	template: `<div
+		so-input
+		[attr.data-driver]="driver"
+		[@probe]="value()"
+		(@probe.done)="completed.set($event.toState, $event.element)"
+		[attr.data-probe]="value()"
+	></div>`,
+})
+class AnimatedPage {
+	readonly driver = inject(ANIMATION_MODULE_TYPE)
+	readonly value = signal('a')
+	readonly completed = new Map<string, Element>()
+}
+
+describe('provideAttrs() with legacy animations', () => {
+	afterEach(leavePage)
+
+	it.each([
+		['attrs then eager', () => [provideAttrs(), provideAnimations()]],
+		['eager then attrs', () => [provideAnimations(), provideAttrs()]],
+		['attrs then async', () => [provideAttrs(), provideAnimationsAsync()]],
+		['async then attrs', () => [provideAnimationsAsync(), provideAttrs()]],
+	] as const)(
+		'%s forwards to the same input across hydration and animates the host',
+		async (_order, renderers) => {
+			loadPage(await renderOnServer(AnimatedPage, [], renderers))
+
+			const host = find(document, '[so-input]', HTMLElement)
+			const input = find(host, 'input', HTMLInputElement)
+
+			expect(host.hasAttribute('ngh')).toBe(true)
+			expect(host.hasAttribute('data-probe')).toBe(false)
+			expect(input.getAttribute('data-probe')).toBe('a')
+			expect(input.getAttribute('data-driver')).toBe('NoopAnimations')
+
+			const app = await hydrate(AnimatedPage, renderers)
+			await app.whenStable()
+
+			const page: unknown = app.components[0]?.instance
+			if (!(page instanceof AnimatedPage)) throw new Error('Expected AnimatedPage')
+
+			expect(find(document, '[so-input] input', HTMLInputElement)).toBe(input)
+			expect(input.getAttribute('data-driver')).toBe('BrowserAnimations')
+			await expect.poll(() => page.completed.get('a')).toBe(host)
+
+			page.value.set('b')
+			await app.whenStable()
+
+			await expect.poll(() => page.completed.get('b')).toBe(host)
+			expect(input.getAttribute('data-probe')).toBe('b')
+			expect(host.hasAttribute('data-probe')).toBe(false)
+		},
+	)
 })
