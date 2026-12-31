@@ -1,10 +1,10 @@
-import type { ComponentPublicInstance } from 'vue'
 import { Button, Input } from '@soxa-ui/vue'
 import AppButton from './AppButton.vue'
 import AppInput from './AppInput.vue'
 
 // Check the adapter's actual event and slot types even when payloads or scopes are permissive.
-type Contract<T extends new () => ComponentPublicInstance> = [
+type Surface = { $props: unknown; $emit: unknown; $slots: unknown }
+type Contract<T extends new (...args: never[]) => Surface> = [
 	InstanceType<T>['$props'],
 	InstanceType<T>['$emit'],
 	InstanceType<T>['$slots'],

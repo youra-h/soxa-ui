@@ -24,13 +24,20 @@ defineExpose({ tick, values, side, clicks })
 		</AppInput>
 	</template>
 
-	<Button text="Direct" @click="clicks++">
+	<Button text="Direct" class="direct" @click="clicks++">
 		<template #default="{ text }">{{ text.toUpperCase() }}</template>
 		<template v-if="side" #[side]><i>icon</i></template>
 	</Button>
 	<AppButton text="Save" class="save" @click="clicks++">
 		<template #default="{ text }">{{ text.toUpperCase() }}</template>
 		<template v-if="side" #[side]><i>icon</i></template>
+	</AppButton>
+
+	<Button text="Direct" class="stable-direct">
+		<template #default="{ text }">{{ text.toUpperCase() }}</template>
+	</Button>
+	<AppButton text="Save" class="stable-save">
+		<template #default="{ text }">{{ text.toUpperCase() }}</template>
 	</AppButton>
 
 	<!-- @vue-expect-error Both components require a string value. -->

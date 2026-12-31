@@ -32,11 +32,16 @@ test('keeps the original exports and forwards attributes, slots and model update
 
 		const field = host.querySelector('input[data-field="wrapped"]')
 		const button = host.querySelector('button.save')
+		const direct = host.querySelector('button.direct')
+		const stable = host.querySelector('button.stable-save')
+		const stableDirect = host.querySelector('button.stable-direct')
 
 		expect(field.value).toBe('initial')
 		expect(host.querySelectorAll('[data-field]')).toHaveLength(1)
 		expect(button.className.split(' ').filter((name) => name === 'save')).toHaveLength(1)
 		expect(button.textContent).toBe('iconSAVE')
+		expect(stable.textContent).toBe('SAVE')
+		expect(stableDirect.textContent).toBe('DIRECT')
 
 		// v-for recreates the model listener on each unrelated parent update.
 		inputUpdates = 0
@@ -49,7 +54,10 @@ test('keeps the original exports and forwards attributes, slots and model update
 
 		expect(host.querySelector('output').textContent).toBe('10')
 		expect(inputUpdates).toBe(0)
-		expect(buttonUpdates.get(button)).toBe(buttonUpdates.get(host.querySelector('button')))
+		expect(buttonUpdates.get(direct)).toBe(10)
+		expect(buttonUpdates.get(button)).toBe(10)
+		expect(buttonUpdates.has(stableDirect)).toBe(false)
+		expect(buttonUpdates.has(stable)).toBe(false)
 
 		vm.side = 'trailing'
 		button.click()

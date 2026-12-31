@@ -213,8 +213,8 @@ async function prepare(project) {
 	if (project === 'vue') {
 		const examples = join(root, 'tools/cli-package/vue')
 
-		for (const file of await readdir(examples)) {
-			await copyFile(join(examples, file), join(src, file))
+		for (const file of await readdir(examples, { withFileTypes: true })) {
+			if (file.isFile()) await copyFile(join(examples, file.name), join(src, file.name))
 		}
 	}
 
