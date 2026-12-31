@@ -825,10 +825,15 @@ describe('Frame · наблюдение за местом', () => {
 		onTestFinished(() => observe.mockRestore())
 
 		return (scope: Document | ShadowRoot) => {
-			const index = observe.mock.calls.findIndex(
-				([target, options]) => target === scope && options?.childList && options.subtree,
+			const registrations = observe.mock.calls.flatMap(([target, options], index) =>
+				target === scope && options?.childList && options.subtree
+					? [observe.mock.contexts[index]]
+					: [],
 			)
-			const observer = observe.mock.contexts[index]
+
+			expect(registrations).toHaveLength(1)
+
+			const [observer] = registrations
 
 			if (!(observer instanceof MutationObserver)) throw new Error('Missing place observer')
 
@@ -874,6 +879,8 @@ describe('Frame · наблюдение за местом', () => {
 		scope.append(first)
 		await flush()
 
+		expect(first.parentNode).toBe(document.body)
+
 		scope.replaceChildren()
 		await flush()
 
@@ -903,6 +910,66 @@ describe('Frame · наблюдение за местом', () => {
 		expect(anchors(inner)).toHaveLength(0)
 	})
 
+	it.each(['inner', 'outer'])(
+		'сохраняет общую подписку на внешний корень после снятия панели из %s',
+		async (first) => {
+			const observerFor = trackObservers()
+			const outer = shadowIn(document.body)
+			const inner = shadowIn(outer)
+			const outside = create()
+			const inside = create()
+			outer.append(outside)
+			inner.append(inside)
+			await flush()
+
+			const innerWatch = observerFor(inner)
+			const outerWatch = observerFor(outer)
+			const removeInner = first === 'inner'
+			const removed = removeInner ? inside : outside
+			const remaining = removeInner ? outside : inside
+
+			removed.remove()
+			await flush()
+
+			inner.append('probe')
+			outer.append('probe')
+
+			expect(innerWatch.takeRecords()).toHaveLength(removeInner ? 0 : 1)
+			expect(outerWatch.takeRecords()).toHaveLength(1)
+
+			remaining.remove()
+			await flush()
+
+			inner.append('empty')
+			outer.append('empty')
+
+			expect(innerWatch.takeRecords()).toHaveLength(0)
+			expect(outerWatch.takeRecords()).toHaveLength(0)
+		},
+	)
+
+	it('отслеживает хост вложенного теневого корня после возврата родителя на место', async () => {
+		const outer = shadowIn(document.body)
+		const parent = create()
+		outer.append(parent)
+
+		const inner = shadowIn(parent)
+		const child = create()
+		inner.append(child)
+		await flush()
+
+		parent.contained = true
+		await flush()
+
+		expect(parent.parentNode).toBe(outer)
+		expect(child.parentNode).toBe(document.body)
+
+		inner.host.remove()
+		await flush()
+
+		expect(child.parentNode).toBe(inner)
+	})
+
 	it.each([true, false])(
 		'следит за местом вложенной панели при переносе родителя через границу тени, contained=%s',
 		async (contained) => {
@@ -923,10 +990,70 @@ describe('Frame · наблюдение за местом', () => {
 			expect(parent.parentNode).toBe(contained ? scope : document.body)
 			expect(child.parentNode).toBe(document.body)
 
+			const connected = vi.spyOn(anchors(place)[0], 'isConnected', 'get')
+			onTestFinished(() => connected.mockRestore())
+
+			const probe = document.createElement('span')
+			scope.append(probe)
+			probe.remove()
+			await flush()
+
+			expect(connected).toHaveBeenCalledTimes(contained ? 1 : 0)
+
 			place.remove()
 			await flush()
 
 			expect(child.parentNode).toBe(place)
+		},
+	)
+
+	it.each([
+		{ contained: false, shadow: false },
+		{ contained: true, shadow: false },
+		{ contained: false, shadow: true },
+		{ contained: true, shadow: true },
+	])(
+		'учитывает обе перестановки в одном такте с переносом родителя, contained=$contained, shadow=$shadow',
+		async ({ contained, shadow }) => {
+			dispose = usePlugins(TComponentView, [TAssemblyProbePlugin])
+
+			const scope = shadowIn(document.body)
+			const parent = create()
+			parent.contained = !contained
+			scope.append(parent)
+
+			const container = shadow ? shadowIn(parent) : parent
+			const box = markup('')
+			const target = markup('<so-locale-provider></so-locale-provider>')
+			const other = provider(target, 'so-locale-provider')
+			other.locale = zhCN
+			container.append(box, target)
+
+			const child = create()
+			box.append(child)
+
+			const siblingPlace = markup('')
+			const sibling = create()
+			const siblingTarget = markup('<so-locale-provider></so-locale-provider>')
+			const russian = provider(siblingTarget, 'so-locale-provider')
+			russian.locale = ruRU
+
+			const source = contained ? document.body : scope
+			source.append(siblingPlace, siblingTarget)
+			siblingPlace.append(sibling)
+			await flush()
+			assembled.length = 0
+
+			// Schedule the parent's layout before the observer can deliver the box removal.
+			parent.contained = contained
+			other.append(box)
+			russian.append(siblingPlace)
+			await flush()
+
+			expect(sibling.parentNode).toBe(document.body)
+			expect(parent.parentNode).toBe(contained ? scope : document.body)
+			expect(child.parentNode).toBe(document.body)
+			expect(assembledOf('frame').sort()).toEqual([ruRU.tag, zhCN.tag])
 		},
 	)
 
