@@ -1,5 +1,0 @@
-interface:
-  display_name: 'dev'
-  short_description: 'Implement a soxa-ui ClickUp task in an existing pool worktree'
-policy:
-  allow_implicit_invocation: false

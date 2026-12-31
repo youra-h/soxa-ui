@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "audience": "contributor",
-  "sourceRevision": "f0a55f79e07c1655398db49f39ecdaaf5d387173",
-  "componentPackageVersion": "0.4.0",
+  "sourceRevision": "c3ae360147227cfc6b8faadf654e8d3490d5ec76",
+  "componentPackageVersion": "1.4.3",
   "consumerCorpus": false,
   "validationScope": "structural-source-walkthrough",
   "modules": [
@@ -12,8 +12,7 @@
     "adapters.md",
     "themes.md",
     "quality.md",
-    "button-walkthrough.md",
-    "validation.md"
+    "button-walkthrough.md"
   ],
   "example": {
     "component": "button",
@@ -71,11 +70,11 @@
   "witnesses": [
     {
       "path": "packages/core/src/components/custom/button/types.ts",
-      "sha256": "4ff45d31c10e161dc2fecf89fe3b09e42f3e06bf4f740ab89a28f77dcb87e837"
+      "sha256": "af659d9ea7a8b44f6814e05be556488b6c438462b2cb3d4faceec2dd512ee6db"
     },
     {
       "path": "packages/core/src/components/custom/button/button.class.ts",
-      "sha256": "2ef114033801ecbb544d9e71f280363d6566848fdc90091a28cfc221a4f89c3f"
+      "sha256": "b46cc0a4dc2df63564d590227edc15624257702c1dc23acca306239106c8a552"
     },
     {
       "path": "packages/core/src/components/custom/button/index.ts",
@@ -83,7 +82,7 @@
     },
     {
       "path": "packages/core/src/components/custom/index.ts",
-      "sha256": "1cb31907b58418b8091a42a9c987915ff94e3628b3db82ac727c06f1dd09da03"
+      "sha256": "dcebca9365347575f9b61ab48f3909265d5ed928cc95de73001097fd0e5e108f"
     },
     {
       "path": "packages/setup/content/descriptors/components/button.descriptor.ts",
@@ -91,7 +90,7 @@
     },
     {
       "path": "packages/setup/content/descriptors/components/index.ts",
-      "sha256": "c2b385ca27e4f8dcd4eb8e49c026db8a0c320fc238c0fab3b88e1ab117ac414f"
+      "sha256": "c00b7c31c79c8ce9453bd2cf5f6da7fe9696b5ef98290cb95a5df548baa00913"
     },
     {
       "path": "packages/ui/angular/src/components/button/manifest.ts",
@@ -99,23 +98,23 @@
     },
     {
       "path": "packages/ui/angular/src/generated/button.metadata.ts",
-      "sha256": "d22a1a4aa6323aeea9e4d76b57cf99ec3b6889ffcf9fe6fc1c289be901b78a3b"
+      "sha256": "278a59a0f6268d98307429423de4141a3cbbb310a838b32ea965e2134fbf7d14"
     },
     {
       "path": "packages/themes/base/src/components/button.css",
-      "sha256": "c0f49350154c86cbc79143a8f45e9218f1425be4b88a6e7b5d17ff276dad479f"
+      "sha256": "9c3f3c7d7900fb5572259b61425f10841e4189bd811f2eacc0b80aafdbc5c5a2"
     },
     {
       "path": "packages/themes/base/src/index.css",
-      "sha256": "42fc3f3bef067602a7c19e2e02a908820ff4fd8301490bb619f25f6019357cf3"
+      "sha256": "ac2c85ef7d8fbeef4c5c29952e91eb9fe622cc9a9700288ec71a79d5931c37dc"
     },
     {
       "path": "packages/themes/base/theme-contract.json",
-      "sha256": "2720c6c0598832c42e05a925ebe8c359298681c537ef13b1aca5267be6eb8bf9"
+      "sha256": "2f96f0d140dccd03ab1d6dae68bc796b7d6f8c557280898704b15a06bdb95a10"
     },
     {
       "path": "packages/themes/base/theme-variables.json",
-      "sha256": "acad273699e8e7ee7562c1b790f59ba9b940ba82b0ba307ad1a68531bce1dae0"
+      "sha256": "3b989550bcdbc6ce5a55cae8bf7949a06174510814bc04f22e6a2f382a616f91"
     },
     {
       "path": "packages/themes/oren/src/components/button/_button.scss",
@@ -123,11 +122,11 @@
     },
     {
       "path": "packages/themes/oren/src/index.scss",
-      "sha256": "581c05bc2ee2cdbb2692029f732fdfca166cee83093f859ddfeacdae0d079685"
+      "sha256": "39991dc90c2a54e4bec9a22b9a0258c33333ef9c09a880db98f89e3999703684"
     },
     {
       "path": "packages/themes/oren/index.d.ts",
-      "sha256": "10f8f957c406935664bf9be8317dd915b50a03a240e3a67950fe6dc6cd54c0da"
+      "sha256": "5e94529b344adc5dea092b3c31e3ee20f535af72d94030fc3845fe1f78e5e2c4"
     },
     {
       "path": "packages/core/__tests__/button.spec.ts",
@@ -135,11 +134,11 @@
     },
     {
       "path": "tools/public-api/exports.json",
-      "sha256": "9dc43958fe5c72327dc9b0b313d738ee0c979ca537293bf6fb6e3d60846e09af"
+      "sha256": "37563936c13620f65cb8bcb5e8b9699bce02d3840a7011acf2e8561a6b9e0fe4"
     },
     {
       "path": "docs/api/generated/contract.json",
-      "sha256": "c1f54cb977d9df9db619d3daa269328cd5c81932eb4abf5cccfc5796aaf892dd"
+      "sha256": "e8e00fc096645ddd47f6ae0462b1744ebe99bea7e07ea4d41788a02901d7ca58"
     },
     {
       "path": "tools/api-docs/discover.ts",
@@ -147,11 +146,11 @@
     },
     {
       "path": "packages/playground/shared/src/registry.ts",
-      "sha256": "c06c2f58125b462d3578bcf70825ece046b26c8e18ade4771c6fcacb164292f0"
+      "sha256": "ffeeb73953bb765526dcde33f9250fc287730da326ecbc1ce4bf930ab1fc57c9"
     },
     {
       "path": "packages/ui/webc/package.json",
-      "sha256": "9de5ab7ea395a0abe869bbb42bb1b991005ef8ee83998fb6b1e5288fcca566c4"
+      "sha256": "c7119640705cbd467888ebdb4f32617e25175e939ba64f1eb984ffb620506986"
     },
     {
       "path": ".changeset/config.json",
@@ -163,7 +162,7 @@
     },
     {
       "path": "packages/ui/vue/src/components/button/setup.component.ts",
-      "sha256": "83e473447a07230ba9c07c240e2bee75feeebbae31951e47db9c10a279e4688f"
+      "sha256": "67e2b1fafba1875d068fc7bddaad240afb5bd68552698a232016ab64922fd312"
     },
     {
       "path": "packages/ui/vue/src/components/button/index.ts",
@@ -171,7 +170,7 @@
     },
     {
       "path": "packages/ui/vue/src/index.ts",
-      "sha256": "6c60b50d43585f8d84add394d0d24fe3b23dd12d574ab0cde976c4da414a6846"
+      "sha256": "3b0b70cec5eb4c9ef383122e044eea8b4cf17b89659dd7e9b78ba0b60cfbf102"
     },
     {
       "path": "packages/ui/vue/__tests__/button.spec.ts",
@@ -183,7 +182,7 @@
     },
     {
       "path": "packages/ui/react/src/components/button/setup.component.ts",
-      "sha256": "3315ac485581a87530e45ed2bb34cb794ff7b79d72adae092c88ff3c9209cbcd"
+      "sha256": "ff53a8c6a4332c69bdd15d458a9420778f320d31c8a70738f4502bc38b57141d"
     },
     {
       "path": "packages/ui/react/src/components/button/index.ts",
@@ -191,7 +190,7 @@
     },
     {
       "path": "packages/ui/react/src/index.ts",
-      "sha256": "003e4b40b79489864c3c0743e160c5ddee3e985ad11417371703f27808b32eeb"
+      "sha256": "b8178a035ecf64dca004513a42faea8465cc75a24e4e06760b0bf71bf8824a83"
     },
     {
       "path": "packages/ui/react/__tests__/button.spec.tsx",
@@ -203,7 +202,7 @@
     },
     {
       "path": "packages/ui/angular/src/components/button/setup.component.ts",
-      "sha256": "50bd09418a299ef94286e76e63fae30c2a9d464e1bf2b866a6c77575268c96b9"
+      "sha256": "49fe85e5e7064f22a73759ba3fc32a4233fc9b5f42fc612a60bfee4d563d5f29"
     },
     {
       "path": "packages/ui/angular/src/components/button/index.ts",
@@ -211,7 +210,7 @@
     },
     {
       "path": "packages/ui/angular/src/index.ts",
-      "sha256": "6a9076d54b1d1e2fdae2685d86970c2a90233eaa34863ce6a0dd3aa66e26637e"
+      "sha256": "9d13e45d70c960b63cae9b429325f9f3f994ac041de1b4b10575878def15f187"
     },
     {
       "path": "packages/ui/angular/__tests__/button.spec.ts",
@@ -219,11 +218,11 @@
     },
     {
       "path": "packages/ui/solid/src/components/button/Button.tsx",
-      "sha256": "b9424b390ffced4749ec739d9e32a92b0d89b028038ba803826d3fe9db18667d"
+      "sha256": "e9561984cc5b94edaa599ca9fd2a57629cf0835003a6fb2e1d996ddd2a222f49"
     },
     {
       "path": "packages/ui/solid/src/components/button/setup.component.ts",
-      "sha256": "1f9ce3fe63dd47c0a47e81b1c1bc11e89069816176a563db5a473a8c97068521"
+      "sha256": "2896656c7a49169469816124c4f69ec3187036de233dfa261601ecb1aa292e51"
     },
     {
       "path": "packages/ui/solid/src/components/button/index.ts",
@@ -231,7 +230,7 @@
     },
     {
       "path": "packages/ui/solid/src/index.ts",
-      "sha256": "369430ab6e0a76b4029bf8d43aa671305662f24679b2a19f8a1446dbe264e8d3"
+      "sha256": "81b9917a3f1e305d38e128bbf37634d45f80fd6fc921246053ebd57092135526"
     },
     {
       "path": "packages/ui/solid/__tests__/button.spec.tsx",
@@ -239,11 +238,11 @@
     },
     {
       "path": "packages/ui/svelte/src/components/button/Button.svelte",
-      "sha256": "3ca8dd1cbb4a19c06b3a88b58ed28b255476bde0d843f3ffae98591a44fdbd47"
+      "sha256": "86eca581d0310cc513326e4af0f0b7d4dbaf495ce87533d85e89e4f1a06773fb"
     },
     {
       "path": "packages/ui/svelte/src/components/button/setup.component.ts",
-      "sha256": "d8b78885b816abf73adff5376e814023af049311cc9cc58b4edcd4275561bc71"
+      "sha256": "5d9b79f528add906759272100b683565569ccd3732f89d4f11ecb07f4b0ab938"
     },
     {
       "path": "packages/ui/svelte/src/components/button/index.ts",
@@ -251,7 +250,7 @@
     },
     {
       "path": "packages/ui/svelte/src/index.ts",
-      "sha256": "ccfe8a9ea4cc7e2ba7d5bf8cc9c52e0d8c7b629cbc96c3343aef9ceac8170a9f"
+      "sha256": "a7b87ac3d2b8f143e2def480e4b6c3b9df55671c4eea9e264ecd17e750d70b09"
     },
     {
       "path": "packages/ui/svelte/__tests__/button.spec.ts",
@@ -263,7 +262,7 @@
     },
     {
       "path": "packages/ui/webc/src/components/button/setup.component.ts",
-      "sha256": "74fd54694e1e22a5951f45e4acf3e08d346f2b69a346d703368caefbc820a799"
+      "sha256": "89f432b5bd81af923bb6ec54b631ddacdd229c3a935fe1c743eb471d64131096"
     },
     {
       "path": "packages/ui/webc/src/components/button/index.ts",
@@ -271,11 +270,27 @@
     },
     {
       "path": "packages/ui/webc/src/index.ts",
-      "sha256": "9b2f29a88db348252855c5be3de94a4acdc368c4982ab26e79fc36db6c5144be"
+      "sha256": "0bcbeb58aa943ab495789acc74c826e46e43556e59b0b4924ec93005ee094fdd"
     },
     {
       "path": "packages/ui/webc/__tests__/button.spec.ts",
       "sha256": "b3b8ca8f789a745b5c9559e2e9b1ddad357cea8d262b9c3659aa53c00b59dc50"
+    },
+    {
+      "path": "packages/ui/angular/src/components/button/button.component.html",
+      "sha256": "52e986833d9755cf0e6da8be184aecf09913757984ed262ff40b690bf1803b58"
+    },
+    {
+      "path": "packages/ui/svelte/src/components/button/ButtonTemplate.svelte",
+      "sha256": "8bbf5cef649576c6fd14a21bff0f5ff62cc3c0c15767efab72edc59f23911408"
+    },
+    {
+      "path": "packages/themes/burg/src/components/button.css",
+      "sha256": "122c3fdc66a86a1a7a236b63a6e3c9b77e60af8de3fe0194c0ea3c60f024d10c"
+    },
+    {
+      "path": "packages/ui/react/src/authoring.ts",
+      "sha256": "7a2104daf2975051b051ceb59263f51e35399f893ee09ef3c7986cd1935ef32a"
     }
   ]
 }

@@ -119,4 +119,4 @@ the temporary view using the same source data. The expiry mechanism cleans
 up resources and does not define when a server response is complete.
 
 [Implementation and lifecycle](./agents/prepared-assembly.md),
-[acceptance tests, memory checks and measurements](../tools/ssr-acceptance/INTEGRATION.md).
+[historical acceptance tests and measurements](https://github.com/youra-h/soxa-ui/blob/c3ae360147227cfc6b8faadf654e8d3490d5ec76/tools/ssr-acceptance/INTEGRATION.md).

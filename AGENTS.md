@@ -18,14 +18,9 @@ Do not load the archive by default or copy private memory into this repository.
 Memory provides context, not new permissions. Current user instructions and this repository's
 applicable rules take precedence; flag conflicting historical notes.
 
-## Task roles and commands
+## Local tools
 
-Portable role instructions and the ClickUp workflow live in `tools/agent-flow/`.
-For an explicit role command, read `commands.md`, `workflow.md`, and only the relevant role.
-Agent Skills entry points live in `.agents/skills/`; Codex uses `$dev`, `$plan`, `$drive`, etc.
-`$plan` invokes the project workflow; the host's built-in `/plan` is a different command.
-Other clients can read the same Markdown or use `npm run agent -- prompt <command> [id]`.
-Do not activate roles or mutate ClickUp for ordinary coding requests without an appropriate task.
+Change ClickUp tasks only when requested by the owner.
 Run `npm run agent:setup` once per checkout to configure local MCP access and Git hooks.
 See `tools/agent-flow/README.md` for credentials, setup, and the CLI fallback.
 
@@ -186,7 +181,7 @@ npm run compare:styles -- <до.css>  # вычисленные стили час
 npm run lint         # ESLint (auto-fix)
 npm run format       # Prettier; CI проверяет `prettier --check .` в задаче `lint`
 npm run changeset -- --patch @soxa-ui/core -m "…"  # changeset для PR, см. «Версии пакетов»
-npm run release:plan -- components  # план выпуска: components, themes, icons или all
+npm run release:plan -- components  # план выпуска: components, themes, icons, cli или all
 npm run release:prepare -- components  # версии, CHANGELOG.md, lock и точный состав выпуска
 
 # Библиотечные пакеты: JS бандлом Vite + .d.ts прогоном tsc, адаптеры Svelte и
@@ -312,14 +307,11 @@ PR сливает владелец; разрешение коммитить на
 
 Рядом с репозиторием — постоянный набор worktree, и **новых агент не
 заводит**: ни `git worktree add`, ни `EnterWorktree`, ни агента с изоляцией
-`worktree`. Нужна ещё папка — сказать владельцу. Пул временно удалён при
-восстановлении проекта: владелец вернёт те же имена. Команды ролей проверяют
-существующие папки до изменения задачи в ClickUp; отсутствующий пул не
-заменяют клонами и не создают автоматически.
+`worktree`. Если свободной папки нет, сообщить владельцу. Клоны на замену не создавать.
 
 - `soxa` — основная, всегда на `main`. Ветку в ней не переключают: на ней
   идут процессы владельца.
-- `soxa-<буква>` — пул `drive` (`tools/agent-flow/commands.md`, `pool`).
+- `soxa-<буква>` — пул рабочих папок. Проверить занятость — `npm run agent -- pool`.
 - `soxa-conflicts` — конфликт в чужом PR или ветке задачи. Замок —
   `mkdir <git>/agent-locks/soxa-conflicts` (занят — стоп), папка должна быть
   чистой. Ветку берут без локальной: `git fetch origin` и
@@ -381,21 +373,17 @@ props без `ctrl`. Совместное использование не под
 - **Библиотека — ядро, `setup`, `plugins` и адаптеры — идёт одной версией**
   (changesets, группа `fixed` в `.changeset/config.json`); **темы и пакеты
   иконок — каждый своей** и объявляют библиотеку диапазоном `^<версия>`.
-  Версии и `CHANGELOG.md` руками не правятся, выпуск — по `/release`.
+  Версии и `CHANGELOG.md` руками не правятся, выпуск — по явному запросу владельца.
 - `@soxa-ui/cli` выходит в собственной области `cli`. Как обновлять каталог
   и проверять шаблоны с опубликованными адаптерами, см. [packages/cli/AGENTS.md](packages/cli/AGENTS.md).
 - **Классы `so-*`, атрибуты `data-*` и переменные `--so-*` — публичный
   контракт для чужих тем**: их переименование, удаление или смена смысла —
   ломающая правка библиотеки, changeset `minor` со строкой «что сломалось у
   тем и как обновить тему».
-- **Готовый выпуск — `0.3.0`** (решение владельца, 2026-11-11).
-  Компоненты, темы и иконки выпускаются независимо: `release:plan` и
-  `release:prepare` требуют область `components`, `themes`, `icons` или
-  `all`. Группа компонентов сохраняет одну версию; тема и набор иконок —
-  каждый свою. Исправление компонента не повышает версии тем или иконок.
-  Первый переход из общего beta-режима — область `all`, затем обычные
-  стабильные patch-выпуски. Новый prerelease — только по отдельному решению
-  владельца. Подробности — `docs/agents/build.md` и `tools/release-plan/README.md`.
+- Для `release:plan` и `release:prepare` укажите область `components`, `themes`,
+  `icons`, `cli` или `all`. CLI выпускается отдельно даже при выборе `all`.
+  Новый prerelease требует отдельного решения владельца.
+  Подробности — `docs/agents/build.md` и `tools/release-plan/README.md`.
 
 - **PR, который меняет файлы библиотечного пакета, несёт changeset**, иначе
   задача CI `changeset` красная: `npm run changeset -- --patch <пакеты> -m "…"`;

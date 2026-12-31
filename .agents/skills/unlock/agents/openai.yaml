@@ -1,5 +1,5 @@
 interface:
   display_name: 'unlock'
-  short_description: 'Recover a stopped soxa-ui role run when explicitly requested'
+  short_description: 'Recover a stopped soxa-ui task when explicitly requested'
 policy:
   allow_implicit_invocation: false

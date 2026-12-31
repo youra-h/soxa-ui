@@ -3,6 +3,4 @@ name: pool
 description: Inspect the existing soxa-ui worktree pool without changing it. Use when the owner explicitly invokes this command; not for unrelated coding work.
 ---
 
-Read [commands](../../../tools/agent-flow/commands.md) for the pool entry and [shared workflow](../../../tools/agent-flow/workflow.md). Apply the invocation's task ID or owner instruction.
-
-Use the connected ClickUp MCP tools, or the documented CLI fallback if unavailable. Check preflight before taking tasks. Do not run other commands or release packages implicitly.
+Run `npm run agent -- pool` from the repository root. Report free, dirty, locked and missing worktrees and tasks without a folder. Leave branches, locks, files and ClickUp unchanged.

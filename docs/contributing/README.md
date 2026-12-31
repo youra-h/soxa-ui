@@ -3,11 +3,9 @@
 Audience: contributors and agents changing the library itself. For application
 usage, see the [Soxa UI documentation](https://soxa-ui.com/).
 
-This guide describes source revision `f0a55f79e07c1655398db49f39ecdaaf5d387173`
-(component package version **0.4.0**). It does not describe installed 0.3.0
-packages and is not part of the 0.3.0 consumer manifest. Check out that revision
-for the exact source map, or revalidate the guide against your target revision.
-The guide's own revision is the Git commit from which you read these files.
+The [Button example](./button-walkthrough.md) uses source revision
+`c3ae360147227cfc6b8faadf654e8d3490d5ec76` (component packages **1.4.3**).
+Check the example against your checkout before copying it.
 [manifest.json](./manifest.json) records the source baseline, modules and
 hashed witnesses. Read this public source directly from a Git checkout or
 GitHub at a full commit SHA; no private project context is needed.
@@ -62,5 +60,3 @@ files, including six adapter tests, generated API, inventories and release
 classification. Run `node tools/contributor-docs/check.mjs` to verify the map
 and guide links against the pinned source. This is structural evidence;
 runtime test evidence must be reported separately.
-
-Recorded results and limits: [validation](./validation.md).

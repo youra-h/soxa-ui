@@ -38,7 +38,7 @@
 непринятой сборки; её срок не означает ожидание секунды перед выдачей HTML.
 Обычный Suspense остаётся обычным Suspense. Этот нагрузочный замер использует
 завершённые рендеры; ветви отмены и повторов отдельно проверены в
-[SSR acceptance](../../tools/ssr-acceptance/INTEGRATION.md).
+[SSR acceptance](https://github.com/youra-h/soxa-ui/blob/c3ae360147227cfc6b8faadf654e8d3490d5ec76/tools/ssr-acceptance/INTEGRATION.md).
 
 ## Сервер: корректность и цена
 

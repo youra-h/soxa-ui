@@ -1,5 +1,0 @@
-interface:
-  display_name: 'design-all'
-  short_description: 'Design the available soxa-ui ClickUp queue sequentially'
-policy:
-  allow_implicit_invocation: false

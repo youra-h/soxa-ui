@@ -1,8 +1,6 @@
 ---
 name: unlock
-description: Recover a stopped soxa-ui role run when explicitly requested. Use when the owner explicitly invokes this command; not for unrelated coding work.
+description: Recover a stopped soxa-ui task when explicitly requested. Use when the owner explicitly invokes this command; not for unrelated coding work.
 ---
 
-Read [commands](../../../tools/agent-flow/commands.md) for the unlock entry and [shared workflow](../../../tools/agent-flow/workflow.md). Apply the invocation's task ID or owner instruction.
-
-Use the connected ClickUp MCP tools, or the documented CLI fallback if unavailable. Check preflight before taking tasks. Do not run other commands or release packages implicitly.
+Only proceed when the owner confirms the previous run stopped. Run `npm run agent -- unlock <id>` to release its recorded local locks. Preserve the branch, files and unknown locks. Check the ClickUp task and report any remaining `on` tag for manual removal. Do not call handoff, change status or stop processes.
