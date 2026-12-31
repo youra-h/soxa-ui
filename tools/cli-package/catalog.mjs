@@ -1,6 +1,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import semver from 'semver'
 
 const root = new URL('../../', import.meta.url)
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, root), 'utf8'))
@@ -11,9 +12,10 @@ if (args.length > Number(checking)) {
 	throw new Error('Usage: npm run generate:cli -- [--check]')
 }
 
-const [api, publicApi] = await Promise.all([
+const [api, publicApi, minimums] = await Promise.all([
 	readJson('docs/api/generated/contract.json'),
 	readJson('tools/public-api/exports.json'),
+	readJson('tools/cli-package/min-adapter-versions.json'),
 ])
 // LocaleProvider belongs to the adapter context and has no component descriptor.
 const localeProvider = {
@@ -64,8 +66,16 @@ const catalog = Object.fromEntries(
 	[...api.components, localeProvider]
 		.sort((a, b) => a.id.localeCompare(b.id, 'en'))
 		.map(({ id, name, frameworks }) => {
+			const minAdapterVersion = minimums[id]
+			const version = semver.parse(minAdapterVersion)
+			if (!version || version.version !== minAdapterVersion || version.prerelease.length) {
+				throw new Error(
+					`Missing or invalid minAdapterVersion for ${id}. Expected a stable x.y.z version.`,
+				)
+			}
+
 			const webc = frameworks.webc
-			if (!webc) return [id, { name, frameworks }]
+			if (!webc) return [id, { name, minAdapterVersion, frameworks }]
 			const subpath = webcPaths.get(webc.exportName)
 			const selector = webc.selector ?? webcSelectors.get(webc.exportName)
 			if (!selector)
@@ -76,6 +86,7 @@ const catalog = Object.fromEntries(
 				id,
 				{
 					name,
+					minAdapterVersion,
 					frameworks: {
 						...frameworks,
 						...(owners.has(id) && frameworks.angular
@@ -92,6 +103,11 @@ const catalog = Object.fromEntries(
 			]
 		}),
 )
+
+for (const id of Object.keys(minimums)) {
+	if (!Object.hasOwn(catalog, id))
+		throw new Error(`Unknown CLI component in min-adapter-versions.json: ${id}`)
+}
 
 for (const [framework, { values }] of Object.entries(publicApi)) {
 	const catalogExports = Object.values(catalog).flatMap(

@@ -6,7 +6,6 @@ import { tmpdir } from 'node:os'
 import { extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import semver from 'semver'
-import { catalogAdapterVersion } from '../../packages/cli/compatibility.mjs'
 import { catalog, renderComponent } from '../../packages/cli/templates.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
@@ -20,6 +19,9 @@ const entries = {
 	webc: 'main.ts',
 	next: 'page.tsx',
 }
+const catalogAdapterVersion = semver.rsort(
+	Object.values(catalog).map(({ minAdapterVersion }) => minAdapterVersion),
+)[0]
 const themes = {
 	oren: '0.8.3',
 	burg: '0.5.2',

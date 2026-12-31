@@ -2,17 +2,7 @@ import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 import { readJson } from './config.mjs'
 
-const adapterVersion = '1.3.0'
-export const catalogAdapterVersion = '1.4.2'
-const minimumVersions = new Map([
-	['button-group', '1.4.1'],
-	['button-group-item', '1.4.1'],
-	['menu-button', '1.4.1'],
-	['slider-item', '1.4.2'],
-])
-
-export async function checkAdapterVersion(framework, component) {
-	const minimum = minimumVersions.get(component) ?? adapterVersion
+export async function checkAdapterVersion(framework, minimum) {
 	const [major, minor, patch] = minimum.split('.').map(Number)
 	const name = `@soxa-ui/${framework}`
 	const require = createRequire(resolve('package.json'))

@@ -68,12 +68,12 @@ async function add(component, option) {
 		throw new Error(`Unknown component "${component}". Run soxa list to see the catalog.`)
 	}
 	const framework = await frameworkFor(option)
-	const adapters = catalog[id].frameworks
+	const { frameworks: adapters, minAdapterVersion } = catalog[id]
 	if (!Object.hasOwn(adapters, framework)) {
 		throw new Error(`"${component}" is available for ${Object.keys(adapters).join(', ')}.`)
 	}
 
-	await checkAdapterVersion(framework, id)
+	await checkAdapterVersion(framework, minAdapterVersion)
 	const config = await readConfig(framework)
 	const { filename, contents } = await renderComponent(id, framework, config)
 	const directory = await ensureDirectory(config.directoryParts)
