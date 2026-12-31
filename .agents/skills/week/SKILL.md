@@ -3,6 +3,4 @@ name: week
 description: Summarize soxa-ui releases and merged PRs without changes. Use when the owner explicitly invokes this command; not for unrelated coding work.
 ---
 
-Read [commands](../../../tools/agent-flow/commands.md) for the week entry and [shared workflow](../../../tools/agent-flow/workflow.md). Apply the invocation's task ID or owner instruction.
-
-Use the connected ClickUp MCP tools, or the documented CLI fallback if unavailable. Check preflight before taking tasks. Do not run other commands or release packages implicitly.
+Read GitHub releases and merged PRs for the requested period, defaulting to the last seven days. Summarize consumer changes, breaking changes with upgrade guidance, themes, playground and tools in Russian Markdown. Count release PRs only once. List versions, merged PR count and pending changeset count. Label pending changes as unreleased. Leave files and ClickUp unchanged.

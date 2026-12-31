@@ -64,7 +64,6 @@
     "check:cli-catalog": "npm run generate:cli -- --check",
     "check:cli-package": "node tools/cli-package/smoke.mjs",
     "check:cli-consumers": "node tools/cli-package/consumers.mjs",
-    "check:ssr-collection-prototype": "node tools/ssr-collection-prototype/run.mjs",
     "test:compatibility": "node --test tools/release-compatibility/compatibility.test.mjs",
     "compatibility:baseline": "node tools/release-compatibility/cli.mjs baseline",
     "compatibility:report": "node tools/release-compatibility/cli.mjs report",

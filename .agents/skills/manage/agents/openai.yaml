@@ -1,5 +1,0 @@
-interface:
-  display_name: 'manage'
-  short_description: 'Coordinate soxa-ui ClickUp priorities and dependencies'
-policy:
-  allow_implicit_invocation: false

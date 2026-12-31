@@ -9,14 +9,15 @@ It is not a runtime, layout, SSR or hydration test result.
 
 1. Read the [model](../../packages/core/src/components/custom/button/button.class.ts)
    and [types](../../packages/core/src/components/custom/button/types.ts): inherited
-   Textable behavior, native button tag, undefined theme-owned view, setter payload
+   Textable behavior, native button tag, theme-defined variants and views, setter payload
    and class/ARIA output. The [model test](../../packages/core/__tests__/button.spec.ts)
    is the starting regression suite.
 2. Read the [descriptor](../../packages/setup/content/descriptors/components/button.descriptor.ts):
    parent factory, view trigger, explicit event and typed default slot scope.
    Compare the custom/core and descriptor barrels with the manifest witnesses.
 3. Follow each adapter below from assembly to markup, component barrel and package
-   root. The existing tests exercise its actual binding; read them before copying.
+   root. All six setups use `TGroupedButtonExtension` with the adapter's elevator.
+   Read the binding tests before copying a setup.
 
 | Adapter | Assembly                                                                    | View                                                                        | Export                                                             | Test                                                       |
 | ------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------ | ---------------------------------------------------------- |
@@ -27,12 +28,18 @@ It is not a runtime, layout, SSR or hydration test result.
 | svelte  | [setup](../../packages/ui/svelte/src/components/button/setup.component.ts)  | [view](../../packages/ui/svelte/src/components/button/Button.svelte)        | [barrel](../../packages/ui/svelte/src/components/button/index.ts)  | [spec](../../packages/ui/svelte/__tests__/button.spec.ts)  |
 | webc    | [setup](../../packages/ui/webc/src/components/button/setup.component.ts)    | [view](../../packages/ui/webc/src/components/button/Button.element.ts)      | [barrel](../../packages/ui/webc/src/components/button/index.ts)    | [spec](../../packages/ui/webc/__tests__/button.spec.ts)    |
 
+Angular uses a [separate template](../../packages/ui/angular/src/components/button/button.component.html).
+Svelte forwards the binding and props to [ButtonTemplate](../../packages/ui/svelte/src/components/button/ButtonTemplate.svelte).
+For the public setup and rendering functions, compare the [React authoring entry](../../packages/ui/react/src/authoring.ts)
+with the [authoring guide](../upgrade/authoring-layers.md).
+
 4. Check Angular [manifest](../../packages/ui/angular/src/components/button/manifest.ts)
    and [generated surface](../../packages/ui/angular/src/generated/button.metadata.ts).
    The manifest is also the API discovery input, not a second handwritten API table.
 5. Inspect [Base structure](../../packages/themes/base/src/components/button.css),
-   [Oren appearance](../../packages/themes/oren/src/components/button/_button.scss),
-   their index imports and Oren type augmentation. Check the root `so-button`,
+   [Oren](../../packages/themes/oren/src/components/button/_button.scss) and
+   [Burg](../../packages/themes/burg/src/components/button.css). Review spacing,
+   press behavior, theme imports and type augmentation. Check the root `so-button`,
    part `so-button__text` and actual emission witnesses in the theme contract.
 6. Inspect Button in [generated API](../api/generated/contract.json),
    [reviewed exports](../../tools/public-api/exports.json), Web Components package

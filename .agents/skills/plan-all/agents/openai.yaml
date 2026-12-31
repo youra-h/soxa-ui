@@ -1,5 +1,0 @@
-interface:
-  display_name: 'plan-all'
-  short_description: 'Plan the available soxa-ui ClickUp queue sequentially'
-policy:
-  allow_implicit_invocation: false

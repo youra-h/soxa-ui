@@ -405,8 +405,8 @@ tools/
   vite/             shared Vite library build config for the packages
   published-imports/  check that built packages declare every package they import
   install-smoke/    built packages installed into a clean project of every framework, run in Chromium
-  agent-flow/       provider-independent ClickUp task workflow
-docs/               architecture overview
+  agent-flow/       ClickUp MCP server, Git hook and worktree tools
+docs/               architecture, contribution and upgrade guides
 ```
 
 ## Development
@@ -437,7 +437,8 @@ On the way there:
 
 ## Documentation
 
-- [SSR collections](docs/ssr-collections.md) — initial Tabs/Tags data, server HTML and hydration.
+- [Documentation index](docs/README.md) — component guides, upgrades and contributor resources.
+- [SSR collections](docs/ssr-collections.md) — initial data, server HTML and hydration for Tabs, Tags, Stepper and Slider.
 
 - [Component API metadata](docs/api/README.md) - generated props, events, slots and framework bindings for documentation websites.
 

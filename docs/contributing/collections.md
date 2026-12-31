@@ -1,8 +1,7 @@
 # Collections and compound parts
 
 Read [collection rules](../agents/collections.md) before changing an engine,
-facade or item. Collections exist in all six adapters at this baseline.
-The old claim that collections are Vue-only is obsolete.
+facade or item. Check collection behavior in all six adapters.
 
 ## Keep three layers separate
 

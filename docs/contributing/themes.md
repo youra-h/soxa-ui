@@ -1,11 +1,11 @@
 # Theme, metadata and discovery
 
-Read [theming](../agents/theming.md), [Base](../../packages/themes/base/README.md)
-and [Oren](../../packages/themes/oren/README.md). Structure belongs to Base;
-colors, scales and appearance belong to Oren. Keep layer ordering, logical
+Read [theming](../agents/theming.md), [Base](../../packages/themes/base/README.md),
+[Oren](../../packages/themes/oren/README.md) and [Burg](../../packages/themes/burg/README.md).
+Base defines structure. Each theme supplies colors, scales and appearance. Keep layer ordering, logical
 direction and motion policy. Do not style the page globally or select by ARIA.
 
-Add Base component CSS and its import/layer when structure is needed. Add Oren
+Add Base component CSS and its import/layer when structure is needed. Add theme
 styles, layer/import and registry augmentation for appearance. Inspect style
 exports/build enumeration; a stylesheet alone may be unreachable. Pure style
 work uses `npm run build:css --workspace=@soxa-ui/theme-oren`; theme setup behavior
@@ -36,5 +36,5 @@ Discovery starts at Angular manifests and checks real exports across six adapter
 Events/defaults/models/slots must match the model and descriptor. Do not manually
 edit generated JSON or author six copies of API tables.
 
-Current source metadata does not update an older pinned consumer corpus. Add a
-new published corpus only after its exact package API artifact is available.
+The [CLI catalog guide](../../packages/cli/AGENTS.md) covers template registration
+and checks against published adapters.

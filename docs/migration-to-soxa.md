@@ -1,8 +1,8 @@
 # Migrating to the Soxa UI npm scope
 
-All 13 public packages are available under the `@soxa-ui` npm scope.
-The first release is `0.3.0-beta.1`, published under the `latest` tag. Replace
-the previous scope while keeping each package suffix.
+The 13 packages listed below moved to `@soxa-ui` in `0.3.0-beta.1`.
+If you are also upgrading versions, follow the [upgrade guides](upgrade/README.md)
+for the releases between your current and target versions.
 
 ## Replace dependencies
 
@@ -60,7 +60,7 @@ switch their peer dependencies and module augmentations.
 
 ## Preserved contracts
 
-Component names, types, props, events, slots, and behavior are unchanged.
+The scope change preserved component names, types, props, events, slots and behavior.
 CSS classes `so-*`, attributes `data-so-*`, variables `--so-*`, and
 framework prefixes such as Angular `so` and customized built-ins `so-button`
 are unchanged. Existing theme rules continue to apply after their imports and

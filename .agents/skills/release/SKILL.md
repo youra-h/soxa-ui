@@ -3,6 +3,4 @@ name: release
 description: Prepare a soxa-ui release PR only on an explicit release request. Use when the owner explicitly invokes this command; not for unrelated coding work.
 ---
 
-Read [commands](../../../tools/agent-flow/commands.md) for the release entry and [shared workflow](../../../tools/agent-flow/workflow.md). Apply the invocation's task ID or owner instruction.
-
-Use the connected ClickUp MCP tools, or the documented CLI fallback if unavailable. Check preflight before taking tasks. Do not run other commands or release packages implicitly.
+Only on an explicit owner request, read the [build rules](../../../docs/agents/build.md) and follow [release preparation](../../../tools/agent-flow/release.md). Leave merging to the owner. Do not create a ClickUp task.

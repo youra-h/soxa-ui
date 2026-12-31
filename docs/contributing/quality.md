@@ -22,7 +22,8 @@ exact commands. Implementation needs behavior and types across affected layers.
    warnings/Angular diagnostics rather than weakening their guards.
 3. Generate Angular metadata and API. Inspect intended changes, rerun for drift.
    Run `npm run check:api-docs`, `npm run test:api-docs` and
-   `npm run typecheck:api-docs`.
+   `npm run typecheck:api-docs`. For new public components or parts, run
+   `npm run generate:cli` and review the catalog in the same PR.
 4. Run targeted ESLint/Prettier and manually review logical blocks. Run
    `npm run build`, then matching CI type checks: core/setup `tsc --noEmit`,
    Vue `vue-tsc`, React/Solid `tsc`,
@@ -60,6 +61,5 @@ module and skill entry together. Prefer canonical reference links over copied
 implementations. To move the baseline, inspect the source diff, update the full
 `sourceRevision` and package version in the manifest/entry, regenerate witnesses
 from that revision, rerun the checker and affected checks, and report limitations.
-Do not just refresh hashes to hide drift. Keep the 0.3.0 consumer manifest and
-API provenance unchanged. Publish no private memory, credentials, task history
+Do not just refresh hashes to hide drift. Publish no private memory, credentials, task history
 or personal procedures.
