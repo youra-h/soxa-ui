@@ -15,4 +15,5 @@
 <AppLabel bind:ref={label} text="Email">
 	<AppInput bind:ref={input} placeholder="you@example.com" />
 </AppLabel>
+<AppInput aria-label="Name" value="Ada" />
 <AppButton bind:ref={button} disabled>Save</AppButton>

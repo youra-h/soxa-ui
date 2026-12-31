@@ -1,9 +1,11 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { copyFile, cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import semver from 'semver'
 import { catalogAdapterVersion } from '../../packages/cli/compatibility.mjs'
 import { catalog, renderComponent } from '../../packages/cli/templates.mjs'
 
@@ -155,6 +157,20 @@ const npm = (cwd, ...args) =>
 		env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1' },
 	})
 
+function checkSvelteToolchain(cwd) {
+	// npm can install a separate Vite for Vitest when the consumer upgrades to a new major.
+	const require = createRequire(join(cwd, 'package.json'))
+	const vite = require('vite/package.json')
+	const vitest = require('vitest/package.json')
+	const supported = vitest.peerDependencies?.vite ?? vitest.dependencies?.vite
+
+	if (!semver.satisfies(vite.version, supported)) {
+		throw new Error(
+			`Svelte consumer uses Vite ${vite.version}, but Vitest ${vitest.version} expects ${supported}. Update the fixture and test runner together.`,
+		)
+	}
+}
+
 async function prepare(project) {
 	const from = join(fixtures, project)
 	const cwd = join(workspace, project)
@@ -267,7 +283,10 @@ try {
 		if (!local)
 			execFileSync(process.execPath, [cli, 'add', 'button'], { cwd, stdio: 'inherit' })
 
-		if (project === 'svelte') npm(cwd, 'run', 'test')
+		if (project === 'svelte') {
+			checkSvelteToolchain(cwd)
+			npm(cwd, 'run', 'test')
+		}
 
 		const cases = project === 'next' ? [''] : ['', ...Object.keys(themes)]
 		for (const theme of cases) {

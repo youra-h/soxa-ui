@@ -20,13 +20,16 @@ test('generated wrappers bind the root, forward props and children, and clear re
 		await tick()
 
 		const { input, label, button } = app.refs()
-		expect(input).toBe(target.querySelector('.so-input'))
+		expect(input).toBe(target.querySelector('.so-label .so-input'))
 		expect(label).toBe(target.querySelector('.so-label'))
 		expect(button).toBe(target.querySelector('button'))
 		expect(label.contains(input)).toBe(true)
 		expect(input.querySelector('input').placeholder).toBe('you@example.com')
 		expect(button.disabled).toBe(true)
 		expect(button.textContent).toBe('Save')
+
+		const unbound = target.querySelector('input[aria-label="Name"]')
+		expect(unbound.value).toBe('Ada')
 	} finally {
 		await unmount(app)
 	}
