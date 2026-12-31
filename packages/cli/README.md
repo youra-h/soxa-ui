@@ -35,10 +35,14 @@ Place an optional `soxa.json` next to `package.json`:
 ```
 
 With Vue this creates `src/shared/ui/AppButton.vue`, which imports the Soxa
-button as `BaseButton`. Import the default component to use and edit the local
-template. The named `AppButton` export is the original adapter component and
-keeps its full public contract. Vue Checkbox uses `v-model` and a `label` prop
-in its local template. Both `check-box` and `checkbox` select the same entry.
+button as `BaseButton`. The default export is an editable local wrapper. Its
+render function forwards attributes, listeners and slots, and its prop, event
+and slot types come from the adapter. The named `AppButton` export is the
+original component. Use the named export for the adapter's own ref or compound
+members such as `AppTabs.Item`.
+
+Vue Checkbox and LocaleProvider have dedicated templates. Checkbox uses
+`v-model` and a `label` prop. Both `check-box` and `checkbox` select the same entry.
 
 React and Solid expose the editable composition as `AppButtonTemplate` and
 the original as `AppButton`.

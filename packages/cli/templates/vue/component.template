@@ -1,17 +1,30 @@
 <script lang="ts">
+import { defineComponent, h, type ComponentPublicInstance, type Slots } from 'vue'
 import { {exportName} as {import} } from '{module}'
 
 export { {import} as {name} }
-</script>
 
-<script setup lang="ts">
-defineOptions({ inheritAttrs: false })
-</script>
+type Contract = Pick<InstanceType<typeof {import}>, '$props' | '$emit' | '$slots'>
+type WrapperInstance = Omit<ComponentPublicInstance, keyof Contract> & Contract
 
-<template>
-	<component :is="{import}" v-bind="$attrs">
-		<template v-for="(_, slotName) in $slots" #[slotName]="scope">
-			<slot :name="slotName" v-bind="scope ?? {}" />
-		</template>
-	</component>
-</template>
+const Wrapper: new () => WrapperInstance = defineComponent({
+	inheritAttrs: false,
+	setup(_, { attrs, slots }) {
+		let previous: Slots = {}
+
+		return () => {
+			// Vue updates slots in place. A new v-model listener alone can rerender this wrapper.
+			const names = Object.keys(slots)
+			const stable =
+				names.length === Object.keys(previous).length &&
+				names.every((name) => slots[name] === previous[name])
+
+			if (!stable) previous = { ...slots }
+
+			return h({import}, attrs, names.length ? { ...slots, $stable: stable } : undefined)
+		}
+	},
+})
+
+export default Wrapper
+</script>

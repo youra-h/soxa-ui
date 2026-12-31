@@ -204,6 +204,13 @@ async function prepare(project) {
 			if (name.startsWith('@soxa-ui/')) delete section[name]
 		}
 	}
+
+	if (project === 'vue') {
+		const { vitest, jsdom } = readManifest('.').devDependencies
+		Object.assign(manifest.devDependencies, { vitest, jsdom })
+		manifest.scripts.test = 'vitest run --environment jsdom'
+	}
+
 	const dependencies = {
 		...manifest.dependencies,
 		[`@soxa-ui/${framework}`]: dependency(`@soxa-ui/${framework}`, catalogAdapterVersion),
@@ -241,6 +248,15 @@ async function prepare(project) {
 		statements.push(`import './${specifier}'`)
 	}
 	await writeFile(join(src, 'generated.ts'), statements.join('\n') + '\n')
+
+	if (project === 'vue') {
+		const examples = join(root, 'tools/cli-package/vue')
+
+		for (const file of await readdir(examples, { withFileTypes: true })) {
+			if (file.isFile()) await copyFile(join(examples, file.name), join(src, file.name))
+		}
+	}
+
 	if (project === 'angular') {
 		await copyFile(join(from, 'src/index.html'), join(src, 'index.html'))
 		await writeFile(join(src, 'styles.css'), '')
@@ -340,6 +356,8 @@ try {
 			npm(cwd, 'run', 'typecheck')
 			npm(cwd, 'run', 'build')
 		}
+
+		if (project === 'vue') npm(cwd, 'run', 'test')
 	}
 } finally {
 	await rm(workspace, { force: true, recursive: true })
