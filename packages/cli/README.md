@@ -81,6 +81,8 @@ so new components can be checked before their first publication. The local mode
 generates the CLI entry before installing prerelease adapters; it does not claim
 that the released CLI version floor accepts those prereleases.
 
-The default `npm run check:cli-consumers` still uses exact published versions
-and remains required by the release workflow. Before publishing a catalog that
-needs new API, publish the library and update the CLI adapter floor and fixtures.
+Record each template's first compatible stable adapter version in
+`tools/cli-package/min-adapter-versions.json`, then run `npm run generate:cli`.
+The default `npm run check:cli-consumers` uses the highest minimum in the generated
+catalog to install the exact published adapter version for all fixtures. The release
+workflow runs this check, so publish any required library API before releasing the CLI.

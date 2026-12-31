@@ -1,6 +1,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { validateAdapterVersions } from './adapter-versions.mjs'
 
 const root = new URL('../../', import.meta.url)
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, root), 'utf8'))
@@ -29,6 +30,9 @@ const localeProvider = {
 		webc: { exportName: 'TLocaleProviderElement', selector: 'so-locale-provider' },
 	},
 }
+
+const components = [...api.components, localeProvider]
+validateAdapterVersions(components, minimums)
 
 const webcPaths = new Map(
 	Object.entries(publicApi.webc.subpaths).flatMap(([path, { values }]) =>
@@ -61,27 +65,11 @@ for (const file of angularFolders) {
 		owners.set(segments.join('-'), segments[0])
 }
 
-// The standalone CLI checks run before any workspace dependencies are installed.
-function isStableVersion(value) {
-	if (typeof value !== 'string') return false
-
-	const parts = value.split('.')
-	return (
-		parts.length === 3 &&
-		parts.every((part) => /^(0|[1-9]\d*)$/.test(part) && Number.isSafeInteger(Number(part)))
-	)
-}
-
 const catalog = Object.fromEntries(
-	[...api.components, localeProvider]
+	components
 		.sort((a, b) => a.id.localeCompare(b.id, 'en'))
 		.map(({ id, name, frameworks }) => {
 			const minAdapterVersion = minimums[id]
-			if (!isStableVersion(minAdapterVersion)) {
-				throw new Error(
-					`Missing or invalid minAdapterVersion for ${id}. Expected a stable x.y.z version.`,
-				)
-			}
 
 			const webc = frameworks.webc
 			if (!webc) return [id, { name, minAdapterVersion, frameworks }]
@@ -112,11 +100,6 @@ const catalog = Object.fromEntries(
 			]
 		}),
 )
-
-for (const id of Object.keys(minimums)) {
-	if (!Object.hasOwn(catalog, id))
-		throw new Error(`Unknown CLI component in min-adapter-versions.json: ${id}`)
-}
 
 for (const [framework, { values }] of Object.entries(publicApi)) {
 	const catalogExports = Object.values(catalog).flatMap(

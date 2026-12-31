@@ -12,9 +12,10 @@ for the model, adapters, exports and API contract.
 1. If a public component or part changed, update the reviewed export inventory
    and regenerate the API contract through `npm run generate:api`. Check the
    ID and actual adapter exports in `docs/api/generated/contract.json`.
-2. Run `npm run generate:cli`. Commit the generated catalog with the component
-   and check that `soxa list --framework <framework>` reports the entry wherever
-   the adapter exposes it.
+2. Record the first compatible stable adapter version for each new ID in
+   `tools/cli-package/min-adapter-versions.json` before running `npm run generate:cli`.
+   Commit the generated catalog with the component and check that
+   `soxa list --framework <framework>` reports the entry wherever the adapter exposes it.
 3. Generate an editable composition with the source adapter export available
    under the app's name. Add a dedicated template if the component requires
    explicit inputs or composition. Let the theme set `variant` and `view`.
