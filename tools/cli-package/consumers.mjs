@@ -73,6 +73,7 @@ const apps = {
 		document.body.append(button)
 
 		export function checkChildren(node: Node) {
+			createAppButton()
 			createAppButton((element) => { element.text = 'Save' })
 			createAppButton(undefined, node)
 			createAppButton(undefined, 'Save')

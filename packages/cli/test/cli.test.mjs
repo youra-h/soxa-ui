@@ -182,6 +182,7 @@ test('uses the Web Components entry that exports the requested part', async (t) 
 		/import \{ TTabsItemElement as BaseTabsItem, type TTabsItemElementProps \} from '@soxa-ui\/webc\/tabs'/,
 	)
 	assert.match(source, /configure\?: \(element: TTabsItemElementProps\) => void/)
+	assert.match(source, /\.\.\.children: \(Node \| string\)\[\]/)
 	assert.match(source, /export \{ BaseTabsItem as AppTabsItemElement \}/)
 })
 
