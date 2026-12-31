@@ -79,6 +79,14 @@ export function owe(elements: Iterable<Element>): void {
 	for (const element of elements) owing.add(element)
 }
 
+/**
+ * A childList record lists only the nodes that moved. Descendant callbacks also
+ * run for an ancestor's transfer, but moving that ancestor cannot remove a child.
+ */
+export function isRelocatingRoot(node: Node): boolean {
+	return moving.has(node) && isRelocating(node)
+}
+
 /** Решает колбэк отключения, один раз на отключение: долг гасится. */
 export function keepsBinding(element: Element): boolean {
 	if (owing.delete(element)) return false

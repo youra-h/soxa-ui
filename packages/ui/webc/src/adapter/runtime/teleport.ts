@@ -1,17 +1,14 @@
 /**
- * Телепорт корня слоя — аналог `<teleport :to>`: уводит корень со спутником
- * (подложкой) в цель по селектору, на месте оставляет якорь-комментарий, и
- * поиск по месту от корня идёт к якорю. Панель ходит с местом: место
- * пересобрано или снято — корень возвращается к якорю переносом с
- * пересборкой. Путей к этому два: колбэки хозяина места (`recall`) и
- * наблюдатель документа для мест без хозяина. AGENTS.md (Web Components),
- * «Телепорт слоя» и «Панель ходит с местом».
+ * Moves a layer and its optional backdrop to a target, leaving a comment at
+ * the original location for context lookup and return. Place owners recall
+ * panels synchronously. Observers detect removals along the rest of the path.
+ * See the Web Components guide for the relocation and rebuild lifecycle.
  */
 
 import { resolveTargetElement } from '@soxa-ui/plugins'
 import { TPlaceContext } from '../context/place-context.class'
 import { isPlaceOwner } from './marks'
-import { isRelocating, owe, rebuild, relocate } from './relocation'
+import { isRelocatingRoot, owe, rebuild, relocate } from './relocation'
 import { connecting } from './waiting'
 
 /** Текст якоря, который стоит на месте корня, пока корень в цели. */
@@ -23,18 +20,23 @@ export type TTeleportPlace = {
 	readonly contained: boolean
 }
 
+type TPlaceScope = Document | ShadowRoot
+
 type TPlaceWatch = {
 	readonly observer: MutationObserver
 	readonly teleports: Set<TTeleport>
+	/** Removals read before relocation, still due to the other subscribers. */
+	pending?: Set<Node>
 }
 
 const WATCHED: MutationObserverInit = { childList: true, subtree: true }
 
-function removedIn(records: readonly MutationRecord[]): Set<Node> {
-	const removed = new Set<Node>()
-
+function removedIn(records: readonly MutationRecord[], removed?: Set<Node>): Set<Node> | undefined {
 	for (const record of records) {
-		for (const node of record.removedNodes) removed.add(node)
+		for (const node of record.removedNodes) {
+			removed ??= new Set<Node>()
+			removed.add(node)
+		}
 	}
 
 	return removed
@@ -53,7 +55,7 @@ function ownersWithin(scope: ParentNode): Element[] {
 }
 
 export class TTeleport {
-	private static readonly _watches = new WeakMap<Document, TPlaceWatch>()
+	private static readonly _watches = new WeakMap<TPlaceScope, TPlaceWatch>()
 
 	/** Узел → корень, за который он стоит в свете контейнера: якорь и спутник. */
 	private static readonly _roots = new WeakMap<Node, Element>()
@@ -72,6 +74,7 @@ export class TTeleport {
 	}
 
 	private _anchor: Comment | null = null
+	private _scopes: TPlaceScope[] = []
 
 	constructor(
 		private readonly _host: Element,
@@ -127,13 +130,13 @@ export class TTeleport {
 			// Связь места — до переноса: собранное во время него уже видит место
 			TPlaceContext.anchor(root, anchor)
 			TTeleport._roots.set(anchor, root)
-			TTeleport._watch(this, anchor)
+			this._watch(anchor)
 			this._anchor = anchor
 		}
 
 		const nodes = this._nodes()
 
-		relocate(nodes, () => {
+		this._relocate(nodes, target, () => {
 			for (const node of nodes) target.appendChild(node)
 		})
 	}
@@ -144,7 +147,47 @@ export class TTeleport {
 		if (anchor === null) return
 
 		this._forget(anchor)
-		relocate(this._nodes(), () => this._return(anchor))
+		this._relocate(this._nodes(), anchor, () => this._return(anchor))
+	}
+
+	/** Nested anchors keep their bindings when the layer crosses a shadow boundary. */
+	private _relocate(nodes: Element[], destination: Node, move: () => void): void {
+		const previous = this._root.getRootNode()
+		const scope = previous instanceof ShadowRoot ? previous : this._root.ownerDocument
+		const watch =
+			previous === destination.getRootNode() ? undefined : TTeleport._watches.get(scope)
+
+		if (!watch) {
+			relocate(nodes, move)
+
+			return
+		}
+
+		const nested = [...watch.teleports].filter((each) => each._inside(this._root))
+
+		// The document keeps its subscribers. A shadow root loses them before delivery.
+		if (previous instanceof ShadowRoot && nested.length > 0) {
+			watch.pending = removedIn(watch.observer.takeRecords(), watch.pending)
+		}
+
+		const displaced = watch.pending ? TTeleport._displacedIn(nested, watch.pending) : []
+
+		relocate(nodes, move)
+
+		for (const each of nested) {
+			if (each._anchor) each._watch(each._anchor)
+		}
+
+		TTeleport._followAll(displaced)
+	}
+
+	private _inside(root: Element): boolean {
+		if (root.contains(this._anchor)) return true
+
+		// Node.contains stops at shadow boundaries, so also check the enclosing hosts.
+		return this._scopes.some(
+			(scope) => scope instanceof ShadowRoot && root.contains(scope.host),
+		)
 	}
 
 	/** Спутник — прямо перед корнем, где бы тот ни стоял. */
@@ -169,20 +212,33 @@ export class TTeleport {
 		return null
 	}
 
+	/** Collect the whole batch first because returning a panel changes the subscriptions. */
+	private static _displacedIn(
+		teleports: Iterable<TTeleport>,
+		removed: ReadonlySet<Node>,
+	): TTeleport[] {
+		const displaced: TTeleport[] = []
+
+		for (const each of teleports) {
+			if (each._displaced(removed)) displaced.push(each)
+		}
+
+		return displaced
+	}
+
 	/** Якорь ушёл, или узел на пути до хозяина снят в этой пачке — и не базой. */
 	private _displaced(removed: ReadonlySet<Node>): boolean {
 		const anchor = this._anchor
 
 		if (anchor === null) return false
 		if (!anchor.isConnected) return true
-		if (removed.size === 0) return false
 
 		for (
 			let node: Node | null = anchor;
 			node !== null && !isPlaceOwner(node);
 			node = TPlaceContext.above(node)
 		) {
-			if (removed.has(node) && !isRelocating(node)) return true
+			if (removed.has(node) && !isRelocatingRoot(node)) return true
 		}
 
 		return false
@@ -228,49 +284,67 @@ export class TTeleport {
 		this._anchor = null
 		TPlaceContext.unanchor(this._root)
 		TTeleport._roots.delete(anchor)
-		TTeleport._unwatch(this, anchor.ownerDocument)
+		this._setScopes([])
 	}
 
-	/** Якорь в теневом дереве — наблюдать и его корень: документ его состава не видит. */
-	private static _watch(teleport: TTeleport, anchor: Comment): void {
-		const owner = anchor.ownerDocument
-		let watch = TTeleport._watches.get(owner)
-
-		if (watch === undefined) {
-			const teleports = new Set<TTeleport>()
-			// Копия: корень, ушедший за местом, снимается с наблюдения
-			const observer = new MutationObserver((records) => {
-				const removed = removedIn(records)
-
-				TTeleport._followAll([...teleports].filter((each) => each._displaced(removed)))
-			})
-
-			observer.observe(owner, WATCHED)
-			watch = { observer, teleports }
-			TTeleport._watches.set(owner, watch)
-		}
-
-		watch.teleports.add(teleport)
+	/** The document sees host removals, but each shadow boundary needs its own observer. */
+	private _watch(anchor: Comment): void {
+		const scopes: TPlaceScope[] = [anchor.ownerDocument]
 
 		for (
 			let scope = anchor.getRootNode();
 			scope instanceof ShadowRoot;
 			scope = scope.host.getRootNode()
 		) {
-			watch.observer.observe(scope, WATCHED)
+			scopes.push(scope)
 		}
+
+		this._setScopes(scopes)
 	}
 
-	private static _unwatch(teleport: TTeleport, owner: Document): void {
-		const watch = TTeleport._watches.get(owner)
+	private static _watchFor(scope: TPlaceScope): TPlaceWatch {
+		const existing = TTeleport._watches.get(scope)
 
-		if (watch === undefined) return
+		if (existing) return existing
 
-		watch.teleports.delete(teleport)
+		const teleports = new Set<TTeleport>()
+		const observer = new MutationObserver((records) => {
+			const removed = removedIn(records, watch.pending)
+			watch.pending = undefined
 
-		if (watch.teleports.size > 0) return
+			if (removed) TTeleport._followAll(TTeleport._displacedIn(teleports, removed))
+		})
 
-		watch.observer.disconnect()
-		TTeleport._watches.delete(owner)
+		observer.observe(scope, WATCHED)
+
+		const watch: TPlaceWatch = { observer, teleports }
+		TTeleport._watches.set(scope, watch)
+
+		return watch
+	}
+
+	/** Keep shared observers and their pending records across changes of scope. */
+	private _setScopes(scopes: TPlaceScope[]): void {
+		// Unsubscribe from the saved scopes even if the anchor has moved or is detached.
+		for (const scope of this._scopes) {
+			if (scopes.includes(scope)) continue
+
+			const watch = TTeleport._watches.get(scope)
+
+			if (!watch) continue
+
+			watch.teleports.delete(this)
+
+			if (watch.teleports.size > 0) continue
+
+			watch.observer.disconnect()
+			TTeleport._watches.delete(scope)
+		}
+
+		for (const scope of scopes) {
+			if (!this._scopes.includes(scope)) TTeleport._watchFor(scope).teleports.add(this)
+		}
+
+		this._scopes = scopes
 	}
 }
