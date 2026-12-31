@@ -200,6 +200,7 @@ describe.each(CASES)('%s · гидратация', (_name, root, node) => {
 		[attr.data-driver]="driver"
 		[@probe]="value()"
 		(@probe.done)="completed.set($event.toState, $event.element)"
+		(focus)="focused.push($event.target)"
 		[attr.data-probe]="value()"
 	></div>`,
 })
@@ -207,6 +208,7 @@ class AnimatedPage {
 	readonly driver = inject(ANIMATION_MODULE_TYPE)
 	readonly value = signal('a')
 	readonly completed = new Map<string, Element>()
+	readonly focused: (EventTarget | null)[] = []
 }
 
 describe('provideAttrs() with legacy animations', () => {
@@ -234,9 +236,11 @@ describe('provideAttrs() with legacy animations', () => {
 			await app.whenStable()
 
 			const page: unknown = app.components[0]?.instance
+
 			if (!(page instanceof AnimatedPage)) throw new Error('Expected AnimatedPage')
 
 			expect(find(document, '[so-input] input', HTMLInputElement)).toBe(input)
+			expect(host.querySelectorAll('input')).toHaveLength(1)
 			expect(input.getAttribute('data-driver')).toBe('BrowserAnimations')
 			await expect.poll(() => page.completed.get('a')).toBe(host)
 
@@ -246,6 +250,12 @@ describe('provideAttrs() with legacy animations', () => {
 			await expect.poll(() => page.completed.get('b')).toBe(host)
 			expect(input.getAttribute('data-probe')).toBe('b')
 			expect(host.hasAttribute('data-probe')).toBe(false)
+
+			input.dispatchEvent(new FocusEvent('focus'))
+			host.dispatchEvent(new FocusEvent('focus'))
+
+			expect(page.focused).toHaveLength(1)
+			expect(page.focused[0]).toBe(input)
 		},
 	)
 })
