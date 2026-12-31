@@ -166,16 +166,15 @@ export default defineConfigWithVueTs(
 		},
 	},
 
-	// Держите движок — `engine`, фасад — `facade`, контекст фасада —
-	// `collectionAdapter` (AGENTS.md, «Переменная — `engine`, а не `collection`»).
-	// `id-denylist` ловит имя у объявления, параметра, поля (и `#collection`),
-	// ключа объекта и члена типа и запись `x.collection = …`. Чтение чужого
-	// свойства, имена, где слово лишь часть (`TCollectionEngine`,
-	// `collectionAdapter`), строки и пути он пропускает. Что блок включён на
-	// путях пакетов, проверяет tools/eslint/__tests__.
+	// Use engine for the engine, facade for its facade and collectionAdapter for
+	// the facade context (AGENTS.md). id-denylist checks declarations, parameters,
+	// fields (including #collection), object keys, type members and property writes.
+	// External reads, compound names, strings and import paths remain valid.
+	// CLI JavaScript follows the same naming convention. The any and cast checks
+	// above require TypeScript syntax and do not inspect JSDoc.
 	{
 		name: 'soxa/no-collection-name',
-		files: ['**/*.{ts,mts,tsx,vue,svelte}'],
+		files: ['**/*.{ts,mts,tsx,vue,svelte}', 'packages/cli/**/*.mjs'],
 		rules: {
 			'id-denylist': ['error', 'collection', '_collection'],
 		},
