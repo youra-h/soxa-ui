@@ -11,28 +11,35 @@ function childOf(node: Element, className: string): Element | null {
 	return Array.from(node.children).find((child) => child.classList.contains(className)) ?? null
 }
 
+/** Preserve fractional CSS pixels until the selection width has been deducted. */
+function contentWidth(viewport: Element): number {
+	const client = viewport.clientWidth
+
+	if (!client) return 0
+
+	const style = getComputedStyle(viewport)
+	const padding = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight)
+	const border = parseFloat(style.borderLeftWidth) + parseFloat(style.borderRightWidth)
+	const width = parseFloat(style.width)
+	const inner = style.boxSizing === 'border-box' ? width - border - padding : width
+
+	// clientWidth is integral and excludes any reserved scrollbar gutter.
+	const gutter = Math.max(0, Math.round(inner + padding) - client)
+
+	return Math.max(0, inner - gutter)
+}
+
 /**
- * TTableLayoutPlugin — место под колонки таблицы: ширина её окна без колонки
- * выбора.
+ * Measures the space available to the core's column layout, excluding the
+ * selection header. A missing viewport leaves flexible widths to the theme.
  *
- * Ширины колонок раскладывает ядро — расширение колонок коллекции строк, по
- * месту и `columnFit` таблицы: фиксированная раскладка браузера не читает
- * `min-width` и `max-width` ячеек и не умеет делить место между колонками с
- * границами. Место — то, что знает только живой документ, и его мерит плагин
- * (`notifySpace`). Движок он узнаёт от реестра bundles (`engine:bound`).
+ * A contained table needs its first measurement before paint so wrapped cells
+ * do not briefly increase the page height. Subsequent measurements run once
+ * per frame outside ResizeObserver because column widths affect row heights
+ * and can resize both observed elements.
  *
- * **Окно** — родитель корня с классом `__viewport` владельца: таблицу в нём
- * рисует разметка, и прокрутку окну включает тема по признаку «колонки шире
- * места». Окна нет — места нет, и ширины гибких колонок решает тема.
- *
- * **Замер — раз в кадр**, по размеру окна и корня: корень меняется от колонки
- * выбора и размера таблицы. Место — внутренняя ширина окна минус ячейка
- * колонки выбора в шапке, вниз до целого. Ширину окна наблюдатель отдаёт сам,
- * а пишет плагин только в кадре: высота окна зависит от таблицы, и запись
- * прямо в колбэке наблюдателя свернулась бы в его петлю.
- *
- * Корень сняли или плагин уничтожен — место неизвестно: движок, пришедший
- * снаружи, переживает таблицу, и прежнее место ему больше не верно.
+ * Detaching clears the measurement on an external engine that can outlive
+ * the table.
  */
 export class TTableLayoutPlugin extends TBasePlugin<ITable, TTableLayoutPluginEvents> {
 	private _owner: ITable | null = null
@@ -41,7 +48,7 @@ export class TTableLayoutPlugin extends TBasePlugin<ITable, TTableLayoutPluginEv
 	private _viewport: Element | null = null
 	private _observer: ResizeObserver | null = null
 	private _frame: number | null = null
-	/** Внутренняя ширина окна, px, — из последнего уведомления наблюдателя */
+	/** The viewport content width in CSS pixels. */
 	private _inner = 0
 
 	override install(ctx: IPluginContext): void {
@@ -51,8 +58,18 @@ export class TTableLayoutPlugin extends TBasePlugin<ITable, TTableLayoutPluginEv
 
 		const element = ctx.get(TElementPlugin)
 
+		element?.events.on('bind', (node) => {
+			if (this._root) this._detach()
+
+			if (!node || this._owner?.columnFit !== 'contain') return
+
+			// Bind can precede insertion. Wait for the mount to finish, even inside a frame.
+			queueMicrotask(() => {
+				if (element.element === node) this._attach(node)
+			})
+		})
+
 		element?.events.on('ready', (node) => this._attach(node))
-		element?.events.on('removed', () => this._detach())
 
 		// Коллекция привязывается после install — ждём момент привязки
 		ctx.get(TCollectionBundlesPlugin)?.events.on('engine:bound', (engine) => {
@@ -71,30 +88,35 @@ export class TTableLayoutPlugin extends TBasePlugin<ITable, TTableLayoutPluginEv
 	}
 
 	private _attach(root: Element): void {
-		this._unobserve()
+		if (!this._owner || this._viewport) return
+
+		const viewport = tableViewportOf(this._owner, root)
+
+		if (!viewport) return
 
 		this._root = root
-		this._viewport = this._owner ? tableViewportOf(this._owner, root) : null
-
-		if (!this._viewport) return
+		this._viewport = viewport
 
 		const observer = (this._observer ??= new ResizeObserver(this._onResize))
 
-		observer.observe(this._viewport)
+		observer.observe(viewport)
 		observer.observe(root)
+
+		if (this._owner.columnFit !== 'contain') return
+
+		this._inner = contentWidth(viewport)
+
+		if (this._inner > 0) this._measure()
 	}
 
 	private _detach(): void {
-		this._unobserve()
-		this._root = null
-		this._viewport = null
-		this._engine?.extensions.columns.notifySpace(0)
-	}
-
-	private _unobserve(): void {
 		this._observer?.disconnect()
 		this._cancel()
+
+		this._root = null
+		this._viewport = null
 		this._inner = 0
+		this._engine?.extensions.columns.notifySpace(0)
 	}
 
 	/** Ячейка колонки выбора в шапке своей таблицы — прямыми детьми. */

@@ -127,9 +127,8 @@ const headers = (): HTMLElement[] => [...document.querySelectorAll<HTMLElement>(
 const rows = (): HTMLElement[] => [...document.querySelectorAll<HTMLElement>('.so-table-row')]
 
 /**
- * The columns are laid out: the layout plugin measures the place a frame after
- * mounting, and until the core lays the columns out by it, the theme decides
- * their widths — and with them the headers' edges.
+ * Wait until the core has assigned widths to all columns. Before the first
+ * measurement, the theme decides their widths and the headers' edges.
  */
 async function laidOut(): Promise<void> {
 	await expect.poll(() => headers().every((header) => header.dataset.sized === 'true')).toBe(true)
@@ -220,7 +219,7 @@ afterEach(async () => {
 /**
  * The core lays out the column widths — by the place of the table's window and
  * its `columnFit` (`core/__tests__/table-layout.spec.ts`); the plugin measures
- * the place a frame after mounting, so the test polls for the layout. The theme
+ * the place before paint for `contain` and on resize for all modes. The theme
  * puts the widths into the headers and, once all are known, makes the table as
  * wide as their sum.
  */
@@ -371,6 +370,96 @@ describe('раскладка колонок', () => {
 		await expect.poll(() => width(table)).toBe(330)
 
 		expect(headers().map(width)).toEqual([150, 180])
+	})
+
+	/** Compare the first layout before paint with the one after the resize callback. */
+	async function expectStableLayout() {
+		const table = find('.so-table')
+		const select = table.querySelector('.so-table__select')
+		const read = () => ({
+			width: width(table),
+			height: table.getBoundingClientRect().height,
+			selection: select ? width(select) : 0,
+			columns: headers().map(width),
+		})
+
+		const first = await new Promise<ReturnType<typeof read>>((resolve) => {
+			const observer = new ResizeObserver(() => {
+				observer.disconnect()
+				resolve(read())
+			})
+
+			observer.observe(table)
+		})
+
+		// The plugin may receive its observation after this test's observer.
+		await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+
+		expect(read()).toEqual(first)
+
+		return first
+	}
+
+	it('contain keeps the first four-column layout and row heights stable', async () => {
+		const columns = [
+			{ field: 'name', text: 'name', minWidth: 250 },
+			{ field: 'family', text: 'family', minWidth: 130 },
+			{ field: 'plan', text: 'plan', minWidth: 112 },
+			{ field: 'docs', text: 'docs', minWidth: 100 },
+		]
+		const items = Array.from({ length: 10 }, (_, index) => ({
+			data: {
+				name: 'Component package number ' + index,
+				family: 'Charts',
+				plan: 'Free',
+				docs: 'Docs',
+			},
+		}))
+
+		// Mount during a frame so waiting for the next one would expose the narrow table.
+		await new Promise((resolve) => requestAnimationFrame(resolve))
+		render(
+			defineComponent({
+				render: () =>
+					h('main', { style: 'width: 1098px; margin: auto' }, [
+						h(Table, {
+							items,
+							columns,
+							columnFit: 'contain',
+							size: 'sm',
+							mode: 'none',
+							grid: false,
+						}),
+					]),
+			}),
+		)
+
+		const first = await expectStableLayout()
+
+		expect(first.width).toBe(1098)
+		expect(first.columns).toEqual([275, 275, 274, 274])
+	})
+
+	it('contain reserves the selection and fixed columns inside a padded viewport before paint', async () => {
+		const engine = engineOf([NAME_FLEX, CITY_FLEX, AGE])
+
+		render(
+			defineComponent({
+				render: () =>
+					h(Table, {
+						engine,
+						columnFit: 'contain',
+						aria_label: 'Сотрудники',
+						style: 'box-sizing: border-box; width: 650.75px; padding: 0 23px; border: 2px solid',
+					}),
+			}),
+		)
+
+		const first = await expectStableLayout()
+
+		expect(first.width).toBe(600)
+		expect(first.selection).toBeGreaterThan(0)
+		expect(first.columns[2]).toBe(120)
 	})
 
 	it('contain — таблица шириной в окно; окно сузилось — колонки сжимаются до minWidth, дальше окно прокручивает', async () => {

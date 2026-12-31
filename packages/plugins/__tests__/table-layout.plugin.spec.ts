@@ -258,6 +258,35 @@ describe('место', () => {
 })
 
 describe('снятие', () => {
+	it('contain ignores a discarded binding and clears an early measurement before ready', async () => {
+		const { owner, engine, bundle, view, root, notify } = await mount({ select: 48.5 })
+		const element = pluginOf(bundle, TElementPlugin)
+
+		element.element = null
+		owner.columnFit = 'contain'
+		view.style.cssText = 'width: 600.75px; padding: 0 10px'
+		vi.spyOn(view, 'clientWidth', 'get').mockReturnValue(621)
+		notify.mockClear()
+
+		element.element = root
+		element.element = null
+		await Promise.resolve()
+
+		expect(notify).not.toHaveBeenCalled()
+		expect(observing(view)).toBe(false)
+
+		element.element = root
+		await Promise.resolve()
+
+		expect(nameWidth(engine)).toBe(552)
+		expect(observing(view)).toBe(true)
+
+		element.element = null
+
+		expect(nameWidth(engine)).toBeUndefined()
+		expect(observing(view)).toBe(false)
+	})
+
 	it('корень сняли — место неизвестно, наблюдение снято', async () => {
 		const { owner, engine, bundle, view, root, notify } = await mount()
 
