@@ -1,7 +1,6 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import semver from 'semver'
 
 const root = new URL('../../', import.meta.url)
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, root), 'utf8'))
@@ -62,13 +61,23 @@ for (const file of angularFolders) {
 		owners.set(segments.join('-'), segments[0])
 }
 
+// The standalone CLI checks run before any workspace dependencies are installed.
+function isStableVersion(value) {
+	if (typeof value !== 'string') return false
+
+	const parts = value.split('.')
+	return (
+		parts.length === 3 &&
+		parts.every((part) => /^(0|[1-9]\d*)$/.test(part) && Number.isSafeInteger(Number(part)))
+	)
+}
+
 const catalog = Object.fromEntries(
 	[...api.components, localeProvider]
 		.sort((a, b) => a.id.localeCompare(b.id, 'en'))
 		.map(({ id, name, frameworks }) => {
 			const minAdapterVersion = minimums[id]
-			const version = semver.parse(minAdapterVersion)
-			if (!version || version.version !== minAdapterVersion || version.prerelease.length) {
+			if (!isStableVersion(minAdapterVersion)) {
 				throw new Error(
 					`Missing or invalid minAdapterVersion for ${id}. Expected a stable x.y.z version.`,
 				)
