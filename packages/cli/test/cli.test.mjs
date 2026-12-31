@@ -49,6 +49,31 @@ for (const [framework, filename, identifier] of [
 	})
 }
 
+test('forwards bind:ref and the original Svelte export for components with a root', async (t) => {
+	const { cwd, run, configure } = await fixture(t, 'svelte')
+	await configure(config)
+
+	for (const id of ['input', 'label', 'button', 'tabs-item']) {
+		const result = run('add', id)
+		assert.equal(result.status, 0, result.stderr)
+
+		const name = catalog[id].name
+		const source = await readFile(join(cwd, 'src/shared/ui', `App${name}.svelte`), 'utf8')
+		assert.ok(source.includes(`export { Base${name} as App${name} }`), id)
+		assert.match(source, /ref = \$bindable\(\), \.\.\.props/, id)
+		assert.ok(source.includes(`<Base${name} {...props} bind:ref />`), id)
+	}
+})
+
+test('keeps Svelte components without a root free of ref bindings', async () => {
+	for (const id of ['drag-and-drop', 'locale-provider', 'virtual']) {
+		const { contents } = await renderComponent(id, 'svelte', config)
+
+		assert.doesNotMatch(contents, /\bref\b|\$bindable/, id)
+		assert.match(contents, /\{\.\.\.props\}/, id)
+	}
+})
+
 test('installs a configured Vue checkbox with a label and v-model', async (t) => {
 	const { cwd, run, configure } = await fixture(t, 'vue')
 	await configure(config)

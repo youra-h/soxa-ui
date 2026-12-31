@@ -41,8 +41,13 @@ keeps its full public contract. Vue Checkbox uses `v-model` and a `label` prop
 in its local template. Both `check-box` and `checkbox` select the same entry.
 
 React and Solid expose the editable composition as `AppButtonTemplate` and
-the original as `AppButton`. Svelte exposes the composition as the default
-export. Angular exposes both `AppButtonTemplateComponent` and the original
+the original as `AppButton`.
+
+Svelte exposes the composition as the default export. When the adapter supports
+`bind:ref`, the wrapper forwards the component root and clears the binding on
+unmount. For `AppInput`, the root is the wrapper around the native input.
+
+Angular exposes both `AppButtonTemplateComponent` and the original
 `AppButtonComponent`. Use the latter on `<button so-button>` for all native
 inputs, outputs and projected slots. Angular lists available parts to add
 when you generate a compound owner such as `tabs`. Web Components exposes a
