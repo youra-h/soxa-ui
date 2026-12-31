@@ -65,8 +65,21 @@ const apps = {
 		void bootstrapApplication(App)
 	`,
 	webc: `
+		import type { TButtonElementProps } from '@soxa-ui/webc/button'
 		import { createAppButton } from './app-button'
-		document.body.append(createAppButton((element) => { element.text = 'Save' }))
+
+		const icon = document.createElement('span')
+		const button: TButtonElementProps = createAppButton(undefined, 'Save ', icon, ' changes')
+		document.body.append(button)
+
+		export function checkChildren(node: Node) {
+			createAppButton((element) => { element.text = 'Save' })
+			createAppButton(undefined, node)
+			createAppButton(undefined, 'Save')
+
+			// @ts-expect-error Plain objects are neither DOM nodes nor strings.
+			createAppButton(undefined, { text: 'Save' })
+		}
 	`,
 	next: `
 		import { AppButtonTemplate } from './AppButton'
