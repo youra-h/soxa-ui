@@ -12,6 +12,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { resolve } from 'node:path'
+import { ensureRelease } from './github-release.mjs'
 import { assertPublishSet, verifyPack } from './release-artifacts.mjs'
 import { assertUiRelease } from '../release-plan/scopes.mjs'
 import {
@@ -143,41 +144,31 @@ function run(command, args) {
 
 		for (const group of releaseGroups(published, shared)) {
 			const { tag, title, prerelease } = releaseOf(group, shared)
-			const existing = spawnSync(
-				'gh',
-				['release', 'view', tag, '--json', 'targetCommitish'],
-				{ encoding: 'utf8' },
-			)
-			if (existing.status === 0) {
-				if (JSON.parse(existing.stdout).targetCommitish !== sha)
-					throw new Error('Release tag already targets another commit: ' + tag)
-				continue
-			}
-			if (!/release not found|HTTP 404/i.test(existing.stderr ?? ''))
-				throw new Error('Cannot verify existing GitHub release: ' + tag)
-			const { status } = spawnSync(
-				'gh',
-				[
-					'release',
-					'create',
-					tag,
-					'--title',
-					title,
-					'--target',
-					sha,
-					'--notes-file',
-					'-',
-					...(prerelease ? ['--prerelease'] : []),
-					...(!prerelease && group.some((pkg) => shared.has(pkg.name))
-						? ['--latest']
-						: ['--latest=false']),
-				],
-				{
-					input: notesOf(withChangelogs(ROOT, group), shared, links, upgradeGuide),
-					stdio: ['pipe', 'inherit', 'inherit'],
-				},
-			)
-			if (status !== 0) return status ?? 1
+			ensureRelease({ tag, sha, prerelease }, () => {
+				const { status } = spawnSync(
+					'gh',
+					[
+						'release',
+						'create',
+						tag,
+						'--title',
+						title,
+						'--target',
+						sha,
+						'--notes-file',
+						'-',
+						...(prerelease ? ['--prerelease'] : []),
+						...(!prerelease && group.some((pkg) => shared.has(pkg.name))
+							? ['--latest']
+							: ['--latest=false']),
+					],
+					{
+						input: notesOf(withChangelogs(ROOT, group), shared, links, upgradeGuide),
+						stdio: ['pipe', 'inherit', 'inherit'],
+					},
+				)
+				if (status !== 0) throw new Error('Cannot create GitHub release: ' + tag)
+			})
 		}
 		return 0
 	}
