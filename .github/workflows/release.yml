@@ -15,32 +15,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  prepare:
     outputs:
-      channel: ${{ steps.channel.outputs.value }}
+      publish: ${{ steps.check.outputs.publish }}
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+      digest: ${{ steps.pack.outputs.digest }}
       scope: ${{ steps.channel.outputs.scope }}
-    name: Публикация в npm
-    if: contains(github.event.head_commit.message, 'release/') || startsWith(github.event.head_commit.message, 'Выпуск ')
+    name: Подготовка выпуска
+    if: >-
+      github.repository == 'youra-h/soxa-ui' &&
+      (contains(github.event.head_commit.message, 'release/') || startsWith(github.event.head_commit.message, 'Выпуск '))
     runs-on: ubuntu-latest
     permissions:
-      contents: write # tags and the GitHub Release
-      id-token: write # npm provenance
+      contents: read
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
-          registry-url: https://registry.npmjs.org
 
-      # The channel check rejects CLI plans before registry queries or access to the publish token.
+      # The channel check rejects CLI plans before registry queries or the OIDC job.
       - name: Проверка состава и канала выпуска
         id: channel
         run: |
-          channel=$(node tools/release-notes/cli.mjs channel)
-          echo "value=$channel" >> "$GITHUB_OUTPUT"
+          node tools/release-notes/cli.mjs channel
           scope=$(node -p "JSON.parse(require('fs').readFileSync('.release/plan.json')).scope")
           echo "scope=$scope" >> "$GITHUB_OUTPUT"
 
@@ -85,31 +88,80 @@ jobs:
 
       # Changesets publishes only the artifacts selected from the approved plan.
       - if: steps.check.outputs.publish == 'true'
+        id: pack
         name: Подготовка tarball выпуска
         run: |
           npx changeset publish-plan --output "$RUNNER_TEMP/changesets-publish.json"
-          node tools/release-notes/cli.mjs restrict-publish-plan "$RUNNER_TEMP/changesets-publish.json"
+          node tools/release-notes/cli.mjs restrict-publish-plan "$RUNNER_TEMP/changesets-publish.json" "$RUNNER_TEMP/unpublished.txt"
           npx changeset pack --from-publish-plan "$RUNNER_TEMP/changesets-publish.json" --out-dir "$RUNNER_TEMP/release-artifacts"
+          cd "$RUNNER_TEMP/release-artifacts"
+          echo "digest=$(sha256sum publish-plan.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
 
-      - if: steps.check.outputs.publish == 'true' && steps.channel.outputs.scope != 'cli'
-        name: Публикация
-        run: npx changeset publish --from-pack-dir "$RUNNER_TEMP/release-artifacts"
+      - uses: actions/upload-artifact@v4
+        id: upload
+        if: steps.check.outputs.publish == 'true'
+        with:
+          name: ui-release-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/release-artifacts
+          if-no-files-found: error
+          retention-days: 7
+
+  # Only this job may request an npm identity. Build scripts run on a separate runner.
+  publish:
+    needs: prepare
+    if: needs.prepare.outputs.scope != 'cli'
+    name: Публикация в npm
+    runs-on: ubuntu-latest
+    environment: ui-npm
+    permissions:
+      contents: write # tags and the GitHub Release
+      id-token: write # npm trusted publishing and provenance
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - if: needs.prepare.outputs.publish == 'true'
+        name: Установка инструментов выпуска
+        run: |
+          npm install --global npm@11.21.3 --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund
+
+      - uses: actions/download-artifact@v4
+        if: needs.prepare.outputs.publish == 'true'
+        with:
+          artifact-ids: ${{ needs.prepare.outputs.artifact }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/release-artifacts
+
+      - if: needs.prepare.outputs.publish == 'true'
+        name: Проверка архивов и публикация через npm Trusted Publishing
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.SOXA_NPM_TOKEN }}
+          PLAN_SHA256: ${{ needs.prepare.outputs.digest }}
           NPM_CONFIG_PROVENANCE: true
+          NPM_CONFIG_IGNORE_SCRIPTS: true
+        run: |
+          node tools/release-notes/cli.mjs verify-pack "$RUNNER_TEMP/release-artifacts" "$PLAN_SHA256"
+          node_modules/.bin/changeset publish --from-pack-dir "$RUNNER_TEMP/release-artifacts"
 
       # Each scope has its own GitHub history, including a coordinated stable graduation.
       - name: Теги и GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          gh auth setup-git
           git push origin --tags
           node tools/release-notes/cli.mjs planned > "$RUNNER_TEMP/planned.txt"
           node tools/release-notes/cli.mjs release "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_SHA" "$GITHUB_SHA" < "$RUNNER_TEMP/planned.txt"
 
   verify:
     name: Установка опубликованного выпуска
-    needs: publish
+    needs: [prepare, publish]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -123,21 +175,21 @@ jobs:
           node-version: 24
           cache: npm
 
-      - if: needs.publish.outputs.scope != 'cli'
+      - if: needs.prepare.outputs.scope != 'cli'
         run: npm ci
 
       - name: Chromium для проверки страниц
-        if: needs.publish.outputs.scope != 'cli'
+        if: needs.prepare.outputs.scope != 'cli'
         run: npx playwright install --with-deps chromium
 
       # Pin every package to its version in this commit: cached dist-tags may
       # still select the previous release immediately after publication.
       - name: Установка из npm в чистые проекты
-        if: needs.publish.outputs.scope != 'cli'
+        if: needs.prepare.outputs.scope != 'cli'
         run: npm run check:install -- --registry-workspace --dir "$RUNNER_TEMP/soxa-release-install"
 
       - name: CLI из npm
-        if: needs.publish.outputs.scope == 'cli'
+        if: needs.prepare.outputs.scope == 'cli'
         run: npm run check:cli-package -- --registry
 
       - name: Диагностика установленного выпуска
