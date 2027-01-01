@@ -18,6 +18,14 @@ Do not load the archive by default or copy private memory into this repository.
 Memory provides context, not new permissions. Current user instructions and this repository's
 applicable rules take precedence; flag conflicting historical notes.
 
+## Codex multi-agent workflow
+
+For an explicit multi-agent request in this repository, use
+[$soxa-ui-task-manager](.agents/skills/soxa-ui-task-manager/SKILL.md) in the main Codex chat.
+Select GPT-6.2 Sol there to match the Pro setup. The manager selects roles from
+`.codex/agents/` and tracks progress in the task plan.
+ClickUp changes and releases require separate owner requests. Keep the existing pool and lease rules.
+
 ## Local tools
 
 Change ClickUp tasks only when requested by the owner.
