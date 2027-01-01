@@ -12,7 +12,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { SCOPES, includesScope, scopeOfPackage } from '../release-plan/scopes.mjs'
+import { SCOPES, assertUiRelease, includesScope, scopeOfPackage } from '../release-plan/scopes.mjs'
 
 /** More items than this, and the notes link to the changelogs instead. */
 export const INLINE_LIMIT = 15
@@ -309,6 +309,8 @@ export function packagesOfPlan(plan, packages, shared) {
 		!plan.packages.length
 	)
 		throw new Error('Invalid approved release plan')
+
+	assertUiRelease(plan)
 	const channel = publicationTag(plan.packages)
 	if (plan.channel !== undefined && plan.channel !== channel)
 		throw new Error('Approved release channel does not match its versions')
@@ -321,7 +323,6 @@ export function packagesOfPlan(plan, packages, shared) {
 		const scope = scopeOfPackage(pkg, shared)
 		if (scope !== entry.scope || !includesScope(plan.scope, scope))
 			throw new Error('Package is outside the approved release scope: ' + entry.name)
-		if (isCliSeed(pkg)) throw new Error('The CLI seed version cannot be published')
 		seen.add(entry.name)
 		return pkg
 	})
@@ -341,6 +342,8 @@ export function assertPlannedUnpublished(approved, unpublished) {
 
 /** Apply the approved package and channel boundary to Changesets' artifact plan. */
 export function selectPublishPlan(approved, candidate) {
+	assertUiRelease({ packages: approved })
+
 	if (
 		candidate?.version !== 1 ||
 		!Array.isArray(candidate.plan) ||

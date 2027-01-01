@@ -21,22 +21,28 @@ describe('release publication scope', () => {
 		expect(() => assertPlannedUnpublished(packages, [{ ...cli, version: '0.1.0' }])).toThrow(
 			'outside',
 		)
-		expect(() =>
-			packagesOfPlan(
-				{ schemaVersion: 1, scope: 'all', packages: [{ ...cli, scope: 'cli' }] },
-				[...packages, cli],
-				shared,
-			),
-		).toThrow('scope')
-		expect(() =>
-			packagesOfPlan(
-				{ schemaVersion: 1, scope: 'cli', packages: [{ ...cli, scope: 'cli' }] },
-				[...packages, cli],
-				shared,
-			),
-		).toThrow('seed version')
 		expect(releaseGroups([...packages, cli], shared).at(-1)).toEqual([cli])
 	})
+
+	it.each(['0.0.0', '0.0.5', '0.0.5-beta.0'])('rejects frozen CLI plans for %s', (version) => {
+		const cli = { name: '@soxa-ui/cli', dir: 'packages/cli', version }
+		const entry = { ...cli, scope: 'cli' }
+		const checkout = [...packages, cli]
+		const frozen = '@soxa-ui/cli releases are frozen'
+
+		for (const scope of ['cli', 'all']) {
+			const plan = { schemaVersion: 1, scope, packages: [entry] }
+			expect(() => packagesOfPlan(plan, checkout, shared)).toThrow(frozen)
+		}
+
+		const mixed = [packages[0], cli].map((pkg) => ({ ...pkg, scope: 'components' }))
+		const mislabeled = { schemaVersion: 1, scope: 'components', packages: mixed }
+		expect(() => packagesOfPlan(mislabeled, checkout, shared)).toThrow(frozen)
+
+		const candidate = { version: 1, plan: [[{ ...cli, kind: 'publish' }]] }
+		expect(() => selectPublishPlan(mixed, candidate)).toThrow(frozen)
+	})
+
 	it('limits Changesets artifacts to approved versions and preserves the approved channel', () => {
 		const approved = { name: '@soxa-ui/core', version: '1.0.0-beta.0' }
 		const release = { ...approved, kind: 'publish', tag: 'latest' }

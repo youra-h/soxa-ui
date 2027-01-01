@@ -12,6 +12,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { resolve } from 'node:path'
+import { assertUiRelease } from '../release-plan/scopes.mjs'
 import {
 	publicationTag,
 	notesOf,
@@ -114,6 +115,8 @@ function run(command, args) {
 	) {
 		const [links, sha] = args
 		const published = readPublished()
+		if (command === 'release') assertUiRelease({ packages: published })
+
 		const shared = sharedVersion(ROOT)
 		const planFile = resolve(ROOT, '.release/plan.json')
 		const upgradeGuide = existsSync(planFile)

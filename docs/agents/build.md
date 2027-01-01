@@ -131,7 +131,8 @@ npm run release:prepare -- components  # версии, changelog, зависим
 Команды используют публичные API Changesets: версии и changelog руками не
 правятся. `changeset:version` — совместимый псевдоним `release:prepare`,
 тоже требует область. `all` объединяет компоненты, темы и иконки.
-Для CLI укажите `cli` отдельно. Новый prerelease требует отдельного решения владельца.
+Для CLI доступен только предварительный расчёт `npm run release:plan -- cli`.
+Новый prerelease требует отдельного решения владельца.
 
 Changeset'ы других направлений остаются ждать. Смешанный changeset потребляется
 только выбранными пакетами: оставшиеся записи с тем же описанием сохраняются.
@@ -750,8 +751,7 @@ and `npm run check:cli-package` for the standalone tests and tarball check.
 and exact published adapters without a theme, with Oren, and with Burg. It
 also checks the React templates from a server-rendered Next.js page.
 
-Use the `cli` scope with `release:plan` and `release:prepare`.
-The `all` scope keeps CLI changesets pending. The initial `0.0.0` is a seed
-version for Changesets and stays out of npm. Release CI packs and publishes
-the exact approved versions. On a CLI-only release it runs the standalone
-checks and installs the published CLI tarball by exact version afterward.
+CLI publication is frozen in this repository. Use `npm run release:plan -- cli`
+to compare pending changes during the migration. The `all` scope leaves them
+pending. Preparation and the release workflow reject CLI releases before
+versioning or publication. Continue running catalog and consumer checks.

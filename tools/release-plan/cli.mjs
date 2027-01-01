@@ -1,5 +1,6 @@
 import { execFileSync, spawnSync } from 'node:child_process'
 import { loadRelease, prepareRelease, SCOPES } from './plan.mjs'
+import { assertUiRelease } from './scopes.mjs'
 import { upgradeGuideFor, requireUpgradeGuide } from '../release-compatibility/upgrade.mjs'
 
 const [command, scope, ...extra] = process.argv.slice(2)
@@ -11,6 +12,9 @@ try {
 		throw new Error(
 			`Usage: release:plan|release:prepare -- ${[...SCOPES, 'all'].join('|')} [--alpha|--beta]`,
 		)
+
+	if (command === 'prepare') assertUiRelease({ scope })
+
 	const root = process.cwd()
 	if (
 		command === 'prepare' &&

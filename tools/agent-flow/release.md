@@ -6,7 +6,7 @@ Use an existing clean pool worktree. Never switch the main folder or create a
 worktree. Check GitHub authentication, fetch origin and inspect unfinished
 release PRs. Start a release branch from origin/main in the assigned workspace.
 
-Choose the requested scope: components, themes, icons, cli or all. Run
+Choose the requested scope: components, themes, icons or all. Run
 `npm run release:plan -- <scope>` and inspect every bumped package. The component
 fixed group shares one version; themes and icon packs version independently.
 Dependency updates outside the selected scope block preparation. Preview all
@@ -53,6 +53,6 @@ stable release still requires an owner request.
 
 ## Independent component CLI
 
-Use the `cli` scope for `@soxa-ui/cli`. The `all` scope leaves its
-changesets pending. Before handing over a CLI release PR, run
-`npm run test:cli` and `npm run check:cli-package`.
+CLI releases are frozen here. Use `npm run release:plan -- cli` only to review
+pending changes. Keep CLI changesets out of component, theme and icon releases.
+The `all` scope continues to leave them pending.

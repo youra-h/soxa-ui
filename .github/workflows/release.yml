@@ -35,7 +35,8 @@ jobs:
           cache: npm
           registry-url: https://registry.npmjs.org
 
-      - name: Канал выпуска
+      # The channel check rejects CLI plans before registry queries or access to the publish token.
+      - name: Проверка состава и канала выпуска
         id: channel
         run: |
           channel=$(node tools/release-notes/cli.mjs channel)
@@ -90,7 +91,7 @@ jobs:
           node tools/release-notes/cli.mjs restrict-publish-plan "$RUNNER_TEMP/changesets-publish.json"
           npx changeset pack --from-publish-plan "$RUNNER_TEMP/changesets-publish.json" --out-dir "$RUNNER_TEMP/release-artifacts"
 
-      - if: steps.check.outputs.publish == 'true'
+      - if: steps.check.outputs.publish == 'true' && steps.channel.outputs.scope != 'cli'
         name: Публикация
         run: npx changeset publish --from-pack-dir "$RUNNER_TEMP/release-artifacts"
         env:
