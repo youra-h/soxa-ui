@@ -57,18 +57,52 @@ describe('public documentation artifact', () => {
 		(framework) => {
 			const names = expectedExports[framework].values.filter((name) =>
 				framework === 'angular'
-					? /^T\w+Component$/.test(name)
+					? /^T\w+Component$/.test(name) || name === 'LocaleProviderDirective'
 					: framework === 'webc'
-						? /^T\w+Element$/.test(name) && name !== 'TLocaleProviderElement'
-						: /^[A-Z]/.test(name) && name !== 'LocaleProvider',
+						? /^T\w+Element$/.test(name)
+						: /^[A-Z]/.test(name),
 			)
+			expect(api.adapterMetadata.componentExports[framework]).toEqual(names.sort())
+
 			expect(
-				api.components
+				[...api.components, ...api.adapterMetadata.adapterOnly]
 					.flatMap((component) => component.frameworks[framework]?.exportName ?? [])
 					.sort(),
 			).toEqual(names.sort())
 		},
 	)
+
+	it('resolves owner registrations and standalone entries without adding contracts', () => {
+		const { adapterOnly, webc, angularOwners, componentExports } = api.adapterMetadata
+
+		expect(adapterOnly).toMatchObject([
+			{
+				id: 'locale-provider',
+				frameworks: {
+					angular: { selector: '[so-locale-provider]' },
+				},
+			},
+		])
+		expect(api.contracts).not.toHaveProperty('locale-provider')
+		expect(angularOwners['tabs-item']).toBe('tabs')
+		expect(angularOwners).not.toHaveProperty('menu-button')
+		expect(Object.keys(webc).sort()).toEqual(componentExports.webc)
+		expect(webc.TTabsItemElement).toEqual({
+			selector: 'div[is="so-tabs-item"]',
+			subpath: '/tabs',
+			typeName: 'TTabsItemElementProps',
+		})
+		expect(webc.TLocaleProviderElement).toEqual({
+			selector: 'so-locale-provider',
+			subpath: '/locale-provider',
+		})
+		expect(webc.TVirtualElement.selector).toBe('so-virtual')
+
+		for (const { frameworks } of api.components) {
+			if (frameworks.webc?.selector)
+				expect(webc[frameworks.webc.exportName].selector).toBe(frameworks.webc.selector)
+		}
+	})
 
 	it('documents actual selectors and availability instead of promising every base on every adapter', () => {
 		expect(

@@ -274,6 +274,19 @@ export function snapshotPackage(directory) {
 		const api = publicJson(json(apiFile))
 		if (api.schemaVersion !== 1) throw new Error('Unsupported component API schema')
 		for (const component of api.components) put('component:' + component.id, component)
+
+		// Track individual entry points so adding an export remains additive on older baselines.
+		if (api.adapterMetadata) {
+			const { adapterOnly, componentExports, angularOwners, webc } = api.adapterMetadata
+
+			for (const entry of adapterOnly) put('adapter:' + entry.id, entry)
+			for (const [framework, names] of Object.entries(componentExports))
+				for (const name of names) put('adapter-export:' + framework + ':' + name, true)
+			for (const [id, owner] of Object.entries(angularOwners))
+				put('angular-owner:' + id, owner)
+			for (const [name, element] of Object.entries(webc)) put('webc-element:' + name, element)
+		}
+
 		for (const [group, contracts] of Object.entries({
 			contract: api.contracts,
 			plugin: api.plugins,

@@ -117,6 +117,37 @@ test('new declarations are additive; incomplete builds fail instead of passing',
 	})
 })
 
+test('adapter metadata is additive until a published registration changes or disappears', () => {
+	fixture((root, put) => {
+		put('dist/index.d.ts', 'export interface Props {}')
+		const api = { schemaVersion: 1, components: [], contracts: {}, plugins: {} }
+		put('dist/api.json', api)
+		const legacy = snapshotPackage(root)
+
+		api.adapterMetadata = {
+			adapterOnly: [{ id: 'locale-provider' }],
+			componentExports: { webc: ['TPartElement'] },
+			angularOwners: { part: 'tabs' },
+			webc: { TPartElement: { selector: 'so-part', subpath: '/tabs' } },
+		}
+		put('dist/api.json', api)
+		const current = snapshotPackage(root)
+
+		assert.deepEqual(compareSnapshots(legacy, current), [])
+
+		api.adapterMetadata.webc.TPartElement.subpath = '/part'
+		delete api.adapterMetadata.angularOwners.part
+		put('dist/api.json', api)
+
+		assert.deepEqual(
+			compareSnapshots(current, snapshotPackage(root))
+				.map((change) => change.key)
+				.sort(),
+			['angular-owner:part', 'webc-element:TPartElement'],
+		)
+	})
+})
+
 test('component defaults, event metadata, slots and theme variables are compared', () => {
 	fixture((root, put) => {
 		put('dist/index.d.ts', 'export interface Props {}')
