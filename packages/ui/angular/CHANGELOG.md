@@ -1,5 +1,26 @@
 # @soxa-ui/angular
 
+## 1.5.0
+
+### Patch Changes
+
+- e8f3944: Angular Forms now calls the registered onTouched callback when focus leaves a control even if no onChange callback is registered.
+- 4e56be4: Add `TInputPort.reset` to clear stored input values when restoring descriptor defaults. Angular Forms now applies the initial `ngModel` value without a spurious `valueChange`, resets each value once per command, and preserves nested writes in order.
+- e36b6bf: Treat invalid Teleport target selectors as missing targets and restore the panel when a valid target is supplied.
+- c92be1d: Report Angular and Web Components setup errors in English with guidance on host elements, providers, toast managers and template parts.
+- 8adf865: Teleport follows late insertion, removal and replacement of target containers without a selector change or parent render. Angular releases the hidden host's DOM bindings when the target disappears.
+
+  In React, Solid and Svelte, a missing or invalid target now unmounts portal content. Returning to a valid target creates a fresh panel. To preserve drafts across gaps, keep state outside the panel or replace the container in one DOM operation. Moving directly between available targets preserves the mounted content.
+- Updated dependencies [4e56be4]
+- Updated dependencies [8e17fd8]
+- Updated dependencies [e97175e]
+- Updated dependencies [e36b6bf]
+- Updated dependencies [ced5afc]
+- Updated dependencies [8adf865]
+  - @soxa-ui/setup@1.5.0
+  - @soxa-ui/plugins@1.5.0
+  - @soxa-ui/core@1.5.0
+
 ## 1.4.3
 
 ### Patch Changes

@@ -1,5 +1,19 @@
 # @soxa-ui/vue
 
+## 1.5.0
+
+### Patch Changes
+
+- Updated dependencies [4e56be4]
+- Updated dependencies [8e17fd8]
+- Updated dependencies [e97175e]
+- Updated dependencies [e36b6bf]
+- Updated dependencies [ced5afc]
+- Updated dependencies [8adf865]
+  - @soxa-ui/setup@1.5.0
+  - @soxa-ui/plugins@1.5.0
+  - @soxa-ui/core@1.5.0
+
 ## 1.4.3
 
 ### Patch Changes

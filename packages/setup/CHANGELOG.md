@@ -1,5 +1,18 @@
 # @soxa-ui/setup
 
+## 1.5.0
+
+### Patch Changes
+
+- 4e56be4: Add `TInputPort.reset` to clear stored input values when restoring descriptor defaults. Angular Forms now applies the initial `ngModel` value without a spurious `valueChange`, resets each value once per command, and preserves nested writes in order.
+- e97175e: Expose component exports, Angular owners and Web Component registrations in the optional adapterMetadata section of setup/api.json.
+- Updated dependencies [8e17fd8]
+- Updated dependencies [e36b6bf]
+- Updated dependencies [ced5afc]
+- Updated dependencies [8adf865]
+  - @soxa-ui/plugins@1.5.0
+  - @soxa-ui/core@1.5.0
+
 ## 1.4.3
 
 ### Patch Changes
