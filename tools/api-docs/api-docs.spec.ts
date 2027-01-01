@@ -1,10 +1,10 @@
 import { beforeAll, describe, expect, it } from 'vitest'
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { existsSync, readFileSync } from 'node:fs'
+import { basename, dirname, relative, resolve, sep } from 'node:path'
 import { TButton } from '@soxa-ui/core'
 import { defineComponent, DismissPluginDescriptor } from '@soxa-ui/setup'
 import expectedExports from '../public-api/exports.json'
-import { root } from './discover'
+import { filesIn, root } from './discover'
 import { contractOf, defaultText, generateApi } from './generate'
 import type { TApi, TContractTypes, TFramework } from './types'
 
@@ -72,8 +72,33 @@ describe('public documentation artifact', () => {
 		},
 	)
 
+	it('matches every Angular owner to the manifest tree', () => {
+		const directory = resolve(root, 'packages/ui/angular/src/components')
+		const angular = new Set(api.components.filter((c) => c.frameworks.angular).map((c) => c.id))
+		const expected: Record<string, string> = {}
+
+		// Directory boundaries distinguish a nested part from a hyphenated root.
+		for (const file of filesIn(directory)) {
+			if (basename(file) !== 'manifest.ts') continue
+
+			const segments = relative(directory, dirname(file)).split(sep)
+			const id = segments.join('-')
+			if (!angular.has(id) || segments.length === 1) continue
+
+			const parent = segments.slice(0, -1)
+			expect(existsSync(resolve(directory, ...parent, 'manifest.ts')), id).toBe(true)
+			expect(angular.has(parent.join('-')), id).toBe(true)
+			expected[id] = parent.join('-')
+		}
+
+		expect(api.adapterMetadata.angularOwners).toEqual(expected)
+		expect(expected['tabs-item']).toBe('tabs')
+		expect(expected['button-group-item']).toBe('button-group')
+		expect(expected).not.toHaveProperty('menu-button')
+	})
+
 	it('resolves owner registrations and standalone entries without adding contracts', () => {
-		const { adapterOnly, webc, angularOwners, componentExports } = api.adapterMetadata
+		const { adapterOnly, webc, componentExports } = api.adapterMetadata
 
 		expect(adapterOnly).toMatchObject([
 			{
@@ -84,8 +109,6 @@ describe('public documentation artifact', () => {
 			},
 		])
 		expect(api.contracts).not.toHaveProperty('locale-provider')
-		expect(angularOwners['tabs-item']).toBe('tabs')
-		expect(angularOwners).not.toHaveProperty('menu-button')
 		expect(Object.keys(webc).sort()).toEqual(componentExports.webc)
 		expect(webc.TTabsItemElement).toEqual({
 			selector: 'div[is="so-tabs-item"]',
