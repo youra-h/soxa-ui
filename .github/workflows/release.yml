@@ -124,13 +124,12 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          # Node 24.15.0 includes npm 11.12.1, above the 11.5.1 minimum for trusted publishing.
+          node-version: '^24.15.0'
 
       - if: needs.prepare.outputs.publish == 'true'
         name: Установка инструментов выпуска
-        run: |
-          npm install --global npm@11.21.3 --ignore-scripts --no-audit --no-fund
-          npm ci --ignore-scripts --no-audit --no-fund
+        run: npm ci --ignore-scripts --no-audit --no-fund
 
       - uses: actions/download-artifact@v4
         if: needs.prepare.outputs.publish == 'true'

@@ -100,7 +100,10 @@ function run(command, args) {
 		const [file, unpublished] = args
 		const candidate = JSON.parse(readFileSync(file, 'utf8'))
 		const selected = selectPublishPlan(planned(), candidate)
-		const missing = readFileSync(unpublished, 'utf8').trim().split(/\r?\n/)
+		const missing = readFileSync(unpublished, 'utf8')
+			.split(/\r?\n/)
+			.map((line) => line.trim())
+			.filter(Boolean)
 
 		assertPublishSet(selected, missing)
 		writeFileSync(file, JSON.stringify(selected, null, 2) + '\n')

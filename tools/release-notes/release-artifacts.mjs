@@ -8,9 +8,23 @@ import { selectPublishPlan } from './release-notes.mjs'
 
 const repository = 'git+https://github.com/youra-h/soxa-ui.git'
 
+/** A package may appear only once across all dependency groups, including on retries. */
+function publishEntries(plan) {
+	const entries = plan.plan.flat()
+	const names = new Set()
+
+	for (const { name } of entries) {
+		if (names.has(name)) throw new Error(name + ' must appear exactly once in the publish plan')
+
+		names.add(name)
+	}
+
+	return entries.filter((entry) => entry.kind === 'publish')
+}
+
 /** Fail before packing if Changesets missed an unpublished version or included it twice. */
 export function assertPublishSet(plan, missing) {
-	const entries = plan.plan.flat().filter((entry) => entry.kind === 'publish')
+	const entries = publishEntries(plan)
 	const versions = entries.map(({ name, version }) => name + '@' + version)
 
 	if (!versions.length || !isDeepStrictEqual(versions.sort(), [...missing].sort())) {
@@ -35,7 +49,7 @@ export function verifyPack(approved, dir, digest) {
 		throw new Error('Packed release differs from the approved packages or channel')
 	}
 
-	const entries = packed.plan.flat().filter((entry) => entry.kind === 'publish')
+	const entries = publishEntries(packed)
 	if (!entries.length) throw new Error('No tarballs to publish')
 
 	for (const { name, version, access, tarball } of entries) {

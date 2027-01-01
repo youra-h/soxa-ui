@@ -36,8 +36,8 @@ function fixture(manifest = { ...core, repository }) {
 		tarball: { path, integrity },
 	}
 
-	function save(entries: unknown[]) {
-		const bytes = JSON.stringify({ version: 1, plan: [entries] })
+	function save(...plan: unknown[][]) {
+		const bytes = JSON.stringify({ version: 1, plan })
 		writeFileSync(join(dir, 'publish-plan.json'), bytes)
 		return createHash('sha256').update(bytes).digest('hex')
 	}
@@ -54,6 +54,21 @@ describe('UI release artifacts', () => {
 		for (const entries of [[], [releases[0]], [...releases, releases[0]]]) {
 			expect(() => assertPublishSet({ plan: [entries] }, missing)).toThrow('exactly once')
 		}
+	})
+
+	it('rejects duplicate packages even when the missing list repeats them too', () => {
+		const entry = { ...core, kind: 'publish' }
+		const plan = [[entry], [entry]]
+		const missing = ['@soxa-ui/core@1.5.0', '@soxa-ui/core@1.5.0']
+
+		expect(() => assertPublishSet({ plan }, missing)).toThrow('exactly once')
+	})
+
+	it('rejects a package repeated across downloaded groups with a matching digest', () => {
+		const { dir, entry, save } = fixture()
+		const digest = save([entry], [entry])
+
+		expect(() => verifyPack(approved, dir, digest)).toThrow('exactly once')
 	})
 
 	it('accepts a verified subset when retrying a partial release', () => {
