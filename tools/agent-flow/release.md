@@ -50,9 +50,3 @@ approved manifest records the selected channel; publication uses that npm tag an
 GitHub prereleases, leaving latest unchanged. Changesets archives the release
 notes for later stable graduation without a repository-wide pre.json. A later
 stable release still requires an owner request.
-
-## Independent component CLI
-
-CLI releases are frozen here. Use `npm run release:plan -- cli` only to review
-pending changes. Keep CLI changesets out of component, theme and icon releases.
-The `all` scope continues to leave them pending.

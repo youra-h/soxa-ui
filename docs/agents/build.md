@@ -131,7 +131,6 @@ npm run release:prepare -- components  # версии, changelog, зависим
 Команды используют публичные API Changesets: версии и changelog руками не
 правятся. `changeset:version` — совместимый псевдоним `release:prepare`,
 тоже требует область. `all` объединяет компоненты, темы и иконки.
-Для CLI доступен только предварительный расчёт `npm run release:plan -- cli`.
 Новый prerelease требует отдельного решения владельца.
 
 Changeset'ы других направлений остаются ждать. Смешанный changeset потребляется
@@ -356,7 +355,6 @@ foreach ($package in $packages) {
 и разрешение на публикацию в npm. После проверки привязок и слияния изменений
 workflow отдельно согласуйте отзыв старого токена в npm и удаление
 `SOXA_NPM_TOKEN` в GitHub. Замена workflow сама по себе токен не отзывает.
-Не включайте другой канал для CLI до подтверждения отзыва.
 
 Если проверка не прошла, приостановите выпуски и исправьте привязку.
 При ошибке после частичной публикации запустите весь согласованный workflow
@@ -809,17 +807,3 @@ Oren без Tailwind; приоритет utilities, сброс обычного 
 манифест проекта, lock и строки вывода — на фикстурах, а таблица проектов
 прогона сверена с папками `projects/` и матрицей CI, каждый адаптер ставит
 хотя бы один проект, библиотека в проекте — под заглушкой `"*"`.
-
-## Independent component CLI
-
-`@soxa-ui/cli` ships native Node modules and template data. It shares no
-version group or runtime dependencies with the adapters. Run `npm run test:cli`
-and `npm run check:cli-package` for the standalone tests and tarball check.
-`npm run check:cli-consumers` builds projects with the generated templates
-and exact published adapters without a theme, with Oren, and with Burg. It
-also checks the React templates from a server-rendered Next.js page.
-
-CLI publication is frozen in this repository. Use `npm run release:plan -- cli`
-to compare pending changes during the migration. The `all` scope leaves them
-pending. Preparation and the release workflow reject CLI releases before
-versioning or publication. Continue running catalog and consumer checks.

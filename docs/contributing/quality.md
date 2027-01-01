@@ -22,8 +22,7 @@ exact commands. Implementation needs behavior and types across affected layers.
    warnings/Angular diagnostics rather than weakening their guards.
 3. Generate Angular metadata and API. Inspect intended changes, rerun for drift.
    Run `npm run check:api-docs`, `npm run test:api-docs` and
-   `npm run typecheck:api-docs`. For new public components or parts, run
-   `npm run generate:cli` and review the catalog in the same PR.
+   `npm run typecheck:api-docs`.
 4. Run targeted ESLint/Prettier and manually review logical blocks. Run
    `npm run build`, then matching CI type checks: core/setup `tsc --noEmit`,
    Vue `vue-tsc`, React/Solid `tsc`,

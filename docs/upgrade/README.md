@@ -5,6 +5,8 @@ changelog for the complete fixes and additions. Core, setup, plugins and adapter
 must share a version. Themes and icon packs have independent versions; use the
 compatibility ranges in their manifests.
 
+See the [CLI changelog](./cli-changelog.md) for versions 0.0.1 through 0.0.4.
+
 | Upgrade                                    | Status                                                                  | Guide                                      |
 | ------------------------------------------ | ----------------------------------------------------------------------- | ------------------------------------------ |
 | Components 1.5.0                           | Teleport target changes, Angular Forms resets and adapter metadata      | [Upgrade guide](./1.5.0.md)                |

@@ -179,12 +179,12 @@ function selectLibrary(
 	return packages.filter(({ manifest }) => !ignored.has(manifest.name))
 }
 
-/** Themes, icon packs and the standalone CLI are versioned independently. */
+/** Themes and icon packs are versioned independently. */
 const OWN_VERSION_DIRS = ['packages/themes/', 'packages/icons/'] as const
 
 /** A package with its own version outside the `fixed` group. */
 function hasOwnVersion({ dir }: TWorkspacePackage): boolean {
-	return dir === 'packages/cli' || OWN_VERSION_DIRS.some((prefix) => dir.startsWith(prefix))
+	return OWN_VERSION_DIRS.some((prefix) => dir.startsWith(prefix))
 }
 
 /** Manifest fields whose targets are files of the package. */

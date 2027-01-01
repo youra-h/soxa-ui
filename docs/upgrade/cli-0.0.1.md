@@ -15,7 +15,7 @@ Run `npx @soxa-ui/cli@0.0.1 list` to see the catalog, then run
 `npx @soxa-ui/cli@0.0.1 add button` or select another component.
 Add a `soxa.json` to configure the destination and naming. The generated view
 uses the app theme's defaults for `variant` and `view`. The
-[package README](../../packages/cli/README.md) describes the configuration and exports.
+[package README](https://www.npmjs.com/package/@soxa-ui/cli) describes the configuration and exports.
 
 ## Verification
 

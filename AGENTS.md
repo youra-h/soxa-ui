@@ -189,7 +189,7 @@ npm run compare:styles -- <до.css>  # вычисленные стили час
 npm run lint         # ESLint (auto-fix)
 npm run format       # Prettier; CI проверяет `prettier --check .` в задаче `lint`
 npm run changeset -- --patch @soxa-ui/core -m "…"  # changeset для PR, см. «Версии пакетов»
-npm run release:plan -- components  # план выпуска: components, themes, icons, cli или all
+npm run release:plan -- components  # план выпуска: components, themes, icons или all
 npm run release:prepare -- components  # версии, CHANGELOG.md, lock и точный состав выпуска
 
 # Библиотечные пакеты: JS бандлом Vite + .d.ts прогоном tsc, адаптеры Svelte и
@@ -348,11 +348,6 @@ props без `ctrl`. Совместное использование не под
 
 ## Где остальное (читать перед задачей)
 
-При добавлении публичного компонента или его части после обновления API
-выполни `npm run generate:cli` и включи результат в тот же PR.
-Порядок работы с каталогом и шаблонами описан в [навыке soxa-cli-catalog](.agents/skills/soxa-cli-catalog/SKILL.md)
-и [packages/cli/AGENTS.md](packages/cli/AGENTS.md).
-
 Корень держит только сквозные правила. Знание одной области вынесено в
 отдельные файлы — они **не грузятся сами**: перед задачей в области прочитай
 её файл (Read) целиком. Ссылка вида «AGENTS.md, раздел «X»» в коде и
@@ -382,15 +377,12 @@ props без `ctrl`. Совместное использование не под
   (changesets, группа `fixed` в `.changeset/config.json`); **темы и пакеты
   иконок — каждый своей** и объявляют библиотеку диапазоном `^<версия>`.
   Версии и `CHANGELOG.md` руками не правятся, выпуск — по явному запросу владельца.
-- Выпуск `@soxa-ui/cli` из этого репозитория заморожен. Как обновлять каталог
-  и проверять шаблоны с опубликованными адаптерами, см. [packages/cli/AGENTS.md](packages/cli/AGENTS.md).
 - **Классы `so-*`, атрибуты `data-*` и переменные `--so-*` — публичный
   контракт для чужих тем**: их переименование, удаление или смена смысла —
   ломающая правка библиотеки, changeset `minor` со строкой «что сломалось у
   тем и как обновить тему».
 - Для `release:plan` и `release:prepare` укажите область `components`, `themes`,
-  `icons` или `all`. Для сверки невыпущенных изменений CLI доступна только
-  команда `npm run release:plan -- cli`. Область `all` не включает CLI.
+  `icons` или `all`.
   Новый prerelease требует отдельного решения владельца.
   Подробности — `docs/agents/build.md` и `tools/release-plan/README.md`.
 

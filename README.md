@@ -107,8 +107,8 @@ Oren `0.8.7`, Burg `0.5.6` and both icon packs at `0.3.6`. See the
 
 ## Add components with the CLI
 
-CLI 0.0.4 copies editable templates into an existing project with a Soxa UI adapter in the `^1.3.0`
-range. ButtonGroup, ButtonGroupItem and MenuButton require `^1.4.1`. The new SliderItem template
+The CLI copies editable templates into an existing project with a Soxa UI adapter in the `^1.3.0`
+range. ButtonGroup, ButtonGroupItem and MenuButton require `^1.4.1`. The SliderItem template
 requires `^1.4.2`. The CLI supports Vue, React, Angular, Svelte, Solid and Web Components. Templates use the
 adapter for behavior and your app's theme for styling, including the default `variant` and `view`.
 
@@ -140,7 +140,7 @@ adapter button as `BaseButton` inside it. From `src/App.vue`, use
 `import AppButton from './shared/ui/AppButton.vue'` and render `<AppButton>Save</AppButton>`. Edit the
 generated file as part of your app. Running `add` again preserves existing files.
 
-See the [CLI package README](packages/cli/README.md) for framework-specific exports and naming rules.
+See the [CLI package README](https://www.npmjs.com/package/@soxa-ui/cli) for framework-specific exports and naming rules.
 
 ## Compatibility and support
 
