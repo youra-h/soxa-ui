@@ -1,8 +1,4 @@
 {
   "mcpServers": {
-    "clickup": {
-      "command": "node",
-      "args": ["tools/agent-flow/clickup-mcp.mjs"]
-    }
   }
 }
