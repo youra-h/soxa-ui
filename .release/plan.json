@@ -3,59 +3,59 @@
   "scope": "components",
   "packages": [
     {
-      "name": "@soxa-ui/plugins",
-      "version": "1.4.3",
-      "previousVersion": "1.4.2",
-      "scope": "components"
-    },
-    {
-      "name": "@soxa-ui/setup",
-      "version": "1.4.3",
-      "previousVersion": "1.4.2",
+      "name": "@soxa-ui/solid",
+      "version": "1.5.0",
+      "previousVersion": "1.4.3",
       "scope": "components"
     },
     {
       "name": "@soxa-ui/angular",
-      "version": "1.4.3",
-      "previousVersion": "1.4.2",
+      "version": "1.5.0",
+      "previousVersion": "1.4.3",
+      "scope": "components"
+    },
+    {
+      "name": "@soxa-ui/setup",
+      "version": "1.5.0",
+      "previousVersion": "1.4.3",
+      "scope": "components"
+    },
+    {
+      "name": "@soxa-ui/plugins",
+      "version": "1.5.0",
+      "previousVersion": "1.4.3",
       "scope": "components"
     },
     {
       "name": "@soxa-ui/react",
-      "version": "1.4.3",
-      "previousVersion": "1.4.2",
-      "scope": "components"
-    },
-    {
-      "name": "@soxa-ui/solid",
-      "version": "1.4.3",
-      "previousVersion": "1.4.2",
+      "version": "1.5.0",
+      "previousVersion": "1.4.3",
       "scope": "components"
     },
     {
       "name": "@soxa-ui/svelte",
-      "version": "1.4.3",
-      "previousVersion": "1.4.2",
-      "scope": "components"
-    },
-    {
-      "name": "@soxa-ui/vue",
-      "version": "1.4.3",
-      "previousVersion": "1.4.2",
+      "version": "1.5.0",
+      "previousVersion": "1.4.3",
       "scope": "components"
     },
     {
       "name": "@soxa-ui/webc",
-      "version": "1.4.3",
-      "previousVersion": "1.4.2",
+      "version": "1.5.0",
+      "previousVersion": "1.4.3",
+      "scope": "components"
+    },
+    {
+      "name": "@soxa-ui/vue",
+      "version": "1.5.0",
+      "previousVersion": "1.4.3",
       "scope": "components"
     },
     {
       "name": "@soxa-ui/core",
-      "version": "1.4.3",
-      "previousVersion": "1.4.2",
+      "version": "1.5.0",
+      "previousVersion": "1.4.3",
       "scope": "components"
     }
   ],
-  "upgradeGuide": "docs/upgrade/1.4.3.md"
+  "upgradeGuide": "docs/upgrade/1.5.0.md"
 }

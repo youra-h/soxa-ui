@@ -1,5 +1,22 @@
 # @soxa-ui/webc
 
+## 1.5.0
+
+### Patch Changes
+
+- e36b6bf: Treat invalid Teleport target selectors as missing targets and restore the panel when a valid target is supplied.
+- c92be1d: Report Angular and Web Components setup errors in English with guidance on host elements, providers, toast managers and template parts.
+- d9f3148: Stop observing shadow roots when their last teleport anchor leaves and skip panel checks for DOM updates that only add nodes.
+- Updated dependencies [4e56be4]
+- Updated dependencies [8e17fd8]
+- Updated dependencies [e97175e]
+- Updated dependencies [e36b6bf]
+- Updated dependencies [ced5afc]
+- Updated dependencies [8adf865]
+  - @soxa-ui/setup@1.5.0
+  - @soxa-ui/plugins@1.5.0
+  - @soxa-ui/core@1.5.0
+
 ## 1.4.3
 
 ### Patch Changes

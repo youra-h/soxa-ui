@@ -1,5 +1,17 @@
 # @soxa-ui/plugins
 
+## 1.5.0
+
+### Patch Changes
+
+- 8e17fd8: Restore the previous text and caret when the model rejects a typed character. Native form resets preserve the current CheckBox and Switch values immediately. Input and Textarea reflect the latest model values on the next animation frame. Applications can set new model values in the reset handler.
+- e36b6bf: Treat invalid Teleport target selectors as missing targets and restore the panel when a valid target is supplied.
+- ced5afc: Table: measure the available width before the first paint to prevent temporary text wrapping and page scrollbars with flexible columns.
+- 8adf865: Teleport follows late insertion, removal and replacement of target containers without a selector change or parent render. Angular releases the hidden host's DOM bindings when the target disappears.
+
+  In React, Solid and Svelte, a missing or invalid target now unmounts portal content. Returning to a valid target creates a fresh panel. To preserve drafts across gaps, keep state outside the panel or replace the container in one DOM operation. Moving directly between available targets preserves the mounted content.
+- @soxa-ui/core@1.5.0
+
 ## 1.4.3
 
 ### Patch Changes
