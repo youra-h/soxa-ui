@@ -48,7 +48,9 @@ repository-wide pre.json. A later stable release still requires an owner request
 
 ## Independent component CLI
 
-`npm run release:plan -- cli` and `npm run release:prepare -- cli` select
-only `@soxa-ui/cli`. A coordinated `all` release leaves CLI changesets
-pending. The release workflow checks and publishes the approved CLI version
-through Changesets and verifies it from npm on its own.
+CLI publication is frozen during migration. Use `npm run release:plan -- cli`
+to inspect pending changes. Preparation rejects the CLI scope before writing
+files. The release workflow rejects any approved plan containing
+`@soxa-ui/cli`, including a previously prepared release. A coordinated `all`
+release still leaves CLI changesets pending. These safeguards apply to the
+repository workflow. npm account permissions are managed separately.

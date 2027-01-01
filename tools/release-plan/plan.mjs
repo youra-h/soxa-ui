@@ -8,7 +8,7 @@ import { readPreState } from '@changesets/pre'
 import { assembleReleasePlan } from '@changesets/assemble-release-plan'
 import { applyReleasePlan } from '@changesets/apply-release-plan'
 
-import { SCOPES, includesScope, scopeOfPackage } from './scopes.mjs'
+import { SCOPES, assertUiRelease, includesScope, scopeOfPackage } from './scopes.mjs'
 export { SCOPES } from './scopes.mjs'
 export const PLAN_PATH = '.release/plan.json'
 
@@ -114,8 +114,10 @@ export async function loadRelease(root, scope, options) {
 }
 
 export async function prepareRelease(root, release) {
+	assertUiRelease(release.manifest)
 	if (!release.manifest.packages.length)
 		throw new Error('No pending changes in the selected scope')
+
 	await applyReleasePlan(release.plan, release.packages, release.config, undefined, root)
 	for (const cs of release.remaining) {
 		const header = cs.releases.map((r) => JSON.stringify(r.name) + ': ' + r.type).join('\n')

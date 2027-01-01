@@ -9,6 +9,13 @@ export function scopeOfPackage(pkg, shared) {
 	throw new Error('Unknown release scope: ' + pkg.name)
 }
 
+/** CLI plans remain readable while its release channel moves out of this repository. */
+export function assertUiRelease({ scope, packages = [] }) {
+	if (scope === 'cli' || packages.some((pkg) => pkg.name === '@soxa-ui/cli')) {
+		throw new Error('@soxa-ui/cli releases are frozen in this repository')
+	}
+}
+
 export function includesScope(scope, packageScope) {
 	return scope === packageScope || (scope === 'all' && packageScope !== 'cli')
 }

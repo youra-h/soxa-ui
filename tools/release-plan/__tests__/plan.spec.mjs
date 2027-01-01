@@ -70,20 +70,26 @@ const cs = (id, names, type = 'patch') => ({
 const namesOf = (release) => release.manifest.packages.map((pkg) => pkg.name).sort()
 
 describe('independent release plans', () => {
-	it('releases the CLI only through its own scope', () => {
+	it('previews CLI changes without allowing preparation or including them elsewhere', async () => {
 		const input = fixture()
 		input.packages.packages.push({
 			dir: join(input.packages.rootDir, 'packages/cli'),
 			packageJson: { name: '@soxa-ui/cli', version: '0.0.0' },
 		})
 		input.changesets = [cs('first-cli', ['cli'], 'minor'), cs('component', ['vue'])]
+
 		const release = planRelease(input, 'cli')
+
 		expect(release.manifest.packages).toEqual([
 			{ name: '@soxa-ui/cli', version: '0.1.0', previousVersion: '0.0.0', scope: 'cli' },
 		])
 		expect(release.plan.changesets.map(({ id }) => id)).toEqual(['first-cli'])
 		expect(namesOf(planRelease(input, 'components'))).not.toContain('@soxa-ui/cli')
 		expect(namesOf(planRelease(input, 'all'))).not.toContain('@soxa-ui/cli')
+
+		await expect(prepareRelease(input.packages.rootDir, release)).rejects.toThrow(
+			'@soxa-ui/cli releases are frozen',
+		)
 	})
 	it('releases only the component fixed group for a component fix', () => {
 		const input = fixture()
