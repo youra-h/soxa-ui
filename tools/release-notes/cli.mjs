@@ -12,6 +12,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { resolve } from 'node:path'
+import { assertPublishSet, verifyPack } from './release-artifacts.mjs'
 import { assertUiRelease } from '../release-plan/scopes.mjs'
 import {
 	publicationTag,
@@ -35,7 +36,8 @@ const USAGE = [
 	'node tools/release-notes/cli.mjs unpublished',
 	'node tools/release-notes/cli.mjs planned',
 	'node tools/release-notes/cli.mjs channel',
-	'node tools/release-notes/cli.mjs restrict-publish-plan <file>',
+	'node tools/release-notes/cli.mjs restrict-publish-plan <file> <unpublished>',
+	'node tools/release-notes/cli.mjs verify-pack <dir> <sha256>',
 	'node tools/release-notes/cli.mjs notes <links>',
 	'node tools/release-notes/cli.mjs release <links> <sha>',
 ].join('\n')
@@ -90,10 +92,20 @@ function run(command, args) {
 		for (const pkg of planned()) console.log(pkg.name + '@' + pkg.version)
 		return 0
 	}
-	if (command === 'restrict-publish-plan' && args.length === 1) {
-		const [file] = args
+	if (command === 'verify-pack' && args.length === 2) {
+		verifyPack(planned(), args[0], args[1])
+		return 0
+	}
+	if (command === 'restrict-publish-plan' && args.length === 2) {
+		const [file, unpublished] = args
 		const candidate = JSON.parse(readFileSync(file, 'utf8'))
 		const selected = selectPublishPlan(planned(), candidate)
+		const missing = readFileSync(unpublished, 'utf8')
+			.split(/\r?\n/)
+			.map((line) => line.trim())
+			.filter(Boolean)
+
+		assertPublishSet(selected, missing)
 		writeFileSync(file, JSON.stringify(selected, null, 2) + '\n')
 		return 0
 	}
