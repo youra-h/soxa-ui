@@ -35,6 +35,3 @@ See [API generation](../api/README.md) and [export checks](../../tools/public-ap
 Discovery starts at Angular manifests and checks real exports across six adapters.
 Events/defaults/models/slots must match the model and descriptor. Do not manually
 edit generated JSON or author six copies of API tables.
-
-The [CLI catalog guide](../../packages/cli/AGENTS.md) covers template registration
-and checks against published adapters.

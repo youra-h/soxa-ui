@@ -50,36 +50,6 @@ jobs:
           npm run test:plugins
           npm run test:theme
 
-  cli-package:
-    name: CLI package - ${{ matrix.os }} / Node ${{ matrix.node }}
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { os: ubuntu-latest, node: '22.12.0' }
-          - { os: windows-latest, node: '24' }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.node }}
-      - run: npm run test:cli
-      - run: npm run check:cli-catalog
-      - run: npm run check:cli-package
-
-  cli-consumers:
-    name: CLI consumers - built tarballs
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - run: npm ci
-      - run: npm run build
-      - run: npm run check:cli-consumers -- --local
-
   # The matrix key isn't `adapter`: under that name the guard of tools/min-peers
   # (`workspace.spec.ts`) reads the matrix of lower bounds.
   adapters:

@@ -111,3 +111,9 @@ describe('eslint.config.ts: имя collection вне src ядра', () => {
 		).toContain('id-denylist')
 	})
 })
+
+it('keeps JavaScript tools outside the naming rule', async () => {
+	const rules = await ruleIds(DECLARED, 'tools/agent-flow/cli.mjs')
+
+	expect(rules).toEqual([])
+})

@@ -296,10 +296,6 @@ export function publicationTag(packages) {
 	return 'latest'
 }
 
-function isCliSeed(pkg) {
-	return pkg.name === '@soxa-ui/cli' && pkg.dir === 'packages/cli' && pkg.version === '0.0.0'
-}
-
 /** Validate the approved versions against the checkout before querying or publishing. */
 export function packagesOfPlan(plan, packages, shared) {
 	if (
@@ -330,9 +326,7 @@ export function packagesOfPlan(plan, packages, shared) {
 
 export function assertPlannedUnpublished(approved, unpublished) {
 	const allowed = new Set(approved.map((pkg) => pkg.name + '@' + pkg.version))
-	const unexpected = unpublished.filter(
-		(pkg) => !allowed.has(pkg.name + '@' + pkg.version) && !isCliSeed(pkg),
-	)
+	const unexpected = unpublished.filter((pkg) => !allowed.has(pkg.name + '@' + pkg.version))
 	if (unexpected.length)
 		throw new Error(
 			'Unpublished packages outside the approved release: ' +

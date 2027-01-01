@@ -45,12 +45,3 @@ prerelease. The approved manifest records the selected channel; publication uses
 the matching npm tag and GitHub prereleases, leaving latest unchanged. Changesets
 archives the release notes for later stable graduation without adding a
 repository-wide pre.json. A later stable release still requires an owner request.
-
-## Independent component CLI
-
-CLI publication is frozen during migration. Use `npm run release:plan -- cli`
-to inspect pending changes. Preparation rejects the CLI scope before writing
-files. The release workflow rejects any approved plan containing
-`@soxa-ui/cli`, including a previously prepared release. A coordinated `all`
-release still leaves CLI changesets pending. These safeguards apply to the
-repository workflow. npm account permissions are managed separately.

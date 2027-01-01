@@ -70,27 +70,27 @@ const cs = (id, names, type = 'patch') => ({
 const namesOf = (release) => release.manifest.packages.map((pkg) => pkg.name).sort()
 
 describe('independent release plans', () => {
-	it('previews CLI changes without allowing preparation or including them elsewhere', async () => {
+	it('rejects the former CLI scope and unknown workspaces in coordinated plans', () => {
 		const input = fixture()
+
+		expect(() => planRelease(input, 'cli')).toThrow('Choose components, themes, icons or all')
+
 		input.packages.packages.push({
-			dir: join(input.packages.rootDir, 'packages/cli'),
-			packageJson: { name: '@soxa-ui/cli', version: '0.0.0' },
+			dir: join(input.packages.rootDir, 'packages/external'),
+			packageJson: { name: '@soxa-ui/external', version: '0.0.0' },
 		})
-		input.changesets = [cs('first-cli', ['cli'], 'minor'), cs('component', ['vue'])]
 
-		const release = planRelease(input, 'cli')
+		expect(() => planRelease(input, 'all')).toThrow('Unknown release scope')
+	})
 
-		expect(release.manifest.packages).toEqual([
-			{ name: '@soxa-ui/cli', version: '0.1.0', previousVersion: '0.0.0', scope: 'cli' },
-		])
-		expect(release.plan.changesets.map(({ id }) => id)).toEqual(['first-cli'])
-		expect(namesOf(planRelease(input, 'components'))).not.toContain('@soxa-ui/cli')
-		expect(namesOf(planRelease(input, 'all'))).not.toContain('@soxa-ui/cli')
+	it('rejects a stale CLI plan before writing files', async () => {
+		const manifest = { scope: 'cli', packages: [] }
 
-		await expect(prepareRelease(input.packages.rootDir, release)).rejects.toThrow(
-			'@soxa-ui/cli releases are frozen',
+		await expect(prepareRelease(fixture().packages.rootDir, { manifest })).rejects.toThrow(
+			'Unknown release scope',
 		)
 	})
+
 	it('releases only the component fixed group for a component fix', () => {
 		const input = fixture()
 		input.changesets = [cs('component', ['vue']), cs('later-icons', ['icons-material'])]

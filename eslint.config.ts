@@ -170,11 +170,9 @@ export default defineConfigWithVueTs(
 	// the facade context (AGENTS.md). id-denylist checks declarations, parameters,
 	// fields (including #collection), object keys, type members and property writes.
 	// External reads, compound names, strings and import paths remain valid.
-	// CLI JavaScript follows the same naming convention. The any and cast checks
-	// above require TypeScript syntax and do not inspect JSDoc.
 	{
 		name: 'soxa/no-collection-name',
-		files: ['**/*.{ts,mts,tsx,vue,svelte}', 'packages/cli/**/*.mjs'],
+		files: ['**/*.{ts,mts,tsx,vue,svelte}'],
 		rules: {
 			'id-denylist': ['error', 'collection', '_collection'],
 		},

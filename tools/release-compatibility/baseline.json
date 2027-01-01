@@ -8,12 +8,6 @@
       "tarball": "https://registry.npmjs.org/@soxa-ui/angular/-/angular-1.5.0.tgz"
     },
     {
-      "name": "@soxa-ui/cli",
-      "version": "0.0.4",
-      "integrity": "sha512-T6WLS1zKSVqRBzZQTjq2ob7I3EM+S8iumEtqVLk5+NcwLxpOuy4PeAel4s2I0thV4Vnxkp/6zN/GTvrZ/kaxjw==",
-      "tarball": "https://registry.npmjs.org/@soxa-ui/cli/-/cli-0.0.4.tgz"
-    },
-    {
       "name": "@soxa-ui/core",
       "version": "1.5.0",
       "integrity": "sha512-ezR5pahDbJ4BX7+QHvZ3dtFjC47E5cP+LX0erHbV21mG+ZOzbJSGBia4WV1RkMOFgumav0ynDM1/rh4e6kh2Sg==",
