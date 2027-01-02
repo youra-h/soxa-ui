@@ -9,6 +9,7 @@ See the [CLI changelog](./cli-changelog.md) for versions 0.0.1 through 0.0.4.
 
 | Upgrade                                    | Status                                                                  | Guide                                      |
 | ------------------------------------------ | ----------------------------------------------------------------------- | ------------------------------------------ |
+| Burg 0.6.1                                 | Restore exit transitions for panels and backdrops                       | [Upgrade guide](./theme-burg-0.6.1.md)     |
 | Base 0.9.0, Oren 0.9.0 and Burg 0.6.0      | Shared cascade, native CSS scope and browser requirements               | [Upgrade guide](./theme-base-0.9.0.md)     |
 | Components 1.5.0                           | Teleport target changes, Angular Forms resets and adapter metadata      | [Upgrade guide](./1.5.0.md)                |
 | Explicit input reset on `TInputPort`       | Compatible setup addition (`TInputPort.reset`); consumers unchanged     | [Guide](./input-port-reset.md)             |
