@@ -11,14 +11,11 @@ import {
 	bind,
 	createItem,
 	lendSamples,
-	sampleScope,
 	type ITemplate,
 	type ITemplateContext,
 	type TItemSlots,
 } from '../../adapter'
 import { TTagsItemElement } from './item'
-
-const SLOT_SCOPE = sampleScope('text', 'selected')
 
 /** Слот набора → слот тега; сторож — `setup/__tests__/item-slots.spec.ts`. */
 export const TAGS_ITEM_SLOTS: TItemSlots = {
@@ -35,7 +32,7 @@ function tagOf(ctx: ITemplateContext<ITags, TTagsCollectionFacade>, item: ITagsI
 	const tag = createItem(ctx.root.ownerDocument, TTagsItemElement)
 
 	tag.ctrl = item
-	lendSamples(ctx, tag, TAGS_ITEM_SLOTS, SLOT_SCOPE)
+	lendSamples(ctx, tag, TAGS_ITEM_SLOTS)
 
 	return tag
 }

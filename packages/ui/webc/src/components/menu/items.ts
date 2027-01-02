@@ -17,7 +17,7 @@ import {
 	TKeyedLoop,
 	createItem,
 	lendSamples,
-	sampleScope,
+	lendSamplesFrom,
 	lendTemplates,
 	type ITemplateContext,
 	type TItemSlots,
@@ -26,8 +26,6 @@ import { TMenuItemElement } from './item'
 import { TMenuGroupElement, type TMenuGroupElementProps } from './group'
 import { TMenuSeparatorElement } from './separator'
 import { TMenuSubmenuElement } from './submenu/MenuSubmenu.element'
-
-const SLOT_SCOPE = sampleScope('text')
 
 /** Слот владельца → слот действия, как проброс у остальных адаптеров (`item-slots.spec.ts`). */
 export const MENU_ITEM_SLOTS: TItemSlots = {
@@ -118,11 +116,7 @@ function itemOf(ctx: TItemsContext, row: TItemRow): HTMLElement {
 
 		submenu.ctrl = row.entry.ctrl
 		submenu.engine = row.entry.engine
-		lendSamples(ctx, submenu, MENU_SUBMENU_SLOTS, (_, state) => ({
-			item: row.item,
-			text: state.text,
-			open: state.open,
-		}))
+		lendSamplesFrom(ctx, submenu, MENU_SUBMENU_SLOTS, () => ({ item: row.item }))
 		lendTemplates(ctx, submenu, MENU_SUBMENU_TEMPLATES)
 
 		return submenu
@@ -131,7 +125,7 @@ function itemOf(ctx: TItemsContext, row: TItemRow): HTMLElement {
 	const item = createItem(ownerDocument, TMenuItemElement)
 
 	item.ctrl = row.item
-	lendSamples(ctx, item, MENU_ITEM_SLOTS, SLOT_SCOPE)
+	lendSamples(ctx, item, MENU_ITEM_SLOTS)
 
 	return item
 }

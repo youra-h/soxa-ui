@@ -556,6 +556,24 @@ describe('образцы слотов со scope', () => {
 		expect(values).toEqual([20, 80])
 	})
 
+	it('updates the label and value of a retained mark sample', async () => {
+		const root = await mount(
+			'<span is="so-slider"><template slot="mark"><b class="probe" data-bind="label" data-bind-attr="title:value"></b></template></span>',
+			{ marks: [{ value: 10, label: 'Low' }] },
+		)
+		const [probe] = all('.probe')
+
+		expect(probe.textContent).toBe('Low')
+		expect(probe.title).toBe('10')
+
+		root.marks = [{ value: 20, label: 'Next' }]
+		await flush()
+
+		expect(all('.probe')[0]).toBe(probe)
+		expect(probe.textContent).toBe('Next')
+		expect(probe.title).toBe('20')
+	})
+
 	it('uses current thumb values and indexes without replacing the sample nodes', async () => {
 		await mount(`<span is="so-slider" value="[20,80]" tooltip="always">
 			<template slot="thumb">

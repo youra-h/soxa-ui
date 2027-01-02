@@ -50,6 +50,25 @@ describe('public sample bindings', () => {
 		expect(method).not.toHaveBeenCalled()
 	})
 
+	it('clears previous SVG paint and custom properties when the next value is unsafe', () => {
+		const { host, update } = sample(
+			'<svg><path data-bind-style="fill:color;stroke:color;--marker:marker"></path></svg>',
+		)
+		const path = host.querySelector('path')
+
+		if (!path) throw new Error('Missing path')
+
+		update({ color: '#123456', marker: '#123456' })
+
+		for (const name of ['fill', 'stroke', '--marker']) {
+			expect(path.style.getPropertyValue(name)).not.toBe('')
+		}
+
+		update({ color: 'var(--x)', marker: 'url(x)' })
+
+		expect(path.style.length).toBe(0)
+	})
+
 	it('leaves static samples and nested controls alone', () => {
 		expect(bindSample(document.createDocumentFragment())).toBeUndefined()
 

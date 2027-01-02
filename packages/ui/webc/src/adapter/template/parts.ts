@@ -11,7 +11,7 @@ import { isContent } from '../runtime/content'
 import { registrationOf } from '../runtime/defineElement'
 import { markOwnerMarkup } from '../runtime/marks'
 import { lend } from './lend'
-import { bindSample } from './sample'
+import { bindSample, sampleKeys } from './sample'
 import type { ITemplateContext } from './types'
 
 /** Класс элемента: по нему шаблон находит имя и тег, под которыми тот зарегистрирован. */
@@ -77,7 +77,6 @@ export function sampleOf(
 }
 
 type TSampleUpdate = (scope: object) => void
-type TSampleScope = (ctrl: unknown, state: Readonly<Record<string, unknown>>) => object
 type TSampleRefresh = (ctrl: unknown, state: Readonly<Record<string, unknown>>) => void
 
 const sampleUpdates = new WeakMap<Element, TSampleUpdate[]>()
@@ -110,36 +109,64 @@ export function updateSamples(element: Element, scope: object): boolean {
 	return true
 }
 
-/** The data-backed item and the named outputs exposed by its slot scope. */
-export function sampleScope(...props: string[]): TSampleScope {
-	return (item, state) => {
-		const scope: Record<string, unknown> = { item }
-
-		for (const prop of props) scope[prop] = state[prop]
-
-		return scope
-	}
-}
-
-const itemScope = sampleScope()
-
-/** Copies samples into a data-backed item and refreshes dynamic copies with that item's state. */
+/** Copies samples into a data-backed item and refreshes dynamic copies as it renders. */
 export function lendSamples(
 	ctx: Pick<ITemplateContext, 'sample'>,
 	element: Element,
 	slots: TItemSlots,
-	scope: TSampleScope = itemScope,
 ): void {
+	lendSamplesFrom(ctx, element, slots, (item) => ({ item }))
+}
+
+/**
+ * Supplies the slot's controller identity when it differs from the receiving element's item.
+ * Other values come from the receiver's named state outputs.
+ */
+export function lendSamplesFrom(
+	ctx: Pick<ITemplateContext, 'sample'>,
+	element: Element,
+	slots: TItemSlots,
+	identityOf: (ctrl: unknown) => Readonly<Record<string, unknown>>,
+): void {
+	const updates: ((
+		identity: Readonly<Record<string, unknown>>,
+		state: Readonly<Record<string, unknown>>,
+	) => void)[] = []
+
 	for (const [from, to] of Object.entries(slots)) {
 		const copy = ctx.sample(from)
 
 		if (!copy) continue
 
-		if (storeSample(element, copy)) {
-			sampleRefresh.set(element, (ctrl, state) => updateSamples(element, scope(ctrl, state)))
+		const update = bindSample(copy)
+
+		if (update) {
+			const keys = sampleKeys.get(copy)
+
+			updates.push((identity, state) => {
+				const scope: Record<string, unknown> = Object.create(null)
+
+				for (const key of keys ?? Object.keys(identity)) {
+					scope[key] = Object.hasOwn(identity, key) ? identity[key] : state[key]
+				}
+
+				update(scope)
+			})
 		}
 
 		lend(element, to, copy)
+	}
+
+	if (updates.length) {
+		const previous = sampleRefresh.get(element)
+
+		sampleRefresh.set(element, (ctrl, state) => {
+			previous?.(ctrl, state)
+
+			const identity = identityOf(ctrl)
+
+			for (const update of updates) update(identity, state)
+		})
 	}
 }
 

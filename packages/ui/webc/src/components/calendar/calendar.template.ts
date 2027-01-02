@@ -23,7 +23,6 @@ import {
 	createItem,
 	lend,
 	lendSamples,
-	sampleScope,
 	ownerAttributes,
 	type ITemplate,
 	type ITemplateContext,
@@ -40,8 +39,6 @@ import { TButtonElement, type TButtonElementProps } from '../button'
 import { TListBoxElement, type TListBoxElementProps } from '../list-box'
 import { registerPopoverTag, type TPopoverElementProps } from '../popover'
 import { TCalendarItemElement } from './item'
-
-const SLOT_SCOPE = sampleScope('text')
 
 /** Calendar sample → day slot (`setup/__tests__/item-slots.spec.ts`). */
 export const CALENDAR_ITEM_SLOTS: TItemSlots = {
@@ -270,7 +267,7 @@ function cellOf(ctx: TCalendarContext, cell: TCalendarCell): HTMLElement {
 	const day = createItem(ownerDocument, TCalendarItemElement)
 
 	day.ctrl = cell.item
-	lendSamples(ctx, day, CALENDAR_ITEM_SLOTS, SLOT_SCOPE)
+	lendSamples(ctx, day, CALENDAR_ITEM_SLOTS)
 
 	return day
 }

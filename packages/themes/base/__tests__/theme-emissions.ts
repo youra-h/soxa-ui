@@ -51,6 +51,20 @@ export function collectSource(source: string, place: string, inventory: TInvento
 			add(name.includes('__') ? 'parts' : name.includes('--') ? 'modifiers' : 'roots', name)
 		}
 	}
+	// Sample directives belong to consumer markup. Keep counting writes to those names.
+	const isBindingRead = (node: ts.StringLiteral) => {
+		if (!/^data-bind(?:-attr|-style)?$/.test(node.text)) return false
+
+		const argument = ts.isConditionalExpression(node.parent) ? node.parent : node
+		const call = argument.parent
+
+		return (
+			ts.isCallExpression(call) &&
+			call.arguments[0] === argument &&
+			ts.isPropertyAccessExpression(call.expression) &&
+			call.expression.name.text === 'getAttribute'
+		)
+	}
 	const isVueScopePrefix = (node: ts.StringLiteral) =>
 		node.text === 'data-v-' &&
 		ts.isCallExpression(node.parent) &&
@@ -136,7 +150,8 @@ export function collectSource(source: string, place: string, inventory: TInvento
 		if (
 			ts.isStringLiteral(node) &&
 			/^data-[a-z][\w-]+$/.test(node.text) &&
-			!isVueScopePrefix(node)
+			!isVueScopePrefix(node) &&
+			!isBindingRead(node)
 		)
 			add('data', node.text)
 		ts.forEachChild(node, visit)

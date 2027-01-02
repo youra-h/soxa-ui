@@ -1050,7 +1050,7 @@ DatePicker совпадение слотов держалось руками: ш
 | React    | `leading={<Icon/>}`     | `{({ text }) => …}`           |
 | Solid    | `leading={<Icon/>}`     | `{({ text }) => …}`           |
 | Angular  | `<span slot="leading">` | `<ng-template slot let-text>` |
-| WebC     | `<span slot="leading">` | образцы с `data-bind`¹         |
+| WebC     | `<span slot="leading">` | образцы с `data-bind`¹        |
 
 ¹ Слоты со scope у Web Components — образцы: слоты элементов из данных
 (`item-*` владельца коллекции, страница `item` пагинации) и слоты разметки без
@@ -1179,6 +1179,7 @@ DatePicker совпадение слотов держалось руками: ш
   рисует своё. Копия читает данные через `data-bind` (текст), `data-bind-attr`
   и `data-bind-style` (пары `имя:путь` через точку с запятой). Например,
   `<span data-bind="item.text" data-bind-attr="aria-selected:selected"></span>`.
+  Первый ключ пути должен быть в `scope` конкретного слота.
   Доступны скаляры по путям, включая геттеры. Выражения, HTML, события, URL
   и произвольный CSS не поддерживаются. Для обычного слота используйте элемент.
   [Данные каждого образца и ограничения](../../packages/ui/webc/AGENTS.md#привязки-образцов).

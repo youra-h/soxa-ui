@@ -37,6 +37,7 @@ import {
 import { WebcProfile } from '../common/profile'
 import type { ITemplate, ITemplateContext, TTemplateParts } from '../template'
 import { rebindLentSamples } from '../template/parts'
+import { sampleKeys } from '../template/sample'
 import { TDeferral } from './deferral'
 import { isUnderUpgrade, isUpgradedOnRegistration } from './defineElement'
 import { TLight } from './light'
@@ -224,9 +225,14 @@ export function ElementBase<
 	Native: TNative,
 	spec: IElementSpec<TInstance, TFacade, TOutputs, TOwnerFacade, TDescriptor, TOwn>,
 ): TElementClassOf<TNative, TDescriptor, TInstance, TFacade, TOwnerFacade, TOwn> {
-	const descriptors = [spec.descriptor(), spec.facade?.(), spec.ownerFacade?.()].filter(
+	const descriptor = spec.descriptor()
+	const descriptors = [descriptor, spec.facade?.(), spec.ownerFacade?.()].filter(
 		(descriptor): descriptor is IComponentDescriptor => descriptor !== undefined,
 	)
+	const slots = new Map(
+		descriptor.slots.map(({ name, scope }) => [name, new Set(Object.keys(scope ?? {}))]),
+	)
+	const noKeys = new Set<string>()
 	const plan = planOf(spec.root)
 	const attributes = attributesOf(descriptors)
 
@@ -595,7 +601,13 @@ export function ElementBase<
 				hasSlot: (name) => light.has(name),
 				slotted: (name) => light.slotted(name),
 				showSlot: (name, shown) => light.show(name, shown),
-				sample: (name) => light.sample(name),
+				sample: (name) => {
+					const copy = light.sample(name)
+
+					if (copy) sampleKeys.set(copy, slots.get(name) ?? noKeys)
+
+					return copy
+				},
 			}
 		}
 

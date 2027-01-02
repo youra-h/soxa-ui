@@ -3,14 +3,11 @@ import {
 	bind,
 	createItem,
 	lendSamples,
-	sampleScope,
 	TKeyedLoop,
 	type ITemplate,
 	type TItemSlots,
 } from '../../adapter'
 import { TBreadcrumbsItemElement } from './item'
-
-const SLOT_SCOPE = sampleScope('text', 'active')
 
 export const BREADCRUMBS_ITEM_SLOTS: TItemSlots = {
 	item: 'default',
@@ -42,7 +39,7 @@ export const breadcrumbsTemplate: ITemplate<IBreadcrumbs, TBreadcrumbsCollection
 			loops.get(ctx.root)?.draw(ctx.state.shown ?? [], (item) => {
 				const node = createItem(ctx.root.ownerDocument, TBreadcrumbsItemElement)
 				node.ctrl = item
-				lendSamples(ctx, node, BREADCRUMBS_ITEM_SLOTS, SLOT_SCOPE)
+				lendSamples(ctx, node, BREADCRUMBS_ITEM_SLOTS)
 
 				return node
 			})

@@ -1,1 +1,21 @@
-[]
+[
+  {
+    "id": "angular-surface-descriptor-imports",
+    "baseline": "a3dcad8c7ec89d37140c42506a627960316bdf5b5af1cb8a0c2f8fa123534e4e",
+    "impact": "compatible",
+    "guide": "docs/upgrade/angular-slot-context.md",
+    "reason": "The declaration bundle spells out MenuSubmenuCollectionDescriptor and TreeItemDescriptor instead of their local import aliases. The factories, inputs, outputs and type arguments are unchanged.",
+    "changes": [
+      "89eac4f991a0e4e1e749960708a055e01f96203c34b1cb3dde721dca11bae471",
+      "77bae017de2de6d43b56b9df2c5abbdf9b8ed7e1793afd9de07042d274490a5e"
+    ]
+  },
+  {
+    "id": "angular-accordion-section-context",
+    "baseline": "a3dcad8c7ec89d37140c42506a627960316bdf5b5af1cb8a0c2f8fa123534e4e",
+    "impact": "compatible",
+    "guide": "docs/upgrade/angular-slot-context.md",
+    "reason": "The exported Accordion item template now supplies the section instance to its declared template slots. Existing header text and selected fields, projected nodes and fallback markup remain supported.",
+    "changes": ["6af5079434857f34b67fc61415c05f9d7b9168e500d3ab85edaca0f7f62531a1"]
+  }
+]

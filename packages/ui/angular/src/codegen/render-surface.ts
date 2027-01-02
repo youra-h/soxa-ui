@@ -80,7 +80,7 @@ export function renderSurface(
 		facade,
 		ownerFacade,
 		manifestImport,
-		refs = [],
+		refs: templateRefs = [],
 		slots = false,
 	}: TAngularSurfaceOptions,
 	{
@@ -96,6 +96,7 @@ export function renderSurface(
 		throw new TypeError('[soxa] Expected a kebab-case name for the Angular surface.')
 	}
 
+	const refs = unique(templateRefs, (ref) => ref)
 	const viewOutputs = viewOutputNames()
 	const descriptors: readonly (readonly [TSource, IComponentDescriptor])[] = [
 		['descriptor', descriptor],
@@ -159,8 +160,8 @@ export function renderSurface(
 		...(hasBooleans && !booleanImport ? ['booleanInput'] : []),
 		...(visual && !viewImport ? ['TViewSurface'] : []),
 		...(visual ? [] : ['TComponentBase']),
-		'type TInputValue',
-		'type TOutputEmitter',
+		...(inputs.length ? ['type TInputValue'] : []),
+		...(outputs.length ? ['type TOutputEmitter'] : []),
 		...(models.length ? ['type TModelEmitter'] : []),
 		'type TRootSpec',
 		'type TSetup',
@@ -170,7 +171,9 @@ export function renderSurface(
 	const facadeSources = sources
 		.filter(([source]) => source !== 'descriptor')
 		.map(([source]) => source)
-	const usesPropSource = !componentPropTypes && facadeSources.length > 0
+	const usesPropSource =
+		!componentPropTypes &&
+		[...inputs, ...models].some(([, , source]) => source !== 'descriptor')
 
 	function propSource(source: TSource, name: string): string {
 		if (componentPropTypes || source === 'descriptor') return 'typeof descriptor'
@@ -196,7 +199,7 @@ export function renderSurface(
 		// Generic facades can supply the runtime metadata while the component carries the concrete prop types.
 		...(usesPropSource
 			? [
-					`type TPropSource<TFacade extends ${facadeSources.map((source) => `typeof ${source}`).join(' | ')}, TName extends PropertyKey> = TName extends keyof DescriptorComponentProps<TFacade> ? TFacade : typeof descriptor`,
+					`type TPropSource<TFacade extends ${facadeSources.map((source) => `typeof ${source}`).join(' | ')}, TName extends PropertyKey> = TName extends keyof DescriptorComponentProps<typeof descriptor> ? typeof descriptor : TFacade`,
 					'',
 				]
 			: []),

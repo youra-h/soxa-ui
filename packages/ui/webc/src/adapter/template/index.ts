@@ -7,7 +7,7 @@ export {
 	lendSamples,
 	updateSamples,
 	storeSample,
-	sampleScope,
+	lendSamplesFrom,
 	sampleRefresh,
 	lendTemplates,
 	patch,

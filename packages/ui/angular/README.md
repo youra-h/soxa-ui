@@ -102,10 +102,10 @@ import { generateAngularSurface } from '@soxa-ui/angular/authoring'
 import { descriptor } from './chart.manifest.js'
 
 const source = generateAngularSurface({
-	name: 'chart',
-	descriptor: descriptor(),
-	manifestImport: './chart.manifest.js',
-	slots: true,
+  name: 'chart',
+  descriptor: descriptor(),
+  manifestImport: './chart.manifest.js',
+  slots: true,
 })
 
 writeFileSync(new URL('./chart.surface.ts', import.meta.url), source)

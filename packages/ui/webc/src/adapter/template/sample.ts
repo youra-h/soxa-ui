@@ -1,5 +1,8 @@
 type TSampleUpdate = (scope: object) => void
 
+/** A library clone can read only the top-level keys declared by its slot. */
+export const sampleKeys = new WeakMap<DocumentFragment, ReadonlySet<string>>()
+
 const attribute = /^(?:aria-[\w-]+|data-(?!bind(?:-|$))[\w-]+|title|role|lang|dir)$/i
 const property =
 	/^(?:--[\w-]+|(?:background-|border-)?color|fill|stroke|opacity|(?:min-|max-)?(?:width|height)|font-size|font-weight|text-align)$/
@@ -45,10 +48,11 @@ function scalar(scope: object, path: string[]): string | undefined {
 	}
 }
 
-function pathOf(source: string): string[] | undefined {
+function pathOf(source: string, keys: ReadonlySet<string> | undefined): string[] | undefined {
 	const path = source.trim().split('.')
 
 	if (
+		(keys === undefined || keys.has(path[0])) &&
 		path.every(
 			(key) =>
 				/^(?:[a-zA-Z$][\w$-]*|\d+)$/.test(key) &&
@@ -61,7 +65,12 @@ function pathOf(source: string): string[] | undefined {
 }
 
 /** Compile declarations once while their nodes still belong to the sample. */
-function declarations(node: Element, style: boolean, updates: TSampleUpdate[]): void {
+function declarations(
+	node: Element,
+	style: boolean,
+	updates: TSampleUpdate[],
+	keys: ReadonlySet<string> | undefined,
+): void {
 	const source = node.getAttribute(style ? 'data-bind-style' : 'data-bind-attr')
 
 	if (!source) return
@@ -71,7 +80,7 @@ function declarations(node: Element, style: boolean, updates: TSampleUpdate[]): 
 
 		if (!name || !sourcePath || extra !== undefined) continue
 
-		const path = pathOf(sourcePath)
+		const path = pathOf(sourcePath, keys)
 
 		if (!path) continue
 
@@ -113,11 +122,12 @@ function declarations(node: Element, style: boolean, updates: TSampleUpdate[]): 
  */
 export function bindSample(copy: DocumentFragment): TSampleUpdate | undefined {
 	const updates: TSampleUpdate[] = []
+	const keys = sampleKeys.get(copy)
 
 	for (const node of copy.querySelectorAll('[data-bind], [data-bind-attr], [data-bind-style]')) {
 		if (node.closest('script, style, iframe, object, embed, template')) continue
 
-		const path = pathOf(node.getAttribute('data-bind') ?? '')
+		const path = pathOf(node.getAttribute('data-bind') ?? '', keys)
 
 		// Text targets are leaves. Never remove a nested control or its focus.
 		if (path && !node.childElementCount) {
@@ -128,8 +138,8 @@ export function bindSample(copy: DocumentFragment): TSampleUpdate | undefined {
 			})
 		}
 
-		declarations(node, false, updates)
-		declarations(node, true, updates)
+		declarations(node, false, updates, keys)
+		declarations(node, true, updates, keys)
 	}
 
 	if (updates.length) {

@@ -416,11 +416,13 @@ A sample can bind scalar values on the same nodes as its data changes.
 
 ```html
 <template slot="cell">
-	<span data-bind="value" data-bind-attr="title:column.text;data-field:column.field"></span>
+  <span data-bind="value" data-bind-attr="title:column.text;data-field:column.field"></span>
 </template>
 ```
 
 Use trusted template markup. Paths read fields and getters without calling methods.
+Each sample can only bind fields declared by that slot. For example, Accordion's
+`item` receives `item`, `text` and `selected`, while `item-leading` receives only `item`.
 Text targets must have no child elements. Attributes are limited to data and ARIA
 attributes, title, role, lang and dir. Style bindings such as
 `data-bind-style="color:row.data.color"` accept simple presentation values.

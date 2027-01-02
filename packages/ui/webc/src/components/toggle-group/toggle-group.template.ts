@@ -4,14 +4,11 @@ import {
 	bind,
 	createItem,
 	lendSamples,
-	sampleScope,
 	type ITemplate,
 	type ITemplateContext,
 	type TItemSlots,
 } from '../../adapter'
 import { TToggleGroupItemElement, type TToggleGroupItemElementProps } from './item'
-
-const SLOT_SCOPE = sampleScope('text', 'selected')
 
 export const TOGGLE_GROUP_ITEM_SLOTS: TItemSlots = {
 	item: 'default',
@@ -28,7 +25,7 @@ function radioOf(
 	const radio = createItem(ctx.root.ownerDocument, TToggleGroupItemElement)
 
 	radio.ctrl = item
-	lendSamples(ctx, radio, TOGGLE_GROUP_ITEM_SLOTS, SLOT_SCOPE)
+	lendSamples(ctx, radio, TOGGLE_GROUP_ITEM_SLOTS)
 
 	return radio
 }

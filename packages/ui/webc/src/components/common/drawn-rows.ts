@@ -11,14 +11,11 @@ import {
 	TKeyedLoop,
 	createItem,
 	lendSamples,
-	sampleScope,
 	ownerStyles,
 	type ITemplateContext,
 	type TItemSlots,
 	type TPartClass,
 } from '../../adapter'
-
-const SLOT_SCOPE = sampleScope('text', 'selected')
 
 type TRow<TItem extends TDrawable> =
 	| { readonly kind: 'separator'; readonly key: string }
@@ -145,7 +142,7 @@ export class TDrawnRows<TItem extends TDrawable> {
 		const item = createItem(ownerDocument, this._spec.item)
 
 		item.ctrl = entry.item
-		lendSamples(ctx, item, this._spec.slots, SLOT_SCOPE)
+		lendSamples(ctx, item, this._spec.slots)
 
 		return item
 	}

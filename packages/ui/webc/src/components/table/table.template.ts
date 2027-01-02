@@ -18,7 +18,7 @@ import {
 	bind,
 	createDetail,
 	createItem,
-	lendSamples,
+	lendSamplesFrom,
 	sampleRefresh,
 	lendTemplates,
 	ownerAttributes,
@@ -96,11 +96,7 @@ function columnOf(ctx: TTableContext, column: ITableColumn): TTableColumnElement
 	const header = createItem(ctx.root.ownerDocument, TTableColumnElement)
 
 	header.ctrl = column
-	lendSamples(ctx, header, TABLE_COLUMN_SLOTS, (column, state) => ({
-		column,
-		text: state.text,
-		sortable: state.sortable,
-	}))
+	lendSamplesFrom(ctx, header, TABLE_COLUMN_SLOTS, (column) => ({ column }))
 
 	const body = parts.get(ctx.root)?.body
 

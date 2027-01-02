@@ -198,11 +198,20 @@ submitter)`). Автономный `<so-button>` с внутренней `<butto
 слоты остаются световым DOM. Привязки не следят за произвольной мутацией
 объектов между обновлениями адаптера.
 
-- В образцах элемента коллекции доступен `item`. Дополнительно Tabs и Breadcrumbs
-  дают `text` и `active`, RadioGroup — `active`, Accordion, ListBox, Select,
-  Tags и ToggleGroup — `text` и `selected`. Tree также даёт `branch`, `expanded`
-  и `loading`. Calendar, DatePicker, Pagination и Menu дают `text`, подменю — ещё `open`,
-  Toasts — `text` и `type`. В Stepper используйте `item`.
+Состав данных задаёт `scope` отдельного слота в дескрипторе. Не дублируйте
+списки полей в адаптере. Привязка с необъявленным первым ключом игнорируется
+до чтения значения и сохраняет исходную разметку. Для фрагмента, созданного
+автором напрямую, набор данных задаёт сам автор.
+
+- В слоте `item` доступен `item`. Дополнительно Tabs и Breadcrumbs дают
+  `text` и `active`, RadioGroup — `active`, Accordion, ListBox, Select, Tags
+  и ToggleGroup — `text` и `selected`. Tree также даёт `text`, `selected`,
+  `branch`, `expanded` и `loading`. Calendar, DatePicker, Pagination, Menu
+  и Toasts дают `text`. В Stepper доступен только `item`.
+- У вспомогательных слотов `item-*` коллекций доступен только `item` со следующими
+  дополнениями. ListBox и Select дают в `item-indicator-icon` поле `selected`,
+  Toasts в `item-icon` — `type`, Menu в `item-header` — `text` и `open`.
+  Tree в `item-icon` и `item-indicator-icon` даёт `branch`, `expanded` и `loading`.
 - Table даёт в `header` поля `column`, `text`, `sortable`, в `cell` — `row`, `column`,
   `value`. Пример пути к записи — `row.data.name`. Геттеры `column.field`
   и `column.text` читаются на экземпляре.
@@ -221,9 +230,12 @@ submitter)`). Автономный `<so-button>` с внутренней `<butto
 доступны CSS-переменные, color, background-color, border-color, fill, stroke,
 opacity, width и height с вариантами min/max, font-size, font-weight, text-align.
 Допустимы слова из латинских букв, hex-цвета, числовые rgb(a) и hsl(a),
-числа без единиц или с %, px, em, rem, vh, vw и deg. Для цветов и CSS-переменных
+числа без единиц или с %, px, em, rem, vh, vw и deg. Для `color`, `background-color`,
+`border-color` и CSS-переменных
 допустима также ссылка на переменную доверенной темы, например `var(--accent)`,
-без запасного значения. URL, экранирование и списки деклараций запрещены.
+без запасного значения. Для `fill` и `stroke` такие ссылки запрещены.
+Для SVG можно связать `--marker:item.color` и использовать в CSS `fill: var(--marker)`.
+URL, экранирование и списки деклараций запрещены.
 
 ### Свет детали
 

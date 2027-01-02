@@ -10,14 +10,11 @@ import {
 	bind,
 	createItem,
 	lendSamples,
-	sampleScope,
 	type ITemplate,
 	type ITemplateContext,
 	type TItemSlots,
 } from '../../adapter'
 import { TAccordionItemElement, type TAccordionItemElementProps } from './item'
-
-const SLOT_SCOPE = sampleScope('text', 'selected')
 
 /** Слот аккордеона → слот секции; сверяет `setup/__tests__/item-slots.spec.ts`. */
 export const ACCORDION_ITEM_SLOTS: TItemSlots = {
@@ -38,7 +35,7 @@ function sectionOf(
 	const section = createItem(ctx.root.ownerDocument, TAccordionItemElement)
 
 	section.ctrl = item
-	lendSamples(ctx, section, ACCORDION_ITEM_SLOTS, SLOT_SCOPE)
+	lendSamples(ctx, section, ACCORDION_ITEM_SLOTS)
 
 	return section
 }

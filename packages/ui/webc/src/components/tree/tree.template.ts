@@ -1,9 +1,7 @@
 import type { TTree, TTreeCollectionFacade, TTreeRenderEntry } from '@soxa-ui/core'
-import { bind, createItem, lendSamples, sampleScope, ownerStyles, TKeyedLoop } from '../../adapter'
+import { bind, createItem, lendSamples, ownerStyles, TKeyedLoop } from '../../adapter'
 import type { ITemplate, ITemplateContext, TItemSlots } from '../../adapter'
 import { TTreeItemElement, TTreeLinkElement } from './item'
-
-const SLOT_SCOPE = sampleScope('branch', 'expanded', 'loading', 'text', 'selected')
 
 export const TREE_ITEM_SLOTS: TItemSlots = {
 	item: 'default',
@@ -53,7 +51,7 @@ function renderEntries(loop: TLoop, entries: readonly TTreeRenderEntry[], ctx: T
 			group.setAttribute('slot', 'group')
 			groups.set(item, { node: group, loop: makeLoop(group, null) })
 
-			lendSamples(ctx, item, TREE_ITEM_SLOTS, SLOT_SCOPE)
+			lendSamples(ctx, item, TREE_ITEM_SLOTS)
 			item.append(group)
 			updateEntry(item, entry, ctx)
 
