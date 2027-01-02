@@ -1,5 +1,11 @@
 # @soxa-ui/theme-burg
 
+## 0.6.1
+
+### Patch Changes
+
+- 649230c: Keep Drawer, Dialog, AlertDialog, Popover and DatePicker visible until their exit transitions finish in the compiled Burg stylesheets.
+
 ## 0.6.0
 
 ### Minor Changes
