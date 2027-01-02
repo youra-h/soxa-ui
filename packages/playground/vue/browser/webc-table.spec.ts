@@ -268,3 +268,28 @@ describe('окно <so-virtual>', () => {
 		expect(rowAt(edge)).toBe('501')
 	})
 })
+
+it('updates a bound cell in place without moving focus', async () => {
+	const engine = createEngineTable({ items: ITEMS })
+	engine.extensions.columns.columns = COLUMNS
+
+	const table = createTable({ engine })
+	table.innerHTML =
+		'<template slot="cell"><button type="button" data-bind-attr="title:column.field"><span data-bind="value"></span><small data-bind="column.text"></small></button></template>'
+	stage('width: 800px').append(table)
+	await frames()
+
+	const selector = '.so-table-row__cell button[title="age"]'
+	const button = find(table, selector)
+	expect(button.textContent).toBe('30Возраст')
+
+	button.focus()
+	expect(document.activeElement).toBe(button)
+
+	engine.extensions.batch.items[0].data = { ...ITEMS[0].data, age: 42 }
+	await frames()
+
+	expect(find(table, selector)).toBe(button)
+	expect(button.textContent).toBe('42Возраст')
+	expect(document.activeElement).toBe(button)
+})

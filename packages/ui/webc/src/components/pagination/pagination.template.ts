@@ -12,6 +12,7 @@ import {
 	bind,
 	createItem,
 	lendSamples,
+	sampleScope,
 	ownerAttributes,
 	type ITemplate,
 	type ITemplateContext,
@@ -27,6 +28,8 @@ import {
 import { type TButtonElementProps } from '../button'
 import { TPaginationItemElement } from './item'
 import { syncPaginationPicker } from './picker.template'
+
+const SLOT_SCOPE = sampleScope('text')
 
 /** Слот пагинации → слот страницы; сторож — `setup/__tests__/item-slots.spec.ts`. */
 export const PAGINATION_ITEM_SLOTS: TItemSlots = {
@@ -110,7 +113,7 @@ function cellOf(ctx: TPaginationContext, cell: TPaginationCell): HTMLElement {
 	const page = createItem(ownerDocument, TPaginationItemElement)
 
 	page.ctrl = cell.item
-	lendSamples(ctx, page, PAGINATION_ITEM_SLOTS)
+	lendSamples(ctx, page, PAGINATION_ITEM_SLOTS, SLOT_SCOPE)
 
 	return page
 }

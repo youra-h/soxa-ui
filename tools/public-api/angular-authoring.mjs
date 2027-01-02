@@ -1,4 +1,9 @@
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, readdirSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+import { dirname, join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { JSDOM } from 'jsdom'
 
 const dom = new JSDOM('<!doctype html><body></body>', {
@@ -23,10 +28,10 @@ const { Component, createComponent, provideZonelessChangeDetection, signal } =
 	await import('@angular/core')
 const { createApplication } = await import('@angular/platform-browser')
 const { NgTemplateOutlet } = await import('@angular/common')
-const { ButtonDescriptor } = await import('@soxa-ui/setup')
-const primary = await import('../../packages/ui/angular/dist/fesm2022/soxa-ui-angular.mjs')
-const authoring =
-	await import('../../packages/ui/angular/dist/fesm2022/soxa-ui-angular-authoring.mjs')
+const { AccordionCollectionDescriptor, AccordionDescriptor, ButtonDescriptor } =
+	await import('@soxa-ui/setup')
+const primary = await import('@soxa-ui/angular')
+const authoring = await import('@soxa-ui/angular/authoring')
 
 for (const name of [
 	'TAccordionItemSurface',
@@ -290,6 +295,10 @@ for (const name of [
 ]) {
 	assert.equal(authoring[name], primary['ɵ' + name], name)
 }
+assert.equal(authoring.TViewSurface, primary['\u0275TViewSurface'])
+assert.equal(authoring.ValueAccessorDirective, primary['\u0275ValueAccessorDirective'])
+assert.equal(authoring.SlotDirective, primary.SlotDirective)
+assert.equal(authoring.booleanInput, primary['\u0275booleanInput'])
 assert.equal(authoring.ɵSubtreeDirective, primary.ɵSubtreeDirective)
 
 class AuthoredButton extends authoring.TButtonSurface {
@@ -353,5 +362,143 @@ try {
 	host.remove()
 } finally {
 	app.destroy()
+}
+
+/** Builds a separate component against built package exports with strict AOT templates. */
+async function buildGeneratedConsumer() {
+	const directory = mkdtempSync(join(import.meta.dirname, '.angular-authoring-'))
+	const require = createRequire(import.meta.url)
+	const compilerRoot = dirname(require.resolve('@angular/compiler-cli/package.json'))
+	const manifestImport = './manifest.js'
+	const surface = authoring.generateAngularSurface({
+		name: 'generated-button',
+		descriptor: ButtonDescriptor(),
+		manifestImport,
+		slots: true,
+	})
+
+	try {
+		writeFileSync(join(directory, 'surface.ts'), surface)
+		writeFileSync(
+			join(directory, 'collection-surface.ts'),
+			authoring.generateAngularSurface({
+				name: 'generated-accordion',
+				descriptor: AccordionDescriptor(),
+				facade: AccordionCollectionDescriptor(),
+				manifestImport: './collection-manifest.js',
+				refs: ['root'],
+			}),
+		)
+		writeFileSync(
+			join(directory, 'collection-manifest.ts'),
+			"export { AccordionDescriptor as descriptor, AccordionCollectionDescriptor as facade } from '@soxa-ui/setup'",
+		)
+		writeFileSync(
+			join(directory, 'manifest.ts'),
+			`export { ButtonDescriptor as descriptor } from '@soxa-ui/setup'`,
+		)
+		writeFileSync(
+			join(directory, 'consumer.ts'),
+			`
+import { Component, signal } from '@angular/core'
+import { NgTemplateOutlet } from '@angular/common'
+import type { IButton } from '@soxa-ui/core'
+import { SlotDirective, setupButton } from '@soxa-ui/angular/authoring'
+import { TGeneratedButtonSurface } from './surface.js'
+
+@Component({
+	selector: 'button[generated-button]',
+	imports: [NgTemplateOutlet],
+	template: \`<ng-container [ngTemplateOutlet]="slot(\'default\') ?? null" [ngTemplateOutletContext]="{ text: state().text }" />\`,
+})
+class GeneratedButton extends TGeneratedButtonSurface<IButton> {
+	constructor() {
+		super(setupButton, { strategy: 'host' })
+	}
+}
+
+@Component({
+	selector: 'generated-probe',
+	imports: [GeneratedButton, SlotDirective],
+	template: \`
+		<button generated-button [text]="text()" [disabled]="disabled()" (soActionPress)="presses = presses + 1">
+			<ng-template slot="default" let-text="text"><strong>{{ text }}</strong></ng-template>
+		</button>
+		<button generated-button disabled></button>
+	\`,
+})
+export class GeneratedHost {
+	readonly text = signal('Initial')
+	readonly disabled = signal(false)
+	presses = 0
+}
+			`,
+		)
+		writeFileSync(
+			join(directory, 'tsconfig.json'),
+			JSON.stringify({
+				compilerOptions: {
+					module: 'NodeNext',
+					target: 'ES2022',
+					strict: true,
+					experimentalDecorators: true,
+					skipLibCheck: true,
+					types: [],
+				},
+				angularCompilerOptions: { strictTemplates: true },
+				files: ['consumer.ts', 'collection-surface.ts'],
+			}),
+		)
+
+		execFileSync(
+			process.execPath,
+			[
+				resolve(compilerRoot, 'bundles/src/bin/ngc.js'),
+				'-p',
+				join(directory, 'tsconfig.json'),
+			],
+			{ encoding: 'utf8' },
+		)
+
+		return await import(pathToFileURL(join(directory, 'consumer.js')).href)
+	} finally {
+		for (const file of readdirSync(directory)) unlinkSync(join(directory, file))
+		rmdirSync(directory)
+	}
+}
+
+const { GeneratedHost } = await buildGeneratedConsumer()
+const consumerApp = await createApplication({ providers: [provideZonelessChangeDetection()] })
+try {
+	const host = document.createElement('generated-probe')
+	document.body.append(host)
+	const component = createComponent(GeneratedHost, {
+		hostElement: host,
+		environmentInjector: consumerApp.injector,
+	})
+	consumerApp.attachView(component.hostView)
+	component.changeDetectorRef.detectChanges()
+	await consumerApp.whenStable()
+
+	const [button, disabled] = host.querySelectorAll('button')
+	const slot = button.querySelector('strong')
+	assert.equal(slot.textContent, 'Initial')
+	assert.equal(button.disabled, false)
+	assert.equal(disabled.disabled, true)
+	button.click()
+	assert.equal(component.instance.presses, 1)
+
+	component.instance.text.set('Updated')
+	component.instance.disabled.set(true)
+	component.changeDetectorRef.detectChanges()
+	await consumerApp.whenStable()
+
+	assert.equal(button.querySelector('strong'), slot)
+	assert.equal(slot.textContent, 'Updated')
+	assert.equal(button.disabled, true)
+	component.destroy()
+	host.remove()
+} finally {
+	consumerApp.destroy()
 	dom.window.close()
 }

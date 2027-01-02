@@ -36,6 +36,7 @@ import {
 } from '../common/attributes'
 import { WebcProfile } from '../common/profile'
 import type { ITemplate, ITemplateContext, TTemplateParts } from '../template'
+import { rebindLentSamples } from '../template/parts'
 import { TDeferral } from './deferral'
 import { isUnderUpgrade, isUpgradedOnRegistration } from './defineElement'
 import { TLight } from './light'
@@ -657,6 +658,8 @@ export function ElementBase<
 			for (const binding of spec.template.bindings) {
 				if (full || binding.props.some(changed)) binding.apply(this._view)
 			}
+
+			rebindLentSamples(this, this.ctrl, state)
 		}
 
 		/** Hiding, the node for plugins and the own flag; the node goes on every call, the plugin skips the same one. */

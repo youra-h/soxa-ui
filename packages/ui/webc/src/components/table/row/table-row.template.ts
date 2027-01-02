@@ -14,6 +14,9 @@ import type {
 import {
 	TKeyedLoop,
 	bind,
+	sampleRefresh,
+	storeSample,
+	updateSamples,
 	createDetail,
 	ownerAttributes,
 	type ITemplate,
@@ -50,17 +53,50 @@ function cellOf(root: HTMLElement, cell: TTableCell): HTMLTableCellElement {
 	return node
 }
 
-/** Без образца — `text` ядра: `textContent` нарисовал бы объект как `[object Object]`. */
-function fill(ctx: TRowContext, node: HTMLTableCellElement, cell: TTableCell): void {
-	const copy = ctx.sample('cell')
+type TColumn = TTableCell['column']
 
-	if (copy) {
+const boundCells = new WeakSet<Element>()
+const rowSamples = new WeakMap<Element, Map<TColumn, () => void>>()
+
+/** Only visit mounted rows, and only the bound copy belonging to this column. */
+export function refreshColumnSamples(body: HTMLTableSectionElement, column: TColumn): void {
+	for (const row of body.rows) rowSamples.get(row)?.get(column)?.()
+}
+
+/** Bound samples live with the keyed cell. Static copies keep their per-record lifetime. */
+function fill(ctx: TRowContext, node: HTMLTableCellElement, cell: TTableCell): void {
+	if (!boundCells.has(node)) {
+		const copy = ctx.sample('cell')
+
+		if (!copy) {
+			patch(node, { textContent: cell.text })
+
+			return
+		}
+
+		if (storeSample(node, copy)) boundCells.add(node)
+
 		node.replaceChildren(copy)
 
-		return
+		if (!boundCells.has(node)) return
 	}
 
-	patch(node, { textContent: cell.text })
+	let samples = rowSamples.get(ctx.root)
+
+	if (!samples) {
+		const mounted = new Map<TColumn, () => void>()
+
+		// A row can change (for example disabled) without emitting new cells.
+		sampleRefresh.set(ctx.root, () => {
+			for (const refresh of mounted.values()) refresh()
+		})
+		rowSamples.set(ctx.root, mounted)
+		samples = mounted
+	}
+
+	samples.set(cell.column, () =>
+		updateSamples(node, { row: ctx.ctrl, column: cell.column, value: cell.value }),
+	)
 }
 
 function cellAttributes(node: HTMLTableCellElement, cell: TTableCell, aria?: TAriaAttributes) {
@@ -122,6 +158,8 @@ export const tableRowTemplate: ITemplate<ITableRow, TTableRowCollectionFacade> =
 
 		// Копии образца — на смену ячеек строки; выбор их не перестраивает
 		bind('cells', (ctx) => {
+			rowSamples.get(ctx.root)?.clear()
+
 			loops.get(ctx.root)?.draw(
 				ctx.state.cells ?? [],
 				(cell) => {

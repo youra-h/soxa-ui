@@ -12,12 +12,15 @@ import {
 	bind,
 	createItem,
 	lendSamples,
+	sampleScope,
 	ownerAttributes,
 	type ITemplate,
 	type ITemplateContext,
 	type TItemSlots,
 } from '../../adapter'
 import { TTabsItemElement, type TTabsItemElementProps } from './item'
+
+const SLOT_SCOPE = sampleScope('text', 'active')
 
 /** Образец набора → слот таба из данных (`setup/__tests__/item-slots.spec.ts`). */
 export const TABS_ITEM_SLOTS: TItemSlots = {
@@ -39,7 +42,7 @@ function tabOf(
 	const tab = createItem(ctx.root.ownerDocument, TTabsItemElement)
 
 	tab.ctrl = item
-	lendSamples(ctx, tab, TABS_ITEM_SLOTS)
+	lendSamples(ctx, tab, TABS_ITEM_SLOTS, SLOT_SCOPE)
 
 	return tab
 }

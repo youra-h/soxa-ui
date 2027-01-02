@@ -11,12 +11,15 @@ import {
 	bind,
 	createItem,
 	lendSamples,
+	sampleScope,
 	type ITemplate,
 	type ITemplateContext,
 	type TItemSlots,
 } from '../../adapter'
 import { displayContents } from '../../adapter/runtime/display-contents'
 import { TToastsItemElement, type TToastsItemElementProps } from './item'
+
+const SLOT_SCOPE = sampleScope('text', 'type')
 
 /** Слот менеджера → слот тоста; сторож — `setup/__tests__/item-slots.spec.ts`. */
 export const TOASTS_ITEM_SLOTS: TItemSlots = {
@@ -35,7 +38,7 @@ function toastOf(ctx: TToastsContext, item: IToastsItem): TToastsItemElementProp
 	const toast = createItem(ctx.root.ownerDocument, TToastsItemElement)
 
 	toast.ctrl = item
-	lendSamples(ctx, toast, TOASTS_ITEM_SLOTS)
+	lendSamples(ctx, toast, TOASTS_ITEM_SLOTS, SLOT_SCOPE)
 
 	return toast
 }

@@ -19,6 +19,7 @@ import {
 	createDetail,
 	createItem,
 	lendSamples,
+	sampleRefresh,
 	lendTemplates,
 	ownerAttributes,
 	wrapperAttributes,
@@ -30,6 +31,7 @@ import {
 } from '../../adapter'
 import { TCheckBoxElement, type TCheckBoxElementProps } from '../check-box'
 import { TTableColumnElement, type TTableColumnElementProps } from './column'
+import { refreshColumnSamples } from './row/table-row.template'
 import { TTableRowElement } from './row'
 
 /** Слот таблицы → слот заголовка; сверяет `setup/__tests__/item-slots.spec.ts`. */
@@ -94,7 +96,27 @@ function columnOf(ctx: TTableContext, column: ITableColumn): TTableColumnElement
 	const header = createItem(ctx.root.ownerDocument, TTableColumnElement)
 
 	header.ctrl = column
-	lendSamples(ctx, header, TABLE_COLUMN_SLOTS)
+	lendSamples(ctx, header, TABLE_COLUMN_SLOTS, (column, state) => ({
+		column,
+		text: state.text,
+		sortable: state.sortable,
+	}))
+
+	const body = parts.get(ctx.root)?.body
+
+	if (body && ctx.hasSlot('cell')) {
+		const refreshHeader = sampleRefresh.get(header)
+		let mounted = false
+
+		// The initial row render already reads the column. Later column updates
+		// need not change the row's cells (for example a new label or width).
+		sampleRefresh.set(header, (ctrl, state) => {
+			refreshHeader?.(ctrl, state)
+
+			if (mounted) refreshColumnSamples(body, column)
+			mounted = true
+		})
+	}
 
 	return header
 }

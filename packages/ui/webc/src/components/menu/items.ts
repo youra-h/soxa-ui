@@ -17,6 +17,7 @@ import {
 	TKeyedLoop,
 	createItem,
 	lendSamples,
+	sampleScope,
 	lendTemplates,
 	type ITemplateContext,
 	type TItemSlots,
@@ -25,6 +26,8 @@ import { TMenuItemElement } from './item'
 import { TMenuGroupElement, type TMenuGroupElementProps } from './group'
 import { TMenuSeparatorElement } from './separator'
 import { TMenuSubmenuElement } from './submenu/MenuSubmenu.element'
+
+const SLOT_SCOPE = sampleScope('text')
 
 /** Слот владельца → слот действия, как проброс у остальных адаптеров (`item-slots.spec.ts`). */
 export const MENU_ITEM_SLOTS: TItemSlots = {
@@ -57,7 +60,12 @@ type TMenuSection = TGroupSection<IMenuItem>
 
 type TItemRow =
 	| { readonly kind: 'item'; readonly key: string; readonly item: IMenuItem }
-	| { readonly kind: 'submenu'; readonly key: string; readonly entry: TMenuSubmenuEntry }
+	| {
+			readonly kind: 'submenu'
+			readonly key: string
+			readonly item: IMenuItem
+			readonly entry: TMenuSubmenuEntry
+	  }
 
 /** Ключи у видов не пересекаются: у группы — ключ секции, у пункта — вид и `uid`. */
 type TMenuRow =
@@ -81,7 +89,7 @@ function itemRowOf(item: IMenuItem, submenus: TMenuSubmenuEntries | undefined): 
 	const entry = submenus?.get(item)
 
 	return entry
-		? { kind: 'submenu', key: `submenu:${item.uid}`, entry }
+		? { kind: 'submenu', key: `submenu:${item.uid}`, item, entry }
 		: { kind: 'item', key: `item:${item.uid}`, item }
 }
 
@@ -110,7 +118,11 @@ function itemOf(ctx: TItemsContext, row: TItemRow): HTMLElement {
 
 		submenu.ctrl = row.entry.ctrl
 		submenu.engine = row.entry.engine
-		lendSamples(ctx, submenu, MENU_SUBMENU_SLOTS)
+		lendSamples(ctx, submenu, MENU_SUBMENU_SLOTS, (_, state) => ({
+			item: row.item,
+			text: state.text,
+			open: state.open,
+		}))
 		lendTemplates(ctx, submenu, MENU_SUBMENU_TEMPLATES)
 
 		return submenu
@@ -119,7 +131,7 @@ function itemOf(ctx: TItemsContext, row: TItemRow): HTMLElement {
 	const item = createItem(ownerDocument, TMenuItemElement)
 
 	item.ctrl = row.item
-	lendSamples(ctx, item, MENU_ITEM_SLOTS)
+	lendSamples(ctx, item, MENU_ITEM_SLOTS, SLOT_SCOPE)
 
 	return item
 }

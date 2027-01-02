@@ -339,6 +339,24 @@ describe('id — только на поле', () => {
 })
 
 describe('образец icon', () => {
+	it('binds the star value and fill layer on each icon copy', async () => {
+		await mountRating(`<span is="so-rating" max="2">
+			<template slot="icon">
+				<b class="probe" data-bind="value" data-bind-attr="data-filled:filled"></b>
+			</template>
+		</span>`)
+
+		const probes = all('.probe')
+
+		expect(probes.map((probe) => probe.textContent)).toEqual(['1', '1', '2', '2'])
+		expect(probes.map((probe) => probe.dataset.filled)).toEqual([
+			'false',
+			'true',
+			'false',
+			'true',
+		])
+	})
+
 	it('копия — в каждый слой каждой звезды, своих значков нет', async () => {
 		await mountRating(`<span is="so-rating" max="3">
 			<template slot="icon"><b class="probe">★</b></template>

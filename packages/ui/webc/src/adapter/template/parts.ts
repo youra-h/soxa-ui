@@ -11,6 +11,7 @@ import { isContent } from '../runtime/content'
 import { registrationOf } from '../runtime/defineElement'
 import { markOwnerMarkup } from '../runtime/marks'
 import { lend } from './lend'
+import { bindSample } from './sample'
 import type { ITemplateContext } from './types'
 
 /** Класс элемента: по нему шаблон находит имя и тег, под которыми тот зарегистрирован. */
@@ -75,17 +76,80 @@ export function sampleOf(
 	return copy && Array.from(copy.childNodes).some(isContent) ? copy : null
 }
 
-/** Копии образцов `item-*` — в слоты элемента из данных; нет образца — элемент рисует своё. */
+type TSampleUpdate = (scope: object) => void
+type TSampleScope = (ctrl: unknown, state: Readonly<Record<string, unknown>>) => object
+type TSampleRefresh = (ctrl: unknown, state: Readonly<Record<string, unknown>>) => void
+
+const sampleUpdates = new WeakMap<Element, TSampleUpdate[]>()
+
+/** Register the receiver's sample refresh for changes beyond the sample's own data. */
+export const sampleRefresh = new WeakMap<Element, TSampleRefresh>()
+
+/** Remembers the bindings in a clone before the caller moves its children into the DOM. */
+export function storeSample(element: Element, copy: DocumentFragment): boolean {
+	const update = bindSample(copy)
+
+	if (!update) return false
+
+	const updates = sampleUpdates.get(element)
+
+	if (updates) updates.push(update)
+	else sampleUpdates.set(element, [update])
+
+	return true
+}
+
+/** Updates the mounted sample nodes and reports whether they have any bindings. */
+export function updateSamples(element: Element, scope: object): boolean {
+	const updates = sampleUpdates.get(element)
+
+	if (!updates) return false
+
+	for (const update of updates) update(scope)
+
+	return true
+}
+
+/** The data-backed item and the named outputs exposed by its slot scope. */
+export function sampleScope(...props: string[]): TSampleScope {
+	return (item, state) => {
+		const scope: Record<string, unknown> = { item }
+
+		for (const prop of props) scope[prop] = state[prop]
+
+		return scope
+	}
+}
+
+const itemScope = sampleScope()
+
+/** Copies samples into a data-backed item and refreshes dynamic copies with that item's state. */
 export function lendSamples(
 	ctx: Pick<ITemplateContext, 'sample'>,
 	element: Element,
 	slots: TItemSlots,
+	scope: TSampleScope = itemScope,
 ): void {
 	for (const [from, to] of Object.entries(slots)) {
 		const copy = ctx.sample(from)
 
-		if (copy) lend(element, to, copy)
+		if (!copy) continue
+
+		if (storeSample(element, copy)) {
+			sampleRefresh.set(element, (ctrl, state) => updateSamples(element, scope(ctrl, state)))
+		}
+
+		lend(element, to, copy)
 	}
+}
+
+/** Updates all lent samples as part of the receiver's render, including its initial render. */
+export function rebindLentSamples(
+	element: Element,
+	ctrl: unknown,
+	state: Readonly<Record<string, unknown>>,
+): void {
+	sampleRefresh.get(element)?.(ctrl, state)
 }
 
 /**

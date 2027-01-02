@@ -1,30 +1,7 @@
 import { propertyDetail } from './property-detail'
 /**
- * Table под Web Components — проводка на настоящей разметке.
- *
- * Модель — колонки, ячейки, сортировку, счёт выбора и чекбоксы колонки выбора
- * — проверяет ядро (`core/__tests__/table*.spec.ts`), раскладку и вид —
- * браузер (`playground/vue/browser/table.spec.ts`). Здесь, как у Vue, React,
- * Solid и Svelte (`ui/react/__tests__/table.spec.tsx` и соседи), важно, что
- * выходы коллекции доезжают туда, куда должны: колонки — в заголовки, строки —
- * в `tbody` в порядке сортировки, ячейки — в строки, а нажатия по кнопкам
- * сортировки и чекбоксам доходят до модели и возвращаются в разметку — и
- * тогда, когда модель выбор отменила. StrictMode у Web Components нет, сервера
- * тоже.
- *
- * Своё у Web Components — разметка. Элемент таблицы — окно
- * (`<div is="so-table">`, класс `so-table__viewport`), внешний узел компонента,
- * а корень — `table` внутри, его строит шаблон: атрибуты потребителя и скрытие
- * — окну, классы, наборы и `TElementPlugin` — `table`. Заголовки и строки —
- * элементы частей (`<th is="so-table-column">`, `<tr is="so-table-row">`),
- * их рисует таблица петлями по ключу. Scope у слотов нет: `header` и `cell` —
- * образцы (`<template slot="cell">`), копию которых получает каждый заголовок и
- * каждая ячейка, а данные копия находит у элементов — колонку у заголовка
- * (`el.ctrl`), строку у строки, колонку ячейки — по её месту среди ячеек
- * колонок строки в показанных колонках таблицы. «Перерисовка ячеек» — узлы
- * ячеек и копий образца: выбор их не трогает, смена записи перестраивает
- * копии только своей строки. Отрисовка — микрозадачей после смены ядра,
- * слушатели плагинов — кадром позже.
+ * Verify the Web Components table's viewport, keyed rows, sample bindings and
+ * interaction with the collection. Layout and focus are covered in the browser.
  */
 
 import { describe, it, expect, expectTypeOf, afterEach } from 'vitest'
@@ -494,13 +471,53 @@ describe('раскладка колонок', () => {
 	})
 })
 
-/**
- * Scope у слотов Web Components нет: `header` и `cell` — образцы, копию
- * которых получает каждый заголовок и каждая ячейка, а данные копия находит у
- * элементов. `empty` — точка слота: его содержимое стоит в ячейке пустой
- * строки, пока строк нет.
- */
+/** Each header and cell receives a copy. The empty slot uses the original nodes. */
 describe('слоты', () => {
+	it('reads live column getters and updates the same header and cell controls', async () => {
+		const engine = engineOf('none')
+
+		await mountTable(
+			{ engine },
+			'<template slot="header"><b data-bind="column.text"></b></template>' +
+				'<template slot="cell"><button data-bind="value" data-bind-attr="title:column.text;data-field:column.field;aria-label:row.data.name;data-disabled:row.disabled;data-width:column.width"></button></template>',
+		)
+
+		const header = findAll('.so-table-column b')[1]
+		const button = findAll('.so-table-row__cell button')[3]
+
+		expect(header.textContent).toBe('Возраст')
+		expect(button.dataset.field).toBe('age')
+		expect(button.title).toBe('Возраст')
+		expect(button.textContent).toBe('41')
+
+		button.focus()
+		columnOf(engine, 'age').text = 'Age'
+		await settle()
+
+		expect(header.textContent).toBe('Age')
+		expect(button.title).toBe('Age')
+		expect(button.dataset.disabled).toBe('false')
+
+		rowOf(engine, 2).disabled = true
+		await settle()
+
+		expect(button.dataset.disabled).toBe('true')
+
+		columnOf(engine, 'age').width = 100
+		await settle()
+
+		expect(button.dataset.width).toBe('100')
+
+		rowOf(engine, 2).data = { ...BORIS, name: 'Boris', age: 42 }
+		await settle()
+
+		expect(findAll('.so-table-column b')[1]).toBe(header)
+		expect(findAll('.so-table-row__cell button')[3]).toBe(button)
+		expect(button.textContent).toBe('42')
+		expect(button.getAttribute('aria-label')).toBe('Boris')
+		expect(document.activeElement).toBe(button)
+	})
+
 	it('header — копия образца в подписи каждого заголовка, и у сортируемого; кнопка — вне подписи', async () => {
 		await mountTable(
 			fromData([ANNA], [NAME, AGE]),

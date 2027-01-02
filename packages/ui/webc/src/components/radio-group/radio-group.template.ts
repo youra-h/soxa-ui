@@ -10,11 +10,14 @@ import {
 	bind,
 	createItem,
 	lendSamples,
+	sampleScope,
 	type ITemplate,
 	type ITemplateContext,
 	type TItemSlots,
 } from '../../adapter'
 import { TRadioGroupItemElement, type TRadioGroupItemElementProps } from './item'
+
+const SLOT_SCOPE = sampleScope('active')
 
 /** Слот группы → слот радио; сверяет `setup/__tests__/item-slots.spec.ts`. */
 export const RADIO_GROUP_ITEM_SLOTS: TItemSlots = { item: 'default' }
@@ -29,7 +32,7 @@ function radioOf(
 	const radio = createItem(ctx.root.ownerDocument, TRadioGroupItemElement)
 
 	radio.ctrl = item
-	lendSamples(ctx, radio, RADIO_GROUP_ITEM_SLOTS)
+	lendSamples(ctx, radio, RADIO_GROUP_ITEM_SLOTS, SLOT_SCOPE)
 
 	return radio
 }

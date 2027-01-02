@@ -76,6 +76,10 @@ Use `@soxa-ui/svelte/authoring` to connect a descriptor defined outside Soxa UI.
 `createSvelteAdapterContext` and `useAdapter` create the binding; `Dynamic` and `toRootProps` render
 its state. The `.svelte` component owns markup and forwarding, not domain behavior.
 
+Use `toStyleText` from the same entry for a style map rendered on your own markup,
+such as `style={toStyleText(swatch)}`. It serializes CSS declarations for both the browser
+and SSR. An empty style map returns `undefined`.
+
 ## Usage
 
 ```svelte

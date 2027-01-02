@@ -16,6 +16,7 @@ import {
 	ownerStyles,
 	roleIcon,
 	sampleOf,
+	bindSample,
 	type ITemplate,
 	type ITemplateContext,
 } from '../../adapter'
@@ -23,17 +24,21 @@ import {
 /** Части оценки — одни на всё время жизни элемента. */
 type TRatingParts = {
 	readonly field: HTMLInputElement
-	/** По номеру звезды: наведение и шаг клавишей не пересоздают узлы ряда. */
+	/** Keyed by star value so hover and keyboard changes preserve the row. */
 	readonly loop: TKeyedLoop<TRatingStar, number, HTMLElement>
 }
 
 const parts = new WeakMap<HTMLElement, TRatingParts>()
 
-/** Значок слоя: копия образца `icon` или `<svg>` роли `star`. */
-function iconOf(ctx: ITemplateContext<IRating>): Node {
+/** Uses a sample for this layer when supplied. */
+function iconOf(ctx: ITemplateContext<IRating>, value: number, filled: boolean): Node {
 	const copy = sampleOf(ctx, 'icon')
 
-	if (copy) return copy
+	if (copy) {
+		bindSample(copy)?.({ value, filled })
+
+		return copy
+	}
 
 	const svg = roleIcon('star')
 
@@ -42,8 +47,8 @@ function iconOf(ctx: ITemplateContext<IRating>): Node {
 	return svg
 }
 
-/** Звезда: пустой слой снизу, залитый — сверху, в обёртке, обрезанной по доле. */
-function starOf(ctx: ITemplateContext<IRating>): HTMLElement {
+/** Wraps the filled star so styles can clip it to the filled fraction. */
+function starOf(ctx: ITemplateContext<IRating>, value: number): HTMLElement {
 	const { ownerDocument } = ctx.root
 	const star = ownerDocument.createElement('span')
 	const fill = ownerDocument.createElement('span')
@@ -51,8 +56,8 @@ function starOf(ctx: ITemplateContext<IRating>): HTMLElement {
 	star.className = 'so-rating__star'
 	star.setAttribute('aria-hidden', 'true')
 	fill.className = 'so-rating__star-fill'
-	fill.appendChild(iconOf(ctx))
-	star.append(iconOf(ctx), fill)
+	fill.appendChild(iconOf(ctx, value, true))
+	star.append(iconOf(ctx, value, false), fill)
 
 	return star
 }
@@ -88,7 +93,7 @@ export const ratingTemplate: ITemplate<IRating, unknown, TRatingOutputs> = {
 			parts.get(ctx.root)?.loop.draw(
 				ctx.state.stars ?? [],
 				(entry) => {
-					const star = starOf(ctx)
+					const star = starOf(ctx, entry.value)
 
 					ownerStyles(star, entry.style)
 
