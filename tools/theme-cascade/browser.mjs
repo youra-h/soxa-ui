@@ -162,6 +162,7 @@ async function measure(page) {
 						opacity: style.opacity,
 						shadow: style.boxShadow,
 						radiusToken: style.getPropertyValue('--so-radius').trim(),
+						textToken: style.getPropertyValue('--so-component-text').trim(),
 					},
 				]
 			}),
@@ -187,6 +188,26 @@ function check(label, actual, expected) {
 
 		differences.push({ label, detail })
 	}
+}
+
+/** Inserts stylesheet links in DOM order and waits for their imports to finish. */
+async function loadStyles(page, paths) {
+	await page.evaluate(async (urls) => {
+		await Promise.all(
+			urls.map(
+				(url) =>
+					new Promise((resolve, reject) => {
+						const link = document.createElement('link')
+						link.rel = 'stylesheet'
+						link.href = url
+						link.onload = resolve
+						link.onerror = () => reject(new Error(`Could not load ${url}`))
+
+						document.head.append(link)
+					}),
+			),
+		)
+	}, paths)
 }
 
 /** Loads whole or selective CSS and records the last frame for each scenario. */
@@ -215,12 +236,16 @@ async function run(browser, url, options) {
 		await page.evaluate(
 			({ html, theme, implicit }) => {
 				if (!implicit) document.documentElement.dataset.soTheme = theme
+				document.documentElement.dataset.soMotion = 'reduce'
 				document.body.innerHTML = html
 			},
 			{ html: fixture(theme, order.length > 1, implicit), theme, implicit },
 		)
 
-		await page.addStyleTag({ content: '.probe-custom { border-radius: 44px }' })
+		await page.addStyleTag({
+			// Compare final CSS values without capturing transitions between stylesheet arrivals.
+			content: '* { transition: none !important } .probe-custom { border-radius: 44px }',
+		})
 		if (mode === 'tailwind') await page.addStyleTag({ content: tailwindCss })
 		if (mode === 'extension-first') await page.addStyleTag({ content: extensionCss })
 
@@ -231,28 +256,12 @@ async function run(browser, url, options) {
 		)
 
 		if (load === 'lazy') {
-			await page.addStyleTag({ url: new URL(paths[0], url).href })
+			await loadStyles(page, paths.slice(0, 1))
 			await page.evaluate(() => new Promise(requestAnimationFrame))
 
-			for (const path of paths.slice(1))
-				await page.addStyleTag({ url: new URL(path, url).href })
+			for (const path of paths.slice(1)) await loadStyles(page, [path])
 		} else {
-			await page.evaluate(async (urls) => {
-				await Promise.all(
-					urls.map(
-						(url) =>
-							new Promise((resolve, reject) => {
-								const link = document.createElement('link')
-								link.rel = 'stylesheet'
-								link.href = url
-								link.onload = resolve
-								link.onerror = () => reject(new Error(`Could not load ${url}`))
-
-								document.head.append(link)
-							}),
-					),
-				)
-			}, paths)
+			await loadStyles(page, paths)
 		}
 
 		if (mode === 'extension-last') await page.addStyleTag({ content: extensionCss })
@@ -273,6 +282,7 @@ async function run(browser, url, options) {
 			)
 		}
 
+		await page.mouse.move(width - 1, 599)
 		const snapshot = await measure(page)
 		results[name] = snapshot
 
@@ -310,6 +320,12 @@ async function matrix(browser, url) {
 						width,
 					}
 					standalone[theme] = await run(browser, url, options)
+					// Matching snapshots can still be wrong if both lost their theme tokens.
+					check(
+						`standalone/${selection}/${mode}/${width}/${theme}/text-token`,
+						Boolean(standalone[theme].plain.textToken),
+						true,
+					)
 					checkCascade(
 						`standalone/${selection}/${mode}/${width}/${theme}`,
 						standalone[theme],

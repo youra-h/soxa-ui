@@ -122,7 +122,8 @@ export async function tailwindProblems(browser: Browser, url: string): Promise<s
 					await page.goto(new URL(entry, url).href)
 					await page.evaluate(
 						({ scheme, dir }) => {
-							document.documentElement.dataset.soTheme = 'oren-' + scheme
+							document.documentElement.dataset.soTheme =
+								scheme === 'dark' ? 'oren-dark' : 'oren'
 							document.documentElement.dir = dir
 						},
 						{ scheme, dir },

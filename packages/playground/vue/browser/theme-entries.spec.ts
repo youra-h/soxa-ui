@@ -1,9 +1,9 @@
 /**
- * The stylesheets of components of the theme oren cover their markup
+ * Component stylesheets in both themes cover the rendered markup
  * (`packages/themes/oren/AGENTS.md`, «Слои: лист целиком и по компонентам»).
  *
- * The entry `@soxa-ui/theme-oren/<component>.css` imports the shared part and
- * the parts the table of the theme names (`packages/themes/oren/entries.ts`).
+ * Each component entry imports the shared part and
+ * the parts the table of the theme names (`packages/themes/build/entries.ts`).
  * Which parts a component needs is knowledge of the templates of the library:
  * Select draws its field with Input and its rows with Button, Calendar its
  * month and year picker with Popover and ListBox. So the table is checked
@@ -20,7 +20,7 @@
  * Label around CheckBox — is the application's, not the component's.
  *
  * The parts are read from the build (`dist`): `test:layout` builds the CSS of
- * the theme before the run.
+ * both themes before the run.
  */
 
 import { afterEach, describe, it, expect } from 'vitest'
@@ -28,28 +28,13 @@ import parser from 'postcss-selector-parser'
 import { PRESETS, previewProps } from '@soxa-ui/playground-shared'
 import { loadHost } from '../src/hosts'
 
-const BUILT = import.meta.glob<string>('../../../themes/oren/dist/{components,parts}/*.css', {
-	query: '?raw',
-	import: 'default',
-	eager: true,
-})
-
-/** A built file by its path in `dist`: `parts/button.css`. */
-const builtFiles = new Map(
-	Object.entries(BUILT).map(([path, text]) => [path.replace(/^.*\/dist\//, ''), text]),
-)
-
-/** The name of a file in its folder: `parts/button.css` → `button`. */
-const nameOf = (path: string) => path.replace(/^.*\//, '').replace(/\.css$/, '')
-
-/** Component → the parts its entry imports, as the build wrote them. */
-const entries = new Map(
-	[...builtFiles]
-		.filter(([path]) => path.startsWith('components/'))
-		.map(([path, text]) => [
-			nameOf(path),
-			[...text.matchAll(/@import '\.\.\/parts\/([\w-]+)\.css'/g)].map(([, part]) => part),
-		]),
+const BUILT = import.meta.glob<string>(
+	'../../../themes/{oren,burg}/dist/{components,parts}/*.css',
+	{
+		query: '?raw',
+		import: 'default',
+		eager: true,
+	},
 )
 
 /** Pseudo-classes of a state: a rule with one of them matches the node in some state. */
@@ -151,12 +136,6 @@ function rulesOf(css: string): { readonly selector: string; readonly relaxed: st
 	return found
 }
 
-const parts = new Map(
-	[...builtFiles]
-		.filter(([path]) => path.startsWith('parts/'))
-		.map(([path, text]) => [nameOf(path), rulesOf(text)]),
-)
-
 /**
  * What the preview of the playground puts into the slots of a component — the
  * control in Field and Label, the trigger of a panel, the body and the footer
@@ -244,7 +223,33 @@ afterEach(() => {
 	for (const unmount of mounted.splice(0)) unmount()
 })
 
-describe('входы компонентов темы oren', () => {
+describe.each(['oren', 'burg'])('component entries for %s', (theme) => {
+	/** A built file by its path in `dist`: `parts/button.css`. */
+	const builtFiles = new Map(
+		Object.entries(BUILT)
+			.filter(([path]) => path.includes('/' + theme + '/dist/'))
+			.map(([path, text]) => [path.replace(/^.*\/dist\//, ''), text]),
+	)
+
+	/** The name of a file in its folder: `parts/button.css` → `button`. */
+	const nameOf = (path: string) => path.replace(/^.*\//, '').replace(/\.css$/, '')
+
+	/** Component → the parts its entry imports, as the build wrote them. */
+	const entries = new Map(
+		[...builtFiles]
+			.filter(([path]) => path.startsWith('components/'))
+			.map(([path, text]) => [
+				nameOf(path),
+				[...text.matchAll(/@import '\.\.\/parts\/([\w-]+)\.css'/g)].map(([, part]) => part),
+			]),
+	)
+
+	const parts = new Map(
+		[...builtFiles]
+			.filter(([path]) => path.startsWith('parts/'))
+			.map(([path, text]) => [nameOf(path), rulesOf(text)]),
+	)
+
 	it('сборка темы отдала входы и части', () => {
 		// Without the build the guard would pass on nothing
 		expect(entries.size).toBeGreaterThan(30)

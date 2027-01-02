@@ -93,9 +93,8 @@ export function constants(): Record<string, string> {
 }
 
 /**
- * The playground uses built CSS for Oren and reads Burg's plain CSS directly
- * from the workspace. Both CSS aliases are skipped for jsdom. The Oren setup
- * alias comes before its package root because aliases also match prefixes.
+ * Both themes require the compiled scope boundaries and layer order.
+ * Skip CSS in jsdom and resolve setup before the package root.
  */
 export function aliases({ themeCss }: { themeCss: boolean }): Record<string, string> {
 	return {
@@ -109,7 +108,7 @@ export function aliases({ themeCss }: { themeCss: boolean }): Record<string, str
 		...(themeCss
 			? {
 					'@soxa-ui/theme-oren': resolve('../../themes/oren/dist/index.css'),
-					'@soxa-ui/theme-burg': resolve('../../themes/burg/src/index.css'),
+					'@soxa-ui/theme-burg': resolve('../../themes/burg/dist/index.css'),
 				}
 			: {}),
 		'@soxa-ui/core': resolve('../../core/src'),
