@@ -9,6 +9,7 @@ See the [CLI changelog](./cli-changelog.md) for versions 0.0.1 through 0.0.4.
 
 | Upgrade                                    | Status                                                                  | Guide                                      |
 | ------------------------------------------ | ----------------------------------------------------------------------- | ------------------------------------------ |
+| Components 1.5.1                           | Angular and Svelte authoring helpers and Web Components slot bindings   | [Upgrade guide](./1.5.1.md)                |
 | Angular Accordion slot context             | Section instance in declarative templates                               | [Upgrade guide](./angular-slot-context.md) |
 | Burg 0.6.1                                 | Restore exit transitions for panels and backdrops                       | [Upgrade guide](./theme-burg-0.6.1.md)     |
 | Base 0.9.0, Oren 0.9.0 and Burg 0.6.0      | Shared cascade, native CSS scope and browser requirements               | [Upgrade guide](./theme-base-0.9.0.md)     |
