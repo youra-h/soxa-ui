@@ -38,6 +38,7 @@ import { WebcProfile } from '../common/profile'
 import type { ITemplate, ITemplateContext, TTemplateParts } from '../template'
 import { rebindLentSamples } from '../template/parts'
 import { sampleKeys } from '../template/sample'
+import { boundSlotOf } from '../template/types'
 import { TDeferral } from './deferral'
 import { isUnderUpgrade, isUpgradedOnRegistration } from './defineElement'
 import { TLight } from './light'
@@ -232,10 +233,17 @@ export function ElementBase<
 	const slots = new Map(
 		descriptor.slots.map(({ name, scope }) => [name, new Set(Object.keys(scope ?? {}))]),
 	)
-	const slotBindings = spec.template.bindings.flatMap((binding) =>
-		binding.slot === undefined ? [] : [{ name: binding.slot, apply: binding.apply }],
-	)
+	const bindings = spec.template.bindings
+	const slotBindings = bindings.flatMap((binding) => {
+		const name = boundSlotOf(binding)
+
+		return name === undefined ? [] : [{ name, binding }]
+	})
 	const dynamicSlots = new Set(slotBindings.map(({ name }) => name))
+	const dataBindings = slotBindings.length
+		? bindings.filter((binding) => boundSlotOf(binding) === undefined)
+		: bindings
+
 	const noKeys = new Set<string>()
 	const plan = planOf(spec.root)
 	const attributes = attributesOf(descriptors)
@@ -681,13 +689,11 @@ export function ElementBase<
 			}
 
 			// Replace slot-owned copies before data bindings update their current nodes.
-			for (const { name, apply } of slotBindings) {
-				if (full || changedSlots?.has(name)) apply(this._view)
+			for (const { name, binding } of slotBindings) {
+				if (full || changedSlots?.has(name)) binding.apply(this._view)
 			}
 
-			for (const binding of spec.template.bindings) {
-				if (binding.slot !== undefined) continue
-
+			for (const binding of dataBindings) {
 				if (full || binding.props.some(changed)) binding.apply(this._view)
 			}
 

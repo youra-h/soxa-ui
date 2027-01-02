@@ -89,6 +89,8 @@ and `defineElement` own registration and lifecycle, while `createWebcAdapterCont
 Use `bindSlot` for a named `append` or `sample` target that can change after connection.
 Return the target from `create` even when the initial slot is empty. The binding runs on
 each connection and when that slot changes. Other slots keep their nodes.
+Pass the object returned by `bindSlot` directly to `bindings`. Copying the object with
+spread syntax loses its slot registration.
 
 For example, this template expects a descriptor that exposes a `text` output and allows
 `item` in the scope of the `item` slot. A sample can use `<span data-bind="item.label"></span>`.

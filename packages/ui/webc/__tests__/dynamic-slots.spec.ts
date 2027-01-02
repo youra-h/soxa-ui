@@ -60,6 +60,7 @@ function declaration(name: TSlot, marker: string): HTMLTemplateElement {
 
 const paintSlot = vi.fn<(root: HTMLElement, slot: TSlot) => void>()
 const readSecret = vi.fn(() => 'secret value')
+const paintLegacy = vi.fn<(metadata: string | number, label: string | null) => void>()
 
 function scope(root: HTMLElement) {
 	return {
@@ -143,6 +144,12 @@ const template: ITemplate<TComponentView> = {
 		bind<TComponentView>('data-label', ({ root }) => {
 			updates.get(root)?.(scope(root))
 		}),
+		...(['header', 7] as const).map((slot) => ({
+			slot,
+			...bind<TComponentView>('data-label', ({ root }) => {
+				paintLegacy(slot, root.getAttribute('data-label'))
+			}),
+		})),
 	],
 }
 
@@ -183,9 +190,34 @@ afterEach(() => {
 	document.body.replaceChildren()
 	paintSlot.mockClear()
 	readSecret.mockClear()
+	paintLegacy.mockClear()
 })
 
 describe('dynamic named templates', () => {
+	it('preserves custom slot metadata on legacy bindings', async () => {
+		const { root } = mount()
+		expect(paintLegacy.mock.calls).toEqual([
+			['header', 'Initial'],
+			[7, 'Initial'],
+		])
+
+		paintLegacy.mockClear()
+
+		root.append(declaration('header', 'B'))
+		await settle()
+
+		expect(part(root, 'header').dataset.marker).toBe('B')
+		expect(paintLegacy).not.toHaveBeenCalled()
+
+		root.setAttribute('data-label', 'Updated')
+		await settle()
+
+		expect(paintLegacy.mock.calls).toEqual([
+			['header', 'Updated'],
+			[7, 'Updated'],
+		])
+	})
+
 	it.each(appendSlots)(
 		'keeps slotted(%s) current across native replacement, removal and insertion',
 		async (name) => {

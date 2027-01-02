@@ -11,4 +11,10 @@ Keep the public authoring API compatible. No protected setup, theme or other ada
 
 Acceptance on one connected ElementBase instance covers late declarations and A → B → fallback → C for header/footer append and item sample, current scoped data, stale binding disposal, stable focus and sibling DOM, no internal reprojection or loops, and clean reconnect.
 
-Final local checks passed. Web Components ran 1,886 tests across 72 files, including nine new regression cases. The public API guard passed 223 tests. WebC type checking, changed-file ESLint and Prettier, and git diff --check passed. Next review the PR and CI on this branch. The owner merges and authorizes any release separately.
+Initial local checks passed. Web Components ran 1,886 tests across 72 files, including nine new regression cases. The public API guard passed 223 tests. WebC type checking, changed-file ESLint and Prettier, and git diff --check passed. The owner merges and authorizes any release separately.
+
+## PR #1185 compatibility follow-up
+
+- [x] Manager reproduced the build failure on ff72e951a. The release checker reported an optional slot field on ITemplateBinding against WebC 1.5.0. A consumer could already use that field for unrelated metadata.
+- [x] Runtime programmer restored ITemplateBinding and moved registration into a private WeakMap. Regression programmer verified string and numeric slot metadata on ordinary bindings.
+- [x] Tech lead verified the restored type and metadata regression. Manager rebuilt WebC and confirmed zero compatibility review errors, 1,887 WebC tests, 223 API checks and the installed Chromium consumer. Next monitor CI on the updated PR before owner merge.
