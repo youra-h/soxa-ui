@@ -1,0 +1,33 @@
+:where(.so-field__label) {
+	color: var(--so-component-text);
+}
+
+:where(.so-field:not(.so-field--position-end)) > :where(.so-field__label) {
+	font-weight: 500;
+}
+
+:where(.so-field__helper) {
+	color: var(--so-neutral-500);
+}
+
+:where(.so-field__error) {
+	color: var(--so-negative-700);
+}
+
+:where(.so-field__error-icon) {
+	--so-icon-color: currentColor;
+}
+
+:where(.so-field:has(> .so-field__control > [data-required='true']))
+	> :where(.so-field__label)::after {
+	background-color: var(--so-negative-700);
+	border-radius: 50%;
+}
+
+@media (forced-colors: active) {
+	:where(.so-field:has(> .so-field__control > [data-required='true']))
+		> :where(.so-field__label)::after {
+		forced-color-adjust: none;
+		background-color: CanvasText;
+	}
+}

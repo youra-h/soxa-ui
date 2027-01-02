@@ -1,0 +1,83 @@
+:where(.so-progress-linear) {
+	--so-burg-progress-track: color-mix(in srgb, currentColor 18%, transparent);
+	color: var(--so-accent-700);
+}
+
+:where(.so-button) :where(.so-progress-linear) {
+	color: inherit;
+}
+
+:where(.so-progress-linear--variant-normal) {
+	color: var(--so-component-text);
+}
+
+:where(.so-progress-linear--variant-negative) {
+	color: var(--so-negative-700);
+}
+
+:where(.so-progress-linear--variant-positive) {
+	color: var(--so-positive-700);
+}
+
+:where(.so-progress-linear) {
+	background-color: var(--so-burg-progress-track);
+	border-radius: 9999px;
+}
+
+:where(.so-progress-linear__range),
+:where(.so-progress-linear[data-indeterminate='true'])::after {
+	background-color: currentColor;
+	border-radius: inherit;
+}
+
+:where(.so-progress-linear[data-indeterminate='true'])::after {
+	opacity: 0.45;
+}
+
+:where(.so-progress-linear--orientation-horizontal) {
+	--so-burg-progress-start: translateX(calc(-100% * var(--so-dir-sign)));
+	--so-burg-progress-end: translateX(calc(400% * var(--so-dir-sign)));
+}
+
+:where(.so-progress-linear--orientation-vertical) {
+	--so-burg-progress-start: translateY(100%);
+	--so-burg-progress-end: translateY(-400%);
+}
+
+@keyframes so-burg-progress-travel {
+	from {
+		transform: var(--so-burg-progress-start);
+	}
+	to {
+		transform: var(--so-burg-progress-end);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	:where(:root:not([data-so-motion='reduce']))
+		:where(.so-progress-linear--orientation-horizontal[data-indeterminate='true'])::after {
+		inset-inline-end: auto;
+		inline-size: 25%;
+		animation: so-burg-progress-travel 1.25s ease-in-out infinite;
+	}
+
+	:where(:root:not([data-so-motion='reduce']))
+		:where(.so-progress-linear--orientation-vertical[data-indeterminate='true'])::after {
+		inset-block-start: auto;
+		block-size: 25%;
+		animation: so-burg-progress-travel 1.25s ease-in-out infinite;
+	}
+}
+:where(:root[data-so-motion='full'])
+	:where(.so-progress-linear--orientation-horizontal[data-indeterminate='true'])::after {
+	inset-inline-end: auto;
+	inline-size: 25%;
+	animation: so-burg-progress-travel 1.25s ease-in-out infinite;
+}
+
+:where(:root[data-so-motion='full'])
+	:where(.so-progress-linear--orientation-vertical[data-indeterminate='true'])::after {
+	inset-block-start: auto;
+	block-size: 25%;
+	animation: so-burg-progress-travel 1.25s ease-in-out infinite;
+}

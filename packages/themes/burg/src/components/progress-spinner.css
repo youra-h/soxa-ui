@@ -1,0 +1,67 @@
+:where(.so-progress-spinner) {
+	--so-burg-progress-track: color-mix(in srgb, currentColor 18%, transparent);
+	color: var(--so-accent-700);
+}
+
+:where(.so-button) :where(.so-progress-spinner) {
+	color: inherit;
+}
+
+:where(.so-progress-spinner--variant-normal) {
+	color: var(--so-component-text);
+}
+
+:where(.so-progress-spinner--variant-negative) {
+	color: var(--so-negative-700);
+}
+
+:where(.so-progress-spinner--variant-positive) {
+	color: var(--so-positive-700);
+}
+
+:where(.so-progress-spinner__track) {
+	stroke: var(--so-burg-progress-track);
+}
+
+:where(.so-progress-spinner__range, .so-progress-spinner__runner) {
+	stroke: currentColor;
+	stroke-linecap: round;
+}
+
+:where(.so-progress-spinner__runner) {
+	opacity: 0.45;
+}
+
+@keyframes so-burg-progress-spin {
+	to {
+		rotate: 1turn;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	:where(:root:not([data-so-motion='reduce']))
+		:where(.so-progress-spinner[data-indeterminate='true'])
+		:where(.so-progress-spinner__ring) {
+		animation: so-burg-progress-spin 0.9s linear infinite;
+	}
+
+	:where(:root:not([data-so-motion='reduce']))
+		:where(.so-progress-spinner[data-indeterminate='true'])
+		:where(.so-progress-spinner__runner) {
+		stroke-dasharray: 0.25 0.75;
+		opacity: 1;
+	}
+}
+
+:where(:root[data-so-motion='full'])
+	:where(.so-progress-spinner[data-indeterminate='true'])
+	:where(.so-progress-spinner__ring) {
+	animation: so-burg-progress-spin 0.9s linear infinite;
+}
+
+:where(:root[data-so-motion='full'])
+	:where(.so-progress-spinner[data-indeterminate='true'])
+	:where(.so-progress-spinner__runner) {
+	stroke-dasharray: 0.25 0.75;
+	opacity: 1;
+}

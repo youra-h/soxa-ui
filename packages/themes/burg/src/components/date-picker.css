@@ -1,0 +1,137 @@
+:where(.so-date-picker__panel) {
+	--so-panel-surface: var(--so-component-surface);
+	background-color: var(--so-panel-surface);
+	color: var(--so-component-text);
+	outline: 1px solid var(--so-neutral-300);
+	box-shadow: 0 8px 24px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 32%));
+}
+
+:where(.so-date-picker__handle)::before {
+	border-radius: 9999px;
+	background-color: var(--so-neutral-300);
+}
+
+@media (forced-colors: active) {
+	:where(.so-date-picker__handle)::before {
+		forced-color-adjust: none;
+		background-color: CanvasText;
+	}
+}
+
+:where(.so-date-picker__panel) {
+	transition:
+		opacity 120ms ease-out,
+		display 120ms ease-out;
+	transition-behavior: allow-discrete;
+
+	&:where([data-open='true']) {
+		transition-duration: 160ms;
+	}
+
+	&:where([data-open='false']) {
+		opacity: 0;
+	}
+
+	&:where([data-swiping='true']) {
+		transition-property: none;
+	}
+
+	@starting-style {
+		&:where([data-open='true']) {
+			opacity: 0;
+		}
+	}
+}
+
+:where(.so-date-picker--mode-range) {
+	--so-burg-field-tone: initial;
+	--so-burg-field-border: var(--so-burg-field-tone, var(--so-neutral-300));
+	background-color: var(--so-component-surface);
+	color: var(--so-component-text);
+}
+
+:where(.so-date-picker--mode-range.so-date-picker--variant-negative) {
+	--so-burg-field-tone: var(--so-negative-700);
+}
+
+:where(.so-date-picker--mode-range.so-date-picker--variant-positive) {
+	--so-burg-field-tone: var(--so-positive-700);
+}
+
+:where(.so-date-picker--mode-range) {
+	--so-date-picker-border: 1px;
+	border: var(--so-date-picker-border) solid var(--so-burg-field-border);
+	border-radius: var(--so-date-input-radius, var(--so-radius));
+}
+
+@media (hover: hover) {
+	:where(.so-date-picker--mode-range):where(
+		:hover:not([data-disabled='true'], [data-readonly='true'])
+	) {
+		--so-burg-field-border: var(--so-burg-field-tone, var(--so-neutral-400));
+	}
+}
+
+:where(.so-date-picker[data-open='true']) > :where(.so-date-picker__field),
+:where(.so-date-picker--mode-range):where(
+	[data-open='true'],
+	:has(> .so-date-input .so-date-input__segment:focus)
+) {
+	--so-burg-field-border: var(--so-burg-field-tone, var(--so-neutral-400));
+	outline: 3px solid var(--so-component-focus-ring);
+	outline-offset: 0;
+}
+
+:where(.so-date-picker[data-invalid='true']) > :where(.so-date-picker__field),
+:where(.so-date-picker--mode-range):where(
+	[data-invalid='true'],
+	:has(> .so-date-input[data-invalid='true'])
+) {
+	--so-burg-field-border: var(--so-negative-700);
+}
+
+:where(.so-date-picker--mode-range):where([data-required='true'])::after {
+	background-color: var(--so-negative-700);
+	border-radius: 50%;
+}
+
+@media (forced-colors: active) {
+	:where(.so-date-picker[data-invalid='true'] > .so-date-picker__field) {
+		--so-date-input-border: 2px;
+	}
+
+	:where(.so-date-picker--mode-range):where(
+		[data-invalid='true'],
+		:has(> .so-date-input[data-invalid='true'])
+	) {
+		--so-date-picker-border: 2px;
+	}
+}
+:where(.so-date-picker--mode-range) > :where(.so-date-input) {
+	border-width: 0;
+	background-color: transparent;
+	outline: none;
+}
+
+:where(.so-date-picker--mode-range.so-date-picker--size-normal > .so-date-picker__dash) {
+	font-size: var(--so-burg-button-font-size-normal);
+}
+
+:where(.so-date-picker__dash) {
+	color: var(--so-neutral-500);
+}
+
+:where(.so-date-picker__clear, .so-date-picker__trigger, .so-date-picker__cancel) {
+	--so-burg-button-fill: transparent;
+	--so-burg-button-ink: var(--so-neutral-500);
+}
+
+:where(.so-date-picker__panel) {
+	border-radius: var(--so-date-picker-radius, var(--so-radius));
+}
+
+@media (forced-colors: active) {
+	:where(.so-date-picker__dash) {
+		color: GrayText;
+	}
+}

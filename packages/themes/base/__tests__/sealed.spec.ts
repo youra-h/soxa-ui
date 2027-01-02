@@ -7,31 +7,15 @@ import type { Attribute, Node as SelectorNode, Selector } from 'postcss-selector
 import { OREN, inspectThemes, reportOf } from './themes'
 
 /**
- * Тема не стилизует страницу (корневой `AGENTS.md`, «Темы: у пакета темы свои
- * инструкции»): её правила — только для узлов библиотеки. Правило общее для
- * любой темы, и сторож проходит по каждой теме репозитория (`themes.ts`).
- *
- * Каждый селектор каждого правила вне `@keyframes` обязан адресовать узел
- * `so-*`: класс `so-*` стоит в субъекте или в его предке по цепочке — не в
- * соседе и не внутри `:not()` и `:has()`. Класс — и в форме атрибута, которой
- * сброс базы называет любой узел библиотеки (`[class^='so-']`,
- * `[class*=' so-']`), — и внутри `:is()` и `:where()`, если он есть в каждом
- * их варианте. Селектор, который узла `so-*` не адресует (`:root`, блок схемы
- * `[data-so-theme=…]`, знак направления `[dir=…]`, начальные значения
- * регистраций `@property`), объявляет только переменные, а `:root` и блок
- * схемы — ещё и `color-scheme`. Из at-правил — только обёртки (`@media`,
- * `@supports`, `@container`, `@starting-style`), `@layer`, `@keyframes` и
- * `@property`: `@font-face`, `@import` и прочие задевают документ целиком.
- *
- * Читается собранный CSS темы: Sass, `@apply` и то, что выпускает Tailwind, в
- * нём развёрнуты, а база в нём уже вшита. Так стережётся и preflight
- * Tailwind: он сбрасывал все элементы документа, и тема oren подключает
- * Tailwind частями, без него, а то, на что опирались части, даёт сброс узлов
- * библиотеки из базы (`src/reset.css`).
+ * Inspect the compiled theme including Base and expanded Tailwind rules.
+ * Only library nodes and their descendants may receive visual declarations.
+ * Scheme roots may set color-scheme. Other global selectors may only declare
+ * variables. Scope boundaries restrict descendants but do not excuse global
+ * selectors, imports or font definitions.
  */
 
 /** At-правила, которые только оборачивают правила, — условие, слой, место. */
-const WRAPPERS = new Set(['media', 'supports', 'container', 'starting-style', 'layer'])
+const WRAPPERS = new Set(['media', 'supports', 'container', 'starting-style', 'layer', 'scope'])
 
 /** Кадры анимации — и вендорные формы. */
 const isKeyframes = (name: string) => /^(?:-[a-z]+-)?keyframes$/.test(name)
@@ -110,7 +94,9 @@ function addressesLibrary(selector: Selector): boolean {
 
 /** Корень документа или блок схемы — им можно объявить и `color-scheme`. */
 const isSchemeBlock = (selector: string) =>
-	selector === ':root' || /^\[data-so-theme(?:[~|^$*]?=[^\]]+)?\]$/.test(selector)
+	selector === ':root' ||
+	selector === ':root:where(:not([data-so-theme]))' ||
+	/^\[data-so-theme(?:[~|^$*]?=[^\]]+)?\]$/.test(selector)
 
 /** Разбор селектора — без правки. */
 const selectorsOf = (selector: string): Selector[] => parser().astSync(selector).nodes

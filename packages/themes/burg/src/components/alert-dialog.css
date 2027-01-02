@@ -1,0 +1,69 @@
+:where(.so-alert-dialog) {
+	--so-panel-surface: var(--so-component-surface);
+	background-color: var(--so-panel-surface);
+	color: var(--so-component-text);
+	outline: 1px solid var(--so-neutral-300);
+	box-shadow: 0 8px 24px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 32%));
+	--so-burg-modal-radius: calc(var(--so-radius) * 1.75);
+	border-radius: var(--so-alert-dialog-radius, var(--so-burg-modal-radius));
+}
+
+:where(.so-alert-dialog__title) {
+	font-size: 1rem;
+	font-weight: 600;
+}
+
+:where(.so-alert-dialog__close, .so-alert-dialog__cancel) {
+	--so-burg-button-fill: transparent;
+	--so-burg-button-ink: var(--so-burg-button-tone);
+}
+
+:where(.so-alert-dialog__cancel) {
+	--so-burg-button-border: var(--so-neutral-300);
+}
+
+:where(.so-alert-dialog__action) {
+	--so-burg-button-tone: var(--so-negative-700);
+}
+
+/* The backdrop and panel share their teleport target. */
+:where(.so-backdrop:has(+ .so-alert-dialog)) {
+	background-color: light-dark(
+		color-mix(in srgb, var(--so-component-veil) 32%, transparent),
+		color-mix(in srgb, var(--so-component-veil) 48%, transparent)
+	);
+
+	&:where(.so-backdrop--view-none) {
+		background-color: transparent;
+	}
+
+	&:where(.so-backdrop--view-blur) {
+		backdrop-filter: blur(var(--so-backdrop-blur));
+	}
+}
+
+:where(.so-alert-dialog),
+:where(.so-backdrop:has(+ .so-alert-dialog)) {
+	transition:
+		opacity 120ms ease-out,
+		display 120ms ease-out;
+	transition-behavior: allow-discrete;
+
+	&:where([data-open='true']) {
+		transition-duration: 160ms;
+	}
+
+	&:where([data-open='false']) {
+		opacity: 0;
+	}
+
+	&:where([data-swiping='true']) {
+		transition-property: none;
+	}
+
+	@starting-style {
+		&:where([data-open='true']) {
+			opacity: 0;
+		}
+	}
+}

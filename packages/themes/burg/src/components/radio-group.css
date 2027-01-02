@@ -1,80 +1,78 @@
-:where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
-	:where(.so-radio-group-item) {
-		color: var(--so-component-text);
-	}
+:where(.so-radio-group-item) {
+	color: var(--so-component-text);
+}
 
-	:where(.so-radio-group-item__control) {
-		--so-burg-radio-tone: initial;
-		--so-burg-radio-border: var(--so-burg-radio-tone, var(--so-neutral-400));
-		border: 1px solid var(--so-burg-radio-border);
-		border-radius: 50%;
-		background-color: var(--so-component-surface);
-		color: var(--so-burg-radio-tone, currentColor);
-	}
+:where(.so-radio-group-item__control) {
+	--so-burg-radio-tone: initial;
+	--so-burg-radio-border: var(--so-burg-radio-tone, var(--so-neutral-400));
+	border: 1px solid var(--so-burg-radio-border);
+	border-radius: 50%;
+	background-color: var(--so-component-surface);
+	color: var(--so-burg-radio-tone, currentColor);
+}
 
-	:where(.so-radio-group-item--variant-negative) > :where(.so-radio-group-item__control) {
-		--so-burg-radio-tone: var(--so-negative-700);
-	}
+:where(.so-radio-group-item--variant-negative) > :where(.so-radio-group-item__control) {
+	--so-burg-radio-tone: var(--so-negative-700);
+}
 
-	:where(.so-radio-group-item--variant-positive) > :where(.so-radio-group-item__control) {
-		--so-burg-radio-tone: var(--so-positive-700);
-	}
+:where(.so-radio-group-item--variant-positive) > :where(.so-radio-group-item__control) {
+	--so-burg-radio-tone: var(--so-positive-700);
+}
 
-	:where(.so-radio-group-item__indicator) {
-		visibility: hidden;
-		border-radius: 50%;
-		background-color: currentColor;
-	}
+:where(.so-radio-group-item__indicator) {
+	visibility: hidden;
+	border-radius: 50%;
+	background-color: currentColor;
+}
 
-	:where(.so-radio-group-item[data-selected='true']) > :where(.so-radio-group-item__control) {
-		--so-burg-radio-border: currentColor;
-	}
+:where(.so-radio-group-item[data-selected='true']) > :where(.so-radio-group-item__control) {
+	--so-burg-radio-border: currentColor;
+}
 
-	:where(.so-radio-group-item[data-selected='true']:not(.so-radio-group-item--view-ring))
-		> :where(.so-radio-group-item__control)
-		> :where(.so-radio-group-item__indicator) {
-		visibility: visible;
-	}
+:where(.so-radio-group-item[data-selected='true']:not(.so-radio-group-item--view-ring))
+	> :where(.so-radio-group-item__control)
+	> :where(.so-radio-group-item__indicator) {
+	visibility: visible;
+}
 
-	:where(.so-radio-group-item--view-ring[data-selected='true'])
+:where(.so-radio-group-item--view-ring[data-selected='true'])
+	> :where(.so-radio-group-item__control) {
+	border-width: calc(var(--so-radio-control-size) / 4);
+}
+
+@media (hover: hover) {
+	:where(.so-radio-group-item:not([data-selected='true'], [data-disabled='true'])):where(
+			:is(:hover, :where(.so-label:hover > .so-label__control *))
+		)
 		> :where(.so-radio-group-item__control) {
-		border-width: calc(var(--so-radio-control-size) / 4);
+		--so-burg-radio-border: var(--so-burg-radio-tone, var(--so-neutral-500));
 	}
+}
 
-	@media (hover: hover) {
-		:where(.so-radio-group-item:not([data-selected='true'], [data-disabled='true'])):where(
-				:is(:hover, :where(.so-label:hover > .so-label__control *))
-			)
-			> :where(.so-radio-group-item__control) {
-			--so-burg-radio-border: var(--so-burg-radio-tone, var(--so-neutral-500));
-		}
+:where(.so-radio-group[data-invalid='true'])
+	:where(.so-radio-group-item:not([data-selected='true']))
+	> :where(.so-radio-group-item__control) {
+	--so-burg-radio-border: var(--so-negative-700);
+}
+
+:where(.so-radio-group-item__input:focus-visible) + :where(.so-radio-group-item__control) {
+	outline: 2px solid var(--so-component-focus-ring);
+	outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+	:where(.so-radio-group-item__indicator) {
+		forced-color-adjust: none;
+		background-color: CanvasText;
 	}
 
 	:where(.so-radio-group[data-invalid='true'])
 		:where(.so-radio-group-item:not([data-selected='true']))
 		> :where(.so-radio-group-item__control) {
-		--so-burg-radio-border: var(--so-negative-700);
+		border-width: 2px;
 	}
 
 	:where(.so-radio-group-item__input:focus-visible) + :where(.so-radio-group-item__control) {
-		outline: 2px solid var(--so-component-focus-ring);
-		outline-offset: 2px;
-	}
-
-	@media (forced-colors: active) {
-		:where(.so-radio-group-item__indicator) {
-			forced-color-adjust: none;
-			background-color: CanvasText;
-		}
-
-		:where(.so-radio-group[data-invalid='true'])
-			:where(.so-radio-group-item:not([data-selected='true']))
-			> :where(.so-radio-group-item__control) {
-			border-width: 2px;
-		}
-
-		:where(.so-radio-group-item__input:focus-visible) + :where(.so-radio-group-item__control) {
-			outline-color: Highlight;
-		}
+		outline-color: Highlight;
 	}
 }

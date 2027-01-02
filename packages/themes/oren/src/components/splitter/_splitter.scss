@@ -1,9 +1,5 @@
 $hover-delay: var(--so-splitter-hover-delay);
 
-:where(:root) {
-	--so-splitter-hover-delay: 200ms;
-}
-
 .so-splitter__thumb {
 	--so-splitter-rule-color: var(--so-neutral-300);
 	--so-splitter-rule-width: 2px;

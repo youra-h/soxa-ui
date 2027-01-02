@@ -17,7 +17,7 @@ import { build as viteBuild } from 'vite'
  * do not depend on `dist`: the step «Тесты» in CI runs before the build. The
  * guards read the whole sheet, the file `style` of the manifest names: it
  * carries every rule of the theme, and the stylesheets of components next to
- * it are cut out of it (oren — `layers.ts` of the package). A theme without
+ * it are cut out of it (`packages/themes/build/layers.ts`). A theme without
  * such a config the helper cannot build, and it fails instead of skipping the
  * theme silently.
  *

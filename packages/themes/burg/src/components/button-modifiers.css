@@ -1,0 +1,14 @@
+.so-button--view-none {
+	--so-burg-button-fill: transparent;
+	--so-burg-button-background: transparent;
+	--so-burg-button-border: transparent;
+	--so-burg-button-ink: var(--so-burg-button-tone);
+	color: var(--so-burg-button-ink);
+	border-color: transparent;
+	background: transparent;
+}
+
+.so-button--view-none::after {
+	border-color: transparent;
+	background: transparent;
+}

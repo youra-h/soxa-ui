@@ -1,7 +1,7 @@
 /**
  * The stylesheets of components: an entry per component of the export,
- * `@soxa-ui/theme-oren/<component>.css`, next to the whole sheet
- * (`AGENTS.md` of the package, «Слои: лист целиком и по компонентам»).
+ * `@soxa-ui/theme-oren/<component>.css` or `@soxa-ui/theme-burg/<component>.css`,
+ * next to the whole sheet.
  *
  * An entry imports the shared part (`dist/common.css`) and the parts of its
  * component (`dist/parts/<part>.css`), its own and the inner ones: Select
@@ -18,7 +18,7 @@
  * The composition is knowledge of the templates of the library, so it is
  * checked against the markup: every node a component draws on the Vue
  * playground, with all of its parts, is covered by its entry
- * (`packages/playground/vue/__tests__/theme-entries.spec.ts`), and every
+ * (`packages/playground/vue/browser/theme-entries.spec.ts`), and every
  * variable a part reads is declared by its entry (`__tests__/entries.spec.ts`).
  */
 
@@ -56,7 +56,7 @@ const CALENDAR = [...POPOVER, 'list-box', 'calendar']
  * Component of the export → the parts of its entry. The name is the one of the
  * component in kebab case, as the entries of the Web Components adapter
  * (`@soxa-ui/webc/list-box`). The order of the parts does not matter: the
- * build imports them in the order of their layers.
+ * build imports them in the order of their layers in both themes.
  */
 export const COMPONENTS: Readonly<Record<string, readonly string[]>> = {
 	accordion: ['icon', 'button', 'accordion'],

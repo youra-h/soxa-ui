@@ -15,8 +15,10 @@
  * объяснение целиком в шапке tokens-dark.css.
  */
 
+/* Bind shared semantic values locally before applying dark palette overrides. */
 :root,
-[data-so-theme='oren'] {
+[data-so-theme='oren'],
+[data-so-theme='oren-dark'] {
 	/* Схема для самого браузера. То, что он рисует сам, — полосы
 	 * прокрутки, нативные поля, системные цвета по умолчанию — токены не
 	 * красят, их цвет браузер берёт отсюда. Пара — `dark` в tokens-dark.css. */

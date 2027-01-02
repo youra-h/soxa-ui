@@ -23,12 +23,10 @@
  * needed in dist as a class of its own is declared explicitly: `@source
  * inline(…)`. Guards — `__tests__/tailwind-scan.spec.ts` and `sealed.spec.ts`
  * of the shared layer (`packages/themes/base/__tests__/`). */
-@layer theme, base, components, utilities;
+@import '@soxa-ui/theme-base';
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
-@import '@soxa-ui/theme-base' layer(base);
 @import './tokens.css' layer(components.so.tokens);
-/* Strictly after tokens.css: `:root` and `[data-so-theme='oren-dark']` have
- * the same specificity, and the lower one wins. */
+/* The common token file seeds both schemes. Apply explicit dark overrides last. */
 @import './tokens-dark.css' layer(components.so.tokens);
 @import './utilities.css';

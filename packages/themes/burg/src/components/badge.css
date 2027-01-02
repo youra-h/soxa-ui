@@ -1,0 +1,47 @@
+:where(.so-badge) {
+	--so-burg-signal: var(--so-neutral-500);
+	--so-burg-signal-soft: color-mix(
+		in oklab,
+		var(--so-component-surface),
+		var(--so-burg-signal) 9%
+	);
+}
+
+:where(.so-badge--variant-positive) {
+	--so-burg-signal: var(--so-positive-700);
+}
+
+:where(.so-badge--variant-negative) {
+	--so-burg-signal: var(--so-negative-700);
+}
+
+:where(.so-badge__indicator) {
+	border: 1px solid transparent;
+	border-radius: 9999px;
+	background-color: var(--so-burg-signal-soft);
+	color: var(--so-burg-signal);
+	font-weight: 550;
+}
+
+:where(.so-badge--view-filled, .so-badge[data-dot='true']) > :where(.so-badge__indicator) {
+	background-color: var(--so-burg-signal);
+	color: var(--so-neutral-50);
+}
+
+:where(.so-badge--view-outlined) > :where(.so-badge__indicator) {
+	border-color: currentColor;
+	background-color: var(--so-component-surface);
+	color: var(--so-burg-signal);
+}
+
+@media (forced-colors: active) {
+	:where(.so-badge__indicator) {
+		border-color: CanvasText;
+	}
+
+	:where(.so-badge[data-dot='true']:not(.so-badge--view-outlined))
+		> :where(.so-badge__indicator) {
+		forced-color-adjust: none;
+		background-color: CanvasText;
+	}
+}

@@ -1,0 +1,87 @@
+:where(.so-check-box[data-required='true']) > :where(.so-check-box__container)::after {
+	background-color: var(--so-negative-700);
+	border-radius: 50%;
+}
+:where(.so-check-box) {
+	--so-burg-toggle-tone: initial;
+	--so-burg-toggle-ink: var(--so-burg-toggle-tone, var(--so-component-text));
+}
+
+:where(.so-check-box--variant-negative) {
+	--so-burg-toggle-tone: var(--so-negative-700);
+}
+
+:where(.so-check-box--variant-positive) {
+	--so-burg-toggle-tone: var(--so-positive-700);
+}
+
+:where(.so-check-box__container) {
+	--so-burg-toggle-border: var(--so-burg-toggle-tone, var(--so-neutral-400));
+	border: 1px solid var(--so-burg-toggle-border);
+	border-radius: var(--so-check-box-radius, calc(var(--so-radius) / 2));
+	background-color: var(--so-component-surface);
+	color: var(--so-burg-toggle-ink);
+}
+
+:where(.so-check-box__mark) {
+	max-inline-size: 85%;
+	max-block-size: 85%;
+}
+
+:where(.so-check-box__container) :where(svg, .so-icon) {
+	--so-icon-color: currentColor;
+}
+
+:where(.so-check-box:not(.so-check-box--view-outlined, .so-check-box--view-plain)):where(
+		[data-indeterminate='true'],
+		:has(> input:checked)
+	)
+	> :where(.so-check-box__container) {
+	--so-burg-toggle-border: var(--so-burg-toggle-ink);
+	background-color: var(--so-burg-toggle-ink);
+	color: var(--so-neutral-50);
+}
+
+:where(.so-check-box--view-plain) > :where(.so-check-box__container) {
+	border-color: transparent;
+	background-color: transparent;
+}
+
+:where(.so-check-box)
+	> :where(input:focus-visible)
+	+ :where(.so-check-box__container, .so-switch__track) {
+	outline: 2px solid var(--so-component-focus-ring);
+	outline-offset: 2px;
+}
+
+@media (hover: hover) {
+	:where(.so-check-box:not([data-readonly='true'], .so-check-box--view-plain))
+		> :where(
+			input:not(:disabled):is(
+					:hover,
+					:where(.so-label:hover > .so-label__control *),
+					:where(.so-field__label:hover ~ .so-field__control *)
+				)
+		)
+		+ :where(.so-check-box__container) {
+		--so-burg-toggle-border: var(--so-burg-toggle-tone, var(--so-neutral-500));
+	}
+}
+
+:where(.so-check-box[data-invalid='true']:not(.so-check-box--view-plain))
+	> :where(.so-check-box__container) {
+	--so-burg-toggle-border: var(--so-negative-700);
+}
+
+@media (forced-colors: active) {
+	:where(.so-check-box[data-invalid='true']) > :where(.so-check-box__container) {
+		border-width: 2px;
+	}
+
+	:where(.so-check-box)
+		> :where(input:focus-visible)
+		+ :where(.so-check-box__container, .so-switch__track) {
+		outline: 2px solid Highlight;
+		outline-offset: 2px;
+	}
+}

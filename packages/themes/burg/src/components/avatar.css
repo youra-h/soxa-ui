@@ -1,56 +1,42 @@
-:where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
-	:where(.so-avatar, .so-avatar-group__count) {
-		border-radius: 50%;
-		background-color: color-mix(
-			in oklab,
-			var(--so-component-surface),
-			var(--so-neutral-500) var(--so-component-fill)
-		);
-		color: var(--so-neutral-500);
-		font-weight: 550;
-	}
+:where(.so-avatar) {
+	border-radius: 50%;
+	background-color: color-mix(
+		in oklab,
+		var(--so-component-surface),
+		var(--so-neutral-500) var(--so-component-fill)
+	);
+	color: var(--so-neutral-500);
+	font-weight: 550;
+}
 
-	:where(.so-avatar--variant-negative) {
-		--so-burg-avatar-tone: var(--so-negative-700);
-	}
+:where(.so-avatar--variant-negative) {
+	--so-burg-avatar-tone: var(--so-negative-700);
+}
 
-	:where(.so-avatar--variant-positive) {
-		--so-burg-avatar-tone: var(--so-positive-700);
-	}
+:where(.so-avatar--variant-positive) {
+	--so-burg-avatar-tone: var(--so-positive-700);
+}
 
-	:where(.so-avatar--variant-negative, .so-avatar--variant-positive) {
-		background-color: color-mix(
-			in oklab,
-			var(--so-component-surface),
-			var(--so-burg-avatar-tone) 12%
-		);
-		color: var(--so-burg-avatar-tone);
-	}
+:where(.so-avatar--variant-negative, .so-avatar--variant-positive) {
+	background-color: color-mix(
+		in oklab,
+		var(--so-component-surface),
+		var(--so-burg-avatar-tone) 12%
+	);
+	color: var(--so-burg-avatar-tone);
+}
 
-	:where(.so-avatar--shape-rounded) {
-		border-radius: var(--so-avatar-radius, var(--so-radius));
-	}
+:where(.so-avatar--shape-rounded) {
+	border-radius: var(--so-avatar-radius, var(--so-radius));
+}
 
-	:where(.so-avatar--shape-rect) {
-		border-radius: 0;
-	}
+:where(.so-avatar--shape-rect) {
+	border-radius: 0;
+}
 
-	:where(.so-avatar-group__count) {
-		border-radius: 9999px;
-		font-variant-numeric: tabular-nums;
-	}
-
-	:where(
-		.so-avatar-group > .so-avatar,
-		.so-avatar-group__overflow > :is(.so-avatar, .so-avatar-group__count)
-	) {
-		outline: 2px solid var(--so-place-surface);
-	}
-
-	@media (forced-colors: active) {
-		:where(.so-avatar, .so-avatar-group__count) {
-			outline: 1px solid CanvasText;
-			outline-offset: -1px;
-		}
+@media (forced-colors: active) {
+	:where(.so-avatar) {
+		outline: 1px solid CanvasText;
+		outline-offset: -1px;
 	}
 }

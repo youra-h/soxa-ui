@@ -1,37 +1,33 @@
-:where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
-	:where(.so-toggle-group:not(.so-button-group > *)) {
-		padding: var(--so-toggle-group-bleed);
-		border: 1px solid var(--so-neutral-300);
-		border-radius: var(--so-toggle-group-radius, var(--so-radius));
+:where(.so-toggle-group:not(.so-button-group > *)) {
+	padding: var(--so-toggle-group-bleed);
+	border: 1px solid var(--so-neutral-300);
+	border-radius: var(--so-toggle-group-radius, var(--so-radius));
+}
+
+:where(.so-toggle-group:not(.so-button-group > *) > .so-toggle-group-item) {
+	border-radius: var(--so-button-radius, calc(var(--so-radius) * 0.75));
+}
+
+.so-button-group > .so-toggle-group > .so-toggle-group-item:focus-visible {
+	outline-offset: -3px;
+}
+
+@media (forced-colors: active) {
+	:where(.so-toggle-group) {
+		border-color: ButtonText;
 	}
 
-	:where(.so-toggle-group:not(.so-button-group > *) > .so-toggle-group-item) {
-		border-radius: var(--so-button-radius, calc(var(--so-radius) * 0.75));
-	}
+	:where(.so-toggle-group-item):where([data-selected='true']:not([data-disabled='true'])) {
+		forced-color-adjust: none;
+		color: HighlightText;
 
-	.so-button-group > .so-toggle-group > .so-toggle-group-item:focus-visible {
-		outline-offset: -3px;
-	}
-
-	@media (forced-colors: active) {
-		:where(.so-toggle-group) {
-			border-color: ButtonText;
+		&::after {
+			background-color: Highlight;
+			border-color: Highlight;
 		}
 
-		:where(.so-toggle-button, .so-toggle-group-item):where(
-			[data-selected='true']:not([data-disabled='true'])
-		) {
-			forced-color-adjust: none;
-			color: HighlightText;
-
-			&::after {
-				background-color: Highlight;
-				border-color: Highlight;
-			}
-
-			&:focus-visible {
-				outline-color: Highlight;
-			}
+		&:focus-visible {
+			outline-color: Highlight;
 		}
 	}
 }

@@ -205,16 +205,23 @@ describe('схема — атрибутом с префиксом so-', () => {
 			),
 		)
 
-	it('атрибут каждой схемы — с префиксом so-', () => {
-		const attributes = schemeSelectors.flatMap((selector) =>
-			[...selector.matchAll(/\[\s*([\w-]+)/g)].map(([, name]) => name),
+	it('applies common tokens to both explicit schemes and dark overrides only to oren-dark', () => {
+		const attributes = schemeSelectors.map((selector) =>
+			[...selector.matchAll(/\[\s*([\w-]+)\s*=\s*['"]?([\w-]+)['"]?\s*\]/g)].map(
+				([, name, value]) => [name, value],
+			),
 		)
 
-		// Схем две, и каждую включает атрибут: на пустом списке проверка ниже
-		// прошла бы на любых стилях
 		expect(schemeSelectors).toHaveLength(2)
-		expect(attributes).toHaveLength(2)
-		expect(attributes.filter((name) => !name.startsWith('data-so-'))).toEqual([])
+		expect(attributes).toEqual(
+			expect.arrayContaining([
+				[
+					['data-so-theme', 'oren'],
+					['data-so-theme', 'oren-dark'],
+				],
+				[['data-so-theme', 'oren-dark']],
+			]),
+		)
 	})
 
 	it('атрибут схемы — только в файлах токенов', () => {
