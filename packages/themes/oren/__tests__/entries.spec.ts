@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest'
-import { dirname, posix } from 'node:path'
+import { dirname, posix, resolve } from 'node:path'
 import { build as esbuild, type Plugin as TEsbuildPlugin } from 'esbuild'
 import postcss from 'postcss'
 import type { AtRule, ChildNode, Container, Document as TCssDocument, Root, Rule } from 'postcss'
 
-import { COMMON_PARTS, COMPONENTS } from '../entries'
+import { COMMON_PARTS, COMPONENTS } from '../../build/entries'
 import { buildSheets } from './build-css'
 
 /**
@@ -26,7 +26,7 @@ import { buildSheets } from './build-css'
  *   cascade of entries taken in any order is the one of the whole sheet.
  *
  * Which parts a component needs is checked against its markup on the Vue
- * playground (`packages/playground/vue/__tests__/theme-entries.spec.ts`).
+ * playground (`packages/playground/vue/browser/theme-entries.spec.ts`).
  */
 
 const sheets = await buildSheets()
@@ -172,6 +172,58 @@ describe('общая часть — порядок слоёв до первог�
 			expect(partFiles, part).not.toContain(`parts/${part}.css`)
 		}
 	})
+})
+
+it('emits Burg with the same layer order and dependency graph as Oren', async () => {
+	const sheets = await buildSheets(resolve(import.meta.dirname, '../../burg'))
+	const sheetNames = [...sheets.keys()]
+	const wholeCss = postcss.parse(sheets.get('index.css') ?? '')
+	const commonCss = postcss.parse(sheets.get('common.css') ?? '')
+	const partSheets = sheetNames.filter((name) => name.startsWith('parts/'))
+
+	expect(layerOrder(wholeCss)).toEqual(order)
+	expect(layerOrder(commonCss)).toEqual(order)
+	expect([...sheetNames.filter((name) => name.startsWith('components/'))].sort()).toEqual(
+		Object.keys(COMPONENTS)
+			.map((component) => 'components/' + component + '.css')
+			.sort(),
+	)
+
+	const declarations = [
+		commonCss,
+		...partSheets.map((name) => postcss.parse(sheets.get(name) ?? '')),
+	]
+
+	expect(declarations.flatMap(rulesOf).sort()).toEqual(rulesOf(wholeCss))
+
+	// An independently imported Tree needs the animation without a ProgressSpinner.
+	const tree = postcss.parse(sheets.get('parts/tree.css') ?? '')
+	const frames: string[] = []
+	const animations: string[] = []
+
+	tree.walkAtRules('keyframes', (rule) => {
+		frames.push(rule.params)
+	})
+	tree.walkDecls('animation', (decl) => {
+		animations.push(
+			...postcss.list.space(decl.value).filter((value) => value.startsWith('so-')),
+		)
+	})
+
+	expect(frames).toEqual(['so-burg-tree-load'])
+	expect(new Set(animations)).toEqual(new Set(frames))
+
+	for (const [component, parts] of Object.entries(COMPONENTS)) {
+		const entry = sheets.get('components/' + component + '.css') ?? ''
+		const imports = [...entry.matchAll(/@import '([^']+)';/g)].map(([, path]) => path)
+
+		expect(imports[0]).toBe('../common.css')
+		expect(imports.slice(1).sort()).toEqual(
+			[...new Set(parts)].map((part) => '../parts/' + part + '.css').sort(),
+		)
+
+		for (const path of imports) expect(sheets.has(path.slice(3))).toBe(true)
+	}
 })
 
 describe('часть пишет только в свои слои', () => {

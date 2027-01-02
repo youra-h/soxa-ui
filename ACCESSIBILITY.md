@@ -203,7 +203,7 @@ CI includes the suite in both desktop layout legs and always uploads the browser
 is not executed by this suite. Historical benchmark/raw reports are unchanged.
 
 ```sh
-npm run build:css --workspace=@soxa-ui/theme-oren
+npm run build:themes:css
 npm run test:browser --workspace=@soxa-ui/playground-vue -- browser/axe- --project "layout (chromium)"
 npm run test:layout:webkit -- browser/axe- --project "layout (webkit)"
 node packages/playground/vue/browser/axe/summary.mjs chromium latest

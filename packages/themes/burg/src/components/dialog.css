@@ -1,0 +1,99 @@
+:where(.so-dialog) {
+	--so-panel-surface: var(--so-component-surface);
+	background-color: var(--so-panel-surface);
+	color: var(--so-component-text);
+	outline: 1px solid var(--so-neutral-300);
+	box-shadow: 0 8px 24px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 32%));
+	--so-burg-modal-radius: calc(var(--so-radius) * 1.75);
+	border-radius: var(--so-dialog-radius, var(--so-burg-modal-radius));
+
+	&:where([data-maximized='true']) {
+		border-radius: 0;
+		outline: none;
+		box-shadow: none;
+	}
+}
+
+:where(.so-dialog__title) {
+	font-size: 1rem;
+	font-weight: 600;
+}
+
+:where(.so-dialog__close, .so-dialog__maximize) {
+	--so-burg-button-fill: transparent;
+	--so-burg-button-ink: var(--so-burg-button-tone);
+}
+
+/* The backdrop and panel share their teleport target. */
+:where(.so-backdrop:has(+ .so-dialog)) {
+	background-color: light-dark(
+		color-mix(in srgb, var(--so-component-veil) 32%, transparent),
+		color-mix(in srgb, var(--so-component-veil) 48%, transparent)
+	);
+
+	&:where(.so-backdrop--view-none) {
+		background-color: transparent;
+	}
+
+	&:where(.so-backdrop--view-blur) {
+		backdrop-filter: blur(var(--so-backdrop-blur));
+	}
+}
+
+:where(.so-dialog),
+:where(.so-backdrop:has(+ .so-dialog)) {
+	transition:
+		opacity 120ms ease-out,
+		display 120ms ease-out;
+	transition-behavior: allow-discrete;
+
+	&:where([data-open='true']) {
+		transition-duration: 160ms;
+	}
+
+	&:where([data-open='false']) {
+		opacity: 0;
+	}
+
+	&:where([data-swiping='true']) {
+		transition-property: none;
+	}
+
+	@starting-style {
+		&:where([data-open='true']) {
+			opacity: 0;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	:where(:root:not([data-so-motion='reduce'])) :where(.so-dialog[data-open='true']) {
+		interpolate-size: allow-keywords;
+		transition:
+			opacity 160ms ease-out,
+			display 160ms ease-out allow-discrete,
+			inset 200ms ease-in-out,
+			width 200ms ease-in-out,
+			height 200ms ease-in-out,
+			min-width 200ms ease-in-out,
+			min-height 200ms ease-in-out,
+			max-width 200ms ease-in-out,
+			max-height 200ms ease-in-out,
+			border-radius 200ms ease-in-out;
+	}
+}
+
+:where(:root[data-so-motion='full']) :where(.so-dialog[data-open='true']) {
+	interpolate-size: allow-keywords;
+	transition:
+		opacity 160ms ease-out,
+		display 160ms ease-out allow-discrete,
+		inset 200ms ease-in-out,
+		width 200ms ease-in-out,
+		height 200ms ease-in-out,
+		min-width 200ms ease-in-out,
+		min-height 200ms ease-in-out,
+		max-width 200ms ease-in-out,
+		max-height 200ms ease-in-out,
+		border-radius 200ms ease-in-out;
+}

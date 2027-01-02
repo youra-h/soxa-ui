@@ -1,14 +1,8 @@
 @use 'sass:meta';
 
-// The stylesheets of the components, each part in a cascade layer of its own:
-// `components.so.<part>`, the folder of the part in `components/`. The order of
-// the blocks is the order of the layers, the same in the whole sheet and in the
-// stylesheets of components: the build declares it once, before any rule, in
-// the shared part (`vite.config.ts`, `entries.ts`). A layer named later wins
-// over an earlier one whatever the specificity, so a rule of one part never
-// overrides another by its weight or by its place in a file, and the order is
-// a decision written here (`AGENTS.md` of the package, «Слои: лист целиком и по
-// компонентам»):
+// Each part belongs to its own components.so layer. Theme Base declares
+// the order before any rule, including when a component loads separately.
+// Keep this file in the same order as ../../base/src/index.css for readability.
 //
 // - a part comes before the parts that hold it and set its nodes: Icon first —
 //   CheckBox and Rating paint their icons over its default color; Button

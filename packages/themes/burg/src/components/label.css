@@ -1,0 +1,3 @@
+:where(.so-label__text) {
+	color: var(--so-component-text);
+}

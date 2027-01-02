@@ -1,23 +1,32 @@
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import postcss from 'postcss'
 import type { ChildNode, Container, Plugin as TPostcssPlugin } from 'postcss'
 import type { Plugin } from 'vite'
 // The extension is required: the native loader of Vite reads the config with it
 import { COMMON_PARTS, COMPONENTS } from './entries.ts'
+import { scopeTheme } from './scope.ts'
 
 /**
- * The cascade layers of the sheet — the steps of the CSS build that keep every
- * rule of the theme in its layer and cut the whole sheet into the shared part,
- * the parts and the stylesheets of components (`AGENTS.md` of the package,
- * «Слои: лист целиком и по компонентам»).
- *
- * The whole sheet is compiled once (`src/index.scss`): Sass loads every part
- * into its layer, and Tailwind expands `@apply` for all of them in one pass and
- * puts out its variables and registrations once. The build then cuts the
- * result by its layers: a part is the set of its layers, and the rules of the
- * shared part and of the parts together are exactly the rules of the whole
- * sheet. So the whole sheet and an application that imports stylesheets of
- * components get one cascade — the same layers in the same order.
+ * Shared CSS emission for ready-made themes. Each theme compiles its own
+ * sources, then the build applies its boundary and extracts the same layer
+ * content into the whole sheet, the shared sheet and the component parts.
  */
+export type TTheme = 'oren' | 'burg'
+
+const BASE_ENTRY = fileURLToPath(new URL('../base/src/index.css', import.meta.url))
+
+/** Reads the canonical order again for every build, including watch rebuilds. */
+function readLayerOrder(): string[] {
+	const order = postcss
+		.parse(readFileSync(BASE_ENTRY, 'utf8'))
+		.nodes.find((node) => node.type !== 'comment')
+
+	if (order?.type !== 'atrule' || order.name !== 'layer' || order.nodes !== undefined)
+		throw new Error('Theme Base must start with the layer order')
+
+	return order.params.split(',').map((name) => name.trim())
+}
 
 /** A registration of a variable — `@property`. */
 const PROPERTY = 'property'
@@ -116,9 +125,8 @@ export type TSplitSheet = {
 /**
  * Cuts the compiled sheet into the shared part and the parts.
  *
- * The shared part opens with one statement of the order of every layer: a
- * layer is ordered by its first appearance, and the shared part is the first
- * import of every entry. In it go Tailwind's layers and registrations, the
+ * The shared part opens with the canonical layer order and is the first
+ * import of every component entry. It carries Tailwind's layers and registrations, the
  * tokens and the schemes, the shared parts of the shared layer of themes and
  * the defaults of the document root of every other part — the scales a
  * neighbour stands by. The rest of a layer goes to its part. A rule outside
@@ -127,16 +135,18 @@ export type TSplitSheet = {
  */
 export function splitSheet(
 	css: string,
+	theme: TTheme,
 	commonParts: readonly string[] = COMMON_PARTS,
 ): TSplitSheet {
+	const layers = readLayerOrder()
+	const knownLayers = new Set(layers)
 	const shared = new Set(commonParts)
-	const layers: string[] = []
 	const banner: string[] = []
 	const common: string[] = []
 	const parts = new Map<string, string[]>()
 
 	const declare = (layer: string) => {
-		if (!layers.includes(layer)) layers.push(layer)
+		if (!knownLayers.has(layer)) throw new Error('Undeclared theme layer: ' + layer)
 	}
 
 	/** Layers inside an owned block — the statement declares them too. */
@@ -206,6 +216,7 @@ export function splitSheet(
 
 	const root = postcss.parse(css)
 
+	scopeTheme(root, theme)
 	visit(root.nodes, '')
 
 	const order = [...parts.keys()]
@@ -260,10 +271,13 @@ export const WHOLE = 'index.css'
  * imports is an error: its rules would reach an application only with the
  * whole sheet.
  */
-export function componentSheets(): Plugin {
+export function componentSheets(theme: TTheme): Plugin {
 	return {
 		name: 'soxa-theme-component-sheets',
 		enforce: 'post',
+		buildStart() {
+			this.addWatchFile(BASE_ENTRY)
+		},
 		generateBundle(_options, bundle) {
 			const sheet = bundle[WHOLE]
 
@@ -273,7 +287,7 @@ export function componentSheets(): Plugin {
 				typeof sheet.source === 'string'
 					? sheet.source
 					: new TextDecoder().decode(sheet.source)
-			const split = splitSheet(source)
+			const split = splitSheet(source, theme)
 			const imported = new Set(Object.values(COMPONENTS).flat())
 			const orphans = split.order.filter((part) => !imported.has(part))
 

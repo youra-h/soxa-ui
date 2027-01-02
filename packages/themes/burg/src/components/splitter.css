@@ -1,8 +1,4 @@
-:where(.so-splitter):where(
-	[data-so-theme='burg'],
-	[data-so-theme='burg-dark'],
-	:is([data-so-theme='burg'], [data-so-theme='burg-dark']) *
-) {
+:where(.so-splitter) {
 	:where(.so-splitter__thumb) {
 		--so-burg-splitter-line: var(--so-neutral-300);
 		--so-burg-splitter-rule: 1px;
@@ -99,13 +95,13 @@
 
 			/* Delay hover entry. Leaving, focusing or dragging cancels the pending highlight. */
 			&::before {
-				transition: background-color 0s var(--so-splitter-hover-delay, 200ms);
+				transition: background-color 0s var(--so-splitter-hover-delay);
 			}
 
 			> :where(.so-splitter__grip:empty)::before {
 				transition-property: background-color, border-color, box-shadow;
 				transition-duration: 0s;
-				transition-delay: var(--so-splitter-hover-delay, 200ms);
+				transition-delay: var(--so-splitter-hover-delay);
 			}
 		}
 	}

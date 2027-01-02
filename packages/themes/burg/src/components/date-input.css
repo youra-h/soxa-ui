@@ -1,0 +1,100 @@
+:where(.so-date-input) {
+	--so-burg-field-tone: initial;
+	--so-burg-field-border: var(--so-burg-field-tone, var(--so-neutral-300));
+	background-color: var(--so-component-surface);
+	color: var(--so-component-text);
+}
+
+:where(.so-date-input--variant-negative) {
+	--so-burg-field-tone: var(--so-negative-700);
+}
+
+:where(.so-date-input--variant-positive) {
+	--so-burg-field-tone: var(--so-positive-700);
+}
+
+:where(.so-date-input) {
+	--so-date-input-border: 1px;
+	border: var(--so-date-input-border) solid var(--so-burg-field-border);
+	border-radius: var(--so-date-input-radius, var(--so-radius));
+}
+
+@media (hover: hover) {
+	:where(.so-date-input):where(:hover:not([data-disabled='true'], [data-readonly='true'])) {
+		--so-burg-field-border: var(--so-burg-field-tone, var(--so-neutral-400));
+	}
+}
+
+:where(.so-date-input:has(.so-date-input__segment:focus)) {
+	--so-burg-field-border: var(--so-burg-field-tone, var(--so-neutral-400));
+	outline: 3px solid var(--so-component-focus-ring);
+	outline-offset: 0;
+}
+
+:where(.so-date-input[data-invalid='true']) {
+	--so-burg-field-border: var(--so-negative-700);
+}
+
+:where(.so-date-input):where([data-required='true'])::after {
+	background-color: var(--so-negative-700);
+	border-radius: 50%;
+}
+
+@media (forced-colors: active) {
+	:where(.so-date-input[data-invalid='true']) {
+		--so-date-input-border: 2px;
+	}
+}
+
+:where(.so-date-input__segments) {
+	caret-color: transparent;
+	outline: none;
+}
+
+:where(.so-date-input--size-normal .so-date-input__segments) {
+	font-size: var(--so-burg-button-font-size-normal);
+}
+
+:where(.so-date-input__segment) {
+	outline: none;
+	border-radius: var(--so-date-input-segment-radius, calc(var(--so-radius) * 0.5));
+}
+
+:where(.so-date-input__segment[data-placeholder='true'], .so-date-input__literal) {
+	color: var(--so-neutral-500);
+}
+
+:where(.so-date-input__segment:focus) {
+	background-color: color-mix(
+		in oklab,
+		var(--so-neutral-500) var(--so-component-state-hover),
+		transparent
+	);
+	color: var(--so-component-text);
+}
+
+:where(.so-date-input__segment, .so-date-input__literal)::selection {
+	background-color: color-mix(
+		in oklab,
+		var(--so-neutral-500) var(--so-component-state-hover),
+		transparent
+	);
+	color: var(--so-component-text);
+}
+
+:where(.so-date-input__clear) {
+	--so-burg-button-fill: transparent;
+	--so-burg-button-ink: var(--so-neutral-500);
+}
+
+@media (forced-colors: active) {
+	:where(.so-date-input__segment[data-placeholder='true'], .so-date-input__literal) {
+		color: GrayText;
+	}
+
+	:where(.so-date-input__segment:focus) {
+		forced-color-adjust: none;
+		background-color: Highlight;
+		color: HighlightText;
+	}
+}

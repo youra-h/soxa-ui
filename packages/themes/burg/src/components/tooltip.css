@@ -1,0 +1,7 @@
+:where(.so-tooltip__panel) {
+	border-radius: var(--so-tooltip-radius, calc(var(--so-radius) * 0.75));
+	background-color: var(--so-component-text);
+	color: var(--so-neutral-50);
+	outline: 1px solid transparent;
+	font-size: 0.75rem;
+}

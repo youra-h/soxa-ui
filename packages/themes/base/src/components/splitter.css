@@ -1,3 +1,7 @@
+:root {
+	--so-splitter-hover-delay: 200ms;
+}
+
 .so-splitter {
 	--so-splitter-width: initial;
 	--so-splitter-offset: 0px;

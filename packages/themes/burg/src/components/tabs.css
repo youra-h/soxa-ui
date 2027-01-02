@@ -1,367 +1,359 @@
-:where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
-	:where(.so-tabs) {
-		--so-burg-tabs-marker: var(--so-component-text);
-		--so-burg-tabs-radius: var(--so-tabs-radius, var(--so-radius));
-		--so-burg-tabs-space: calc(var(--so-spacing) * var(--so-tabs-spacing-factor, 1));
+:where(.so-tabs) {
+	--so-burg-tabs-marker: var(--so-component-text);
+	--so-burg-tabs-radius: var(--so-tabs-radius, var(--so-radius));
+	--so-burg-tabs-space: calc(var(--so-spacing) * var(--so-tabs-spacing-factor, 1));
+}
+
+:where(.so-tabs) > :where(.so-tabs-content) {
+	min-inline-size: 0;
+}
+
+:where(.so-tabs:not(.so-code-block__tabs)) > :where(.so-tabs__bar) {
+	&:focus-visible {
+		outline: 3px solid var(--so-component-focus-ring);
+		outline-color: var(--so-component-focus-ring);
+		outline-offset: -3px;
 	}
 
-	:where(.so-tabs) > :where(.so-tabs-content) {
-		min-inline-size: 0;
-	}
+	& > :where(.so-tabs__list) > :where(.so-tabs-item) {
+		& > :where(.so-button) {
+			--so-burg-button-fill: transparent;
+			--so-burg-button-ink: var(--so-neutral-500);
+			border-radius: var(--so-burg-tabs-radius);
+		}
 
-	:where(.so-tabs:not(.so-code-block__tabs)) > :where(.so-tabs__bar) {
-		&:focus-visible {
-			outline: 3px solid var(--so-component-focus-ring);
+		&:where([data-selected='true']) {
+			& > :where(.so-button) {
+				--so-burg-button-ink: var(--so-burg-tabs-marker);
+			}
+
+			& > :where(.so-button:not(.so-tabs-item__close)) {
+				--so-burg-button-background: var(--so-burg-button-fill);
+			}
+		}
+
+		& > :where(.so-button:focus-visible) {
 			outline-color: var(--so-component-focus-ring);
 			outline-offset: -3px;
 		}
-
-		& > :where(.so-tabs__list) > :where(.so-tabs-item) {
-			& > :where(.so-button) {
-				--so-burg-button-fill: transparent;
-				--so-burg-button-ink: var(--so-neutral-500);
-				border-radius: var(--so-burg-tabs-radius);
-			}
-
-			&:where([data-selected='true']) {
-				& > :where(.so-button) {
-					--so-burg-button-ink: var(--so-burg-tabs-marker);
-				}
-
-				& > :where(.so-button:not(.so-tabs-item__close)) {
-					--so-burg-button-background: var(--so-burg-button-fill);
-				}
-			}
-
-			& > :where(.so-button:focus-visible) {
-				outline-color: var(--so-component-focus-ring);
-				outline-offset: -3px;
-			}
-		}
 	}
+}
 
-	:where(.so-tabs--orientation-horizontal:not(.so-code-block__tabs))
+:where(.so-tabs--orientation-horizontal:not(.so-code-block__tabs))
+	> :where(.so-tabs__bar)
+	> :where(.so-tabs__list) {
+	min-inline-size: max-content;
+
+	/* At fractional zoom the button border can be thinner than the face's 1px outset. */
+	& > :where(.so-tabs-item) > :where(.so-button)::after {
+		inset-inline: 0;
+	}
+}
+
+:where(.so-tabs:not(.so-code-block__tabs, .so-tabs--view-outline)) {
+	&:where(.so-tabs--orientation-horizontal)
 		> :where(.so-tabs__bar)
-		> :where(.so-tabs__list) {
-		min-inline-size: max-content;
-
-		/* At fractional zoom the button border can be thinner than the face's 1px outset. */
-		& > :where(.so-tabs-item) > :where(.so-button)::after {
-			inset-inline: 0;
-		}
+		> :where(.so-tabs__list)
+		> :where(.so-tabs-item) {
+		min-inline-size: 6.5rem;
 	}
 
-	:where(.so-tabs:not(.so-code-block__tabs, .so-tabs--view-outline)) {
-		&:where(.so-tabs--orientation-horizontal)
-			> :where(.so-tabs__bar)
-			> :where(.so-tabs__list)
-			> :where(.so-tabs-item) {
-			min-inline-size: 6.5rem;
-		}
-
-		& > :where(.so-tabs__bar) > :where(.so-tabs__list) > :where(.so-tabs-item) {
-			& > :where(.so-button:not(.so-tabs-item__close)) {
-				min-block-size: var(--so-tabs-row-height);
-				padding-inline: calc(var(--so-burg-tabs-space) * 5);
-			}
+	& > :where(.so-tabs__bar) > :where(.so-tabs__list) > :where(.so-tabs-item) {
+		& > :where(.so-button:not(.so-tabs-item__close)) {
+			min-block-size: var(--so-tabs-row-height);
+			padding-inline: calc(var(--so-burg-tabs-space) * 5);
 		}
 	}
+}
 
-	:where(
-		.so-tabs:not(.so-tabs--view-contained, .so-tabs--view-outline):not(
-				[data-ready-animation='true']
-			)
-	) {
-		&
-			> :where(.so-tabs__bar)
-			> :where(.so-tabs__list)
-			> :where(.so-tabs-item[data-selected='true'])::after {
-			content: '';
-			position: absolute;
-			pointer-events: none;
+:where(
+	.so-tabs:not(.so-tabs--view-contained, .so-tabs--view-outline):not(
+			[data-ready-animation='true']
+		)
+) {
+	&
+		> :where(.so-tabs__bar)
+		> :where(.so-tabs__list)
+		> :where(.so-tabs-item[data-selected='true'])::after {
+		content: '';
+		position: absolute;
+		pointer-events: none;
+		background-color: var(--so-burg-tabs-marker);
+	}
+
+	&:where(.so-tabs--orientation-horizontal)
+		> :where(.so-tabs__bar)
+		> :where(.so-tabs__list)
+		> :where(.so-tabs-item[data-selected='true'])::after {
+		inset-inline: 0;
+		inset-block-end: 0;
+		block-size: 2px;
+	}
+
+	&:where(.so-tabs--orientation-vertical)
+		> :where(.so-tabs__bar)
+		> :where(.so-tabs__list)
+		> :where(.so-tabs-item[data-selected='true'])::after {
+		inset-block: 0;
+		inset-inline-end: 0;
+		inline-size: 2px;
+	}
+
+	&:where(.so-tabs--orientation-vertical.so-tabs--position-end)
+		> :where(.so-tabs__bar)
+		> :where(.so-tabs__list)
+		> :where(.so-tabs-item[data-selected='true'])::after {
+		inset-inline: 0 auto;
+	}
+}
+
+/* Keep one marker mounted during selection changes. Item styles cover the
+	   first paint and uses of Tabs without the layout plugin. */
+:where(.so-tabs[data-ready-animation='true']:not(.so-code-block__tabs, .so-tabs--view-outline)) {
+	& > :where(.so-tabs__bar)::before {
+		content: '';
+		position: absolute;
+		pointer-events: none;
+		visibility: hidden;
+	}
+
+	& > :where(.so-tabs__bar:has(> .so-tabs__list > .so-tabs-item[data-selected='true']))::before {
+		visibility: visible;
+	}
+
+	/* The plugin measures physical offsets from the bar, also in RTL. */
+	&:where(.so-tabs--orientation-horizontal) > :where(.so-tabs__bar)::before {
+		left: 0;
+		width: var(--so-tabs-active-size, 0px);
+		transform: translateX(var(--so-tabs-active-pos, 0px));
+		--so-burg-tabs-marker-size-property: width;
+	}
+
+	&:where(.so-tabs--orientation-vertical) > :where(.so-tabs__bar)::before {
+		top: 0;
+		height: var(--so-tabs-active-size, 0px);
+		transform: translateY(var(--so-tabs-active-pos, 0px));
+		--so-burg-tabs-marker-size-property: height;
+	}
+
+	&:where(:not(.so-tabs--view-contained)) {
+		& > :where(.so-tabs__bar)::before {
+			z-index: 1;
 			background-color: var(--so-burg-tabs-marker);
 		}
 
-		&:where(.so-tabs--orientation-horizontal)
-			> :where(.so-tabs__bar)
-			> :where(.so-tabs__list)
-			> :where(.so-tabs-item[data-selected='true'])::after {
-			inset-inline: 0;
+		&:where(.so-tabs--orientation-horizontal) > :where(.so-tabs__bar)::before {
 			inset-block-end: 0;
 			block-size: 2px;
 		}
 
-		&:where(.so-tabs--orientation-vertical)
-			> :where(.so-tabs__bar)
-			> :where(.so-tabs__list)
-			> :where(.so-tabs-item[data-selected='true'])::after {
-			inset-block: 0;
+		&:where(.so-tabs--orientation-vertical) > :where(.so-tabs__bar)::before {
 			inset-inline-end: 0;
 			inline-size: 2px;
 		}
 
 		&:where(.so-tabs--orientation-vertical.so-tabs--position-end)
-			> :where(.so-tabs__bar)
-			> :where(.so-tabs__list)
-			> :where(.so-tabs-item[data-selected='true'])::after {
+			> :where(.so-tabs__bar)::before {
 			inset-inline: 0 auto;
 		}
 	}
 
-	/* Keep one marker mounted during selection changes. Item styles cover the
-	   first paint and uses of Tabs without the layout plugin. */
-	:where(
-		.so-tabs[data-ready-animation='true']:not(.so-code-block__tabs, .so-tabs--view-outline)
-	) {
-		& > :where(.so-tabs__bar)::before {
-			content: '';
-			position: absolute;
-			pointer-events: none;
-			visibility: hidden;
-		}
-
-		&
-			> :where(
-				.so-tabs__bar:has(> .so-tabs__list > .so-tabs-item[data-selected='true'])
-			)::before {
-			visibility: visible;
-		}
-
-		/* The plugin measures physical offsets from the bar, also in RTL. */
+	&:where(.so-tabs--view-contained) {
 		&:where(.so-tabs--orientation-horizontal) > :where(.so-tabs__bar)::before {
-			left: 0;
-			width: var(--so-tabs-active-size, 0px);
-			transform: translateX(var(--so-tabs-active-pos, 0px));
-			--so-burg-tabs-marker-size-property: width;
+			inset-block: var(--so-burg-tabs-inset);
 		}
 
 		&:where(.so-tabs--orientation-vertical) > :where(.so-tabs__bar)::before {
-			top: 0;
-			height: var(--so-tabs-active-size, 0px);
-			transform: translateY(var(--so-tabs-active-pos, 0px));
-			--so-burg-tabs-marker-size-property: height;
-		}
-
-		&:where(:not(.so-tabs--view-contained)) {
-			& > :where(.so-tabs__bar)::before {
-				z-index: 1;
-				background-color: var(--so-burg-tabs-marker);
-			}
-
-			&:where(.so-tabs--orientation-horizontal) > :where(.so-tabs__bar)::before {
-				inset-block-end: 0;
-				block-size: 2px;
-			}
-
-			&:where(.so-tabs--orientation-vertical) > :where(.so-tabs__bar)::before {
-				inset-inline-end: 0;
-				inline-size: 2px;
-			}
-
-			&:where(.so-tabs--orientation-vertical.so-tabs--position-end)
-				> :where(.so-tabs__bar)::before {
-				inset-inline: 0 auto;
-			}
-		}
-
-		&:where(.so-tabs--view-contained) {
-			&:where(.so-tabs--orientation-horizontal) > :where(.so-tabs__bar)::before {
-				inset-block: var(--so-burg-tabs-inset);
-			}
-
-			&:where(.so-tabs--orientation-vertical) > :where(.so-tabs__bar)::before {
-				inset-inline: var(--so-burg-tabs-inset);
-			}
+			inset-inline: var(--so-burg-tabs-inset);
 		}
 	}
+}
 
-	:where(.so-tabs--view-contained:not(.so-code-block__tabs)) > :where(.so-tabs__bar) {
-		--so-burg-tabs-inset: calc(var(--so-burg-tabs-space) * 0.75);
+:where(.so-tabs--view-contained:not(.so-code-block__tabs)) > :where(.so-tabs__bar) {
+	--so-burg-tabs-inset: calc(var(--so-burg-tabs-space) * 0.75);
 
-		padding: var(--so-burg-tabs-inset);
-		border-radius: var(--so-tabs-radius, calc(var(--so-radius) + var(--so-burg-tabs-inset)));
-		background-color: color-mix(
-			in oklab,
-			var(--so-component-surface),
-			var(--so-neutral-500) var(--so-component-fill)
-		);
+	padding: var(--so-burg-tabs-inset);
+	border-radius: var(--so-tabs-radius, calc(var(--so-radius) + var(--so-burg-tabs-inset)));
+	background-color: color-mix(
+		in oklab,
+		var(--so-component-surface),
+		var(--so-neutral-500) var(--so-component-fill)
+	);
 
-		& > :where(.so-tabs__list) > :where(.so-tabs-item) {
-			border-radius: var(--so-burg-tabs-radius);
+	& > :where(.so-tabs__list) > :where(.so-tabs-item) {
+		border-radius: var(--so-burg-tabs-radius);
+
+		& > :where(.so-button:not(.so-tabs-item__close)) {
+			padding-block: var(--so-tabs-row-padding, 0px);
+		}
+
+		& > :where(.so-tabs-item__close) {
+			margin-block: var(--so-tabs-row-padding, 0px);
+		}
+	}
+}
+
+:where(.so-tabs--view-contained:not(.so-code-block__tabs)) {
+	&:where([data-ready-animation='true']) > :where(.so-tabs__bar)::before,
+	&:where(:not([data-ready-animation='true']))
+		> :where(.so-tabs__bar)
+		> :where(.so-tabs__list)
+		> :where(.so-tabs-item[data-selected='true']) {
+		border-radius: var(--so-burg-tabs-radius);
+		background-color: var(--so-component-surface);
+		box-shadow:
+			0 1px 2px light-dark(rgb(0 0 0 / 10%), rgb(0 0 0 / 32%)),
+			0 2px 4px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 28%));
+
+		@media (forced-colors: active) {
+			outline: 1px solid Highlight;
+			outline-offset: -1px;
+		}
+	}
+}
+
+/* Keep the tab bar as the scroll viewport and leave room for edge slots. */
+:where(
+	.so-tabs--view-contained.so-tabs--orientation-horizontal:not(
+			.so-code-block__tabs,
+			.so-tabs--alignment-stretch
+		)
+) {
+	& > :where(.so-tabs__bar:has(> .so-tabs__list:only-child)) {
+		max-inline-size: 100%;
+		align-self: flex-start;
+	}
+
+	&:where(.so-tabs--alignment-center) > :where(.so-tabs__bar:has(> .so-tabs__list:only-child)) {
+		align-self: center;
+	}
+
+	&:where(.so-tabs--alignment-end) > :where(.so-tabs__bar:has(> .so-tabs__list:only-child)) {
+		align-self: flex-end;
+	}
+}
+
+:where(.so-tabs--view-outline.so-tabs--orientation-horizontal:not(.so-code-block__tabs))
+	> :where(.so-tabs__bar) {
+	border-radius: var(--so-burg-tabs-radius) var(--so-burg-tabs-radius) 0 0;
+	background-color: color-mix(
+		in oklab,
+		var(--so-place-surface),
+		var(--so-neutral-500) var(--so-component-fill)
+	);
+	box-shadow: inset 0 0 0 1px var(--so-neutral-200);
+
+	/* Keep the curves inside the scroll range and the bar's side borders visible. */
+	& > :where(.so-tabs__list) {
+		overflow: clip;
+		clip-path: inset(0 1px);
+
+		@media (forced-colors: active) {
+			clip-path: none;
+		}
+
+		& > :where(.so-tabs-item) {
+			border: 1px solid transparent;
+			border-block-end: 0;
+			padding-block-end: 1px;
+			border-radius: var(--so-burg-tabs-radius) var(--so-burg-tabs-radius) 0 0;
 
 			& > :where(.so-button:not(.so-tabs-item__close)) {
-				padding-block: var(--so-tabs-row-padding, 0px);
-			}
+				padding-inline: calc(var(--so-burg-tabs-space) * 3.5);
+				font-weight: 400;
 
-			& > :where(.so-tabs-item__close) {
-				margin-block: var(--so-tabs-row-padding, 0px);
-			}
-		}
-	}
+				/* Forced colors expose both transparent Button borders inside the tab outline. */
+				@media (forced-colors: active) {
+					border: 0;
 
-	:where(.so-tabs--view-contained:not(.so-code-block__tabs)) {
-		&:where([data-ready-animation='true']) > :where(.so-tabs__bar)::before,
-		&:where(:not([data-ready-animation='true']))
-			> :where(.so-tabs__bar)
-			> :where(.so-tabs__list)
-			> :where(.so-tabs-item[data-selected='true']) {
-			border-radius: var(--so-burg-tabs-radius);
-			background-color: var(--so-component-surface);
-			box-shadow:
-				0 1px 2px light-dark(rgb(0 0 0 / 10%), rgb(0 0 0 / 32%)),
-				0 2px 4px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 28%));
-
-			@media (forced-colors: active) {
-				outline: 1px solid Highlight;
-				outline-offset: -1px;
-			}
-		}
-	}
-
-	/* Keep the tab bar as the scroll viewport and leave room for edge slots. */
-	:where(
-		.so-tabs--view-contained.so-tabs--orientation-horizontal:not(
-				.so-code-block__tabs,
-				.so-tabs--alignment-stretch
-			)
-	) {
-		& > :where(.so-tabs__bar:has(> .so-tabs__list:only-child)) {
-			max-inline-size: 100%;
-			align-self: flex-start;
-		}
-
-		&:where(.so-tabs--alignment-center)
-			> :where(.so-tabs__bar:has(> .so-tabs__list:only-child)) {
-			align-self: center;
-		}
-
-		&:where(.so-tabs--alignment-end) > :where(.so-tabs__bar:has(> .so-tabs__list:only-child)) {
-			align-self: flex-end;
-		}
-	}
-
-	:where(.so-tabs--view-outline.so-tabs--orientation-horizontal:not(.so-code-block__tabs))
-		> :where(.so-tabs__bar) {
-		border-radius: var(--so-burg-tabs-radius) var(--so-burg-tabs-radius) 0 0;
-		background-color: color-mix(
-			in oklab,
-			var(--so-place-surface),
-			var(--so-neutral-500) var(--so-component-fill)
-		);
-		box-shadow: inset 0 0 0 1px var(--so-neutral-200);
-
-		/* Keep the curves inside the scroll range and the bar's side borders visible. */
-		& > :where(.so-tabs__list) {
-			overflow: clip;
-			clip-path: inset(0 1px);
-
-			@media (forced-colors: active) {
-				clip-path: none;
-			}
-
-			& > :where(.so-tabs-item) {
-				border: 1px solid transparent;
-				border-block-end: 0;
-				padding-block-end: 1px;
-				border-radius: var(--so-burg-tabs-radius) var(--so-burg-tabs-radius) 0 0;
-
-				& > :where(.so-button:not(.so-tabs-item__close)) {
-					padding-inline: calc(var(--so-burg-tabs-space) * 3.5);
-					font-weight: 400;
-
-					/* Forced colors expose both transparent Button borders inside the tab outline. */
-					@media (forced-colors: active) {
-						border: 0;
-
-						&::after {
-							content: none;
-						}
+					&::after {
+						content: none;
 					}
 				}
 			}
+		}
 
-			&
-				> :where(.so-tabs-item:not([data-selected='true']))
-				+ :where(.so-tabs-item:not([data-selected='true']))::before {
+		&
+			> :where(.so-tabs-item:not([data-selected='true']))
+			+ :where(.so-tabs-item:not([data-selected='true']))::before {
+			content: '';
+			position: absolute;
+			inset-inline-start: calc(-1px - var(--so-tabs-gap) / 2);
+			inset-block: 25%;
+			inline-size: 1px;
+			background-color: var(--so-neutral-300);
+			pointer-events: none;
+		}
+
+		& > :where(.so-tabs-item[data-selected='true']) {
+			border-color: var(--so-neutral-200);
+			background-color: var(--so-place-surface);
+
+			@media (forced-colors: active) {
+				text-decoration: underline;
+			}
+
+			/* Turn both side borders into the baseline, leaving the panel side open. */
+			&::after {
+				--so-burg-tabs-curve: min(var(--so-burg-tabs-radius), 0.5rem);
+				--so-burg-tabs-arc:
+					transparent calc(100% - 1.5px), var(--so-neutral-200) calc(100% - 1px),
+					var(--so-neutral-200) calc(100% - 0.5px), var(--so-place-surface) 100%;
+
 				content: '';
 				position: absolute;
-				inset-inline-start: calc(-1px - var(--so-tabs-gap) / 2);
-				inset-block: 25%;
-				inline-size: 1px;
-				background-color: var(--so-neutral-300);
+				inset-block-end: 0;
+				inset-inline: calc(-1 * var(--so-burg-tabs-curve));
+				block-size: var(--so-burg-tabs-curve);
+				background:
+					radial-gradient(circle farthest-side at top left, var(--so-burg-tabs-arc)) left
+						bottom,
+					radial-gradient(circle farthest-side at top right, var(--so-burg-tabs-arc))
+						right bottom;
+				background-size: var(--so-burg-tabs-curve) 100%;
+				background-repeat: no-repeat;
 				pointer-events: none;
 			}
+		}
+	}
+}
 
-			& > :where(.so-tabs-item[data-selected='true']) {
-				border-color: var(--so-neutral-200);
-				background-color: var(--so-place-surface);
+:where(.so-tabs--view-outline.so-tabs--orientation-vertical:not(.so-code-block__tabs))
+	> :where(.so-tabs__bar)
+	> :where(.so-tabs__list)
+	> :where(.so-tabs-item) {
+	border: 1px solid var(--so-neutral-300);
+	border-radius: var(--so-burg-tabs-radius);
 
-				@media (forced-colors: active) {
-					text-decoration: underline;
-				}
+	&:where([data-selected='true']) {
+		border-color: var(--so-burg-tabs-marker);
+		background-color: var(--so-component-surface);
+	}
+}
 
-				/* Turn both side borders into the baseline, leaving the panel side open. */
-				&::after {
-					--so-burg-tabs-curve: min(var(--so-burg-tabs-radius), 0.5rem);
-					--so-burg-tabs-arc:
-						transparent calc(100% - 1.5px), var(--so-neutral-200) calc(100% - 1px),
-						var(--so-neutral-200) calc(100% - 0.5px), var(--so-place-surface) 100%;
+@media (forced-colors: active) {
+	:where(.so-tabs:not(.so-code-block__tabs)) > :where(.so-tabs__bar) {
+		&:focus-visible,
+		& > :where(.so-tabs__list) > :where(.so-tabs-item) > :where(.so-button:focus-visible) {
+			outline-color: Highlight;
+		}
 
-					content: '';
-					position: absolute;
-					inset-block-end: 0;
-					inset-inline: calc(-1 * var(--so-burg-tabs-curve));
-					block-size: var(--so-burg-tabs-curve);
-					background:
-						radial-gradient(circle farthest-side at top left, var(--so-burg-tabs-arc))
-							left bottom,
-						radial-gradient(circle farthest-side at top right, var(--so-burg-tabs-arc))
-							right bottom;
-					background-size: var(--so-burg-tabs-curve) 100%;
-					background-repeat: no-repeat;
-					pointer-events: none;
-				}
-			}
+		& > :where(.so-tabs__list) > :where(.so-tabs-item[data-selected='true']) {
+			border-color: Highlight;
 		}
 	}
 
-	:where(.so-tabs--view-outline.so-tabs--orientation-vertical:not(.so-code-block__tabs))
-		> :where(.so-tabs__bar)
-		> :where(.so-tabs__list)
-		> :where(.so-tabs-item) {
-		border: 1px solid var(--so-neutral-300);
-		border-radius: var(--so-burg-tabs-radius);
-
-		&:where([data-selected='true']) {
-			border-color: var(--so-burg-tabs-marker);
-			background-color: var(--so-component-surface);
-		}
-	}
-
-	@media (forced-colors: active) {
-		:where(.so-tabs:not(.so-code-block__tabs)) > :where(.so-tabs__bar) {
-			&:focus-visible,
-			& > :where(.so-tabs__list) > :where(.so-tabs-item) > :where(.so-button:focus-visible) {
-				outline-color: Highlight;
-			}
-
-			& > :where(.so-tabs__list) > :where(.so-tabs-item[data-selected='true']) {
-				border-color: Highlight;
-			}
-		}
-
-		:where(.so-tabs:not(.so-tabs--view-contained, .so-tabs--view-outline)) {
-			&:where([data-ready-animation='true']) > :where(.so-tabs__bar)::before,
-			&:where(.so-code-block__tabs[data-ready-animation='true'])
-				> :where(.so-tabs__bar)
-				> :where(.so-tabs__list)::before,
-			&:where(:not([data-ready-animation='true']))
-				> :where(.so-tabs__bar)
-				> :where(.so-tabs__list)
-				> :where(.so-tabs-item[data-selected='true'])::after {
-				forced-color-adjust: none;
-				background-color: Highlight;
-			}
+	:where(.so-tabs:not(.so-tabs--view-contained, .so-tabs--view-outline)) {
+		&:where([data-ready-animation='true']) > :where(.so-tabs__bar)::before,
+		&:where(.so-code-block__tabs[data-ready-animation='true'])
+			> :where(.so-tabs__bar)
+			> :where(.so-tabs__list)::before,
+		&:where(:not([data-ready-animation='true']))
+			> :where(.so-tabs__bar)
+			> :where(.so-tabs__list)
+			> :where(.so-tabs-item[data-selected='true'])::after {
+			forced-color-adjust: none;
+			background-color: Highlight;
 		}
 	}
 }
@@ -369,17 +361,13 @@
 @media (prefers-reduced-motion: no-preference) {
 	:where(:root:not([data-so-motion='reduce']))
 		:where(
-			:is([data-so-theme='burg'], [data-so-theme='burg-dark'])
-				:is(
-					.so-tabs[data-ready-animation='true']:not(
-							.so-code-block__tabs,
-							.so-tabs--view-outline
-						)
-						> .so-tabs__bar,
-					.so-code-block__tabs[data-ready-animation='true']
-						> .so-tabs__bar
-						> .so-tabs__list
-				)
+			:is(
+				.so-tabs[data-ready-animation='true']:not(
+						.so-code-block__tabs,
+						.so-tabs--view-outline
+					)
+					> .so-tabs__bar
+			)
 		)::before {
 		transition-property: transform, var(--so-burg-tabs-marker-size-property);
 		transition-duration: calc(var(--so-tabs-active-moving, 0) * 200ms);
@@ -389,15 +377,10 @@
 
 :where(:root[data-so-motion='full'])
 	:where(
-		:is([data-so-theme='burg'], [data-so-theme='burg-dark'])
-			:is(
-				.so-tabs[data-ready-animation='true']:not(
-						.so-code-block__tabs,
-						.so-tabs--view-outline
-					)
-					> .so-tabs__bar,
-				.so-code-block__tabs[data-ready-animation='true'] > .so-tabs__bar > .so-tabs__list
-			)
+		:is(
+			.so-tabs[data-ready-animation='true']:not(.so-code-block__tabs, .so-tabs--view-outline)
+				> .so-tabs__bar
+		)
 	)::before {
 	transition-property: transform, var(--so-burg-tabs-marker-size-property);
 	transition-duration: calc(var(--so-tabs-active-moving, 0) * 200ms);

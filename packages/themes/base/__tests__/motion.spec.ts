@@ -39,6 +39,11 @@ const SYSTEM_ROOT = ':where(:root:not([data-so-motion=reduce]))'
 const FULL_ROOT = ':where(:root[data-so-motion=full])'
 const NO_PREFERENCE = '(prefers-reduced-motion:no-preference)'
 
+/** A scoped gate qualifies the document’s descendants, including the scope root. */
+const SCOPE_ANCHOR = ':where(:scope,:scope*)'
+const SCOPED_FULL = SCOPE_ANCHOR + ':where(:root[data-so-motion=full]*)'
+const SCOPED_SYSTEM = SCOPE_ANCHOR + ':where(:root:not([data-so-motion=reduce])*)'
+
 /** Свойства, переход и анимация которых — не движение. */
 const NOT_MOTION = new Set([
 	'opacity',
@@ -147,14 +152,14 @@ const mediaOf = (node: ChildNode): string[] =>
  */
 function isMotionRule(rule: Rule): boolean {
 	const media = mediaOf(rule)
+	const scoped = ancestorsOf(rule).some((node) => isAtRule(node) && node.name === 'scope')
+	const full = scoped ? SCOPED_FULL : FULL_ROOT
+	const system = scoped ? SCOPED_SYSTEM : SYSTEM_ROOT
 
 	return rule.selectors.every((selector) => {
 		const plain = compact(selector)
 
-		return (
-			plain.startsWith(FULL_ROOT) ||
-			(plain.startsWith(SYSTEM_ROOT) && media.includes(NO_PREFERENCE))
-		)
+		return plain.startsWith(full) || (plain.startsWith(system) && media.includes(NO_PREFERENCE))
 	})
 }
 
@@ -301,4 +306,21 @@ describe('сторож не пуст', () => {
 		expect(motionRules).toBeGreaterThan(0)
 		expect(keyframes).toBeGreaterThan(0)
 	})
+})
+
+it('requires a valid motion gate inside a theme scope', () => {
+	const fullGate = ':where(:scope, :scope *):where(:root[data-so-motion=full] *)'
+	const systemGate = ':where(:scope, :scope *):where(:root:not([data-so-motion=reduce]) *)'
+	const transition = '.so-example { transition: transform 1s; }'
+	const withinScope = (css: string) => '@scope ([data-so-theme=burg]) { ' + css + ' }'
+
+	expect(inspect(withinScope(fullGate + transition)).transitions).toEqual([])
+	expect(
+		inspect(withinScope('@media ' + NO_PREFERENCE + ' { ' + systemGate + transition + ' }'))
+			.transitions,
+	).toEqual([])
+
+	expect(inspect(withinScope(transition)).transitions).toHaveLength(1)
+	expect(inspect(withinScope(systemGate + transition)).transitions).toHaveLength(1)
+	expect(inspect(fullGate + transition).transitions).toHaveLength(1)
 })

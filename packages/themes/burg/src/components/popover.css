@@ -1,0 +1,50 @@
+:where(.so-popover__panel) {
+	--so-panel-surface: var(--so-component-surface);
+	background-color: var(--so-panel-surface);
+	color: var(--so-component-text);
+	outline: 1px solid var(--so-neutral-300);
+	box-shadow: 0 8px 24px light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 32%));
+	border-radius: var(--so-popover-radius, var(--so-radius));
+}
+
+:where(.so-popover__close) {
+	--so-burg-button-fill: transparent;
+	--so-burg-button-ink: var(--so-burg-button-tone);
+}
+
+:where(.so-popover__handle)::before {
+	border-radius: 9999px;
+	background-color: var(--so-neutral-300);
+}
+
+@media (forced-colors: active) {
+	:where(.so-popover__handle)::before {
+		forced-color-adjust: none;
+		background-color: CanvasText;
+	}
+}
+
+:where(.so-popover__panel) {
+	transition:
+		opacity 120ms ease-out,
+		display 120ms ease-out;
+	transition-behavior: allow-discrete;
+
+	&:where([data-open='true']) {
+		transition-duration: 160ms;
+	}
+
+	&:where([data-open='false']) {
+		opacity: 0;
+	}
+
+	&:where([data-swiping='true']) {
+		transition-property: none;
+	}
+
+	@starting-style {
+		&:where([data-open='true']) {
+			opacity: 0;
+		}
+	}
+}

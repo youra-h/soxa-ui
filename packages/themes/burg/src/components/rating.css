@@ -1,86 +1,84 @@
-:where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
-	:where(.so-rating) {
-		--so-burg-rating-fill: var(--so-caution-700);
-		padding-block: max(0px, calc((var(--so-target-size) - var(--so-rating-star-size)) / 2));
-		--so-burg-rating-empty: color-mix(
-			in oklab,
-			var(--so-place-surface),
-			var(--so-component-text) 28%
-		);
-	}
+:where(.so-rating) {
+	--so-burg-rating-fill: var(--so-caution-700);
+	padding-block: max(0px, calc((var(--so-target-size) - var(--so-rating-star-size)) / 2));
+	--so-burg-rating-empty: color-mix(
+		in oklab,
+		var(--so-place-surface),
+		var(--so-component-text) 28%
+	);
+}
 
-	:where(.so-rating--variant-normal) {
-		--so-burg-rating-fill: var(--so-component-text);
-	}
+:where(.so-rating--variant-normal) {
+	--so-burg-rating-fill: var(--so-component-text);
+}
 
-	:where(.so-rating--variant-positive) {
-		--so-burg-rating-fill: var(--so-positive-700);
-	}
+:where(.so-rating--variant-positive) {
+	--so-burg-rating-fill: var(--so-positive-700);
+}
 
-	:where(.so-rating--variant-negative) {
-		--so-burg-rating-fill: var(--so-negative-700);
-	}
+:where(.so-rating--variant-negative) {
+	--so-burg-rating-fill: var(--so-negative-700);
+}
 
-	:where(.so-rating[data-invalid='true'], .so-rating:has(.so-rating__input:user-invalid)) {
-		--so-burg-rating-empty: color-mix(
-			in oklab,
-			var(--so-place-surface),
-			var(--so-negative-700) 65%
-		);
-	}
+:where(.so-rating[data-invalid='true'], .so-rating:has(.so-rating__input:user-invalid)) {
+	--so-burg-rating-empty: color-mix(
+		in oklab,
+		var(--so-place-surface),
+		var(--so-negative-700) 65%
+	);
+}
 
+:where(.so-rating__star) {
+	color: var(--so-burg-rating-empty);
+}
+
+:where(.so-rating__star-fill) {
+	color: var(--so-burg-rating-fill);
+}
+
+:where(.so-rating__star svg) {
+	--so-icon-color: currentColor;
+}
+
+:where(.so-rating__thumb) {
+	border-radius: var(--so-rating-radius, var(--so-radius));
+}
+
+:where(.so-rating__thumb:has(> .so-rating__input:focus-visible)) {
+	outline: 3px solid var(--so-component-focus-ring);
+	outline-offset: 0;
+	box-shadow: inset 0 0 0 1px var(--so-neutral-400);
+}
+
+@media (forced-colors: active) {
 	:where(.so-rating__star) {
-		color: var(--so-burg-rating-empty);
+		forced-color-adjust: none;
+		color: CanvasText;
+	}
+
+	:where(.so-rating__star > svg) * {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.5px;
+		stroke-linejoin: round;
+		vector-effect: non-scaling-stroke;
 	}
 
 	:where(.so-rating__star-fill) {
-		color: var(--so-burg-rating-fill);
+		color: Highlight;
 	}
 
-	:where(.so-rating__star svg) {
-		--so-icon-color: currentColor;
+	:where(.so-rating[data-disabled='true']) :where(.so-rating__star, .so-rating__star-fill) {
+		color: GrayText;
 	}
 
-	:where(.so-rating__thumb) {
-		border-radius: var(--so-rating-radius, var(--so-radius));
+	:where(.so-rating[data-invalid='true'], .so-rating:has(.so-rating__input:user-invalid))
+		:where(.so-rating__star > svg)
+		* {
+		stroke-width: 3px;
 	}
 
 	:where(.so-rating__thumb:has(> .so-rating__input:focus-visible)) {
-		outline: 3px solid var(--so-component-focus-ring);
-		outline-offset: 0;
-		box-shadow: inset 0 0 0 1px var(--so-neutral-400);
-	}
-
-	@media (forced-colors: active) {
-		:where(.so-rating__star) {
-			forced-color-adjust: none;
-			color: CanvasText;
-		}
-
-		:where(.so-rating__star > svg) * {
-			fill: none;
-			stroke: currentColor;
-			stroke-width: 1.5px;
-			stroke-linejoin: round;
-			vector-effect: non-scaling-stroke;
-		}
-
-		:where(.so-rating__star-fill) {
-			color: Highlight;
-		}
-
-		:where(.so-rating[data-disabled='true']) :where(.so-rating__star, .so-rating__star-fill) {
-			color: GrayText;
-		}
-
-		:where(.so-rating[data-invalid='true'], .so-rating:has(.so-rating__input:user-invalid))
-			:where(.so-rating__star > svg)
-			* {
-			stroke-width: 3px;
-		}
-
-		:where(.so-rating__thumb:has(> .so-rating__input:focus-visible)) {
-			outline-color: Highlight;
-		}
+		outline-color: Highlight;
 	}
 }

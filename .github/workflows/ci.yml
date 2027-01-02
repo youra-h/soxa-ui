@@ -163,7 +163,7 @@ jobs:
                 }' | head -12
             done
           ) > "$RUNNER_TEMP/memory.log" 2>&1 &
-          npm run build:css --workspace=@soxa-ui/theme-oren
+          npm run build:themes:css
           npm run test:browser --workspace=@soxa-ui/playground-vue -- --project "layout (${{ matrix.browser }})" --project "layout isolated (${{ matrix.browser }})" --project "layout mobile (${{ matrix.browser }})"
 
       # The same user scenario on all six platforms: the component's events and

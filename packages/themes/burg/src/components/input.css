@@ -1,0 +1,66 @@
+:where(.so-input) {
+	--so-burg-field-tone: initial;
+	--so-burg-field-border: var(--so-burg-field-tone, var(--so-neutral-300));
+	background-color: var(--so-component-surface);
+	color: var(--so-component-text);
+}
+
+:where(.so-input--variant-negative) {
+	--so-burg-field-tone: var(--so-negative-700);
+}
+
+:where(.so-input--variant-positive) {
+	--so-burg-field-tone: var(--so-positive-700);
+}
+
+:where(.so-input) {
+	--so-input-border: 1px;
+	border: var(--so-input-border) solid var(--so-burg-field-border);
+	border-radius: var(--so-input-radius, var(--so-radius));
+}
+
+@media (hover: hover) {
+	:where(.so-input:hover:not(:has(> input:is(:disabled, [readonly])))) {
+		--so-burg-field-border: var(--so-burg-field-tone, var(--so-neutral-400));
+	}
+}
+
+:where(.so-input):where(:has(> :is(input, textarea):focus)) {
+	--so-burg-field-border: var(--so-burg-field-tone, var(--so-neutral-400));
+	outline: 3px solid var(--so-component-focus-ring);
+	outline-offset: 0;
+}
+
+:where(.so-input[data-invalid='true']) {
+	--so-burg-field-border: var(--so-negative-700);
+}
+
+:where(.so-input):where([data-required='true'])::after {
+	background-color: var(--so-negative-700);
+	border-radius: 50%;
+}
+
+@media (forced-colors: active) {
+	:where(.so-input[data-invalid='true']) {
+		--so-input-border: 2px;
+	}
+}
+
+:where(.so-input) > :where(input) {
+	outline: none;
+	border-radius: inherit;
+
+	&::placeholder {
+		color: var(--so-neutral-500);
+		opacity: 1;
+	}
+}
+
+:where(.so-input--size-normal) > :where(input) {
+	font-size: var(--so-burg-button-font-size-normal);
+}
+
+:where(.so-input__clear) {
+	--so-burg-button-fill: transparent;
+	--so-burg-button-ink: var(--so-neutral-500);
+}

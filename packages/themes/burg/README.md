@@ -16,6 +16,44 @@ These values use `rem` and assume a 16px root font size. To give a button fully
 rounded ends, set `--so-button-radius: 9999px` on the button or its container.
 This setting overrides the shared `--so-radius`.
 
+## Theme boundaries and browser support
+
+Use Chrome or Edge 118+, Firefox 146+ or Safari 17.4+ with native
+[CSS scope](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@scope).
+Browsers without it skip component appearance rules. Safari 26.0–26.3
+has a regression on inputs and textareas. Upgrade those versions to 26.4+
+and check slotted content with an external scope root separately before
+Safari 27. See [browser compatibility notes](https://github.com/mdn/browser-compat-data/blob/main/css/at-rules/scope.json).
+
+Import one theme or both in either order. For a smaller bundle, replace
+each full import with its component entries, for example
+`@soxa-ui/theme-burg/button.css` and `@soxa-ui/theme-oren/button.css`.
+
+```ts
+import '@soxa-ui/theme-oren'
+import '@soxa-ui/theme-burg'
+```
+
+```html
+<section data-so-theme="burg-dark">
+  <button class="so-button">Burg</button>
+  <div data-so-theme="oren">
+    <button class="so-button">Oren</button>
+  </div>
+</section>
+```
+
+Oren defaults to the document root without a theme attribute. Burg requires
+`burg` or `burg-dark`. Every explicit theme starts a new boundary, including
+a component or portal root. Set local token overrides on that boundary
+or inside it. A foreign theme stops both built-in appearances.
+
+Base declares `base.so.*` and both themes use `components.so.*`. Remove
+outer layer wrappers, manual ordering of `so.burg` and selector rewrites.
+Normal utilities and unlayered author rules override the theme. Important
+declarations reverse layer priority. Keep page resets in an earlier layer.
+An application that already declared a different layer order retains it.
+
 ### Color variants
 
 Alert supports `normal`, `accent`, `positive`, `caution`, and `negative`.

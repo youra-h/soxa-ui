@@ -8,8 +8,16 @@ direction and motion policy. Do not style the page globally or select by ARIA.
 Add Base component CSS and its import/layer when structure is needed. Add theme
 styles, layer/import and registry augmentation for appearance. Inspect style
 exports/build enumeration; a stylesheet alone may be unreachable. Pure style
-work uses `npm run build:css --workspace=@soxa-ui/theme-oren`; theme setup behavior
+work uses `npm run build:themes:css`; theme setup behavior
 also requires built dependencies.
+
+Register the full layer order in `packages/themes/base/src/index.css` and
+the dependency graph in `packages/themes/build/entries.ts`. Import Base
+directly. The shared build scopes appearance layers to the nearest theme
+before splitting each sheet. Keep family selectors in token files, include
+shared values on both light and dark boundaries and keep keyframes with
+the part that uses them. Test both import orders with
+`node tools/theme-cascade/browser.mjs` after building both stylesheets.
 
 Record roots, parts, modifiers and data attributes with emission witnesses in
 [theme-contract.json](../../packages/themes/base/theme-contract.json). New variables

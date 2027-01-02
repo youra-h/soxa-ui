@@ -13,16 +13,15 @@
  * CSS, with no preprocessor and no Tailwind: a theme takes the file as is, with
  * its own bundler, and the whole of this layer goes into its CSS.
  *
- * The rules live in the layer `so`: a layer name is shared by the whole
+ * The rules live in the layer `base.so`: a layer name is shared by the whole
  * document, like a class name, and so it carries the prefix. Each part is a
- * sublayer of its own — `so.<file>` — and the statement below declares their
+ * sublayer of its own — `base.so.<file>` — and the statement below declares their
  * order before any rule: a sublayer named later wins over an earlier one
  * whatever the specificity, and a rule of one part never overrides a rule of
  * another by its weight or by its place in the file. The order stays the same
  * however a theme splits this layer into files and in whatever order an
  * application loads them (`AGENTS.md` of the package, «Слои»). The reset is the
- * first sublayer: every other rule of this layer overrides it. The rules of a
- * theme in its own later layer, or outside layers, override this whole layer.
+ * first sublayer: every other rule of this layer overrides it.
  *
  * The order of the parts: the shared mechanics and scales first, then a part
  * before the parts that hold it and set its nodes. The clear square and the
@@ -35,84 +34,99 @@
  * — a Popover with a ListBox inside — over the rules of those two, so it and
  * DatePicker, which holds it, stand after Popover and ListBox.
  *
- * A theme takes this layer by the name of the package: `@import
- * '@soxa-ui/theme-base';` — the layer `so` stands where it was imported. A
- * theme on Tailwind puts it into Tailwind's layer `base`, in place of
- * preflight (`@import '@soxa-ui/theme-base' layer(base);`, as oren does): its
- * order against the utilities of the application's Tailwind is the one of
- * preflight. The layer order of an application that loads this layer itself —
- * the README of the package. */
+ * A ready-made theme imports '@soxa-ui/theme-base' without a wrapper.
+ * This entry declares the shared order for structure, appearance and
+ * application utilities. Put an application reset in the `reset` layer. */
 
-@layer so.reset, so.settings, so.direction, so.disabled, so.caption, so.required, so.target, so.group,
-	so.anchored, so.swipe, so.place, so.icon, so.avatar, so.avatar-group, so.button, so.button-group, so.menu-button, so.toggle-group, so.check-box, so.accordion, so.date-input,
-	so.modal, so.dialog, so.alert-dialog, so.drag-and-drop, so.drawer, so.input, so.pin-input, so.badge, so.label, so.field, so.list-box, so.tree,
-	so.menu, so.breadcrumbs, so.number-input, so.pagination, so.popover, so.guide, so.calendar, so.date-picker,
-	so.progress-linear, so.progress-spinner, so.radio-group, so.rating, so.scroller, so.select,
-	so.separator, so.skeleton, so.sidebar, so.slider, so.splitter, so.stepper, so.switch, so.table, so.tabs, so.tags, so.textarea, so.toasts,
-	so.tooltip, so.code-block, so.file-upload, so.alert;
+@layer properties, theme, reset, base, components, utilities,
+	base.so.reset, base.so.settings, base.so.direction, base.so.disabled, base.so.caption, base.so.required, base.so.target, base.so.group,
+	base.so.anchored, base.so.swipe, base.so.place, base.so.icon, base.so.avatar, base.so.avatar-group, base.so.button, base.so.button-group, base.so.menu-button, base.so.toggle-group, base.so.check-box, base.so.accordion, base.so.date-input,
+	base.so.modal, base.so.dialog, base.so.alert-dialog, base.so.drag-and-drop, base.so.drawer, base.so.input, base.so.pin-input, base.so.badge, base.so.label, base.so.field, base.so.list-box, base.so.tree,
+	base.so.menu, base.so.breadcrumbs, base.so.number-input, base.so.pagination, base.so.popover, base.so.guide, base.so.calendar, base.so.date-picker,
+	base.so.progress-linear, base.so.progress-spinner, base.so.radio-group, base.so.rating, base.so.scroller, base.so.select,
+	base.so.separator, base.so.skeleton, base.so.sidebar, base.so.slider, base.so.splitter, base.so.stepper, base.so.switch, base.so.table, base.so.tabs, base.so.tags, base.so.textarea, base.so.toasts,
+	base.so.tooltip, base.so.code-block, base.so.file-upload, base.so.alert,
+	components.so.tokens,
+	components.so.icon, components.so.avatar, components.so.avatar-group,
+	components.so.button, components.so.toggle-group, components.so.check-box,
+	components.so.accordion, components.so.date-input, components.so.alert-dialog,
+	components.so.dialog, components.so.drag-and-drop, components.so.drawer,
+	components.so.pin-input, components.so.input, components.so.label,
+	components.so.field, components.so.list-box, components.so.tree,
+	components.so.menu, components.so.breadcrumbs, components.so.number-input,
+	components.so.pagination, components.so.guide, components.so.popover,
+	components.so.calendar, components.so.date-picker, components.so.progress-linear,
+	components.so.progress-spinner, components.so.radio-group, components.so.rating,
+	components.so.scroller, components.so.select, components.so.separator,
+	components.so.skeleton, components.so.slider, components.so.switch,
+	components.so.table, components.so.tabs, components.so.tags,
+	components.so.textarea, components.so.toasts, components.so.tooltip,
+	components.so.file-upload, components.so.code-block, components.so.alert,
+	components.so.modifiers.button, components.so.button-group, components.so.badge,
+	components.so.stepper, components.so.sidebar, components.so.splitter;
 
-@import './reset.css' layer(so.reset);
-@import './settings.css' layer(so.settings);
-@import './direction.css' layer(so.direction);
-@import './disabled.css' layer(so.disabled);
-@import './caption.css' layer(so.caption);
-@import './required.css' layer(so.required);
-@import './target.css' layer(so.target);
-@import './group.css' layer(so.group);
-@import './anchored.css' layer(so.anchored);
-@import './swipe.css' layer(so.swipe);
-@import './place.css' layer(so.place);
-@import './components/icon.css' layer(so.icon);
-@import './components/avatar.css' layer(so.avatar);
-@import './components/avatar-group.css' layer(so.avatar-group);
-@import './components/button.css' layer(so.button);
-@import './components/button-group.css' layer(so.button-group);
-@import './components/menu-button.css' layer(so.menu-button);
-@import './components/toggle-group.css' layer(so.toggle-group);
-@import './components/check-box.css' layer(so.check-box);
-@import './components/accordion.css' layer(so.accordion);
-@import './components/date-input.css' layer(so.date-input);
-@import './modal.css' layer(so.modal);
-@import './components/dialog.css' layer(so.dialog);
-@import './components/alert-dialog.css' layer(so.alert-dialog);
-@import './components/drag-and-drop.css' layer(so.drag-and-drop);
-@import './components/drawer.css' layer(so.drawer);
-@import './components/input.css' layer(so.input);
-@import './components/pin-input.css' layer(so.pin-input);
-@import './components/badge.css' layer(so.badge);
-@import './components/label.css' layer(so.label);
-@import './components/field.css' layer(so.field);
-@import './components/list-box.css' layer(so.list-box);
-@import './components/tree.css' layer(so.tree);
-@import './components/menu.css' layer(so.menu);
-@import './components/breadcrumbs.css' layer(so.breadcrumbs);
-@import './components/number-input.css' layer(so.number-input);
-@import './components/pagination.css' layer(so.pagination);
-@import './components/popover.css' layer(so.popover);
-@import './components/guide.css' layer(so.guide);
-@import './components/calendar.css' layer(so.calendar);
-@import './components/date-picker.css' layer(so.date-picker);
-@import './components/progress-linear.css' layer(so.progress-linear);
-@import './components/progress-spinner.css' layer(so.progress-spinner);
-@import './components/radio-group.css' layer(so.radio-group);
-@import './components/rating.css' layer(so.rating);
-@import './components/scroller.css' layer(so.scroller);
-@import './components/select.css' layer(so.select);
-@import './components/separator.css' layer(so.separator);
-@import './components/skeleton.css' layer(so.skeleton);
-@import './components/sidebar.css' layer(so.sidebar);
-@import './components/slider.css' layer(so.slider);
-@import './components/splitter.css' layer(so.splitter);
-@import './components/stepper.css' layer(so.stepper);
-@import './components/switch.css' layer(so.switch);
-@import './components/table.css' layer(so.table);
-@import './components/tabs.css' layer(so.tabs);
-@import './components/tags.css' layer(so.tags);
-@import './components/textarea.css' layer(so.textarea);
-@import './components/toasts.css' layer(so.toasts);
-@import './components/tooltip.css' layer(so.tooltip);
+@import './reset.css' layer(base.so.reset);
+@import './settings.css' layer(base.so.settings);
+@import './direction.css' layer(base.so.direction);
+@import './disabled.css' layer(base.so.disabled);
+@import './caption.css' layer(base.so.caption);
+@import './required.css' layer(base.so.required);
+@import './target.css' layer(base.so.target);
+@import './group.css' layer(base.so.group);
+@import './anchored.css' layer(base.so.anchored);
+@import './swipe.css' layer(base.so.swipe);
+@import './place.css' layer(base.so.place);
+@import './components/icon.css' layer(base.so.icon);
+@import './components/avatar.css' layer(base.so.avatar);
+@import './components/avatar-group.css' layer(base.so.avatar-group);
+@import './components/button.css' layer(base.so.button);
+@import './components/button-group.css' layer(base.so.button-group);
+@import './components/menu-button.css' layer(base.so.menu-button);
+@import './components/toggle-group.css' layer(base.so.toggle-group);
+@import './components/check-box.css' layer(base.so.check-box);
+@import './components/accordion.css' layer(base.so.accordion);
+@import './components/date-input.css' layer(base.so.date-input);
+@import './modal.css' layer(base.so.modal);
+@import './components/dialog.css' layer(base.so.dialog);
+@import './components/alert-dialog.css' layer(base.so.alert-dialog);
+@import './components/drag-and-drop.css' layer(base.so.drag-and-drop);
+@import './components/drawer.css' layer(base.so.drawer);
+@import './components/input.css' layer(base.so.input);
+@import './components/pin-input.css' layer(base.so.pin-input);
+@import './components/badge.css' layer(base.so.badge);
+@import './components/label.css' layer(base.so.label);
+@import './components/field.css' layer(base.so.field);
+@import './components/list-box.css' layer(base.so.list-box);
+@import './components/tree.css' layer(base.so.tree);
+@import './components/menu.css' layer(base.so.menu);
+@import './components/breadcrumbs.css' layer(base.so.breadcrumbs);
+@import './components/number-input.css' layer(base.so.number-input);
+@import './components/pagination.css' layer(base.so.pagination);
+@import './components/popover.css' layer(base.so.popover);
+@import './components/guide.css' layer(base.so.guide);
+@import './components/calendar.css' layer(base.so.calendar);
+@import './components/date-picker.css' layer(base.so.date-picker);
+@import './components/progress-linear.css' layer(base.so.progress-linear);
+@import './components/progress-spinner.css' layer(base.so.progress-spinner);
+@import './components/radio-group.css' layer(base.so.radio-group);
+@import './components/rating.css' layer(base.so.rating);
+@import './components/scroller.css' layer(base.so.scroller);
+@import './components/select.css' layer(base.so.select);
+@import './components/separator.css' layer(base.so.separator);
+@import './components/skeleton.css' layer(base.so.skeleton);
+@import './components/sidebar.css' layer(base.so.sidebar);
+@import './components/slider.css' layer(base.so.slider);
+@import './components/splitter.css' layer(base.so.splitter);
+@import './components/stepper.css' layer(base.so.stepper);
+@import './components/switch.css' layer(base.so.switch);
+@import './components/table.css' layer(base.so.table);
+@import './components/tabs.css' layer(base.so.tabs);
+@import './components/tags.css' layer(base.so.tags);
+@import './components/textarea.css' layer(base.so.textarea);
+@import './components/toasts.css' layer(base.so.toasts);
+@import './components/tooltip.css' layer(base.so.tooltip);
 
-@import './components/code-block.css' layer(so.code-block);
-@import './components/file-upload.css' layer(so.file-upload);
+@import './components/code-block.css' layer(base.so.code-block);
+@import './components/file-upload.css' layer(base.so.file-upload);
 
-@import './components/alert.css' layer(so.alert);
+@import './components/alert.css' layer(base.so.alert);

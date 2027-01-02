@@ -425,6 +425,7 @@
     "--so-pin-input-cell-width": "Width of each PinInput cell. Defaults to the Input height of its size."
   },
   "theme-reads": {
+    "--so-splitter-hover-delay": "Delay before the Splitter thumb hover treatment appears. Theme Base defaults to 200ms.",
     "--so-dir-sign": "Writing direction sign from the nearest dir: 1 for left-to-right, -1 for right-to-left. Written by the base layer dir rules; themes multiply mirroring transforms (scale, gradient angle or offset) by it.",
     "--so-label-gap": "Inline gap between Label text and its control. The base block resolves its size scale step into this variable; themes read it and set the scale step instead.",
     "--so-label-stack": "Block gap above and below the Label control. The base block resolves its size scale step into this variable; themes read it and set the scale step instead.",
@@ -468,6 +469,8 @@
     "--so-table-head-row": "Table header row height: row height minus the header trim, derived from row height. Read by the theme.",
     "--so-table-cell-inline": "Table cell inline padding: button padding plus focus-ring allowance, derived from button padding. Read by the theme.",
     "--so-table-check": "Table selection-column checkbox side length, using the CheckBox box size. The base block resolves its size scale step into this variable; themes read it and set the scale step instead.",
+    "--so-tabs-spacing-factor": "Read-only Tabs spacing multiplier resolved from the public Tabs and collection spacing scales.",
+    "--so-tabs-row-height": "Read-only Tabs row height resolved from the Button height of the current size.",
     "--so-tabs-active-pos": "Active tab position along the row main axis, measured from its edge. Written on the Tabs row (__bar: list plus edge slots) by TTabsViewPlugin (@soxa-ui/theme-base/setup), installed by the theme. The theme uses it to draw the active marker on the row. Absent without the plugin.",
     "--so-tabs-active-size": "Active tab length along the row main axis. Written on the Tabs row by TTabsViewPlugin; absent without the plugin.",
     "--so-tabs-gap-pos": "Start of the Tabs row line gap under the active tab, measured from the row edge. Written on the row by TTabsViewPlugin; absent without the plugin.",

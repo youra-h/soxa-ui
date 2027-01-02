@@ -1,125 +1,118 @@
-:where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
-	:where(.so-tags) {
-		--so-burg-tags-tone: initial;
-	}
+:where(.so-tags) {
+	--so-burg-tags-tone: initial;
+}
 
-	:where(.so-tags--variant-negative) {
-		--so-burg-tags-tone: var(--so-negative-700);
-	}
+:where(.so-tags--variant-negative) {
+	--so-burg-tags-tone: var(--so-negative-700);
+}
 
-	:where(.so-tags--variant-positive) {
-		--so-burg-tags-tone: var(--so-positive-700);
-	}
+:where(.so-tags--variant-positive) {
+	--so-burg-tags-tone: var(--so-positive-700);
+}
 
-	:where(.so-tags-item) {
-		--so-burg-tag-ink: var(--so-burg-tags-tone);
-		--so-burg-tag-fill: color-mix(
-			in oklab,
-			var(--so-component-surface),
-			var(--so-burg-tag-ink) 12%
-		);
-		--so-burg-tag-border: transparent;
-		border-radius: calc(var(--so-radius) * 0.75);
-		border: 1px solid var(--so-burg-tag-border);
-		background-color: var(
-			--so-burg-tag-fill,
-			color-mix(in oklab, var(--so-neutral-500) var(--so-component-state-hover), transparent)
-		);
-		color: var(--so-burg-tag-ink, var(--so-component-text));
-	}
+:where(.so-tags-item) {
+	--so-burg-tag-ink: var(--so-burg-tags-tone);
+	--so-burg-tag-fill: color-mix(
+		in oklab,
+		var(--so-component-surface),
+		var(--so-burg-tag-ink) 12%
+	);
+	--so-burg-tag-border: transparent;
+	border-radius: calc(var(--so-radius) * 0.75);
+	border: 1px solid var(--so-burg-tag-border);
+	background-color: var(
+		--so-burg-tag-fill,
+		color-mix(in oklab, var(--so-neutral-500) var(--so-component-state-hover), transparent)
+	);
+	color: var(--so-burg-tag-ink, var(--so-component-text));
+}
 
-	:where(.so-tags-item--variant-normal) {
-		--so-burg-tag-ink: initial;
-	}
+:where(.so-tags-item--variant-normal) {
+	--so-burg-tag-ink: initial;
+}
 
-	:where(.so-tags-item--variant-negative) {
-		--so-burg-tag-ink: var(--so-negative-700);
-	}
+:where(.so-tags-item--variant-negative) {
+	--so-burg-tag-ink: var(--so-negative-700);
+}
 
-	:where(.so-tags-item--variant-positive) {
-		--so-burg-tag-ink: var(--so-positive-700);
-	}
+:where(.so-tags-item--variant-positive) {
+	--so-burg-tag-ink: var(--so-positive-700);
+}
 
-	:where(:is(.so-tags--view-plain, .so-tags--view-outlined) .so-tags-item) {
-		--so-burg-tag-fill: transparent;
-	}
+:where(:is(.so-tags--view-plain, .so-tags--view-outlined) .so-tags-item) {
+	--so-burg-tag-fill: transparent;
+}
 
-	:where(.so-tags--view-outlined .so-tags-item) {
-		--so-burg-tag-border: var(--so-burg-tag-ink, var(--so-neutral-300));
-	}
+:where(.so-tags--view-outlined .so-tags-item) {
+	--so-burg-tag-border: var(--so-burg-tag-ink, var(--so-neutral-300));
+}
 
-	@media (hover: hover) {
-		:where(
-			.so-tags-item:not([data-disabled='true']):has(
-					> .so-button:not(.so-tags-item__close):hover
-				)
-		) {
-			background-color: color-mix(
-				in oklab,
-				var(
-					--so-burg-tag-fill,
-					color-mix(
-						in oklab,
-						var(--so-neutral-500) var(--so-component-state-hover),
-						transparent
-					)
-				),
-				currentColor 10%
-			);
-		}
-	}
-
-	:where(.so-tags-item[data-selected='true']) {
-		--so-burg-tag-border: var(--so-neutral-400);
+@media (hover: hover) {
+	:where(
+		.so-tags-item:not([data-disabled='true']):has(> .so-button:not(.so-tags-item__close):hover)
+	) {
 		background-color: color-mix(
 			in oklab,
-			color-mix(
-				in oklab,
-				var(--so-component-surface),
-				var(--so-neutral-500) var(--so-component-fill)
+			var(
+				--so-burg-tag-fill,
+				color-mix(
+					in oklab,
+					var(--so-neutral-500) var(--so-component-state-hover),
+					transparent
+				)
 			),
-			currentColor 12%
+			currentColor 10%
 		);
-	}
-
-	:where(.so-tags-item > .so-button) {
-		--so-burg-button-ink: var(--so-burg-tag-ink, var(--so-component-text));
-		--so-burg-button-fill: transparent;
-	}
-
-	:where(.so-tags-item--size-normal > .so-button) {
-		font-size: var(--so-tags-item-font-size-normal);
-	}
-
-	:where(.so-tags-item > .so-button:not(.so-tags-item__close)) {
-		--so-burg-button-background: transparent;
-	}
-
-	:where(.so-tags-item > .so-tags-item__close) {
-		--so-burg-button-ink: var(--so-burg-tag-ink, var(--so-neutral-500));
-		border-radius: calc(var(--so-radius) * 0.5);
-	}
-
-	/* The tag and its remove action are separate keyboard targets. */
-	:where(.so-tags-item:has(> .so-button:not(.so-tags-item__close):focus-visible)) {
-		--so-burg-tag-border: var(--so-neutral-400);
-		outline: 3px solid var(--so-component-focus-ring);
-		outline-offset: 0;
-	}
-
-	:where(.so-tags-item > .so-button:not(.so-tags-item__close):focus-visible) {
-		outline: none;
-
-		&::after {
-			border-color: transparent;
-		}
 	}
 }
 
-:where([data-so-theme='burg'], [data-so-theme='burg-dark']) {
-	.so-tags--view-none :where(.so-tags-item) {
-		--so-burg-tag-fill: transparent;
-		--so-burg-tag-border: transparent;
-		background: transparent;
+:where(.so-tags-item[data-selected='true']) {
+	--so-burg-tag-border: var(--so-neutral-400);
+	background-color: color-mix(
+		in oklab,
+		color-mix(
+			in oklab,
+			var(--so-component-surface),
+			var(--so-neutral-500) var(--so-component-fill)
+		),
+		currentColor 12%
+	);
+}
+
+:where(.so-tags-item > .so-button) {
+	--so-burg-button-ink: var(--so-burg-tag-ink, var(--so-component-text));
+	--so-burg-button-fill: transparent;
+}
+
+:where(.so-tags-item--size-normal > .so-button) {
+	font-size: var(--so-tags-item-font-size-normal);
+}
+
+:where(.so-tags-item > .so-button:not(.so-tags-item__close)) {
+	--so-burg-button-background: transparent;
+}
+
+:where(.so-tags-item > .so-tags-item__close) {
+	--so-burg-button-ink: var(--so-burg-tag-ink, var(--so-neutral-500));
+	border-radius: calc(var(--so-radius) * 0.5);
+}
+
+/* The tag and its remove action are separate keyboard targets. */
+:where(.so-tags-item:has(> .so-button:not(.so-tags-item__close):focus-visible)) {
+	--so-burg-tag-border: var(--so-neutral-400);
+	outline: 3px solid var(--so-component-focus-ring);
+	outline-offset: 0;
+}
+
+:where(.so-tags-item > .so-button:not(.so-tags-item__close):focus-visible) {
+	outline: none;
+
+	&::after {
+		border-color: transparent;
 	}
+}
+.so-tags--view-none :where(.so-tags-item) {
+	--so-burg-tag-fill: transparent;
+	--so-burg-tag-border: transparent;
+	background: transparent;
 }

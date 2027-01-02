@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import * as ts from 'typescript'
 import { build as viteBuild } from 'vite'
-import { COMPONENTS } from '../entries'
+import { COMPONENTS } from '../../build/entries'
 import setupConfig from '../vite.setup.config'
 
 /**

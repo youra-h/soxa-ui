@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import postcss from 'postcss'
-import type { AtRule, ChildNode, Container, Root, Rule } from 'postcss'
+import type { AtRule, ChildNode, Container, Rule } from 'postcss'
 
 import { behaviourVariables } from './behaviour'
 import { BASE_READS, THEME_READS } from './contract'
@@ -8,23 +8,10 @@ import { OREN, inspectThemes, reportOf } from './themes'
 import type { TTheme } from './themes'
 
 /**
- * Тема читает только своё и контракт (`packages/themes/base/AGENTS.md`,
- * «Контракт: переменные темы»): каждая переменная `--so-*`, которую стили
- * темы читают, либо объявлена самой темой — в её правилах, `@property` или
- * поведении (`setup/`), — либо названа в `theme-variables.json`: в разделе
- * `base-reads` (что читает база: задаёт тема или пишет библиотека) или
- * `theme-reads` (что тема вправе читать сверх этого). Так контракт — полный
- * список того, на что новая тема может опереться: имя, которое тема взяла из
- * служебной механики базы, роняет сторож, и его либо вносят в контракт, либо
- * берут из него.
- *
- * The styles are the built CSS of the theme (`themes.ts`). The rules of the
- * shared layer of themes are in it in the layer `so` — at the top level, or
- * inside a layer of the theme (`base.so` in a theme on Tailwind) — and the
- * guard skips its reads and declarations: `base-css.spec.ts` guards them. The
- * layer is found by its first sublayer, the reset (`so.reset`), and not by
- * the name `so` alone: a theme may keep its own rules in a `so` of its own
- * (oren — `components.so.<part>`).
+ * Themes can read their own properties, including registrations and values
+ * supplied by setup, and the shared contract in theme-variables.json.
+ * Reject accidental dependencies on private layout variables in base.so.
+ * Inspect the compiled sheet so the check includes generated rules.
  */
 
 /** Чтение переменной: `var(--x)` и `var(--x, запас)`. */
@@ -48,31 +35,14 @@ function layerOf(node: ChildNode): string {
 	return names.join('.')
 }
 
-/** The reset of the library's nodes — the first sublayer of the shared layer of themes. */
-const RESET = /^(?:(.+)\.)?so\.reset$/
-
-/**
- * The layer of the shared layer of themes in a sheet — the parent of its reset:
- * `so` or `base.so`. A sheet without the reset has no shared layer.
- */
-function baseLayerOf(css: Root): string | undefined {
-	let found: string | undefined
-
-	css.walkAtRules('layer', (rule) => {
-		const layer = [layerOf(rule), rule.params.trim()].filter(Boolean).join('.')
-		const match = RESET.exec(layer)
-
-		if (match && found === undefined) found = match[1] ? `${match[1]}.so` : 'so'
-	})
-
-	return found
-}
+/** The shared layers of Theme Base. */
+const BASE_LAYER = 'base.so'
 
 /** A node of the shared layer of themes: its layer is that layer or one under it. */
-function inBase(node: ChildNode, base: string | undefined): boolean {
+function inBase(node: ChildNode): boolean {
 	const layer = layerOf(node)
 
-	return base !== undefined && (layer === base || layer.startsWith(`${base}.`))
+	return layer === BASE_LAYER || layer.startsWith(`${BASE_LAYER}.`)
 }
 
 type TReport = {
@@ -84,12 +54,11 @@ type TReport = {
 
 function inspect(source: string, theme: TTheme): TReport {
 	const css = postcss.parse(source)
-	const base = baseLayerOf(css)
 	const reads: { place: string; name: string }[] = []
 	const own = new Set(behaviourVariables(theme).map(({ name }) => name))
 
 	css.walkDecls((decl) => {
-		if (inBase(decl, base)) return
+		if (inBase(decl)) return
 
 		if (decl.prop.startsWith('--')) own.add(decl.prop)
 
@@ -99,13 +68,13 @@ function inspect(source: string, theme: TTheme): TReport {
 	})
 
 	css.walkAtRules('property', (rule) => {
-		if (!inBase(rule, base)) own.add(rule.params.trim())
+		if (!inBase(rule)) own.add(rule.params.trim())
 	})
 
 	return { reads, own }
 }
 
-/** Чтения темы мимо контракта: не своё и не названное в нём. */
+/** Lists theme reads of undeclared variables outside the shared contract. */
 function unlisted({ reads, own }: TReport): string[] {
 	const found = reads
 		.filter(({ name }) => !own.has(name))
@@ -147,7 +116,7 @@ describe('сторож не пуст', () => {
 		expect(report.own).not.toContain('--so-button-height-sm')
 	})
 
-	it('чтение мимо контракта — нарушение; своё и контракт — нет', () => {
+	it('allows theme reads of its own variables and the shared contract', () => {
 		const sample = (text: string) =>
 			unlisted(inspect(text, { name: 'sample', dir: import.meta.dirname }))
 
@@ -155,6 +124,7 @@ describe('сторож не пуст', () => {
 			'--so-table-cells-1-shift ← .so-x',
 		])
 		expect(sample('.so-x { --so-x-gap: 1rem; gap: var(--so-x-gap) }')).toEqual([])
+		expect(sample('.so-tabs { block-size: var(--so-tabs-row-height) }')).toEqual([])
 		expect(sample('.so-x { translate: var(--so-swipe-offset) var(--so-toasts-lift) }')).toEqual(
 			[],
 		)

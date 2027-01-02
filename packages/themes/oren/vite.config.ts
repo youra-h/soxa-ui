@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import path from 'node:path'
 // The extensions are required: the native loader of Vite reads the config with them
-import { componentSheets, hoistRegistrations } from './layers.ts'
+import { componentSheets, hoistRegistrations } from '../build/layers.ts'
 import { tailwind } from './tailwind-postcss.ts'
 
 /**
@@ -26,7 +26,7 @@ import { tailwind } from './tailwind-postcss.ts'
  * for no `postcss.config.*` with it.
  */
 export default defineConfig({
-	plugins: [componentSheets()],
+	plugins: [componentSheets('oren')],
 	build: {
 		outDir: 'dist',
 		emptyOutDir: true,

@@ -11,11 +11,14 @@ import { build as viteBuild } from 'vite'
 
 const ROOT = resolve(import.meta.dirname, '..')
 
-/** Every CSS file of the build: its path in `dist` → its text. */
-export async function buildSheets(): Promise<Map<string, string>> {
+/**
+ * Returns the assets by their path in `dist`. Uses Oren by default.
+ * Pass a sibling theme directory to compare its output with Oren.
+ */
+export async function buildSheets(root = ROOT): Promise<Map<string, string>> {
 	const result = await viteBuild({
-		root: ROOT,
-		configFile: resolve(ROOT, 'vite.config.ts'),
+		root,
+		configFile: resolve(root, 'vite.config.ts'),
 		logLevel: 'silent',
 		build: { write: false },
 	})

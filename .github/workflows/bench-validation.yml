@@ -48,7 +48,7 @@ jobs:
             npx playwright install-deps chromium webkit
           fi
       - run: npx playwright install chromium webkit
-      - run: npm run build:css --workspace=@soxa-ui/theme-oren
+      - run: npm run build:themes:css
       - name: Auditor and negative controls
         run: npm run test:bench-validation && npm run test:bench-ai
       # This is an observational dataset, not a passing component quality gate.

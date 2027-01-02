@@ -1,0 +1,57 @@
+:where(.so-textarea) {
+	--so-burg-field-tone: initial;
+	--so-burg-field-border: var(--so-burg-field-tone, var(--so-neutral-300));
+	background-color: var(--so-component-surface);
+	color: var(--so-component-text);
+}
+
+:where(.so-textarea--variant-negative) {
+	--so-burg-field-tone: var(--so-negative-700);
+}
+
+:where(.so-textarea--variant-positive) {
+	--so-burg-field-tone: var(--so-positive-700);
+}
+
+:where(.so-textarea) {
+	--so-textarea-border: 1px;
+	border: var(--so-textarea-border) solid var(--so-burg-field-border);
+	border-radius: var(--so-textarea-radius, var(--so-radius));
+}
+
+:where(.so-textarea):where(:has(> :is(input, textarea):focus)) {
+	--so-burg-field-border: var(--so-burg-field-tone, var(--so-neutral-400));
+	outline: 3px solid var(--so-component-focus-ring);
+	outline-offset: 0;
+}
+
+:where(.so-textarea[data-invalid='true']) {
+	--so-burg-field-border: var(--so-negative-700);
+}
+
+:where(.so-textarea):where([data-required='true'])::after {
+	background-color: var(--so-negative-700);
+	border-radius: 50%;
+}
+
+:where(.so-textarea) > :where(textarea) {
+	outline: none;
+	border-radius: inherit;
+
+	&::placeholder {
+		color: var(--so-neutral-500);
+		opacity: 1;
+	}
+}
+
+:where(.so-textarea--size-normal) > :where(textarea) {
+	font-size: var(--so-burg-button-font-size-normal);
+}
+
+:where(.so-textarea__counter) {
+	color: var(--so-neutral-500);
+}
+
+:where(.so-textarea[data-limit='exceeded']) > :where(.so-textarea__counter) {
+	color: var(--so-negative-700);
+}
