@@ -1,6 +1,6 @@
 {
   "name": "@soxa-ui/svelte",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "Адаптер Svelte: компоненты на headless-моделях ядра",
   "keywords": [
     "soxa",
@@ -48,9 +48,9 @@
     "check": "svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
-    "@soxa-ui/core": "1.5.1",
-    "@soxa-ui/plugins": "1.5.1",
-    "@soxa-ui/setup": "1.5.1",
+    "@soxa-ui/core": "1.5.2",
+    "@soxa-ui/plugins": "1.5.2",
+    "@soxa-ui/setup": "1.5.2",
     "esm-env": "^1.2.2"
   },
   "peerDependencies": {
