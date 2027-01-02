@@ -50,7 +50,7 @@ afterEach(() => {
 function loadThemes(family: (typeof families)[number]) {
 	const otherFamily = family === 'oren' ? 'burg' : 'oren'
 
-	for (const name of [family, otherFamily]) {
+	for (const name of [family, otherFamily] as const) {
 		const sheet = document.createElement('style')
 		sheet.textContent = cssByFamily[name]
 		document.head.append(sheet)

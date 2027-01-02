@@ -71,9 +71,8 @@
 
 :where(.so-drawer),
 :where(.so-backdrop:has(+ .so-drawer)) {
-	transition:
-		opacity 120ms ease-out,
-		display 120ms ease-out;
+	transition-property: opacity, display;
+	transition-timing-function: ease-out;
 	transition-behavior: allow-discrete;
 
 	&:where([data-open='true']) {
@@ -82,11 +81,8 @@
 
 	&:where([data-open='false']) {
 		opacity: 0;
-
-		&:where(.so-drawer, .so-backdrop:has(+ .so-drawer)) {
-			transition-duration: 250ms;
-			transition-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
-		}
+		transition-duration: 250ms;
+		transition-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
 	}
 
 	&:where([data-swiping='true']) {

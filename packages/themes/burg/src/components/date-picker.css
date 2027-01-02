@@ -19,9 +19,8 @@
 }
 
 :where(.so-date-picker__panel) {
-	transition:
-		opacity 120ms ease-out,
-		display 120ms ease-out;
+	transition-property: opacity, display;
+	transition-timing-function: ease-out;
 	transition-behavior: allow-discrete;
 
 	&:where([data-open='true']) {
@@ -30,6 +29,7 @@
 
 	&:where([data-open='false']) {
 		opacity: 0;
+		transition-duration: 120ms;
 	}
 
 	&:where([data-swiping='true']) {
