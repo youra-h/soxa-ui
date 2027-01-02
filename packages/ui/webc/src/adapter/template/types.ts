@@ -63,6 +63,8 @@ export interface ITemplateBinding<
 	TOwnerFacade = unknown,
 > {
 	props: readonly string[]
+	/** Name of a template slot whose composition invalidates this binding. */
+	slot?: string
 	apply(ctx: ITemplateContext<TInstance, TFacade, TOutputs, TOwnerFacade>): void
 }
 
@@ -93,4 +95,16 @@ export function bind<TInstance, TFacade = unknown, TOutputs = unknown, TOwnerFac
 		props: typeof props === 'string' ? [props] : props,
 		apply,
 	}
+}
+
+/**
+ * Applies on the first paint of each connection and when a named slot's template changes.
+ * Always declare an append or sample target for this name, even when the slot is empty.
+ * Keep ordinary data updates in a separate binding to preserve the rendered nodes.
+ */
+export function bindSlot<TInstance, TFacade = unknown, TOutputs = unknown, TOwnerFacade = unknown>(
+	name: string,
+	apply: (ctx: ITemplateContext<TInstance, TFacade, TOutputs, TOwnerFacade>) => void,
+): ITemplateBinding<TInstance, TFacade, TOutputs, TOwnerFacade> {
+	return { props: [], slot: name, apply }
 }

@@ -232,6 +232,10 @@ export function ElementBase<
 	const slots = new Map(
 		descriptor.slots.map(({ name, scope }) => [name, new Set(Object.keys(scope ?? {}))]),
 	)
+	const slotBindings = spec.template.bindings.flatMap((binding) =>
+		binding.slot === undefined ? [] : [{ name: binding.slot, apply: binding.apply }],
+	)
+	const dynamicSlots = new Set(slotBindings.map(({ name }) => name))
 	const noKeys = new Set<string>()
 	const plan = planOf(spec.root)
 	const attributes = attributesOf(descriptors)
@@ -351,6 +355,8 @@ export function ElementBase<
 		disconnectedCallback(): void {
 			if (keepsBinding(this)) return
 
+			this._light.disconnectTemplates()
+
 			this._above?.stop()
 			this._above = undefined
 			this._binding?.detach()
@@ -440,6 +446,7 @@ export function ElementBase<
 			}
 
 			this._assemble()
+			this._light.connectTemplates()
 			this._above = followAbove(this, this._onAbove)
 
 			// The place's panels go back to their anchors and assemble next, with the new elevator
@@ -508,6 +515,10 @@ export function ElementBase<
 
 			this._teleport = this._teleportOf(parts.companion)
 			this._light.distribute(groups, parts.slots)
+
+			if (dynamicSlots.size) {
+				this._light.trackTemplates(dynamicSlots, () => this._queueFlush())
+			}
 		}
 
 		/** Who gets the markup's statics: the root's field or the root inside the wrapper. */
@@ -612,6 +623,8 @@ export function ElementBase<
 		}
 
 		private _flush(full = false): void {
+			const changedSlots = this._light.flushTemplates()
+
 			// State by names: a non-visual component has neither classes nor sets
 			const state: TStateSnapshot = this.state
 			const paint = TPaint.of(this._root)
@@ -667,11 +680,19 @@ export function ElementBase<
 				this._hide(state)
 			}
 
+			// Replace slot-owned copies before data bindings update their current nodes.
+			for (const { name, apply } of slotBindings) {
+				if (full || changedSlots?.has(name)) apply(this._view)
+			}
+
 			for (const binding of spec.template.bindings) {
+				if (binding.slot !== undefined) continue
+
 				if (full || binding.props.some(changed)) binding.apply(this._view)
 			}
 
 			rebindLentSamples(this, this.ctrl, state)
+			this._light.finishTemplatePaint()
 		}
 
 		/** Hiding, the node for plugins and the own flag; the node goes on every call, the plugin skips the same one. */

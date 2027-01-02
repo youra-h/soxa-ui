@@ -84,6 +84,80 @@ Use `@soxa-ui/webc/authoring` to build a custom element from an external descrip
 and `defineElement` own registration and lifecycle, while `createWebcAdapterContext`, `useAdapter`,
 `bind` and `ITemplate` connect state to the element's template.
 
+### Updating named templates
+
+Use `bindSlot` for a named `append` or `sample` target that can change after connection.
+Return the target from `create` even when the initial slot is empty. The binding runs on
+each connection and when that slot changes. Other slots keep their nodes.
+
+For example, this template expects a descriptor that exposes a `text` output and allows
+`item` in the scope of the `item` slot. A sample can use `<span data-bind="item.label"></span>`.
+Keep the update function per element and replace it whenever the sample changes.
+
+```ts
+import {
+  bind,
+  bindSample,
+  bindSlot,
+  setSlotTemplate,
+  type ITemplate,
+} from '@soxa-ui/webc/authoring'
+
+const updates = new WeakMap<HTMLElement, ReturnType<typeof bindSample>>()
+
+const template: ITemplate<{ text: string }> = {
+  create(root) {
+    const header = document.createElement('header')
+    const title = document.createElement('div')
+    const output = document.createElement('div')
+
+    root.append(header, title, output)
+
+    return { slots: { header: { mode: 'append', node: header }, item: { mode: 'sample' } } }
+  },
+  bindings: [
+    bindSlot('header', ({ root, slotted }) => {
+      const source = slotted('header')[0]
+      const title = root.children[1]
+
+      title.replaceChildren(
+        source instanceof HTMLTemplateElement ? source.content.cloneNode(true) : 'Title',
+      )
+    }),
+    bindSlot('item', ({ root, sample, state }) => {
+      const copy = sample('item')
+      const update = copy ? bindSample(copy) : undefined
+
+      updates.set(root, update)
+      update?.({ item: { label: state.text } })
+      root.children[2].replaceChildren(copy ?? 'No item')
+    }),
+    bind('text', ({ root, state }) => {
+      updates.get(root)?.({ item: { label: state.text } })
+    }),
+  ],
+}
+```
+
+Append a new `<template slot="header">` directly to the host. The adapter moves it to the
+header target. You can call `replaceWith` or `remove` on that declaration. To change the
+markup, supply a new template node. Editing `template.content` does not trigger a binding.
+
+A sample leaves the DOM during projection. After the first connection, use the helper
+on the host to replace or clear it by name. The name comes from the second argument, so
+the new template can omit its `slot` attribute. Calls before initialization or for slots
+without a matching `bindSlot` have no effect. Slot bindings run before data bindings in
+the same update.
+
+```ts
+const next = document.createElement('template')
+next.innerHTML = '<strong data-bind="item.label"></strong>'
+setSlotTemplate(host, 'item', next)
+
+// Later, restore the fallback.
+setSlotTemplate(host, 'item', null)
+```
+
 ## Usage
 
 Importing the package defines every element:

@@ -1,3 +1,4 @@
+import { checkSlotTemplate } from './slot-template'
 import { useIcons, useTheme } from '@soxa-ui/setup'
 import * as material from '@soxa-ui/icons-material'
 import oren from '@soxa-ui/theme-oren/setup'
@@ -56,3 +57,5 @@ for (const checkbox of Array.from(document.querySelectorAll('[is="so-check-box"]
 	)
 		throw new Error(`Early checkbox activation failed: ${mode}`)
 }
+
+await checkSlotTemplate()
