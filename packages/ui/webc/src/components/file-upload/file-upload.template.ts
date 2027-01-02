@@ -1,6 +1,14 @@
 import type { IFileUpload } from '@soxa-ui/core'
 import { hasIcon, type DescriptorPluginOutputs, type FileUploadDescriptor } from '@soxa-ui/setup'
-import { bind, roleIcon, TKeyedLoop, type ITemplate, type ITemplateContext } from '../../adapter'
+import {
+	bind,
+	roleIcon,
+	storeSample,
+	TKeyedLoop,
+	updateSamples,
+	type ITemplate,
+	type ITemplateContext,
+} from '../../adapter'
 import type { TButtonElementProps } from '../button'
 import { iconButton } from '../common/icon-button'
 
@@ -65,6 +73,8 @@ function updateCard(ctx: TContext, node: HTMLLIElement, row: TRow): void {
 
 	card.image.hidden = !preview
 	card.extension.hidden = !!preview
+
+	updateSamples(node, { file: row.file, id: row.id })
 }
 
 function createCard(ctx: TContext, row: TRow): HTMLLIElement {
@@ -102,6 +112,8 @@ function createCard(ctx: TContext, row: TRow): HTMLLIElement {
 
 	if (sample) {
 		const progress = part(doc, 'div', 'so-file-upload__progress')
+
+		storeSample(node, sample)
 		progress.append(sample)
 		node.append(progress)
 	}

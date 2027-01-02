@@ -2016,6 +2016,22 @@ describe('подменю', () => {
 			expect(document.querySelector('[is="so-menu-submenu"] template')).toBeNull()
 		})
 
+		it('binds the shared item samples to each submenu level', async () => {
+			await render({
+				opened: true,
+				props: { items: DATA },
+				content: `<template slot="item"><span data-bind="item.value"></span></template>
+					<template slot="item-header"><span data-bind="item.value"></span></template>`,
+			})
+
+			const sharePanel = panelOf(rows(rootPanel())[1])
+			const messengersPanel = panelOf(rows(sharePanel)[2])
+
+			expect(rows(rootPanel()).map(labelOf)).toEqual(['edit', 'share', 'remove'])
+			expect(rows(sharePanel).map(labelOf)).toEqual(['link', 'mail', 'messengers'])
+			expect(rows(messengersPanel).map(labelOf)).toEqual(['telegram'])
+		})
+
 		/**
 		 * Scope у слотов нет: копия `item-content` — одна на все подменю из
 		 * данных, и пункты разметкой получает каждое. Пустой образец — как не

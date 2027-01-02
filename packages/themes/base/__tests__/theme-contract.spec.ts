@@ -30,6 +30,14 @@ function fixture(
 }
 
 describe('published theme contract', () => {
+	it('separates consumer binding reads from emitted data attributes', () => {
+		const result = fixture(
+			"node.getAttribute('data-bind'); node.getAttribute(style ? 'data-bind-style' : 'data-bind-attr'); node.setAttribute('data-active', 'true')",
+		)
+
+		expect(result.data.map(({ name }) => name)).toEqual(['data-active'])
+	})
+
 	it('distinguishes an absolute class from a base-prefixed modifier', () => {
 		const result = fixture(
 			"this.classes.add('so-toggle-button', false); this.classes.add('--view-filled')",

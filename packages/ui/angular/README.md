@@ -83,6 +83,41 @@ Use `@soxa-ui/angular/authoring` for externally defined components. The entry ex
 `TButtonSurface`. The external Angular component supplies inputs, outputs and template; domain
 behavior remains in the model, descriptor and plugins.
 
+For a new descriptor, generate the surface in a build script and extend the resulting abstract
+directive from your Angular component. The generator returns TypeScript with AOT metadata for
+inputs, outputs and requested queries. Run it before Angular compilation. In a standalone
+Node script, preload the matching version of `@angular/compiler` to load the partially compiled
+Angular entry.
+
+```ts
+// chart.manifest.ts
+export { ChartDescriptor as descriptor } from './chart.descriptor.js'
+```
+
+```ts
+// generate-chart.ts
+import '@angular/compiler'
+import { writeFileSync } from 'node:fs'
+import { generateAngularSurface } from '@soxa-ui/angular/authoring'
+import { descriptor } from './chart.manifest.js'
+
+const source = generateAngularSurface({
+  name: 'chart',
+  descriptor: descriptor(),
+  manifestImport: './chart.manifest.js',
+  slots: true,
+})
+
+writeFileSync(new URL('./chart.surface.ts', import.meta.url), source)
+```
+
+Extend `TChartSurface` and pass your setup and root specification to its constructor.
+`manifestImport` is resolved from the generated file. For collection descriptors, pass `facade`
+or `ownerFacade` and export the corresponding factories from the manifest. Set `slots: true`
+when your template calls `slot()`, and list the root, control or companion template references
+your component needs in `refs`. The entry also exports `TViewSurface`, `SlotDirective`,
+`ValueAccessorDirective` and `booleanInput` used by generated surfaces.
+
 ## Usage
 
 ```ts

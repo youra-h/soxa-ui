@@ -8,6 +8,7 @@ export {
 	type TRootReceiver,
 	Dynamic,
 	toRootProps,
+	toStyleText,
 	clickAction,
 } from './adapter'
 

@@ -40,7 +40,7 @@ They are assembled in document order, each owner before the items inside it, wha
 names are registered in; an element your code puts inside such markup before then waits for it.
 
 Shadow DOM is not used — a theme styles global BEM classes, so light DOM is distributed by the
-`slot` attribute by hand. Content for a slot the component does not have is not rendered, and slots
+`slot` attribute by hand. Content for a slot the component does not have is not rendered, and ordinary slots
 get no scope: slot content is the element's own light DOM, so component data (the `text` of
 Button's `default` slot) cannot be passed into it — slot content reads it from the element,
 `el.ctrl`.
@@ -407,10 +407,26 @@ as unavailable (`aria-disabled`), which a disabled `<button>` would not allow. I
 (`indicator`) is the `indicator-icon` slot or a check icon, and it shows on selected options only —
 slot content has no scope to tell selected from not.
 
-Items given as data (`el.items = [...]`, or an `engine`) are drawn by the owner. Slots of those
-items have no scope either, so the owner's `item-*` slots are templates: each item drawn from data
+Items given as data (`el.items = [...]`, or an `engine`) are drawn by the owner. The owner's
+`item-*` slots are templates: each item drawn from data
 gets its own copy, in its own slot — `<template slot="item-leading">★</template>` puts a star before
 every tab's text. The item's data is on the item element, `el.ctrl`.
+
+A sample can bind scalar values on the same nodes as its data changes.
+
+```html
+<template slot="cell">
+  <span data-bind="value" data-bind-attr="title:column.text;data-field:column.field"></span>
+</template>
+```
+
+Use trusted template markup. Paths read fields and getters without calling methods.
+Each sample can only bind fields declared by that slot. For example, Accordion's
+`item` receives `item`, `text` and `selected`, while `item-leading` receives only `item`.
+Text targets must have no child elements. Attributes are limited to data and ARIA
+attributes, title, role, lang and dir. Style bindings such as
+`data-bind-style="color:row.data.color"` accept simple presentation values.
+HTML, URL values in CSS, events and expressions are unsupported.
 
 An item drawn from data is part of the owner's markup, like the built-in clear button of a field:
 its events (`so:element:ready`, `so:change:selected`) do not bubble to the owner and above. Listen

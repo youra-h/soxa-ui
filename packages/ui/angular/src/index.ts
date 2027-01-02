@@ -139,6 +139,13 @@ export {
 	AngularElevatorFactory as ɵAngularElevatorFactory,
 } from './adapter'
 
+export { TViewSurface as ɵTViewSurface } from './generated/view.metadata'
+export { booleanInput as ɵbooleanInput } from './adapter/runtime/boolean-input'
+export {
+	generateAngularSurface as ɵgenerateAngularSurface,
+	type TAngularSurfaceOptions as ɵTAngularSurfaceOptions,
+} from './codegen/render-surface'
+
 export { TButtonSurface as ɵTButtonSurface } from './generated/button.metadata'
 export { TInputSurface as ɵTInputSurface } from './generated/input.metadata'
 export { TTextareaSurface as ɵTTextareaSurface } from './generated/textarea.metadata'

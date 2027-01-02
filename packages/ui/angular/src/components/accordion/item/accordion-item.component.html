@@ -15,7 +15,10 @@
 		@if (state()['arrowPlacement'] === 'start') {
 			<span class="so-accordion-item__arrow">
 				@if (slot('arrow-icon'); as icon) {
-					<ng-container [ngTemplateOutlet]="icon" />
+					<ng-container
+						[ngTemplateOutlet]="icon"
+						[ngTemplateOutletContext]="{ item: instance() }"
+					/>
 				} @else {
 					<svg
 						so-icon
@@ -26,12 +29,20 @@
 				}
 			</span>
 		}
-		<ng-content select="[slot=leading]" />
+		@if (slot('leading'); as content) {
+			<ng-container
+				[ngTemplateOutlet]="content"
+				[ngTemplateOutletContext]="{ item: instance() }"
+			/>
+		} @else {
+			<ng-content select="[slot=leading]" />
+		}
 	</ng-container>
 	@if (slot('header'); as header) {
 		<ng-container
 			[ngTemplateOutlet]="header"
 			[ngTemplateOutletContext]="{
+				item: instance(),
 				text: state()['text'] ?? '',
 				selected: state()['selected'] ?? false,
 			}"
@@ -40,11 +51,21 @@
 		<ng-content select="[slot=header]">{{ state()['text'] }}</ng-content>
 	}
 	<ng-container ngProjectAs="[slot=trailing]">
-		<ng-content select="[slot=trailing]" />
+		@if (slot('trailing'); as content) {
+			<ng-container
+				[ngTemplateOutlet]="content"
+				[ngTemplateOutletContext]="{ item: instance() }"
+			/>
+		} @else {
+			<ng-content select="[slot=trailing]" />
+		}
 		@if (state()['arrowPlacement'] === 'end') {
 			<span class="so-accordion-item__arrow">
 				@if (slot('arrow-icon'); as icon) {
-					<ng-container [ngTemplateOutlet]="icon" />
+					<ng-container
+						[ngTemplateOutlet]="icon"
+						[ngTemplateOutletContext]="{ item: instance() }"
+					/>
 				} @else {
 					<svg
 						so-icon
@@ -59,7 +80,14 @@
 </button>
 <div class="so-accordion-item__body">
 	<div class="so-accordion-item__content" [so-attributes]="state()['contentAria']">
-		<ng-content />
+		@if (slot('default'); as content) {
+			<ng-container
+				[ngTemplateOutlet]="content"
+				[ngTemplateOutletContext]="{ item: instance() }"
+			/>
+		} @else {
+			<ng-content />
+		}
 	</div>
 </div>
 <ng-content select="ng-template[slot]" />

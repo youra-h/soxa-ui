@@ -450,13 +450,33 @@ describe('секция из разметки', () => {
 	})
 })
 
-/**
- * Слоты секций из данных — образцы: scope у слотов Web Components нет, и
- * владелец кладёт копию одного образца в каждую свою секцию из данных — в её
- * слот, назначением, вместе с текстом. Таблица слотов — та же, что проброс у
- * остальных адаптеров: `header` секции — `item`, панель — `item-content`.
- */
+/** Each sample receives only the data declared for its own slot. */
 describe('образцы item-* аккордеона', () => {
+	it('keeps header fields out of sibling samples on the same section', async () => {
+		const slots = AccordionDescriptor().slots.filter(({ name }) => name.startsWith('item'))
+		const root = await mountAccordion(
+			{ items: [{ value: 'a', text: 'Example' }] },
+			slots
+				.map(
+					({ name }) =>
+						`<template slot="${name}"><b class="probe" data-name="${name}" data-bind="text" data-bind-attr="title:item.text;data-open:selected" data-bind-style="--label:text">fallback</b></template>`,
+				)
+				.join(''),
+		)
+
+		const probes = root.querySelectorAll<HTMLElement>('.probe')
+		expect(probes).toHaveLength(5)
+
+		for (const probe of probes) {
+			const header = probe.dataset.name === 'item'
+
+			expect(probe.title).toBe('Example')
+			expect(probe.style.getPropertyValue('--label')).toBe(header ? 'Example' : '')
+			expect(probe.textContent).toBe(header ? 'Example' : 'fallback')
+			expect(probe.dataset.open).toBe(header ? 'false' : undefined)
+		}
+	})
+
 	it('копии в каждой секции из данных, в её слотах', async () => {
 		await mountAccordion(
 			{ items: ITEMS },

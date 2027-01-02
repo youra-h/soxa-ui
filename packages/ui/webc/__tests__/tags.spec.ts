@@ -984,6 +984,34 @@ describe('теги из данных', () => {
 		expect(set.querySelector('template')).toBeNull()
 	})
 
+	it('updates lent item bindings on the same nodes when the item changes', async () => {
+		const engine = createEngineTags({ items: ITEMS.slice(0, 2) })
+		const set = await mountTags(
+			{ engine, mode: 'multiple' },
+			`<template slot="item">
+				<span class="sample" data-bind="text" data-bind-attr="title:item.text; data-selected:selected"></span>
+			</template>`,
+		)
+		await nextFrame()
+
+		const [item] = engine.extensions.batch.items
+		const sample = find(set, '.sample', HTMLElement)
+
+		expect(sample.textContent).toBe('A')
+		expect(sample.title).toBe('A')
+		expect(sample.dataset.selected).toBe('false')
+
+		press(rowOf('A'), 'Enter')
+		item.text = '<b>Updated</b>'
+		await flush()
+
+		expect(set.querySelector('.sample')).toBe(sample)
+		expect(sample.textContent).toBe('<b>Updated</b>')
+		expect(sample.title).toBe('<b>Updated</b>')
+		expect(sample.querySelector('b')).toBeNull()
+		expect(sample.dataset.selected).toBe('true')
+	})
+
 	/** Пустой образец ничего не кладёт: слот тега не задан, и иконка крестика — своя. */
 	it('пустой образец крестика — у тега своя иконка', async () => {
 		await mountTags(

@@ -235,6 +235,40 @@ describe('секция из разметки', () => {
 		expect(header('A').classList.contains('mine')).toBe(false)
 	})
 
+	it('passes the section instance to all five declarative templates', () => {
+		@Component({
+			standalone: true,
+			imports: [TAccordionComponent, TAccordionItemComponent, SlotDirective],
+			template: `<div so-accordion>
+				<div so-accordion-item text="Section" value="a">
+					<ng-template slot="arrow-icon" let-item="item"
+						><b>{{ item.text }}</b></ng-template
+					>
+					<ng-template slot="leading" let-item="item"
+						><b>{{ item.text }}</b></ng-template
+					>
+					<ng-template slot="header" let-item="item"
+						><b>{{ item.text }}</b></ng-template
+					>
+					<ng-template slot="trailing" let-item="item"
+						><b>{{ item.text }}</b></ng-template
+					>
+					<ng-template slot="default" let-item="item"
+						><b>{{ item.text }}</b></ng-template
+					>
+				</div>
+			</div>`,
+		})
+		class SectionHost {}
+
+		mountHost(SectionHost)
+
+		const labels = [...document.querySelectorAll('.so-accordion-item b')]
+
+		expect(labels.map((label) => label.textContent)).toEqual(Array(5).fill('Section'))
+		expect(contents()[0].textContent?.trim()).toBe('Section')
+	})
+
 	it('header — шаблоном с text и selected или проекцией, без него — text', () => {
 		@Component({
 			standalone: true,

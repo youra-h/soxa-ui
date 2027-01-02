@@ -18,6 +18,8 @@ import {
 	ownerAttributes,
 	ownerStyles,
 	sampleOf,
+	storeSample,
+	updateSamples,
 	type ITemplate,
 	type ITemplateContext,
 	patch,
@@ -65,11 +67,14 @@ function fillFrom(ctx: TSliderContext, node: HTMLElement, slot: string): void {
 
 	if (!copy) return
 
+	storeSample(node, copy)
 	node.appendChild(copy)
 	sampled.add(node)
 }
 
-function writeText(node: HTMLElement, text: string): void {
+function renderSample(node: HTMLElement, scope: object, text: string): void {
+	if (updateSamples(node, scope)) return
+
 	if (!sampled.has(node) && node.textContent !== text) node.textContent = text
 }
 
@@ -93,7 +98,11 @@ function applyMark(mark: HTMLElement, entry: TSliderShownMark): void {
 	ownerStyles(mark, entry.style)
 	ownerAttributes(mark, entry.dataset)
 
-	if (label) writeText(label, entry.label ?? '')
+	if (label) {
+		const { label: text, value } = entry
+
+		renderSample(label, { value, label: text }, text ?? '')
+	}
 }
 
 function thumbOf(ctx: TSliderContext): HTMLElement {
@@ -145,7 +154,11 @@ function applyField(ctx: TSliderContext, field: HTMLInputElement, entry: TSlider
 	ownerAttributes(field, entry.aria)
 }
 
-function applyThumb(ctx: TSliderContext, thumb: HTMLElement, entry: TSliderThumb): void {
+function applyThumb(
+	ctx: TSliderContext,
+	thumb: HTMLElement,
+	{ entry, index }: TPlaced<TSliderThumb>,
+): void {
 	const field = fields.get(thumb)
 
 	ownerStyles(thumb, entry.style)
@@ -161,7 +174,7 @@ function applyThumb(ctx: TSliderContext, thumb: HTMLElement, entry: TSliderThumb
 
 	const tooltip = tooltipOf(ctx, thumb)
 
-	writeText(tooltip, String(entry.value))
+	renderSample(tooltip, { value: entry.value, index }, String(entry.value))
 
 	// Сразу за полем, последним в ручке
 	if (tooltip.parentNode !== thumb) thumb.appendChild(tooltip)
@@ -260,14 +273,14 @@ export const sliderTemplate: ITemplate<ISlider, TSliderCollectionFacade> = {
 		bind(['thumbs', 'name', 'disabled', 'tooltipRendered'], (ctx) => {
 			parts.get(ctx.root)?.thumbLoop.draw(
 				placed(ctx.state.thumbs),
-				({ entry }) => {
+				(placedThumb) => {
 					const thumb = thumbOf(ctx)
 
-					applyThumb(ctx, thumb, entry)
+					applyThumb(ctx, thumb, placedThumb)
 
 					return thumb
 				},
-				(thumb, { entry }) => applyThumb(ctx, thumb, entry),
+				(thumb, placedThumb) => applyThumb(ctx, thumb, placedThumb),
 			)
 		}),
 	],

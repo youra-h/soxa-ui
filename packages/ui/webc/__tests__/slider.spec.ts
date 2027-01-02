@@ -556,6 +556,41 @@ describe('образцы слотов со scope', () => {
 		expect(values).toEqual([20, 80])
 	})
 
+	it('updates the label and value of a retained mark sample', async () => {
+		const root = await mount(
+			'<span is="so-slider"><template slot="mark"><b class="probe" data-bind="label" data-bind-attr="title:value"></b></template></span>',
+			{ marks: [{ value: 10, label: 'Low' }] },
+		)
+		const [probe] = all('.probe')
+
+		expect(probe.textContent).toBe('Low')
+		expect(probe.title).toBe('10')
+
+		root.marks = [{ value: 20, label: 'Next' }]
+		await flush()
+
+		expect(all('.probe')[0]).toBe(probe)
+		expect(probe.textContent).toBe('Next')
+		expect(probe.title).toBe('20')
+	})
+
+	it('uses current thumb values and indexes without replacing the sample nodes', async () => {
+		await mount(`<span is="so-slider" value="[20,80]" tooltip="always">
+			<template slot="thumb">
+				<b class="probe" data-bind="value" data-bind-attr="data-index:index"></b>
+			</template>
+		</span>`)
+		const probes = all('.probe')
+
+		expect(probes.map((probe) => probe.dataset.index)).toEqual(['0', '1'])
+		expect(probes.map((probe) => probe.textContent)).toEqual(['20', '80'])
+
+		await press(field(1), 'ArrowLeft')
+
+		expect(all('.probe')).toEqual(probes)
+		expect(probes.map((probe) => probe.textContent)).toEqual(['20', '79'])
+	})
+
 	/** Копия одна на всё время жизни узла: шаг клавишей её не пересоздаёт. */
 	it('шаг клавишей — своя подсказка thumb тем же узлом', async () => {
 		await mount(`<span is="so-slider" value="[20,80]" tooltip="always">

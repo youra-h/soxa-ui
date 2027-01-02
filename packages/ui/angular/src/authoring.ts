@@ -21,6 +21,12 @@ export {
 	ɵTButtonSurface as TButtonSurface,
 	ɵprovideElevator as provideElevator,
 	ɵAngularElevatorFactory as AngularElevatorFactory,
+	SlotDirective,
+	ɵValueAccessorDirective as ValueAccessorDirective,
+	ɵTViewSurface as TViewSurface,
+	ɵbooleanInput as booleanInput,
+	ɵgenerateAngularSurface as generateAngularSurface,
+	type ɵTAngularSurfaceOptions as TAngularSurfaceOptions,
 } from '@soxa-ui/angular'
 
 /**

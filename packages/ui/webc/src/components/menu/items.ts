@@ -17,6 +17,7 @@ import {
 	TKeyedLoop,
 	createItem,
 	lendSamples,
+	lendSamplesFrom,
 	lendTemplates,
 	type ITemplateContext,
 	type TItemSlots,
@@ -57,7 +58,12 @@ type TMenuSection = TGroupSection<IMenuItem>
 
 type TItemRow =
 	| { readonly kind: 'item'; readonly key: string; readonly item: IMenuItem }
-	| { readonly kind: 'submenu'; readonly key: string; readonly entry: TMenuSubmenuEntry }
+	| {
+			readonly kind: 'submenu'
+			readonly key: string
+			readonly item: IMenuItem
+			readonly entry: TMenuSubmenuEntry
+	  }
 
 /** Ключи у видов не пересекаются: у группы — ключ секции, у пункта — вид и `uid`. */
 type TMenuRow =
@@ -81,7 +87,7 @@ function itemRowOf(item: IMenuItem, submenus: TMenuSubmenuEntries | undefined): 
 	const entry = submenus?.get(item)
 
 	return entry
-		? { kind: 'submenu', key: `submenu:${item.uid}`, entry }
+		? { kind: 'submenu', key: `submenu:${item.uid}`, item, entry }
 		: { kind: 'item', key: `item:${item.uid}`, item }
 }
 
@@ -110,7 +116,7 @@ function itemOf(ctx: TItemsContext, row: TItemRow): HTMLElement {
 
 		submenu.ctrl = row.entry.ctrl
 		submenu.engine = row.entry.engine
-		lendSamples(ctx, submenu, MENU_SUBMENU_SLOTS)
+		lendSamplesFrom(ctx, submenu, MENU_SUBMENU_SLOTS, () => ({ item: row.item }))
 		lendTemplates(ctx, submenu, MENU_SUBMENU_TEMPLATES)
 
 		return submenu
