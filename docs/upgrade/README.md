@@ -9,6 +9,7 @@ See the [CLI changelog](./cli-changelog.md) for versions 0.0.1 through 0.0.4.
 
 | Upgrade                                    | Status                                                                  | Guide                                      |
 | ------------------------------------------ | ----------------------------------------------------------------------- | ------------------------------------------ |
+| Base 0.9.0, Oren 0.9.0 and Burg 0.6.0      | Shared cascade, native CSS scope and browser requirements               | [Upgrade guide](./theme-base-0.9.0.md)     |
 | Components 1.5.0                           | Teleport target changes, Angular Forms resets and adapter metadata      | [Upgrade guide](./1.5.0.md)                |
 | Explicit input reset on `TInputPort`       | Compatible setup addition (`TInputPort.reset`); consumers unchanged     | [Guide](./input-port-reset.md)             |
 | Components 1.4.3                           | Optional row hover, panel focus and Angular Forms initialization        | [Upgrade guide](./1.4.3.md)                |
