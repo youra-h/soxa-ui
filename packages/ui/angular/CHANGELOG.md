@@ -1,5 +1,16 @@
 # @soxa-ui/angular
 
+## 1.5.1
+
+### Patch Changes
+
+- 9f168e5: Expose toStyleText for Svelte and generateAngularSurface with its runtime dependencies for Angular through the authoring entries. Web Components slot samples now support scalar text, attribute and style bindings that update in place. External templates can use bindSample from the Web Components authoring entry.
+  
+  Angular Accordion item templates now receive the section instance as `item`. Existing projected content and header bindings continue to work.
+- @soxa-ui/core@1.5.1
+  - @soxa-ui/plugins@1.5.1
+  - @soxa-ui/setup@1.5.1
+
 ## 1.5.0
 
 ### Patch Changes
