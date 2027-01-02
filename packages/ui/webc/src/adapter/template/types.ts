@@ -8,6 +8,13 @@
 
 import type { TBindingState } from '../runtime/useAdapter'
 
+const slotBindings = new WeakMap<object, string>()
+
+/** Returns the slot name only for a binding created by bindSlot. */
+export function boundSlotOf(binding: object): string | undefined {
+	return slotBindings.get(binding)
+}
+
 /**
  * A slot appends, inserts before an anchor, or supplies samples. An append
  * target can opt into projection when a new library element connects later.
@@ -93,4 +100,19 @@ export function bind<TInstance, TFacade = unknown, TOutputs = unknown, TOwnerFac
 		props: typeof props === 'string' ? [props] : props,
 		apply,
 	}
+}
+
+/**
+ * Applies on the first paint of each connection and when a named slot's template changes.
+ * Always declare an append or sample target for this name, even when the slot is empty.
+ * Keep ordinary data updates in a separate binding to preserve the rendered nodes.
+ */
+export function bindSlot<TInstance, TFacade = unknown, TOutputs = unknown, TOwnerFacade = unknown>(
+	name: string,
+	apply: (ctx: ITemplateContext<TInstance, TFacade, TOutputs, TOwnerFacade>) => void,
+): ITemplateBinding<TInstance, TFacade, TOutputs, TOwnerFacade> {
+	const binding = bind([], apply)
+	slotBindings.set(binding, name)
+
+	return binding
 }

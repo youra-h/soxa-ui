@@ -8,6 +8,8 @@ export {
 	joinBindings,
 	bind,
 	bindSample,
+	bindSlot,
+	setSlotTemplate,
 } from './adapter'
 export { createWebcElevator } from './adapter/elevator/factory'
 export type { ITemplate, TElementClassOf, TElementType, TUpdateListener } from './adapter'

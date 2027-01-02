@@ -1,4 +1,4 @@
-export { bind } from './types'
+export { bind, bindSlot } from './types'
 export { ownerAttributes, wrapperAttributes, ownerClasses, ownerStyles } from './owner'
 export { lend, lendMark, lendBefore, type TLendAt } from './lend'
 export {

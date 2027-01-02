@@ -15,6 +15,7 @@ export {
 	type TElementOf,
 	type TElementType,
 } from './runtime/element.base'
+export { setSlotTemplate } from './runtime/light'
 export type { TRootSpec } from './runtime/root'
 export { defineElement } from './runtime/defineElement'
 // Контекст места и лифт — механика адаптера, наружу пакета не выходят
