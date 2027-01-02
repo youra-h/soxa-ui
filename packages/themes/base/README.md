@@ -129,21 +129,19 @@ the CSS of this package inside it:
 @import '@soxa-ui/theme-base';
 ```
 
-Its rules live in the cascade layer `so`, each part of it in a sub-layer of its own named after its
-file — `so.reset` first, then `so.direction`, `so.button` and the rest — and the first line of the
-package declares their order before any rule. A later sub-layer wins over an earlier one whatever
-the specificity, so the order holds however the layer is cut into files: a theme that ships a
-stylesheet per component cuts its built sheet by these sub-layers, and an application may load the
-pieces in any order. Any rule of the theme in a later layer, or outside layers, overrides this
-package without fighting specificity. A theme built with Tailwind puts the package into
-Tailwind's `base` layer, where preflight used to be, so it stays below the application's
-utilities — and imports Tailwind in parts, without preflight, which would reset the whole page:
+The shared CSS declares the cascade order before any rule. Base mechanics live in
+`base.so.<part>`, with the reset first. Theme tokens live in `components.so.tokens`
+and appearance goes in a later part of `components.so`. A later sublayer wins
+regardless of specificity. The order also holds when a theme ships stylesheets per
+component, as long as each entry includes the shared declaration.
+
+A theme built with Tailwind can import the pieces it uses and omit Preflight.
+Import the shared theme CSS as is.
 
 ```css
-@layer theme, base, components, utilities;
+@import '@soxa-ui/theme-base';
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities) source(none);
-@import '@soxa-ui/theme-base' layer(base);
 ```
 
 Done when everything that works on a page with this package alone still works with your
@@ -391,14 +389,15 @@ complete theme built on these steps: Tailwind and Sass inside, two color schemes
 
 ## Layer order next to Tailwind
 
-A stylesheet that brings the `so` layer to the top level — this package imported as is, or a theme
-that does so — goes into the application's cascade by the order in which layers first appear. If
-the application uses Tailwind, name the order before any stylesheet loads, so that `so` stays below
-`components` and `utilities` and a utility class on a component still wins:
+The ready-made themes share the order `properties, theme, reset, base, components, utilities`.
+Base and theme rules stay below utilities for normal declarations. A library that extends
+Soxa UI can reserve `components.so` before its own sublayer of `components` even when its
+stylesheet loads first. Styles outside layers override these normal rules.
 
-```css
-@layer theme, base, so, components, utilities;
-```
+If the application uses Tailwind Preflight, import it into `reset`. Declare that layer before
+`base` in the application CSS entry so the reset stays below the library’s layout rules.
+CSS keeps the first order it sees, and a later stylesheet cannot change an order the
+application has already set. Important declarations reverse layer priority.
 
 ## Documentation
 

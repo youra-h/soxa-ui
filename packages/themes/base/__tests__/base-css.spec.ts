@@ -10,7 +10,7 @@ import { BASE_READS, CODE_WRITES, CONTRACT, THEME_READS } from './contract'
 /**
  * Guards for the shared CSS layer and its contract with visual themes.
  * The base is plain CSS, has no palette or visual modifiers, and stays in the
- * so cascade layer. Every root default is listed in the public contract.
+ * base.so cascade layer. Every root default is listed in the public contract.
  * Geometry read by base belongs to base-reads; visual-only optional settings
  * belong to theme-reads and remain unset until a visual theme supplies them.
  * Disabled opacity is paired with a descendant reset; selectors use classes
@@ -241,7 +241,7 @@ function outsideLayer(root: Root): string[] {
 	root.walkRules((rule) => {
 		const layer = layerOf(rule)
 
-		if (layer !== 'so' && !layer.startsWith('so.')) {
+		if (layer !== 'base.so' && !layer.startsWith('base.so.')) {
 			found.push(`${layer || '(вне слоя)'}: ${rule.selector}`)
 		}
 	})
@@ -448,9 +448,19 @@ describe('слой базы', () => {
 		})
 
 		expect(declared.length).toBeGreaterThan(0)
-		expect(imports.map(({ layer }) => layer)).toEqual(declared)
-		expect(imports.filter(({ layer, file }) => layer !== `so.${file}`)).toEqual([])
-		expect(declared[0]).toBe('so.reset')
+		expect(declared.slice(0, 6)).toEqual([
+			'properties',
+			'theme',
+			'reset',
+			'base',
+			'components',
+			'utilities',
+		])
+		expect(imports.map(({ layer }) => layer)).toEqual(
+			declared.filter((layer) => layer.startsWith('base.so.')),
+		)
+		expect(imports.filter(({ layer, file }) => layer !== `base.so.${file}`)).toEqual([])
+		expect(declared[6]).toBe('base.so.reset')
 	})
 })
 
@@ -579,15 +589,15 @@ describe('что видят сторожа базы', () => {
 		expect(unwrittenThemeReads(block, ['--so-x-gap'], written)).toEqual(['--so-x-gap'])
 	})
 
-	it('правило вне слоя so — нарушение', () => {
+	it('rejects Base rules outside base.so', () => {
 		const outside = (text: string) => outsideLayer(postcss.parse(text))
 
-		expect(outside('@layer so { .so-x {} } @layer so.reset { .so-y {} }')).toEqual([])
-		expect(outside('@layer so { @layer reset { .so-x {} } }')).toEqual([])
-		expect(outside('@layer base { @layer so { .so-x {} } }')).toEqual(['base.so: .so-x'])
-		expect(outside('.so-x {} @layer sox { .so-y {} }')).toEqual([
+		expect(outside('@layer base.so { .so-x {} } @layer base.so.reset { .so-y {} }')).toEqual([])
+		expect(outside('@layer base.so { @layer reset { .so-x {} } }')).toEqual([])
+		expect(outside('@layer base { @layer so { .so-x {} } }')).toEqual([])
+		expect(outside('.so-x {} @layer so { .so-y {} }')).toEqual([
 			'(вне слоя): .so-x',
-			'sox: .so-y',
+			'so: .so-y',
 		])
 	})
 
