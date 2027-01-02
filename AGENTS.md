@@ -214,7 +214,7 @@ npm run check:install -- vue next
 # Тема отдаёт dist/index.css, который подключает стенд (dist в .gitignore).
 # Полный build темы собирает ещё и её поведение (./setup) и потому требует
 # собранных соседей — правишь стили, зови build:css
-npm run build:css --workspace=@soxa-ui/theme-oren
+npm run build:themes:css
 
 # Angular: перегенерировать статические inputs/outputs после правки дескриптора
 npm run generate --workspace=@soxa-ui/angular
