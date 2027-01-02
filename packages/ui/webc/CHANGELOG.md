@@ -1,5 +1,14 @@
 # @soxa-ui/webc
 
+## 1.5.3
+
+### Patch Changes
+
+- ff72e95: Use `bindSlot` and `setSlotTemplate` from `@soxa-ui/webc/authoring` to update named templates after connection. Authors can replace or clear a detached sample without rebuilding the element or disturbing other slots.
+- @soxa-ui/core@1.5.3
+  - @soxa-ui/plugins@1.5.3
+  - @soxa-ui/setup@1.5.3
+
 ## 1.5.2
 
 ### Patch Changes
