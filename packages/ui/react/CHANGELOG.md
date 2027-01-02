@@ -1,5 +1,14 @@
 # @soxa-ui/react
 
+## 1.5.2
+
+### Patch Changes
+
+- 5b65f86: Reissue the component packages as one patch release after npm did not make React 1.5.1 available.
+- @soxa-ui/core@1.5.2
+  - @soxa-ui/plugins@1.5.2
+  - @soxa-ui/setup@1.5.2
+
 ## 1.5.1
 
 ### Patch Changes

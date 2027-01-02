@@ -11,9 +11,9 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@soxa-ui/core": "1.5.1",
-    "@soxa-ui/plugins": "1.5.1",
-    "@soxa-ui/setup": "1.5.1"
+    "@soxa-ui/core": "1.5.2",
+    "@soxa-ui/plugins": "1.5.2",
+    "@soxa-ui/setup": "1.5.2"
   },
   "devDependencies": {
     "@soxa-ui/theme-oren": "0.9.0",

@@ -1,5 +1,13 @@
 # @soxa-ui/webc
 
+## 1.5.2
+
+### Patch Changes
+
+- @soxa-ui/core@1.5.2
+  - @soxa-ui/plugins@1.5.2
+  - @soxa-ui/setup@1.5.2
+
 ## 1.5.1
 
 ### Patch Changes
